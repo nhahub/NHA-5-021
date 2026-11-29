@@ -1,0 +1,17 @@
+{
+  "default": "change-sentinel-v2",
+  "models": [
+    {
+      "id": "change-sentinel-v2",
+      "label": "Sentinel-2 ResNet18"
+    },
+    {
+      "id": "change-imagenet-v2",
+      "label": "ImageNet ResNet18"
+    },
+    {
+      "id": "change-yolo-v2",
+      "label": "YOLO26n-sem"
+    }
+  ]
+}

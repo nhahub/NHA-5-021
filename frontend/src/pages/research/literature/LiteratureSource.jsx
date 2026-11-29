@@ -1,0 +1,64 @@
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { Button } from '../../../components/common/primitives.jsx';
+import { bibliographicCitation, investigationPath, normalizeSource } from './literatureBoundary.js';
+
+export function LiteratureSourceDetail({ source, researcher }) {
+  const [copyStatus, setCopyStatus] = useState('');
+  const citation = bibliographicCitation(source);
+  const askPath = investigationPath(source.context);
+  const metadata = [
+    ['Authors', source.authors.join(', ')], ['Institution', source.institution],
+    ['Published', source.publicationDate], ['Updated', source.updatedDate], ['Source type', source.sourceType],
+    ['Journal or repository', source.venue], ['Scientific domain', source.domain],
+    ['DOI', source.doi], ['Identifier', source.identifier],
+    ['Open access', source.openAccess === null ? '' : source.openAccess ? 'Yes' : 'No'],
+    ['Provenance', source.provenance], ['Document ID', researcher ? source.documentId : ''],
+  ].filter(([, value]) => value);
+  const hasActions = source.url || citation || askPath;
+
+  if (!metadata.length && !source.abstract && !source.approvedSummary && !source.approvedPassage && !hasActions) return null;
+
+  async function copyCitation() {
+    try {
+      await navigator.clipboard.writeText(citation);
+      setCopyStatus('Bibliographic citation copied.');
+    } catch {
+      setCopyStatus('Clipboard unavailable. You can select the citation text.');
+    }
+  }
+
+  return (
+    <details className="literature-source-detail">
+      <summary>Inspect source</summary>
+      {metadata.length > 0 && <dl>{metadata.map(([label, value]) =>
+        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+      {source.abstract && <div><h4>Abstract</h4><p>{source.abstract}</p></div>}
+      {source.approvedSummary && <div><h4>Source summary</h4><p>{source.approvedSummary}</p></div>}
+      {source.approvedPassage && <div>
+        <h4>Supporting passage</h4>
+        <blockquote>{source.approvedPassage}</blockquote>
+        {researcher && source.passageId && <p><code>{source.passageId}</code></p>}
+      </div>}
+      {citation && <div><h4>Bibliographic citation</h4><p>{citation}</p></div>}
+      {hasActions && <div className="actions">
+        {source.url && <a href={source.url}>Open original source <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {citation && <Button variant="secondary" onClick={copyCitation}>Copy citation</Button>}
+        {askPath && <Button to={askPath} variant="secondary">Start in Ask NVIP</Button>}
+      </div>}
+      {citation && <p role="status">{copyStatus}</p>}
+    </details>
+  );
+}
+
+export default function LiteratureSource({ record, researcher }) {
+  const source = normalizeSource(record);
+  const description = [source.sourceType, source.venue, source.publicationDate || source.updatedDate].filter(Boolean).join(' · ');
+  return (
+    <article className="literature-source">
+      <h3>{source.title || 'Source title unavailable'}</h3>
+      {description && <p className="literature-source-meta">{description}</p>}
+      <LiteratureSourceDetail key={bibliographicCitation(source)} source={source} researcher={researcher} />
+    </article>
+  );
+}

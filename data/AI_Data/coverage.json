@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-10-25T17:44:33.231959+00:00",
+  "repository_revision": "ea51517c20ee3a664011cadfb987891839de8e9b",
+  "downloaded_sources": 23,
+  "excluded_sources": 2,
+  "raw_bytes": 9551306,
+  "external_reference_passages": 675,
+  "project_document_passages": 16,
+  "curated_passages": 20,
+  "total_knowledge_records": 711,
+  "student_learning_cards": 12,
+  "navigation_guides": 8,
+  "simulator_parameters": 15,
+  "worked_examples": 6,
+  "qa_cases": 28,
+  "language": "English",
+  "status": "citation_ready_local_dataset_human_content_acceptance_pending"
+}

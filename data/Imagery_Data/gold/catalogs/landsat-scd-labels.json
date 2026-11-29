@@ -1,0 +1,23 @@
+{
+  "classes": [
+    "unchanged",
+    "farmland_to_desert",
+    "farmland_to_building",
+    "desert_to_farmland",
+    "desert_to_building",
+    "desert_to_water",
+    "building_to_farmland",
+    "building_to_desert",
+    "water_to_farmland",
+    "water_to_desert"
+  ],
+  "ignore_value": 255,
+  "label_source": "https://raw.githubusercontent.com/DingLei14/SCanNet/5de0d5793dcbad767bbd31a9f956a1592a987d24/datasets/LandsatSCD/MCDlabel_to_SCDlabel.py",
+  "zero_semantics": "unchanged, land-cover identity unknown",
+  "summary_units": "pixels and percentage points of valid image area",
+  "do_not_claim": [
+    "total vegetation cover",
+    "water volume",
+    "exact georeferenced area"
+  ]
+}

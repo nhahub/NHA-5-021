@@ -1,0 +1,12 @@
+{
+  "source_sha256": "7e7ebee26a8eb18be38cadba228e77ac846f707574e9f3d8a8523f12f54e85fb",
+  "sha256": "948fd4be20ba49ad0e7f2fd50d015dfa8e2ae2a578155979bd4e732e295572b6",
+  "opset": 18,
+  "parity_cases": 4,
+  "held_out_parity": {
+    "pairs": 120,
+    "exact_masks": 112,
+    "different_pixels": 8,
+    "total_pixels": 7864320
+  }
+}

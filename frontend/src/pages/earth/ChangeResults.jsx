@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { Button, ScientificNotice } from '../../components/common/primitives.jsx';
+import ImageComparison, { ObservationImage } from './ImageComparison.jsx';
+import { classes, limitations } from './changeApi.js';
+import { download, resultCsv, resultExport } from './exports.js';
+
+const count = (value) => value.toLocaleString('en-US');
+const signed = (value) => `${value > 0 ? '+' : ''}${value.toFixed(2)}`;
+
+function Evaluation({ benchmark, model }) {
+  const valid = Number.isInteger(benchmark?.test_pairs) && benchmark.test_pairs > 0 &&
+    typeof benchmark.dataset === 'string' && Number.isFinite(benchmark.change_miou) &&
+    benchmark.change_miou >= 0 && benchmark.change_miou <= 1;
+  if (!valid) return <p>Verified evaluation metadata was not returned for this result.</p>;
+  return (
+    <details className="earth-evaluation">
+      <summary>Model evaluation and scientific limitations</summary>
+      <div className="earth-stack">
+        <p>{model} · {benchmark.dataset} · {benchmark.test_pairs} held-out pairs
+          {Number.isInteger(benchmark.test_locations) && ` across ${benchmark.test_locations} locations`}.</p>
+        <dl className="earth-metadata">
+          <div><dt>Mean change-mask IoU</dt><dd>{(benchmark.change_miou * 100).toFixed(2)}%</dd></div>
+          {Number.isFinite(benchmark.water_precision) && <div><dt>Water-change precision</dt><dd>{(100 * benchmark.water_precision).toFixed(1)}%</dd></div>}
+          {Number.isFinite(benchmark.water_recall) && <div><dt>Water-change recall</dt><dd>{(100 * benchmark.water_recall).toFixed(1)}%</dd></div>}
+          {Number.isFinite(benchmark.dry_land_false_alarm_rate) && <div><dt>Dry ground flagged as water change</dt><dd>{(100 * benchmark.dry_land_false_alarm_rate).toFixed(2)}%</dd></div>}
+          {['vegetation', 'water'].map((key) => {
+            const correct = benchmark.direction_correct?.[key];
+            return Number.isInteger(correct) && correct >= 0 && correct <= benchmark.test_pairs
+              ? <div key={key}><dt>Correct net {key} direction</dt><dd>{correct} of {benchmark.test_pairs}</dd></div> : null;
+          })}
+        </dl>
+        <p>IoU measures overlap with benchmark masks. Low overlap limits how precisely the model localizes change. Correct direction alone establishes neither correct magnitude nor location. The benchmark does not measure certainty for this pair.</p>
+        <p>On a separate test of 36 Landsat pairs from Xinjiang, each of the three released models found fewer than 1% of labeled water changes. A blank overlay can miss real change. <a href="https://github.com/HassanG04/AI_in_Space/blob/main/docs/research/hassan-gebril/water-change-benchmark.md">Read the regional results</a>.</p>
+        {!benchmark.class_iou && <p>Class-specific IoU is unavailable in the returned release benchmark.</p>}
+      </div>
+    </details>
+  );
+}
+
+export default function ChangeResults({ completed, researcher }) {
+  const { result, shown, inputs, origin } = completed;
+  const [view, setView] = useState('overlay');
+  const [opacity, setOpacity] = useState(68);
+  const [width, height] = result.source_dimensions;
+  const total = result.grid_size ** 2;
+  const excluded = total - result.valid_pixels;
+  const scale = Math.max(1, ...['vegetation', 'water'].map((key) => Math.abs(result.net[key].percentage_points)));
+  const gainLossScale = Math.max(1, ...Object.keys(classes).map((key) => result.changes[key].percent));
+
+  return (
+    <section className="earth-panel earth-results" aria-labelledby="earth-result-title">
+      <div className="earth-toolbar">
+        <div><p className="earth-label">Model output · {origin.kind === 'reference' ? 'Verified example pair' : 'User-supplied pair'}</p><h2 id="earth-result-title">Estimated change</h2></div>
+        <span className="earth-code">{result.model_id}</span>
+      </div>
+      <div className="earth-net" role="status">
+        {['vegetation', 'water'].map((key) => {
+          const net = result.net[key];
+          const size = Math.abs(net.percentage_points) / scale * 50;
+          return <article key={key}><h3>Net {key} change</h3><strong>{signed(net.percentage_points)} <small>pp</small></strong>
+            <p>{net.direction === 'stable' ? 'No net change resolved' : `Estimated ${net.direction}`} · percentage points</p>
+            <div className="earth-diverging" aria-hidden="true"><span style={{ width: `${size}%`,
+              left: `${net.percentage_points < 0 ? 50 - size : 50}%` }} /></div></article>;
+        })}
+      </div>
+      <p className="earth-note">Net change is gain share minus loss share. The centered bars share a ±{scale.toFixed(2)} percentage-point scale.</p>
+      <div className="actions earth-view" role="group" aria-label="Result imagery">
+        {[['overlay', 'Change overlay'], ['original', 'Original inputs'], ['prepared', 'Service previews']].map(([key, label]) =>
+          <Button key={key} variant="secondary" aria-pressed={view === key} onClick={() => setView(key)}>{label}</Button>)}
+      </div>
+      {view === 'original' && <ImageComparison before={shown.before} after={shown.after} />}
+      {view === 'prepared' && <ImageComparison title="Prepared JPEG previews"
+        before={{ src: result.previews.before, width, height, date: inputs.before.date }}
+        after={{ src: result.previews.after, width, height, date: inputs.after.date }} />}
+      {view === 'overlay' && (
+        <div className="earth-overlay-layout">
+          <figure>
+            <div className="earth-image-stage earth-overlay-stage" style={{ aspectRatio: width / height }}>
+              <ObservationImage image={{ src: result.previews.after }} label="Service preview of the later observation" />
+              <img src={result.overlay_png} alt="Model overlay marking directional vegetation and water transitions and excluded cells"
+                style={{ opacity: opacity / 100 }} />
+            </div>
+            <figcaption>Returned overlay on the later service preview{inputs.after.date ? ` · ${inputs.after.date}` : ''}.</figcaption>
+          </figure>
+          <div className="earth-stack">
+            <label className="field">Overlay opacity · {opacity}%
+              <input type="range" min="0" max="100" value={opacity} onChange={(event) => setOpacity(Number(event.target.value))} />
+            </label>
+            <ul className="earth-legend">
+              {Object.entries(classes).map(([key, { label, color }]) =>
+                <li key={key}><i style={{ backgroundColor: color }} aria-hidden="true" />{label}</li>)}
+              <li><i className="earth-excluded" aria-hidden="true" />Excluded coverage</li>
+            </ul>
+            <p className="earth-note">Transparent cells have no predicted transition. Stripes indicate overlapping change bits. These are model estimates.</p>
+          </div>
+        </div>
+      )}
+      <section className="earth-stack">
+        <h3>Directional transitions</h3>
+        <p>Shares use the same {count(result.valid_pixels)} comparable cells. A cell can count in more than one transition.</p>
+        <div className="earth-bars">
+          {Object.entries(classes).map(([key, { label, color }]) => (
+            <div key={key}><span>{label}</span><strong>{result.changes[key].percent.toFixed(2)}%</strong>
+              <span className="earth-track" aria-hidden="true"><i style={{ width: `${result.changes[key].percent / gainLossScale * 100}%`, background: color }} /></span>
+              <small>{count(result.changes[key].pixels)} cells</small></div>
+          ))}
+        </div>
+        <p className="earth-note">Bars share a 0–{gainLossScale.toFixed(2)}% display scale.</p>
+      </section>
+      <dl className="earth-metadata">
+        <div><dt>Comparable</dt><dd>{count(result.valid_pixels)} of {count(total)} cells</dd></div>
+        <div><dt>Excluded</dt><dd>{count(excluded)} cells</dd></div>
+        <div><dt>Joint mask</dt><dd>{result.quality_mask_applied
+          ? inputs.valid_mask?.name ?? 'Applied' : 'Not supplied'}</dd></div>
+        <div><dt>Earlier raster</dt><dd>{inputs.before.name} · {result.input_geometry.before_dimensions.join(' × ')} px{inputs.before.date && ` · ${inputs.before.date}`}</dd></div>
+        <div><dt>Later raster</dt><dd>{inputs.after.name} · {result.input_geometry.after_dimensions.join(' × ')} px{inputs.after.date && ` · ${inputs.after.date}`}</dd></div>
+      </dl>
+      <div className="earth-track" aria-hidden="true"><i style={{ width: `${result.valid_pixels / total * 100}%`, background: 'var(--accent)' }} /></div>
+      <p className="earth-note">Comparable coverage is {(result.valid_pixels / total * 100).toFixed(2)}% of the analysis grid.</p>
+      <p>{result.input_geometry.earlier_resized
+        ? `The service resized the earlier raster to ${width} × ${height} px${result.input_geometry.aspect_ratio_adjusted ? ' and changed its aspect ratio' : ''}. This does not establish geographic registration.`
+        : 'The service retained the earlier raster dimensions. Equal sizes do not verify geographic registration.'}</p>
+      {researcher && <details className="earth-evaluation"><summary>Model artifact provenance</summary>
+        <p className="earth-code">Source SHA-256 {result.model_sha256}<br />Runtime SHA-256 {result.runtime_artifact_sha256}</p></details>}
+      <ScientificNotice>{limitations} Absolute earlier and later class coverage is unavailable in this response.</ScientificNotice>
+      <Evaluation benchmark={result.benchmark} model={result.model_id} />
+      <div className="actions">
+        <Button variant="secondary" onClick={() => download('nvip-change.json', JSON.stringify(resultExport(completed), null, 2), 'application/json')}>Download JSON</Button>
+        <Button variant="secondary" onClick={() => download('nvip-change.csv', resultCsv(result), 'text/csv')}>Download CSV summary</Button>
+        <Button variant="secondary" onClick={() => download('nvip-change-overlay.png', result.overlay_png)}>Download overlay PNG</Button>
+        <Button variant="secondary" onClick={() => download('nvip-change-bitmask.png', result.mask_png)}>Download bitmask PNG</Button>
+      </div>
+      <p className="earth-note">Bitmask values use 1 vegetation gain, 2 vegetation loss, 4 water gain and 8 water loss. Codes can combine. 0 means no predicted transition and 255 means excluded.</p>
+    </section>
+  );
+}

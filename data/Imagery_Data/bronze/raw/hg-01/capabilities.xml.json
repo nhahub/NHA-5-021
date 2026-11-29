@@ -1,0 +1,13 @@
+{
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+  "filename": "capabilities.xml",
+  "retrieved_at_utc": "2026-10-21T18:09:43.880512+00:00",
+  "bytes_received": 2287386,
+  "status": 200,
+  "outcome": "saved",
+  "headers": {
+    "Content-Type": "application/vnd.ogc.wms_xml; charset=UTF-8",
+    "Date": "Wed, 21 Oct 2026 18:09:44 GMT"
+  },
+  "sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8"
+}

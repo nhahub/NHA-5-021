@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "method": "hg01-gradient-phase-correlation-integer-v1",
+  "computed_at_utc": "2026-10-22T12:28:39.957440+00:00",
+  "manifest_sha256": "0a12f367c470ef24e9ec882e971022e94d7d5b45811913ad5c4f6da860661dbd",
+  "validator_sha256": "66216b7bd54c4c197032e67bf88db2c35d01289c802bc5f2dc63c6dcc28a483f",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "parameters": {
+    "minimum_edge_ncc": 0.6,
+    "minimum_psr": 8.0,
+    "maximum_absolute_shift_pixels": 16,
+    "minimum_edge_stddev": 0.5,
+    "psr_exclusion_radius_pixels": 5
+  },
+  "grayscale": "Unweighted mean of decoded RGB code values, then gradient magnitude",
+  "window": "Separable Hann; normalized cross-power FFT; integer peak; NCC on overlapping edges",
+  "asset_quality": {
+    "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-01": {
+      "not_fully_opaque_fraction": 0.0,
+      "opaque_black_fraction": 0.0,
+      "mask_note": "Opacity/exact-black heuristic only; not a scientific quality or cloud mask"
+    },
+    "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-15": {
+      "not_fully_opaque_fraction": 0.0,
+      "opaque_black_fraction": 0.0,
+      "mask_note": "Opacity/exact-black heuristic only; not a scientific quality or cloud mask"
+    },
+    "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-07-01": {
+      "not_fully_opaque_fraction": 0.0,
+      "opaque_black_fraction": 0.0009944444444444445,
+      "mask_note": "Opacity/exact-black heuristic only; not a scientific quality or cloud mask"
+    }
+  },
+  "pairs": [
+    {
+      "image_a_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-01",
+      "image_b_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-15",
+      "dates": [
+        "2024-06-01",
+        "2024-06-15"
+      ],
+      "parent_sha256": [
+        "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404",
+        "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0"
+      ],
+      "requested_grid_compatible": true,
+      "requested_rectangle_overlap_fraction": 1.0,
+      "rejection_reasons": [],
+      "processing_compatibility": "unverified",
+      "science_accepted": false,
+      "global_diagnostic": {
+        "supported": true,
+        "shift_yx_pixels": [
+          0,
+          0
+        ],
+        "edge_ncc_before": 0.6494134740527905,
+        "edge_ncc_after": 0.6494134740527905,
+        "peak_to_sidelobe_ratio": 452.1444273396559,
+        "edge_stddev": [
+          5.952362694410221,
+          5.677081951464691
+        ],
+        "reason": "Meets prototype screening thresholds"
+      },
+      "status": "diagnostics_only",
+      "patches": [
+        {
+          "rectangle_xywh": [
+            128,
+            192,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.8506404243980283,
+          "edge_ncc_after": 0.8506404243980283,
+          "peak_to_sidelobe_ratio": 140.73141910625898,
+          "edge_stddev": [
+            7.782463147311113,
+            6.220773662322807
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            192,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.6565451307656005,
+          "edge_ncc_after": 0.6565451307656005,
+          "peak_to_sidelobe_ratio": 145.8303004030914,
+          "edge_stddev": [
+            5.528095291182743,
+            4.9948643610105465
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            192,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.3794496828917818,
+          "edge_ncc_after": 0.3794496828917818,
+          "peak_to_sidelobe_ratio": 48.08407188363547,
+          "edge_stddev": [
+            8.888687479602062,
+            7.901295144696286
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            128,
+            496,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.8410298474836966,
+          "edge_ncc_after": 0.8410298474836966,
+          "peak_to_sidelobe_ratio": 108.32233074568825,
+          "edge_stddev": [
+            5.221634030222715,
+            2.4731071578685833
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            496,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.7676844280159275,
+          "edge_ncc_after": 0.7676844280159275,
+          "peak_to_sidelobe_ratio": 147.01909339767403,
+          "edge_stddev": [
+            5.852844105163412,
+            5.669343478679471
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            496,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.5427796068767096,
+          "edge_ncc_after": 0.5427796068767096,
+          "peak_to_sidelobe_ratio": 116.53379204750973,
+          "edge_stddev": [
+            5.432092644082467,
+            5.93261099402861
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        }
+      ],
+      "supported_patch_count": 4,
+      "supported_patch_shift_range_yx": [
+        0,
+        0
+      ],
+      "transform_applied": null,
+      "ground_control_error_pixels": null,
+      "exploratory_difference_baseline": {
+        "method": "hg01-photometric-difference-baseline-v1",
+        "parameters": {
+          "absolute_difference_threshold": 64.0,
+          "minimum_region_area_pixels": 500,
+          "maximum_regions": 8,
+          "grid_step_pixels": 16
+        },
+        "metrics": {
+          "mean_absolute_difference": 27.430595987654318,
+          "stddev_absolute_difference": 28.016299436433016,
+          "max_absolute_difference": 215.33333333333334,
+          "fraction_exceeding_threshold": 0.13582222222222223,
+          "pixels_exceeding_threshold": 146688,
+          "total_pixels": 1080000
+        },
+        "candidate_regions": [
+          {
+            "rectangle_xywh": [
+              464,
+              0,
+              736,
+              400
+            ],
+            "active_pixel_count": 121358,
+            "box_area_pixels": 294400,
+            "mean_absolute_difference": 49.9805027173913,
+            "peak_absolute_difference": 208.66666666666666,
+            "candidate_id": "diff-cand-1",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          },
+          {
+            "rectangle_xywh": [
+              992,
+              576,
+              208,
+              324
+            ],
+            "active_pixel_count": 23005,
+            "box_area_pixels": 67392,
+            "mean_absolute_difference": 46.18579356600189,
+            "peak_absolute_difference": 215.33333333333334,
+            "candidate_id": "diff-cand-2",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          },
+          {
+            "rectangle_xywh": [
+              960,
+              416,
+              128,
+              144
+            ],
+            "active_pixel_count": 1925,
+            "box_area_pixels": 18432,
+            "mean_absolute_difference": 24.170826099537038,
+            "peak_absolute_difference": 213.66666666666666,
+            "candidate_id": "diff-cand-3",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          }
+        ],
+        "candidate_region_count": 3,
+        "limitations": [
+          "Exploratory photometric comparison only; no physical surface change is certified.",
+          "Uncalibrated RGB code values include illumination, atmospheric aerosol, and water sunglint.",
+          "No ground-truth change labels or cloud/shadow masks were used for training or evaluation.",
+          "Candidate regions are screening proposals to guide visual inspection, not AI predictions."
+        ],
+        "scientific_validity": "exploratory_screening_only"
+      },
+      "saved_analysis_artifacts": {
+        "analysis_id": "diff-2024-06-01_2024-06-15-v1",
+        "score_map_path": "analysis/score_map_2024-06-01_2024-06-15.png",
+        "score_map_sha256": "0c53be738574671a10ffdd4b1010ff127693a9aa4f5201a43eed2846432cac36",
+        "valid_mask_path": "analysis/valid_mask_2024-06-01_2024-06-15.png",
+        "valid_mask_sha256": "d22f8d77ca99df3bb9b29fde0107d5a02e61d985588874a742c380105a205483",
+        "analysis_record_path": "analysis/analysis_2024-06-01_2024-06-15.json",
+        "analysis_sha256": "702da844d4e314558c5a1f6dfb4f72b44fb511cd3d915720425f796268d41bb3"
+      }
+    },
+    {
+      "image_a_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-01",
+      "image_b_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-07-01",
+      "dates": [
+        "2024-06-01",
+        "2024-07-01"
+      ],
+      "parent_sha256": [
+        "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404",
+        "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98"
+      ],
+      "requested_grid_compatible": true,
+      "requested_rectangle_overlap_fraction": 1.0,
+      "rejection_reasons": [],
+      "processing_compatibility": "unverified",
+      "science_accepted": false,
+      "global_diagnostic": {
+        "supported": false,
+        "shift_yx_pixels": [
+          0,
+          0
+        ],
+        "edge_ncc_before": 0.36602899966758945,
+        "edge_ncc_after": 0.36602899966758945,
+        "peak_to_sidelobe_ratio": 170.17878583375597,
+        "edge_stddev": [
+          5.952362694410221,
+          4.3460133183145535
+        ],
+        "reason": "Global estimate contains black/nonopaque pixels; use interior patches"
+      },
+      "status": "diagnostics_only",
+      "patches": [
+        {
+          "rectangle_xywh": [
+            128,
+            192,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.6726421596390084,
+          "edge_ncc_after": 0.6726421596390084,
+          "peak_to_sidelobe_ratio": 55.76540503208623,
+          "edge_stddev": [
+            7.782463147311113,
+            4.664452455633729
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            192,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.44324288030005304,
+          "edge_ncc_after": 0.44324288030005304,
+          "peak_to_sidelobe_ratio": 57.28167904067099,
+          "edge_stddev": [
+            5.528095291182743,
+            2.669661170166637
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            192,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.1488517578468545,
+          "edge_ncc_after": 0.1488517578468545,
+          "peak_to_sidelobe_ratio": 8.533873889080036,
+          "edge_stddev": [
+            8.888687479602062,
+            4.917086927596853
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            128,
+            496,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.7302881085931223,
+          "edge_ncc_after": 0.7302881085931223,
+          "peak_to_sidelobe_ratio": 55.26899454446575,
+          "edge_stddev": [
+            5.221634030222715,
+            3.001087849619235
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            496,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.6389336859706359,
+          "edge_ncc_after": 0.6389336859706359,
+          "peak_to_sidelobe_ratio": 55.829637950805605,
+          "edge_stddev": [
+            5.852844105163412,
+            3.2005880381442466
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            496,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.44499887986038145,
+          "edge_ncc_after": 0.44499887986038145,
+          "peak_to_sidelobe_ratio": 47.20580480944467,
+          "edge_stddev": [
+            5.432092644082467,
+            2.6125162477511017
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        }
+      ],
+      "supported_patch_count": 3,
+      "supported_patch_shift_range_yx": [
+        0,
+        0
+      ],
+      "transform_applied": null,
+      "ground_control_error_pixels": null,
+      "exploratory_difference_baseline": {
+        "method": "hg01-photometric-difference-baseline-v1",
+        "parameters": {
+          "absolute_difference_threshold": 64.0,
+          "minimum_region_area_pixels": 500,
+          "maximum_regions": 8,
+          "grid_step_pixels": 16
+        },
+        "metrics": {
+          "mean_absolute_difference": 19.25965481722874,
+          "stddev_absolute_difference": 23.175798202898132,
+          "max_absolute_difference": 189.33333333333334,
+          "fraction_exceeding_threshold": 0.07327008525144449,
+          "pixels_exceeding_threshold": 79053,
+          "total_pixels": 1078926
+        },
+        "candidate_regions": [
+          {
+            "rectangle_xywh": [
+              592,
+              0,
+              608,
+              400
+            ],
+            "active_pixel_count": 62343,
+            "box_area_pixels": 243200,
+            "mean_absolute_difference": 41.34005482456139,
+            "peak_absolute_difference": 188.0,
+            "candidate_id": "diff-cand-1",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          },
+          {
+            "rectangle_xywh": [
+              992,
+              576,
+              208,
+              324
+            ],
+            "active_pixel_count": 14238,
+            "box_area_pixels": 67392,
+            "mean_absolute_difference": 33.96347736625514,
+            "peak_absolute_difference": 183.0,
+            "candidate_id": "diff-cand-2",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          },
+          {
+            "rectangle_xywh": [
+              896,
+              400,
+              192,
+              160
+            ],
+            "active_pixel_count": 2050,
+            "box_area_pixels": 30720,
+            "mean_absolute_difference": 15.73040364583333,
+            "peak_absolute_difference": 189.33333333333334,
+            "candidate_id": "diff-cand-3",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          }
+        ],
+        "candidate_region_count": 3,
+        "limitations": [
+          "Exploratory photometric comparison only; no physical surface change is certified.",
+          "Uncalibrated RGB code values include illumination, atmospheric aerosol, and water sunglint.",
+          "No ground-truth change labels or cloud/shadow masks were used for training or evaluation.",
+          "Candidate regions are screening proposals to guide visual inspection, not AI predictions."
+        ],
+        "scientific_validity": "exploratory_screening_only"
+      },
+      "saved_analysis_artifacts": {
+        "analysis_id": "diff-2024-06-01_2024-07-01-v1",
+        "score_map_path": "analysis/score_map_2024-06-01_2024-07-01.png",
+        "score_map_sha256": "c2ea26174074fd153a398a0abf062f75bdb2647348be30669ec600686743b4b0",
+        "valid_mask_path": "analysis/valid_mask_2024-06-01_2024-07-01.png",
+        "valid_mask_sha256": "22244db2f36b35d553d4b905e254cc65ec2f6f1e70c577902db10798fe7d8063",
+        "analysis_record_path": "analysis/analysis_2024-06-01_2024-07-01.json",
+        "analysis_sha256": "1a33e845d52dda8e97c867ff88ae3b18d70995f48ac9185546ab5d55c7c21922"
+      }
+    },
+    {
+      "image_a_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-15",
+      "image_b_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-07-01",
+      "dates": [
+        "2024-06-15",
+        "2024-07-01"
+      ],
+      "parent_sha256": [
+        "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0",
+        "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98"
+      ],
+      "requested_grid_compatible": true,
+      "requested_rectangle_overlap_fraction": 1.0,
+      "rejection_reasons": [],
+      "processing_compatibility": "unverified",
+      "science_accepted": false,
+      "global_diagnostic": {
+        "supported": false,
+        "shift_yx_pixels": [
+          0,
+          0
+        ],
+        "edge_ncc_before": 0.41869492698792626,
+        "edge_ncc_after": 0.41869492698792626,
+        "peak_to_sidelobe_ratio": 205.12136499206088,
+        "edge_stddev": [
+          5.677081951464691,
+          4.3460133183145535
+        ],
+        "reason": "Global estimate contains black/nonopaque pixels; use interior patches"
+      },
+      "status": "diagnostics_only",
+      "patches": [
+        {
+          "rectangle_xywh": [
+            128,
+            192,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.7109002139327961,
+          "edge_ncc_after": 0.7109002139327961,
+          "peak_to_sidelobe_ratio": 78.03387437753968,
+          "edge_stddev": [
+            6.220773662322807,
+            4.664452455633729
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            192,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.5516508296520753,
+          "edge_ncc_after": 0.5516508296520753,
+          "peak_to_sidelobe_ratio": 72.98141550007492,
+          "edge_stddev": [
+            4.9948643610105465,
+            2.669661170166637
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            192,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.250360640075274,
+          "edge_ncc_after": 0.250360640075274,
+          "peak_to_sidelobe_ratio": 16.227204379349974,
+          "edge_stddev": [
+            7.901295144696286,
+            4.917086927596853
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            128,
+            496,
+            256,
+            256
+          ],
+          "supported": true,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.8046394465779712,
+          "edge_ncc_after": 0.8046394465779712,
+          "peak_to_sidelobe_ratio": 69.02197737738408,
+          "edge_stddev": [
+            2.4731071578685833,
+            3.001087849619235
+          ],
+          "reason": "Meets prototype screening thresholds"
+        },
+        {
+          "rectangle_xywh": [
+            472,
+            496,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.5902868949835254,
+          "edge_ncc_after": 0.5902868949835254,
+          "peak_to_sidelobe_ratio": 48.080486072604785,
+          "edge_stddev": [
+            5.669343478679471,
+            3.2005880381442466
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        },
+        {
+          "rectangle_xywh": [
+            816,
+            496,
+            256,
+            256
+          ],
+          "supported": false,
+          "shift_yx_pixels": [
+            0,
+            0
+          ],
+          "edge_ncc_before": 0.5612842364998806,
+          "edge_ncc_after": 0.5612842364998806,
+          "peak_to_sidelobe_ratio": 29.1519944518607,
+          "edge_stddev": [
+            5.93261099402861,
+            2.6125162477511017
+          ],
+          "reason": "Weak or out-of-range match; inspect manually"
+        }
+      ],
+      "supported_patch_count": 2,
+      "supported_patch_shift_range_yx": [
+        0,
+        0
+      ],
+      "transform_applied": null,
+      "ground_control_error_pixels": null,
+      "exploratory_difference_baseline": {
+        "method": "hg01-photometric-difference-baseline-v1",
+        "parameters": {
+          "absolute_difference_threshold": 64.0,
+          "minimum_region_area_pixels": 500,
+          "maximum_regions": 8,
+          "grid_step_pixels": 16
+        },
+        "metrics": {
+          "mean_absolute_difference": 23.82175947809828,
+          "stddev_absolute_difference": 16.42117042447516,
+          "max_absolute_difference": 180.33333333333334,
+          "fraction_exceeding_threshold": 0.012429026643161811,
+          "pixels_exceeding_threshold": 13410,
+          "total_pixels": 1078926
+        },
+        "candidate_regions": [
+          {
+            "rectangle_xywh": [
+              288,
+              0,
+              912,
+              512
+            ],
+            "active_pixel_count": 12560,
+            "box_area_pixels": 466944,
+            "mean_absolute_difference": 28.71587599369518,
+            "peak_absolute_difference": 152.66666666666666,
+            "candidate_id": "diff-cand-1",
+            "tentative_category": "unclassified_difference",
+            "screening_note": "High photometric difference screening candidate. Physical cause unverified (requires calibrated surface reflectance and ground truth)."
+          }
+        ],
+        "candidate_region_count": 1,
+        "limitations": [
+          "Exploratory photometric comparison only; no physical surface change is certified.",
+          "Uncalibrated RGB code values include illumination, atmospheric aerosol, and water sunglint.",
+          "No ground-truth change labels or cloud/shadow masks were used for training or evaluation.",
+          "Candidate regions are screening proposals to guide visual inspection, not AI predictions."
+        ],
+        "scientific_validity": "exploratory_screening_only"
+      },
+      "saved_analysis_artifacts": {
+        "analysis_id": "diff-2024-06-15_2024-07-01-v1",
+        "score_map_path": "analysis/score_map_2024-06-15_2024-07-01.png",
+        "score_map_sha256": "3c18575d757933681d642a65421a9ff8eab3ec5869c56c7decc75f2914106eca",
+        "valid_mask_path": "analysis/valid_mask_2024-06-15_2024-07-01.png",
+        "valid_mask_sha256": "22244db2f36b35d553d4b905e254cc65ec2f6f1e70c577902db10798fe7d8063",
+        "analysis_record_path": "analysis/analysis_2024-06-15_2024-07-01.json",
+        "analysis_sha256": "c359f2344063f92ffab7307e53f28f460efc87718209668e5aabbe6ea867fa97"
+      }
+    }
+  ],
+  "limitations": [
+    "Integer translation only; no subpixel, rotation, scale or local-warp accuracy measured.",
+    "Matching edges are not independently surveyed ground control or proof of geolocation accuracy.",
+    "Scores and screening thresholds are prototype heuristics, not scientific acceptance criteria.",
+    "No cloud mask, reference change labels, exact acquisition times or resolved product version.",
+    "RGB brightness differences can include illumination, atmosphere, resampling and clouds.",
+    "No source image was transformed; suggested translations are diagnostic only."
+  ],
+  "publication_status": "local_only",
+  "science_accepted": false
+}

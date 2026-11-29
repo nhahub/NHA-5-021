@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NVIP | Exoplanet Lab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header class="site-header">
+  <div class="brand"><span class="orbit" aria-hidden="true">✦</span><span>NVIP <small>EXOPLANET LAB</small></span></div>
+  <nav class="site-nav" aria-label="NVIP demos">
+    <a href="/" aria-current="page">Exoplanet Lab</a>
+    <a href="/satellite-change">Satellite Change</a>
+  </nav>
+  <div class="live" id="health">Connecting</div>
+</header>
+<main><section class="intro"><div><p class="eyebrow">KEPLER + TESS</p><h1>Look closer at<br>the worlds beyond.</h1><p>Investigate a transit signature, inspect its shape, and decide which candidates merit a closer look.</p></div><div class="intro-data"><span>Held-out transit accuracy</span><strong id="tab-accuracy">—</strong><span>Visual model accuracy</span><strong id="vision-accuracy">—</strong><small>Catalog dispositions are the reference labels.</small></div></section>
+<nav aria-label="Tools"><a href="#tabular">01 / Transit features</a><a href="#visual">02 / Transit image</a><a href="#priority">03 / Research priority</a><a href="#catalog">04 / Catalog</a></nav>
+<div class="grid">
+<section id="tabular" class="card"><h2>Transit features</h2><p>Enter observed transit properties to classify the event.</p>
+<form id="tab-form"><label>Mission<select name="mission"><option>Kepler</option><option>TESS</option></select></label>
+<div class="fields"><label>Orbital period (days)<input name="period_days" type="number" min="0.00001" step="any" value="9.488" required></label><label>Transit duration (hours)<input name="duration_hr" type="number" min="0.00001" step="any" value="2.9575" required></label><label>Transit depth (ppm)<input name="depth_ppm" type="number" min="0.00001" step="any" value="615.8" required></label></div>
+<button>Classify transit <span>↗</span></button></form><output id="tab-output" aria-live="polite">Enter measurements to see the model result.</output></section>
+<section id="visual" class="card"><h2>Transit image</h2><p>Upload a standardized 96 × 64 grayscale phase-folded plot (dark line, white background). Try an actual held-out example.</p>
+<div class="sample-row"><button class="secondary" type="button" data-example="planet">Planet A</button><button class="secondary" type="button" data-example="not_planet">False positive B</button><button class="secondary" type="button" data-example="negative_correct">False positive C</button></div>
+<div class="preview"><img id="preview" alt="Transit plot preview" hidden><span id="no-preview">No plot selected</span></div>
+<form id="image-form"><label>Transit plot PNG<input id="image-file" type="file" accept="image/png"></label><button>Classify plot <span>↗</span></button></form>
+<output id="image-output" aria-live="polite">Visual performance is provisional, particularly for TESS.</output></section>
+<section id="priority" class="card"><h2>Research priority</h2><p>Estimate follow-up value using physical proxies and observability. Unknown measurements may be left blank.</p>
+<form id="priority-form"><label>Mission<select name="mission"><option>Kepler</option><option>TESS</option></select></label>
+<div class="fields"><label>Radius (Earth radii)<input name="planet_radius" type="number" min="0.00001" step="any" value="1.2"></label><label>Insolation (Earth flux)<input name="insolation" type="number" min="0.00001" step="any" value="1"></label><label>Transit depth (ppm)<input name="depth_ppm" type="number" min="0.00001" step="any" value="600"></label><label>Host magnitude<input name="magnitude" type="number" step="any" value="11"></label></div>
+<button>Calculate research priority <span>↗</span></button></form><output id="priority-output" aria-live="polite">A high priority is a reason to investigate, never a finding of habitability.</output></section>
+<section id="catalog" class="card"><h2>Search candidates</h2><p>Explore the NASA archive snapshots supplied by the team.</p><form id="catalog-form"><label>Candidate ID<input name="q" placeholder="K00752.01 or TOI-1062.01"></label><div class="fields"><label>Mission<select name="mission"><option value="">All missions</option><option>Kepler</option><option>TESS</option></select></label><label>Priority<select name="priority"><option value="">All priorities</option><option>high priority</option><option>low priority</option><option>insufficient evidence</option></select></label></div><button>Search <span>↗</span></button></form><div id="catalog-results" role="status" aria-live="polite"></div></section></div>
+<section class="note"><h2>Interpreting this demo</h2><p>A transit classification estimates whether a signal resembles a cataloged planetary event or a false positive. False positives include stellar and instrumental effects. The decision margin is uncalibrated. Research priority is a separate, provisional rule-based score. Neither classifier establishes planet confirmation or suitability for human habitation.</p><p>Images are phase-folded light-curve plots, not photographs of astronomical objects. The visual test has limited TESS evidence.</p></section>
+</main><footer>NASA archive snapshots • NVIP research prototype</footer></body></html>

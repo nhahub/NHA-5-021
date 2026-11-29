@@ -1,0 +1,13 @@
+{
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=NVIP_INVALID_LAYER_TEST&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+  "filename": "invalid-layer-response.xml",
+  "retrieved_at_utc": "2026-10-21T18:10:09.110415+00:00",
+  "bytes_received": 459,
+  "status": 200,
+  "outcome": "saved",
+  "headers": {
+    "Content-Type": "application/vnd.ogc.se_xml; charset=UTF-8",
+    "Date": "Wed, 21 Oct 2026 18:10:09 GMT"
+  },
+  "sha256": "96a4408fb490451bd6f2401001380472a93a329dc01936298d47cdeb581646a3"
+}

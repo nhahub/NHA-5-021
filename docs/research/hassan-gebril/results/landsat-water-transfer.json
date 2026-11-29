@@ -1,0 +1,139 @@
+{
+  "index_sha256": "a8c2e6292156ced3acdc59c92ba16dc676c1b312748f60611069ad34130bce7a",
+  "split": "validation",
+  "spatial_groups": [
+    "00",
+    "01",
+    "02"
+  ],
+  "sample_seed": "water-transfer-v1/",
+  "border_pixels": 32,
+  "pair_ids": [
+    "From2008To2019_00",
+    "From1990To2005_00",
+    "From1992To2006_00",
+    "From2004To2017_00",
+    "From2002To2015_00",
+    "From1997To2009_00",
+    "From1997To2005_00",
+    "From1993To1996_00",
+    "From1990To2020_00",
+    "From1993To1997_00",
+    "From1997To2016_00",
+    "From1994To2006_00",
+    "From1996To2002_01",
+    "From1990To1996_01",
+    "From1996To2019_01",
+    "From1990To1997_01",
+    "From1993To2011_01",
+    "From2005To2020_01",
+    "From1997To2010_01",
+    "From1990To1998_01",
+    "From1997To2007_01",
+    "From2006To2020_01",
+    "From1998To2007_01",
+    "From2003To2017_01",
+    "From1996To2013_02",
+    "From1990To2011_02",
+    "From1993To2019_02",
+    "From1992To1998_02",
+    "From1993To1999_02",
+    "From1990To2004_02",
+    "From1999To2017_02",
+    "From2003To2016_02",
+    "From1997To2014_02",
+    "From2007To2020_02",
+    "From1992To2003_02",
+    "From1997To2017_02"
+  ],
+  "models": {
+    "paired-land-cover-v1": {
+      "sha256": "948fd4be20ba49ad0e7f2fd50d015dfa8e2ae2a578155979bd4e732e295572b6",
+      "pairs": 36,
+      "valid_pixels": 1223076,
+      "directional_counts": {
+        "water_gain": [
+          0,
+          3633,
+          619
+        ],
+        "water_loss": [
+          74,
+          4843,
+          1372
+        ]
+      },
+      "water_precision": 0.008654970760233919,
+      "water_recall": 0.03583535108958838,
+      "known_dry_transition_pixels": 300762,
+      "false_water_on_known_dry": 1267,
+      "known_dry_transition_fpr": 0.00421263324489131
+    },
+    "change-sentinel-v2": {
+      "sha256": "6a2b2107f2283acadf6e49f7d9db3489cdf8ef59bce23b872a238afbaaf1ebce",
+      "pairs": 36,
+      "valid_pixels": 1223076,
+      "directional_counts": {
+        "water_gain": [
+          0,
+          577,
+          619
+        ],
+        "water_loss": [
+          0,
+          622,
+          1446
+        ]
+      },
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "known_dry_transition_pixels": 300762,
+      "false_water_on_known_dry": 322,
+      "known_dry_transition_fpr": 0.0010706139738397803
+    },
+    "change-imagenet-v2": {
+      "sha256": "3f801830f9d6cb23df735a8d129a0e08b54c1ccd03b35c259b55b8a39d6d02a8",
+      "pairs": 36,
+      "valid_pixels": 1223076,
+      "directional_counts": {
+        "water_gain": [
+          0,
+          1664,
+          619
+        ],
+        "water_loss": [
+          11,
+          2216,
+          1435
+        ]
+      },
+      "water_precision": 0.002827036751477769,
+      "water_recall": 0.005326876513317191,
+      "known_dry_transition_pixels": 300762,
+      "false_water_on_known_dry": 143,
+      "known_dry_transition_fpr": 0.00047545900080462293
+    },
+    "change-yolo-v2": {
+      "sha256": "7c32e2282ff84625780606d92ef18ea66805b0665c7d89eafe01d38da762132f",
+      "pairs": 36,
+      "valid_pixels": 1223076,
+      "directional_counts": {
+        "water_gain": [
+          0,
+          15,
+          619
+        ],
+        "water_loss": [
+          0,
+          27,
+          1446
+        ]
+      },
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "known_dry_transition_pixels": 300762,
+      "false_water_on_known_dry": 16,
+      "known_dry_transition_fpr": 5.319820988023753e-05
+    }
+  }
+}

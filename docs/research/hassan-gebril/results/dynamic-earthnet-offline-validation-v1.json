@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "source_files_sha256_verified": 3675,
+  "observations_checked": 1800,
+  "annual_pairs_recomputed": 900,
+  "index_sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+  "scientific_label_accuracy_verified": false,
+  "test_model_metrics_computed": false
+}

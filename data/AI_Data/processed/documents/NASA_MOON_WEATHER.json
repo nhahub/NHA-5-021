@@ -1,0 +1,43 @@
+{
+  "document_id": "NASA_MOON_WEATHER",
+  "title": "Weather on the Moon",
+  "url": "https://science.nasa.gov/moon/weather-on-the-moon/",
+  "topics": [
+    "moon",
+    "thermal_environment",
+    "radiation",
+    "hazards"
+  ],
+  "features": [
+    9,
+    10
+  ],
+  "audience": "beginner",
+  "extracted_title": "Weather on the Moon",
+  "retrieved_at_utc": "2026-10-25T17:25:24.079959+00:00",
+  "raw_sha256": "202f15d25fdb3f89a6e7d49add84ea9ad00f8a25f94e9d02d8d0c2484605a18a",
+  "source_url": "https://science.nasa.gov/moon/weather-on-the-moon/",
+  "extraction_version": "shahd-source-text-v1.1",
+  "word_count": 508,
+  "page_count": null,
+  "provider_date_metadata": {
+    "article:published_time": "2023-06-05T22:27:49-04:00",
+    "article:modified_time": "2026-02-12T14:13:27-05:00"
+  },
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "text": "Weather on the Moon\n3 Quick Facts\nSurface temperatures on the Moon range from higher than 250°F to lower than -410°F.\nThe Moon has hardly any atmosphere and no global magnetic field to shield it from space radiation.\nSince the Moon is exposed to radiation from the Sun and beyond, human and robotic explorers require special precautions to stay safe.\nOn the Moon, snow does not fall. Thunder never rolls. No clouds form in the pitch-black sky. “Weather” on the Moon means something completely different than it does on Earth. The lunar climate is dominated by temperature swings of hundreds of degrees, incoming space rocks of all sizes, and particles and energy traveling from the Sun and beyond.\nExtreme Exosphere\nSearing heat and bone-chilling cold are both common on the Moon, and changes in temperature are quick and dramatic, because the Moon doesn’t have an atmosphere like Earth does. One cubic centimeter of Earth’s atmosphere contains one hundred trillion times as many molecules as the same amount of space near the lunar surface. In other words, the lunar environment is almost empty, but not quite. The barely-there layer of gas around the Moon is called an exosphere.\nThe lunar exosphere is too skimpy to trap or spread the Sun’s energy, so differences between sunlit and shadowed areas on the Moon are extreme. Temperatures near the Moon’s equator can spike to over 250°F (121°C) in daylight, then plummet after nightfall to -208°F (-133°C). In deep craters near the Moon’s poles, permanent shadows keep the surface even colder — NASA’s Lunar Reconnaissance Orbiter has measured temperatures lower than -410°F (-246°C). These forever-dark places harbor ice deposits that may be billions of years old.\nWeather from Space\nThe Moon’s exosphere is much too thin to produce weather as we know it on Earth. Instead, lunar “weather” comes straight from space.\nSolar Wind\nAn ongoing stream of solar “wind” gives the Moon a sunburn, charges the lunar landscape with static electricity, and supplies chemical ingredients that could make water.\nLearn More about Solar Wind\nGalactic Cosmic Rays (GCRs)\nGalactic cosmic rays arrive from distant reaches of the Milky Way, and sometimes even from other galaxies. These rays can break the Moon’s surface atoms apart, releasing radiation.\nCoronal Mass Ejections (CMEs)\nShock waves from giant eruptions on the Sun deliver occasional bursts of high-energy particles to the Moon. These eruptions are called coronal mass ejections, or CMEs.\nMicrometeoroids\nMicrometeoroids, and sometimes larger space objects, pelt the lunar surface. This dry shower of debris shuffles materials in the Moon’s exterior layers, exposing fresh material in a process known as impact gardening.\nWriter: Caela Barry, NASA's Goddard Space Flight Center\nScience Advisor: Liam Morrissey, Memorial University of Newfoundland\nKeep Exploring\nDiscover More Topics From NASA\nInternational Observe the Moon Night\nYou're invited! Each International Observe the Moon Night, people around the world celebrate lunar observation, science, exploration, arts, and culture.\nArtemis\nLunar Reconnaissance Orbiter\nNASA's Lunar Reconnaissance Orbiter (LRO) was sent to the Moon to make high-resolution maps of the composition of the lunar…\nSkywatching"
+    }
+  ],
+  "rights": "NASA-authored editorial text: educational reference use under NASA media guidance; third-party content, branding and images excluded from extracted corpus.",
+  "permitted_use": "Local educational reference retrieval; training/redistribution approval not asserted.",
+  "review_status": "machine_extracted_requires_topic_review",
+  "language": "en",
+  "corpus_role": "reference_knowledge",
+  "institution": "NASA",
+  "publication_date": "2023-06-05T22:27:49-04:00",
+  "source_version": "retrieved snapshot 202f15d25fdb",
+  "copyright_notice": "NASA attribution retained. Third-party materials retain their own rights; no endorsement is implied.",
+  "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

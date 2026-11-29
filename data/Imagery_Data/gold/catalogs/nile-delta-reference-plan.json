@@ -1,0 +1,2577 @@
+{
+  "purpose": "Independent reference annotation preparation; no collected ground truth yet",
+  "classes": {
+    "1": "water",
+    "2": "cultivated farmland",
+    "3": "other vegetation",
+    "4": "built surface",
+    "5": "bare ground",
+    "254": "uncertain",
+    "255": "unreviewed"
+  },
+  "source_catalog_sha256": "726f4d8359cfc4debd52dece19fc68eb6df3092ffa2a8679dcc70c1a95886ef6",
+  "task_count": 64,
+  "tasks": [
+    {
+      "task_id": "burullus_lake_r0_c0",
+      "area": "burullus_lake",
+      "window_xywh": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        292845.0,
+        3490785.0,
+        296685.0,
+        3494625.0
+      ],
+      "joint_valid_pixels": 6250,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "789656e85d08ab32ebefca8ff9fcc6413d2d2f33dccb9caff9fd5ed92c7bfb4f",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r0_c1",
+      "area": "burullus_lake",
+      "window_xywh": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296685.0,
+        3490785.0,
+        300525.0,
+        3494625.0
+      ],
+      "joint_valid_pixels": 9726,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "55c32e72835e64bd30d243523ff35928d7ab44b7050d25a36f23d6c4bf25bcf0",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r0_c2",
+      "area": "burullus_lake",
+      "window_xywh": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300525.0,
+        3490785.0,
+        304365.0,
+        3494625.0
+      ],
+      "joint_valid_pixels": 15097,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "a23d9c6152a9306c68a3946604b083cb0e8c4ab0cc3ed8cc05f10ca3adc21045",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r0_c3",
+      "area": "burullus_lake",
+      "window_xywh": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304365.0,
+        3490785.0,
+        308205.0,
+        3494625.0
+      ],
+      "joint_valid_pixels": 16371,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r0_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "1b089c2ad37e38b6e579329f4467852f0ba544d7847d7e59a29e8032a0b442e0",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r1_c0",
+      "area": "burullus_lake",
+      "window_xywh": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        292845.0,
+        3486945.0,
+        296685.0,
+        3490785.0
+      ],
+      "joint_valid_pixels": 16359,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "e1ee8fe9969a6d5f7ce6020bf9badd531395a96c20f1d1349bef4af4535aaddb",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r1_c1",
+      "area": "burullus_lake",
+      "window_xywh": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296685.0,
+        3486945.0,
+        300525.0,
+        3490785.0
+      ],
+      "joint_valid_pixels": 16368,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "27854f2db53bd5597aa1b95b84c13a5778930157d74edc5898d09ad7a938e3eb",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r1_c2",
+      "area": "burullus_lake",
+      "window_xywh": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300525.0,
+        3486945.0,
+        304365.0,
+        3490785.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r1_c3",
+      "area": "burullus_lake",
+      "window_xywh": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304365.0,
+        3486945.0,
+        308205.0,
+        3490785.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r1_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r2_c0",
+      "area": "burullus_lake",
+      "window_xywh": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        292845.0,
+        3483105.0,
+        296685.0,
+        3486945.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "83616cc965fe95fd37299025e834836c3609b63e213f5a47fc3762081c190e46",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r2_c1",
+      "area": "burullus_lake",
+      "window_xywh": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296685.0,
+        3483105.0,
+        300525.0,
+        3486945.0
+      ],
+      "joint_valid_pixels": 16353,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "914c2af84144301122dc86adf16d0612c3bd0c794ab898c49232b3d1b9ac446e",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r2_c2",
+      "area": "burullus_lake",
+      "window_xywh": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300525.0,
+        3483105.0,
+        304365.0,
+        3486945.0
+      ],
+      "joint_valid_pixels": 16379,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f79c90bd0968b2361cf1d9c47102672ffa0fbae6bebf5ebf63c648ddea057548",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r2_c3",
+      "area": "burullus_lake",
+      "window_xywh": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304365.0,
+        3483105.0,
+        308205.0,
+        3486945.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r2_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "ecd5532ac3b4e7acdd84867189c4a699115894cc140c39db00fcf8504a568028",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r3_c0",
+      "area": "burullus_lake",
+      "window_xywh": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        292845.0,
+        3479265.0,
+        296685.0,
+        3483105.0
+      ],
+      "joint_valid_pixels": 16247,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "53c3c79c25754f59c35cf3846aa63245aa81f2f014fcdc37198ace9d867ee86e",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r3_c1",
+      "area": "burullus_lake",
+      "window_xywh": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296685.0,
+        3479265.0,
+        300525.0,
+        3483105.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r3_c2",
+      "area": "burullus_lake",
+      "window_xywh": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300525.0,
+        3479265.0,
+        304365.0,
+        3483105.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "3574d40b06d897255863ff2e290e7773862d5f005809c729bb29fb6f22fb26d6",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "burullus_lake_r3_c3",
+      "area": "burullus_lake",
+      "window_xywh": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304365.0,
+        3479265.0,
+        308205.0,
+        3483105.0
+      ],
+      "joint_valid_pixels": 16251,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:28:51.804772Z",
+          "source_item": "LC08_L2SP_177038_20180723_02_T1",
+          "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:14.464054Z",
+          "source_item": "LC08_L2SP_177038_20260729_02_T1",
+          "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/burullus_lake_r3_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "a787e79d4c68707f45c43ee0df8828895bd76101f0b2032c497b5c872e2a969e",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r0_c0",
+      "area": "cairo_edge",
+      "window_xywh": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        314055.0,
+        3335175.0,
+        317895.0,
+        3339015.0
+      ],
+      "joint_valid_pixels": 16367,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "fd73ffc48cf95573fa67f717b9b775533b14b7cae0198e10020c1552b6e6b539",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r0_c1",
+      "area": "cairo_edge",
+      "window_xywh": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        317895.0,
+        3335175.0,
+        321735.0,
+        3339015.0
+      ],
+      "joint_valid_pixels": 16252,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "fc2d9b6f081146a8aec71059b88205bff8daec6922c090f98c49c5bc82b32513",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r0_c2",
+      "area": "cairo_edge",
+      "window_xywh": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        321735.0,
+        3335175.0,
+        325575.0,
+        3339015.0
+      ],
+      "joint_valid_pixels": 15920,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "18066bab4453ff513239c9111d027cb9dafd6c335cfb759799b1153bb6f93ab8",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r0_c3",
+      "area": "cairo_edge",
+      "window_xywh": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        325575.0,
+        3335175.0,
+        329415.0,
+        3339015.0
+      ],
+      "joint_valid_pixels": 16324,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r0_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "62546b80c96fc90c3bdac0b006970ae1bb1fd6b21817c58f3e8fe26db98bf27d",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r1_c0",
+      "area": "cairo_edge",
+      "window_xywh": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        314055.0,
+        3331335.0,
+        317895.0,
+        3335175.0
+      ],
+      "joint_valid_pixels": 16355,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "e21293c35c74023ce9f045eaabec82260885ec024be38319aad97b6cb68191f1",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r1_c1",
+      "area": "cairo_edge",
+      "window_xywh": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        317895.0,
+        3331335.0,
+        321735.0,
+        3335175.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "9def2135b52b0e273516250c09171ac792cafde521625443fa23d48149479051",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r1_c2",
+      "area": "cairo_edge",
+      "window_xywh": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        321735.0,
+        3331335.0,
+        325575.0,
+        3335175.0
+      ],
+      "joint_valid_pixels": 16329,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "89ed0beccd62946e20fffa444dba40333d36f6598de75630b5cd36b3ba97fa04",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r1_c3",
+      "area": "cairo_edge",
+      "window_xywh": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        325575.0,
+        3331335.0,
+        329415.0,
+        3335175.0
+      ],
+      "joint_valid_pixels": 15175,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r1_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "4ce6a82f3f330ee6d1b5f74d1c37ac9777d026cc82edf82ffe179d48860038f2",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r2_c0",
+      "area": "cairo_edge",
+      "window_xywh": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        314055.0,
+        3327495.0,
+        317895.0,
+        3331335.0
+      ],
+      "joint_valid_pixels": 16340,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "32984ef10580a6bd6c79bc3bc003487da95733a7f3e609440ce7b48c7b1b0bf1",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r2_c1",
+      "area": "cairo_edge",
+      "window_xywh": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        317895.0,
+        3327495.0,
+        321735.0,
+        3331335.0
+      ],
+      "joint_valid_pixels": 16379,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "b54972ba915a8ad830a74a2e139c9b633e2b48dc9784cecbf72a7cdf1dc8c4e2",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r2_c2",
+      "area": "cairo_edge",
+      "window_xywh": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        321735.0,
+        3327495.0,
+        325575.0,
+        3331335.0
+      ],
+      "joint_valid_pixels": 16370,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "165980c015b95530c03708da00733156e9a18c203522db77fe1985c453fd4fc8",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r2_c3",
+      "area": "cairo_edge",
+      "window_xywh": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        325575.0,
+        3327495.0,
+        329415.0,
+        3331335.0
+      ],
+      "joint_valid_pixels": 16054,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r2_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f3e535821d55a9176e30844881a48492ea2bc5688e7949ad1e64e8b3d61bedfb",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r3_c0",
+      "area": "cairo_edge",
+      "window_xywh": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        314055.0,
+        3323655.0,
+        317895.0,
+        3327495.0
+      ],
+      "joint_valid_pixels": 16248,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f28c6982675afc62526c0d557e3c8875db54b0e94f56b75e165dd5067aae8729",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r3_c1",
+      "area": "cairo_edge",
+      "window_xywh": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        317895.0,
+        3323655.0,
+        321735.0,
+        3327495.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r3_c2",
+      "area": "cairo_edge",
+      "window_xywh": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        321735.0,
+        3323655.0,
+        325575.0,
+        3327495.0
+      ],
+      "joint_valid_pixels": 16360,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "843a473e73bf8d64d2c130cceb0ea502b41bd9cb591eda4c3c4eb3b60414c751",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "cairo_edge_r3_c3",
+      "area": "cairo_edge",
+      "window_xywh": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        325575.0,
+        3323655.0,
+        329415.0,
+        3327495.0
+      ],
+      "joint_valid_pixels": 15373,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/cairo_edge_r3_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "65a0f3e7105bc289addbf07c44231c03ca0c060da32172446390fcd04e38e448",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r0_c0",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        233685.0,
+        3403335.0,
+        237525.0,
+        3407175.0
+      ],
+      "joint_valid_pixels": 15530,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "92efc9382c7a2caf9a43ec77d078dac26ff27c35a2296ebf1e6ca44a0f214759",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r0_c1",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        237525.0,
+        3403335.0,
+        241365.0,
+        3407175.0
+      ],
+      "joint_valid_pixels": 15473,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "1f7822cd64e3083635b106b24c56ec61c47c177b65c55a4bdba6d3f9a17110ac",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r0_c2",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        241365.0,
+        3403335.0,
+        245205.0,
+        3407175.0
+      ],
+      "joint_valid_pixels": 15696,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "918fb58973168e562d9dcc9db45287a3a517892ce170f648ad3dc3a37e9eea17",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r0_c3",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        245205.0,
+        3403335.0,
+        249045.0,
+        3407175.0
+      ],
+      "joint_valid_pixels": 16228,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r0_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "65041ae796b6da42fa1879cb4d8a10eff7ba38d7dcd1a316622b6c8d22c613f3",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r1_c0",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        233685.0,
+        3399495.0,
+        237525.0,
+        3403335.0
+      ],
+      "joint_valid_pixels": 15174,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "67b2ed240e4a4b9f3c1ac0af862b777f3be786709461494e9da70407ff72b513",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r1_c1",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        237525.0,
+        3399495.0,
+        241365.0,
+        3403335.0
+      ],
+      "joint_valid_pixels": 13439,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "cd1e5b4dba956865bde7c1c905b7dc4169799619b891369358d57f1f93759b74",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r1_c2",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        241365.0,
+        3399495.0,
+        245205.0,
+        3403335.0
+      ],
+      "joint_valid_pixels": 15257,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "dee3d85c67d6c7947812979dc613921600eb61ed3cf18adebc93c4fe0ee61341",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r1_c3",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        245205.0,
+        3399495.0,
+        249045.0,
+        3403335.0
+      ],
+      "joint_valid_pixels": 15032,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r1_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "ff4bcafadca3695192551e3dbae4614aab3be2165a148c50db415728366ef302",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r2_c0",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        233685.0,
+        3395655.0,
+        237525.0,
+        3399495.0
+      ],
+      "joint_valid_pixels": 15144,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f8dbc263660b6117d5d2e8f3157c19ef9a1af0aa7f32aa3fbc181835571e42f4",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r2_c1",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        237525.0,
+        3395655.0,
+        241365.0,
+        3399495.0
+      ],
+      "joint_valid_pixels": 14935,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "0b26a5545a89b6fa8f1a6ac96bb3deed8311131d248f7e22c3dacd6e0901ab0a",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r2_c2",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        241365.0,
+        3395655.0,
+        245205.0,
+        3399495.0
+      ],
+      "joint_valid_pixels": 15038,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "70124f564048e7259300d76b482c597417144dba8e692ba29a8a08e3b7cc3a6e",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r2_c3",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        245205.0,
+        3395655.0,
+        249045.0,
+        3399495.0
+      ],
+      "joint_valid_pixels": 15417,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r2_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "ceb544eb71d2273a44901e4296e164a6a9a2985465d0b50fe30a241513839e8f",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r3_c0",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        233685.0,
+        3391815.0,
+        237525.0,
+        3395655.0
+      ],
+      "joint_valid_pixels": 14747,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "7aee9aa43dc8b3f7ea9945f1f5125ab609dde5b552677839d539f253b80807e4",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r3_c1",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        237525.0,
+        3391815.0,
+        241365.0,
+        3395655.0
+      ],
+      "joint_valid_pixels": 16095,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "bb2fe4fc3da01d51fb84ae5d4dc126fdc46ea0b7e8acdd4c5f701d99225aee2c",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r3_c2",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        241365.0,
+        3391815.0,
+        245205.0,
+        3395655.0
+      ],
+      "joint_valid_pixels": 15941,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "0e3c6c7a23a9737888a281b88ae385e76ab0891a4dc5c72175b007214f858fd5",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_desert_edge_r3_c3",
+      "area": "delta_desert_edge",
+      "window_xywh": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        245205.0,
+        3391815.0,
+        249045.0,
+        3395655.0
+      ],
+      "joint_valid_pixels": 15947,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_desert_edge_r3_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "c300780136c1406e764d5782c16a07212e3978f94eaafe924c79ab1d62f7aa11",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r0_c0",
+      "area": "delta_farmland",
+      "window_xywh": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296385.0,
+        3424185.0,
+        300225.0,
+        3428025.0
+      ],
+      "joint_valid_pixels": 16379,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "aeaf17f3b79920951bf549adf31f36389477bfd9c5545aca94be391916e3c125",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r0_c1",
+      "area": "delta_farmland",
+      "window_xywh": [
+        128,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300225.0,
+        3424185.0,
+        304065.0,
+        3428025.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r0_c2",
+      "area": "delta_farmland",
+      "window_xywh": [
+        256,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304065.0,
+        3424185.0,
+        307905.0,
+        3428025.0
+      ],
+      "joint_valid_pixels": 16379,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f86b9a77048018a52a81506efaeabe5af74740c878bbcd778438ba8c322e4ee5",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r0_c3",
+      "area": "delta_farmland",
+      "window_xywh": [
+        384,
+        0,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        307905.0,
+        3424185.0,
+        311745.0,
+        3428025.0
+      ],
+      "joint_valid_pixels": 16377,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r0_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "791a137ef87554a1bfac7eb7186b4aab07048a4ad8968b427bb7da5020c7aca7",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r1_c0",
+      "area": "delta_farmland",
+      "window_xywh": [
+        0,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296385.0,
+        3420345.0,
+        300225.0,
+        3424185.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "1bd9b6d97802ed0edf11e101231cbcad3f7646391ccd1c8cba0b6dbb4f39c0a3",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r1_c1",
+      "area": "delta_farmland",
+      "window_xywh": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300225.0,
+        3420345.0,
+        304065.0,
+        3424185.0
+      ],
+      "joint_valid_pixels": 16370,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "c7b21855824b6f893cad0279818d0760dde062fb7d02b4029e747a47705a601a",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r1_c2",
+      "area": "delta_farmland",
+      "window_xywh": [
+        256,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304065.0,
+        3420345.0,
+        307905.0,
+        3424185.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r1_c3",
+      "area": "delta_farmland",
+      "window_xywh": [
+        384,
+        128,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        307905.0,
+        3420345.0,
+        311745.0,
+        3424185.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r1_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "1ebc32576194d18995f064f0dd6fa32315005139db59900f2966fc70dc85464b",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r2_c0",
+      "area": "delta_farmland",
+      "window_xywh": [
+        0,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296385.0,
+        3416505.0,
+        300225.0,
+        3420345.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r2_c1",
+      "area": "delta_farmland",
+      "window_xywh": [
+        128,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300225.0,
+        3416505.0,
+        304065.0,
+        3420345.0
+      ],
+      "joint_valid_pixels": 16383,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f85b60f368bcf222fb2df596f5ce3caf6eaf34bba20f9cd6fe3b13ea92a8a859",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r2_c2",
+      "area": "delta_farmland",
+      "window_xywh": [
+        256,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304065.0,
+        3416505.0,
+        307905.0,
+        3420345.0
+      ],
+      "joint_valid_pixels": 16376,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "5baaa8f98d7844ffbfb0c80bef24b3964151e31171af77e7032597fe981d79fc",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r2_c3",
+      "area": "delta_farmland",
+      "window_xywh": [
+        384,
+        256,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        307905.0,
+        3416505.0,
+        311745.0,
+        3420345.0
+      ],
+      "joint_valid_pixels": 16358,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r2_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "b297a257254e53309217920980a3fe7adf6cff9d6e12f41c78307ed2bda147f4",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r3_c0",
+      "area": "delta_farmland",
+      "window_xywh": [
+        0,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        296385.0,
+        3412665.0,
+        300225.0,
+        3416505.0
+      ],
+      "joint_valid_pixels": 16374,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c0/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c0/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "d629ab0d47e390453f3ee101812eb3af762ea98398ddcc98ec37ef9cf15e8c55",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r3_c1",
+      "area": "delta_farmland",
+      "window_xywh": [
+        128,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        300225.0,
+        3412665.0,
+        304065.0,
+        3416505.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c1/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c1/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r3_c2",
+      "area": "delta_farmland",
+      "window_xywh": [
+        256,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        304065.0,
+        3412665.0,
+        307905.0,
+        3416505.0
+      ],
+      "joint_valid_pixels": 16384,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c2/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c2/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "f0aa957523055fe28a67c6c4a3953fb8d9efb2fee7d215a9ffd569ad01aed808",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "task_id": "delta_farmland_r3_c3",
+      "area": "delta_farmland",
+      "window_xywh": [
+        384,
+        384,
+        128,
+        128
+      ],
+      "crs": "EPSG:32636",
+      "bounds": [
+        307905.0,
+        3412665.0,
+        311745.0,
+        3416505.0
+      ],
+      "joint_valid_pixels": 16347,
+      "observations": [
+        {
+          "year": 2018,
+          "date": "2018-07-23T08:29:15.700047Z",
+          "source_item": "LC08_L2SP_177039_20180723_02_T1",
+          "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c3/2018_landcover.tif"
+        },
+        {
+          "year": 2026,
+          "date": "2026-07-29T08:29:38.355095Z",
+          "source_item": "LC08_L2SP_177039_20260729_02_T1",
+          "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+          "label_path": "data/Imagery_Data/processed/delta-reference-v1/delta_farmland_r3_c3/2026_landcover.tif"
+        }
+      ],
+      "joint_valid_sha256": "fa14af48b2fa2463dd282e1c087ce4de97b421e6d4156f240efb334a9ac76e5a",
+      "status": "unreviewed",
+      "reviewer": null,
+      "independent_reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    }
+  ],
+  "acceptance": "Both dates labelled on joint-valid pixels; named independent review; uncertainty excluded"
+}

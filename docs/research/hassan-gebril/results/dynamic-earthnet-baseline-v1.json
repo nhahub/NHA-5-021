@@ -1,0 +1,196 @@
+{
+  "export_schema_version": 1,
+  "source_metrics_path": "output/dynamic-earthnet-baseline-v1/metrics.json",
+  "source_metrics_sha256": "5537f44b2e3d63b31922f7a79121b95748881922757f7ed846f2da7fd4029862",
+  "export_note": "Numerical results preserved; repository-root machine paths made relative. Model binaries stay local.",
+  "metrics": {
+    "created_at_utc": "2026-11-19T17:20:34.841753+00:00",
+    "config": {
+      "output": "output/dynamic-earthnet-baseline-v1",
+      "epochs": 6,
+      "steps": 80,
+      "batch_size": 8,
+      "seed": 42,
+      "device": "cuda",
+      "architecture": "Shared single-date 4-band U-Net, width 16, 7 land-cover classes",
+      "change_method": "Compare ordered predictions from the same model at both dates",
+      "parameters": 488247,
+      "train_monthly_observations": 1320,
+      "train_locations": 55,
+      "validation_locations": 10,
+      "weights_from_training_only": [
+        1.070263385772705,
+        0.8286572098731995,
+        0.41498854756355286,
+        4.716066360473633,
+        0.5216077566146851,
+        1.0,
+        2.3827786445617676
+      ],
+      "training_class_pixel_counts": [
+        92717876,
+        154666055,
+        616698128,
+        4775128,
+        390352313,
+        106204971,
+        18705849
+      ],
+      "index_sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+      "archive_sha256": "38a846be3c54df7b3e22a364aa8711c1839a681676b43f9b7a97b49d943a4870",
+      "validation_sampling": "Four nonoverlapping 256x256 crops at (128,128), (128,640), (640,128), (640,640); 25% area",
+      "test_set_evaluated": false,
+      "torch": "2.7.1+cu118",
+      "numpy": "2.3.5",
+      "python": "3.12.14",
+      "code_sha256": {
+        "scripts/train_dynamic_earthnet_baseline.py": "c163ec95f444775e24c43206883d5cb6c17bd61db43eaa818de4455487c9de42",
+        "src/nvip_imagery/dynamic_earthnet.py": "e8830686cb9e9150a7a4fec2f401bf1abad939057a6afc32143dae5b5933ce39",
+        "src/nvip_imagery/spatial_change.py": "828eab4a52bd533e354bc6a60158e99329d8c1d7ce71022b07aa739d42329e51"
+      }
+    },
+    "best_epoch": 1,
+    "selection": "Maximum four-change macro IoU on fixed validation crops",
+    "best_validation": {
+      "epoch": 1,
+      "training_loss": 1.5869263768196107,
+      "elapsed_seconds": 28.81,
+      "land_cover_macro_iou": 0.24457718393434905,
+      "land_cover_per_class_iou": {
+        "impervious_surface": 0.04361102450456709,
+        "agriculture": 0.0,
+        "forest_other_vegetation": 0.7565876755517446,
+        "wetlands": 0.0,
+        "soil": 0.3575181470631167,
+        "water": 0.3097462564866659,
+        "snow_ice": null
+      },
+      "land_cover_confusion_matrix": [
+        [
+          236810,
+          0,
+          720442,
+          0,
+          3577574,
+          303272,
+          0
+        ],
+        [
+          925,
+          0,
+          1021413,
+          0,
+          734491,
+          1895,
+          0
+        ],
+        [
+          29037,
+          0,
+          33062833,
+          0,
+          3678353,
+          201271,
+          0
+        ],
+        [
+          136237,
+          0,
+          559039,
+          0,
+          830249,
+          169741,
+          0
+        ],
+        [
+          306351,
+          0,
+          4048611,
+          0,
+          8702346,
+          225612,
+          0
+        ],
+        [
+          119401,
+          0,
+          378937,
+          0,
+          2237404,
+          1632316,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "changes": {
+        "vegetation_gain": {
+          "precision": 0.1983069541040917,
+          "recall": 0.2221277552693336,
+          "iou": 0.11703296241286605,
+          "tp": 306202,
+          "fp": 1237879,
+          "fn": 1072293
+        },
+        "vegetation_loss": {
+          "precision": 0.2860521485268854,
+          "recall": 0.3822926445436877,
+          "iou": 0.1956310426384354,
+          "tp": 573788,
+          "fp": 1432098,
+          "fn": 927125
+        },
+        "water_gain": {
+          "precision": 0.04335707338919098,
+          "recall": 0.12445199105918017,
+          "iou": 0.033223127373675033,
+          "tp": 25946,
+          "fp": 572480,
+          "fn": 182536
+        },
+        "water_loss": {
+          "precision": 0.19950328691925473,
+          "recall": 0.2873423207987087,
+          "iou": 0.13346469265159158,
+          "tp": 115353,
+          "fp": 462848,
+          "fn": 286095
+        },
+        "any_land_cover_change": {
+          "precision": 0.27864965090282495,
+          "recall": 0.36059043145400826,
+          "iou": 0.18649878180244406,
+          "tp": 1374861,
+          "fp": 3559152,
+          "fn": 2437944
+        }
+      },
+      "four_change_macro_iou": 0.11983795626914201,
+      "evaluated_pair_pixels": 31457280,
+      "validation_pairs": 120
+    },
+    "model_sha256": "4467d6c7ff20aa29dccd570601980c7051f2e85da116bbda25a30e42aab19547",
+    "test_set_evaluated": false,
+    "limitations": [
+      "Compressed JPEG inputs are not calibrated surface reflectance",
+      "Only monthly images are decoded/shape-checked; every archive member has ZIP CRC verification",
+      "All-zero padding exclusion is not a cloud/shadow QA mask",
+      "Nominal frame dates may include gap-filled pixels from other acquisition dates",
+      "CRS, exact acquisition times and geographic footprints unavailable in this processed release",
+      "No claim of geographic independence beyond location IDs and the separately reported image audits",
+      "Label inspection includes held-out files for integrity, not model selection or tuning",
+      "Cross-dataset performance and researcher-facing accuracy remain unmeasured",
+      "One small exploratory run, not a converged benchmark",
+      "Validation crops cover 25% of each area and were reused for checkpoint selection",
+      "Post-classification change can amplify single-date classification errors",
+      "No measured transfer to Landsat, Egypt or an arbitrary user-uploaded image"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+  "filename": "nile-delta_terra-modis_2024-06-01.png",
+  "retrieved_at_utc": "2026-10-21T18:10:03.120803+00:00",
+  "bytes_received": 1579639,
+  "status": 200,
+  "outcome": "saved",
+  "headers": {
+    "Content-Type": "image/png",
+    "Date": "Wed, 21 Oct 2026 18:10:04 GMT"
+  },
+  "sha256": "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404"
+}

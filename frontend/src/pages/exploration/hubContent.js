@@ -1,0 +1,33 @@
+export const hubContent = {
+  explorer: {
+    label: 'Your scientific journey',
+    title: 'The universe awaits.',
+    description: 'Follow your curiosity through distant worlds, our changing planet, and the science hidden within data.',
+    activityTitle: 'Start with curiosity.',
+    activities: [
+      ['exoplanets', '/exoplanets/catalog', 'Discover planetary candidates'],
+      ['exoplanets', '/exoplanets/light-curves', 'Understand transit light curves'],
+      ['earth', '/earth/gallery', 'Observe Earth from orbit'],
+      ['research', '/research/assistant', 'Explore scientific questions'],
+    ],
+  },
+  researcher: {
+    label: 'Your research environment',
+    title: 'Discovery begins with a question.',
+    description: 'Investigate scientific observations, explore evidence, and uncover patterns through data and intelligent analysis.',
+    activityTitle: 'Choose an investigation.',
+    activities: [
+      ['exoplanets', '/exoplanets/catalog', 'Investigate planetary candidates'],
+      ['exoplanets', '/exoplanets/light-curves', 'Examine transit light curves'],
+      ['research', '/research/literature', 'Explore scientific literature'],
+      ['analytics', '/analytics', 'Investigate population-level patterns'],
+    ],
+  },
+};
+
+export const hubDestinationCopy = {
+  exoplanets: 'Trace distant planetary systems through candidates, transit light curves, and model-assisted investigation.',
+  earth: 'Use satellite observations to ask how landscapes and water systems change over time.',
+  research: 'Follow scientific questions into the literature and explore how AI can support an investigation.',
+  analytics: 'Explore population-level patterns and learn how scientific data can be interpreted.',
+};

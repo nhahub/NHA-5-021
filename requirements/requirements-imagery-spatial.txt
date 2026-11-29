@@ -1,0 +1,5 @@
+# Python 3.12; use the official cu118 wheel index for the pinned GPU build.
+# pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu118
+-r requirements-imagery-training.txt
+torch==2.7.1
+opencv-python-headless==4.11.0.86

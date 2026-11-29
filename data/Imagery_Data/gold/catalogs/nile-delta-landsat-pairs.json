@@ -1,0 +1,1101 @@
+{
+  "purpose": "Unlabelled application-domain review, never benchmark ground truth",
+  "provider": "USGS Landsat Collection 2 L2 via Microsoft Planetary Computer",
+  "pairs": 4,
+  "records": [
+    {
+      "area": "delta_farmland",
+      "year": 2018,
+      "source_item": "LC08_L2SP_177039_20180723_02_T1",
+      "acquisition_datetime": "2018-07-23T08:29:15.700047Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/delta_farmland_2018.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+      "bytes": 2676147,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        296385.0,
+        0.0,
+        -30.0,
+        3428025.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B2.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B3.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B4.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B5.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B6.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B7.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            5380,
+            1523,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 262078,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:24.636472+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "delta_farmland",
+      "year": 2026,
+      "source_item": "LC08_L2SP_177039_20260729_02_T1",
+      "acquisition_datetime": "2026-07-29T08:29:38.355095Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/delta_farmland_2026.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+      "bytes": 2674413,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        296385.0,
+        0.0,
+        -30.0,
+        3428025.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B2.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B3.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B4.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B5.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B6.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B7.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            5460,
+            1533,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 262095,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:28.830814+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "burullus_lake",
+      "year": 2018,
+      "source_item": "LC08_L2SP_177038_20180723_02_T1",
+      "acquisition_datetime": "2018-07-23T08:28:51.804772Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/burullus_lake_2018.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+      "bytes": 2509577,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        292845.0,
+        0.0,
+        -30.0,
+        3494625.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B2.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B3.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B4.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B5.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B6.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_B7.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/038/LC08_L2SP_177038_20180723_20200831_02_T1/LC08_L2SP_177038_20180723_20200831_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            3922,
+            4583,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 244515,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:33.949430+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "burullus_lake",
+      "year": 2026,
+      "source_item": "LC08_L2SP_177038_20260729_02_T1",
+      "acquisition_datetime": "2026-07-29T08:29:14.464054Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/burullus_lake_2026.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+      "bytes": 2528893,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        292845.0,
+        0.0,
+        -30.0,
+        3494625.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B2.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B3.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B4.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B5.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B6.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_B7.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/038/LC08_L2SP_177038_20260729_20260801_02_T1/LC08_L2SP_177038_20260729_20260801_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            4002,
+            4583,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 244491,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:38.997160+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "delta_desert_edge",
+      "year": 2018,
+      "source_item": "LC08_L2SP_177039_20180723_02_T1",
+      "acquisition_datetime": "2018-07-23T08:29:15.700047Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/delta_desert_edge_2018.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+      "bytes": 2826399,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        233685.0,
+        0.0,
+        -30.0,
+        3407175.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B2.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B3.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B4.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B5.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B6.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B7.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            3290,
+            2218,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 254852,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:42.382440+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "delta_desert_edge",
+      "year": 2026,
+      "source_item": "LC08_L2SP_177039_20260729_02_T1",
+      "acquisition_datetime": "2026-07-29T08:29:38.355095Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/delta_desert_edge_2026.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+      "bytes": 2804949,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        233685.0,
+        0.0,
+        -30.0,
+        3407175.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B2.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B3.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B4.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B5.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B6.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B7.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            3370,
+            2228,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 249160,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:46.401975+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "cairo_edge",
+      "year": 2018,
+      "source_item": "LC08_L2SP_177039_20180723_02_T1",
+      "acquisition_datetime": "2018-07-23T08:29:15.700047Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/cairo_edge_2018.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+      "bytes": 2768371,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        314055.0,
+        0.0,
+        -30.0,
+        3339015.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B2.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B3.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B4.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B5.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B6.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_B7.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2018/177/039/LC08_L2SP_177039_20180723_20200831_02_T1/LC08_L2SP_177039_20180723_20200831_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            5969,
+            4490,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 260332,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:49.498860+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    },
+    {
+      "area": "cairo_edge",
+      "year": 2026,
+      "source_item": "LC08_L2SP_177039_20260729_02_T1",
+      "acquisition_datetime": "2026-07-29T08:29:38.355095Z",
+      "path": "data/Imagery_Data/raw/landsat-c2-delta/cairo_edge_2026.tif",
+      "bands": [
+        "blue",
+        "green",
+        "red",
+        "nir08",
+        "swir16",
+        "swir22",
+        "qa_pixel",
+        "qa_radsat",
+        "qa_aerosol"
+      ],
+      "sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+      "bytes": 2773731,
+      "shape": [
+        9,
+        512,
+        512
+      ],
+      "dtype": "uint16",
+      "crs": "EPSG:32636",
+      "pixel_size_m": 30,
+      "transform": [
+        30.0,
+        0.0,
+        314055.0,
+        0.0,
+        -30.0,
+        3339015.0
+      ],
+      "assets": [
+        {
+          "band": "blue",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B2.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "green",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B3.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "red",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B4.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "nir08",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B5.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir16",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B6.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "swir22",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_B7.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_pixel",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_PIXEL.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_radsat",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_QA_RADSAT.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        },
+        {
+          "band": "qa_aerosol",
+          "url": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/177/039/LC08_L2SP_177039_20260729_20260801_02_T1/LC08_L2SP_177039_20260729_20260801_02_T1_SR_QA_AEROSOL.TIF",
+          "source_window": [
+            6049,
+            4500,
+            512,
+            512
+          ]
+        }
+      ],
+      "valid_pixels": 260001,
+      "total_pixels": 262144,
+      "retrieved_at_utc": "2026-11-19T13:38:52.609907+00:00",
+      "ground_truth_change_labels": false,
+      "native_dn_roundtrip_verified": true,
+      "qa_policy": "Exclude QA_PIXEL bits 0-5, any saturation, aerosol fill/high aerosol, DN fill",
+      "processing": "Native source pixels extracted to aligned window, no resampling",
+      "display_only": "RGB uses fixed 0..0.3 reflectance stretch and gamma 1.5"
+    }
+  ],
+  "limitations": [
+    "Same season is not proof of equal crop stage or water conditions",
+    "Provider QA filtering is not perfect cloud removal",
+    "Pixel grids agree; ground registration accuracy remains unmeasured",
+    "No independent change labels or Nile Delta model validation"
+  ]
+}

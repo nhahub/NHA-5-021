@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-20",
+  "scope": "Imagery_Data",
+  "aliases": {
+    "data/Imagery_Data/raw": "data/Imagery_Data/bronze/raw",
+    "data/Imagery_Data/processed": "data/Imagery_Data/silver/processed",
+    "data/Imagery_Data/catalogs": "data/Imagery_Data/gold/catalogs"
+  },
+  "policy": "Catalogue contents and source bytes preserved; resolve legacy paths with nvip_imagery.data_paths.resolve_data_path. New producers use physical medallion paths.",
+  "preserved_catalog_sha256": {
+    "dynamic-earthnet-files-v1.jsonl": "b8bbd2dc53b2704e056e47c1285ef56adbbc2c4915cb881e6a44eb33b087b09a",
+    "dynamic-earthnet-observations-v1.jsonl": "421fb75d55c02ceda61858216ef3be56e1a9d08e0a7a1f32e802e49d193c47ae",
+    "dynamic-earthnet-pairs-v1.jsonl": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+    "dynamic-earthnet-quality-v1.json": "114813e7b8114e69e3bf3cacbf9ae53635c38cf3d10ccc84de1437f597147c0e",
+    "dynamic-earthnet-spatial-audit-v1.json": "5914f69550c77c40c6e276096faea03df664413c19ed3d2a154e630a04b38b1f",
+    "imagery-candidates-2026-11-19.json": "50ad4d5d03a383e263a71222bcd4bce28782c90f9c0ed1a8a176825f069553c2",
+    "landsat-scd-labels.json": "da84eb17e8323361709076c53b5aecc3539a63f77386c54f0611b8ae09291e25",
+    "landsat-scd-pairs-v2.jsonl": "a8c2e6292156ced3acdc59c92ba16dc676c1b312748f60611069ad34130bce7a",
+    "landsat-scd-pairs.jsonl": "69eaa1f523e5dd4d5f53c81609c97eda01049dca92be7c8b1438bd3636844dfe",
+    "landsat-scd-quality-v2.json": "fc45e8696a681c44eb084d6703c3f6074663cb53e1acb16dba882aadad795f2a",
+    "landsat-scd-quality.json": "6ac538fe6ebdeebbccc33c622fc77962bd673deddfc264cbe70a08c0564e7ea2",
+    "landsat-scd-spatial-audit-v2.json": "7a227129a2512353de265e87ca90ee7dd281fdc0b73aa60ec488dd0baad64bf6",
+    "landsat-scd-spatial-audit.json": "1590652f7c074e4e4771229f5b11d03b688e8a87ca7c9588f67963e333d9bbb8",
+    "nile-delta-landsat-pairs.json": "726f4d8359cfc4debd52dece19fc68eb6df3092ffa2a8679dcc70c1a95886ef6",
+    "nile-delta-reference-plan.json": "521e8647bb26a548473c03c38fb0cfeeb0666589ae162d1f725f8e19e3e3a2aa"
+  }
+}

@@ -1,0 +1,96 @@
+.earth-page, .earth-stack, .earth-panel { display: grid; gap: var(--space-4); min-width: 0; }
+.earth-page { gap: var(--space-8); }
+.earth-heading { display: grid; gap: var(--space-2); }
+.earth-heading nav, .earth-note, .earth-credit { font-size: .875rem; color: var(--cosmic-dust); }
+.earth-heading h1 { font-size: clamp(2.35rem, 6vw, 4.15rem); letter-spacing: -.055em; }
+.earth-label, .earth-code, .earth-metadata dd { font-family: var(--font-mono); }
+.earth-label { color: var(--accent); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.earth-panel { padding: clamp(1rem, 3.2vw, 2rem); background: var(--midnight); border: var(--border) solid var(--orbital-border); border-radius: var(--radius-image); }
+.earth-panel > .button { justify-self: start; }
+.earth-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  min-height: clamp(26rem, 42vw, 40rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: var(--midnight);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-image);
+}
+.earth-hero > img, .earth-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.earth-hero > img { object-fit: cover; object-position: 65% 53%; z-index: -2; }
+.earth-hero::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(90deg, var(--deep-space), color-mix(in srgb, var(--deep-space) 72%, transparent) 42%, transparent 100%),
+    linear-gradient(0deg, var(--deep-space), transparent 65%);
+}
+.earth-hero h1 { font-size: clamp(2.6rem, 6vw, 5.65rem); letter-spacing: -.065em; line-height: .96; margin-block: var(--space-3); }
+.earth-hero > div > p:not(.earth-label) { max-width: 42ch; color: var(--starlight); }
+.earth-hero .actions { margin-top: var(--space-6); }
+.earth-credit { margin-top: var(--space-6); }
+.earth-steps, .earth-pair, .earth-net { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.earth-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.earth-steps > div { padding-top: var(--space-4); border-top: var(--border) solid var(--orbital-border); }
+.earth-steps svg { color: var(--accent); }
+.earth-steps h3 { margin-block: var(--space-2); }
+.earth-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.earth-page figure { margin: 0; min-width: 0; }
+.earth-page figcaption { color: var(--cosmic-dust); margin-top: var(--space-2); font-size: .875rem; }
+.earth-image-stage { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--deep-space); border-radius: var(--radius-input); min-width: 0; }
+.earth-image-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.earth-pair-stage { aspect-ratio: 4 / 3; }
+.earth-no-image { padding: var(--space-4); color: var(--cosmic-dust); }
+.earth-reveal { width: min(100%, 38rem); }
+.earth-reveal-layer { position: absolute; inset: 0; }
+.earth-reveal-line { position: absolute; inset-block: 0; width: 2px; background: var(--starlight); transform: translateX(-50%); }
+.earth-reveal-line::after { content: '↔'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  padding: var(--space-2); color: var(--deep-space); background: var(--starlight); border-radius: 50%; }
+.earth-swipe-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.earth-image-stage:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.earth-page button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.earth-education, .earth-overlay-layout {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: var(--space-6);
+}
+.earth-education > .earth-image-stage { aspect-ratio: 1; }
+.earth-metadata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); }
+.earth-metadata > div { min-width: 0; overflow-wrap: anywhere; }
+.earth-metadata dt { color: var(--cosmic-dust); font-size: .875rem; }
+.earth-metadata dd { font-size: .875rem; }
+.earth-upload { min-width: 0; display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px dashed var(--orbital-border); border-radius: var(--radius-card); }
+.earth-upload .earth-image-stage { aspect-ratio: 4 / 3; }
+.earth-upload input { max-width: 100%; }
+.earth-upload-mask { margin-top: var(--space-3); }
+.earth-check { display: flex; gap: var(--space-2); align-items: baseline; }
+.earth-page input[type="checkbox"], .earth-page input[type="range"] { accent-color: var(--accent); }
+.earth-error { color: var(--error); }
+.earth-net article { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--observatory); border-radius: var(--radius-card); }
+.earth-net strong { font: 650 clamp(1.7rem, 5vw, 3.35rem) var(--font-display); color: var(--accent); }
+.earth-net strong small { font-size: .55em; }
+.earth-diverging, .earth-track { display: block; position: relative; height: .55rem; background: var(--orbital-border); border-radius: var(--radius-input); }
+.earth-diverging::after { content: ''; position: absolute; left: 50%; inset-block: -.2rem; border-left: 1px solid var(--starlight); }
+.earth-diverging span { position: absolute; inset-block: 0; background: var(--accent); border-radius: var(--radius-input); }
+.earth-overlay-stage img { object-fit: fill; }
+.earth-legend { padding: 0; margin: 0; list-style: none; display: grid; gap: var(--space-2); }
+.earth-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.earth-legend i { width: 1rem; height: 1rem; border-radius: 3px; }
+.earth-excluded { background: dimgray; }
+.earth-bars { display: grid; gap: var(--space-3); }
+.earth-bars > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 4.5rem minmax(0, 2fr) 6rem; gap: var(--space-2); align-items: center; }
+.earth-bars strong, .earth-bars small { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.earth-track i { display: block; height: 100%; border-radius: var(--radius-input); }
+.earth-evaluation { padding: var(--space-3); border: var(--border) solid var(--orbital-border); border-radius: var(--radius-card); }
+.earth-evaluation > summary { cursor: pointer; font-weight: 650; }
+.earth-evaluation[open] > summary { margin-bottom: var(--space-3); }
+.earth-code { overflow-wrap: anywhere; }
+@media (max-width: 52rem) {
+  .earth-education, .earth-overlay-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 38rem) {
+  .earth-steps, .earth-net { grid-template-columns: minmax(0, 1fr); }
+  .earth-panel form .earth-pair, .earth-pair:has(.earth-upload) { grid-template-columns: minmax(0, 1fr); }
+  .earth-bars > div { grid-template-columns: 1fr auto; }
+  .earth-bars small { text-align: right; }
+}

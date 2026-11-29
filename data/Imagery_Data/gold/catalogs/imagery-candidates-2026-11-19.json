@@ -1,0 +1,1176 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-19",
+  "purpose": "Additional semantic vegetation and water change detection datasets",
+  "status": "Source suitability investigation; not training-data acceptance",
+  "published": false,
+  "recommended_order": [
+    "dynamic-earthnet",
+    "second",
+    "terra-cd-conditional"
+  ],
+  "new_downloaded_sample_files": 21,
+  "new_downloaded_sample_bytes": 2563926,
+  "candidates": [
+    {
+      "id": "dynamic-earthnet",
+      "recommendation": "First main candidate; broader locations and infrared input",
+      "sources": {
+        "paper": "https://arxiv.org/html/2203.12560v1",
+        "original_data": "https://mediatum.ub.tum.de/1650201",
+        "supplemental_validation_test_labels": "https://mediatum.ub.tum.de/1738088",
+        "processed_release_authors": "https://github.com/ElliotVincent/SitsSCD",
+        "processed_download": "https://drive.google.com/file/d/1cMP57SPQWYKMy8X60iK217C28RFBkd2z/view"
+      },
+      "licence": "CC-BY-SA-4.0, declared by original data host; code licence is separate",
+      "published_scope": {
+        "locations": 75,
+        "continents": 6,
+        "years": [
+          2018,
+          2019
+        ],
+        "daily_images": 54750,
+        "monthly_label_maps": 1800
+      },
+      "classes": [
+        "impervious surface",
+        "agriculture",
+        "forest and other vegetation",
+        "wetlands",
+        "soil",
+        "water",
+        "snow and ice"
+      ],
+      "original_host_size_note": "524 GB / 44 files; validation/test labels supplied separately as 627 MB / 2 files",
+      "processed_inventory": {
+        "verification": "Bounded HTTP range inspection of ZIP central directory; member contents not downloaded",
+        "archive_bytes": 7085823166,
+        "expanded_bytes": 9025118034,
+        "file_count": 109576,
+        "jpeg_files": 109500,
+        "label_npy_files": 75,
+        "split_file_count": 1,
+        "split_counts": {
+          "train": {
+            "locations": 55,
+            "jpeg_files": 80300
+          },
+          "val": {
+            "locations": 10,
+            "jpeg_files": 14600
+          },
+          "test": {
+            "locations": 10,
+            "jpeg_files": 14600
+          }
+        }
+      },
+      "limitations": [
+        "JPEG RGB and infrared are compressed learning inputs, not native physical reflectance",
+        "Only monthly dates have reference labels",
+        "Daily images can contain gap-filled observations",
+        "Must hold out complete locations; exclude same-location evaluation mode",
+        "Archive CRC and local snapshot hashes verified; no independent publisher SHA-256 supplied"
+      ],
+      "collection_status": "complete compressed archive collected; all monthly observations prepared and derived masks verified",
+      "planned_raw_folder": "data/Imagery_Data/raw/dynamic-earthnet/",
+      "download_verification": {
+        "dataset": "DynamicEarthNet",
+        "distribution": "SitsSCD compressed JPEG release",
+        "file_id": "1cMP57SPQWYKMy8X60iK217C28RFBkd2z",
+        "source_url": "https://drive.google.com/file/d/1cMP57SPQWYKMy8X60iK217C28RFBkd2z/view",
+        "authors_url": "https://github.com/ElliotVincent/SitsSCD",
+        "original_data_url": "https://mediatum.ub.tum.de/1650201",
+        "license": "CC-BY-SA-4.0 (original data)",
+        "retrieved_at_utc": "2026-11-19T16:36:19.604726+00:00",
+        "bytes": 7085823166,
+        "sha256": "38a846be3c54df7b3e22a364aa8711c1839a681676b43f9b7a97b49d943a4870",
+        "zip_members_crc_verified": 109576,
+        "publisher_checksum_available": false,
+        "elapsed_seconds": 1742.61
+      },
+      "preparation_report": "research/hassan-gebril/dynamic-earthnet-preparation-2026-11-19.md",
+      "local_monthly_observations": 1800,
+      "local_annual_pairs": 900
+    },
+    {
+      "id": "second",
+      "recommendation": "Complementary expert-labelled RGB transition benchmark",
+      "sources": {
+        "publisher": "https://captain-whu.github.io/SCD/",
+        "download": "https://drive.google.com/file/d/1mN8jzCKKK27p3ODGoDgepjiRYGQpB34u/view"
+      },
+      "licence": "Unresolved: explicit dataset redistribution terms not identified on publisher page",
+      "published_total_pairs": 4662,
+      "public_labelled_pair_count_verified": false,
+      "classes": [
+        "non-vegetated ground",
+        "tree",
+        "low vegetation",
+        "water",
+        "buildings",
+        "playgrounds"
+      ],
+      "archive_bytes": 3785055247,
+      "outer_members": [
+        {
+          "path": "SECOND_train_set.rar",
+          "bytes": 2406111691,
+          "compressed_bytes": 2406180274
+        },
+        {
+          "path": "__MACOSX/._SECOND_train_set.rar",
+          "bytes": 1384,
+          "compressed_bytes": 1044
+        },
+        {
+          "path": "SECOND_total_test.zip",
+          "bytes": 1378977505,
+          "compressed_bytes": 1378873295
+        }
+      ],
+      "limitations": [
+        "Unchanged labels do not identify underlying cover",
+        "Chinese cities; does not establish global coverage",
+        "Nested training RAR and test ZIP not inspected; do not equate published count with available labelled training count"
+      ],
+      "collection_status": "not_downloaded; outer archive directory inspected only",
+      "planned_raw_folder": "data/Imagery_Data/raw/second/"
+    },
+    {
+      "id": "terra-cd-conditional",
+      "recommendation": "Supplement only after label and location review",
+      "sources": {
+        "paper": "https://arxiv.org/html/2605.14651v1",
+        "authors": "https://github.com/omkarsoak/TERRA-CD",
+        "files": "https://huggingface.co/datasets/omkarsoak/TERRA-CD"
+      },
+      "licence": "CC-BY-4.0 declared by public dataset card",
+      "revision": "594292967d250b2e8e7fa577f2ec4b730e40819f",
+      "inventory_files": 36549,
+      "inventory_bytes": 4463897487,
+      "paired_entries": 5221,
+      "missing_expected_pair_components": [],
+      "split_pair_counts": {
+        "train": 3653,
+        "val": 784,
+        "test": 784
+      },
+      "named_city_groups_per_split": {
+        "train": 232,
+        "val": 164,
+        "test": 168
+      },
+      "named_city_overlap": {
+        "train_val": 164,
+        "train_test": 168,
+        "val_test": 117
+      },
+      "classes": [
+        "water",
+        "built area",
+        "sparse vegetation",
+        "dense vegetation"
+      ],
+      "label_source": "Automated spectral-threshold training points and SVM maps, with sample review and morphological filtering",
+      "sample_file_count": 21,
+      "sample_bytes": 2563926,
+      "sample_raster_observations": [
+        {
+          "path": "train/Images/T2019/Alabama_Birmingham_C_2019_1.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            30,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Birmingham_C_2024_1.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            31,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Images/T2019/Alabama_Cincinnati_E_2019_1.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            21,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Cincinnati_E_2024_1.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            31,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Images/T2019/Alabama_Cleveland_C_2019_2.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            23,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Cleveland_C_2024_2.tif",
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            31,
+            255
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Birmingham_C_2019_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            1,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "1": 37458,
+            "2": 19601,
+            "3": 8477
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Birmingham_C_2024_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            0,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 63,
+            "1": 38310,
+            "2": 18314,
+            "3": 8849
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Birmingham_C_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            2
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64936,
+            "1": 24,
+            "2": 576
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Birmingham_C_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            12
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64532,
+            "4": 53,
+            "5": 81,
+            "6": 9,
+            "8": 538,
+            "9": 36,
+            "11": 257,
+            "12": 30
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Birmingham_C_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            6
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64585,
+            "1": 81,
+            "2": 9,
+            "3": 36,
+            "4": 538,
+            "5": 134,
+            "6": 153
+          }
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Cincinnati_E_2019_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            1,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "1": 21886,
+            "2": 24166,
+            "3": 19484
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Cincinnati_E_2024_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            1,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "1": 24661,
+            "2": 25878,
+            "3": 14997
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Cincinnati_E_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            2
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 65107,
+            "1": 85,
+            "2": 344
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Cincinnati_E_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            12
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64539,
+            "5": 91,
+            "8": 523,
+            "9": 9,
+            "11": 184,
+            "12": 190
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Cincinnati_E_1.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            6
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64539,
+            "1": 91,
+            "3": 24,
+            "4": 508,
+            "5": 335,
+            "6": 39
+          }
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Cleveland_C_2019_2.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            0,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 758,
+            "1": 46456,
+            "2": 12620,
+            "3": 5702
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Cleveland_C_2024_2.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint16",
+          "range": [
+            0,
+            3
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 892,
+            "1": 45602,
+            "2": 14244,
+            "3": 4798
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Cleveland_C_2.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            2
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 64419,
+            "1": 1021,
+            "2": 96
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Cleveland_C_2.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            12
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 63742,
+            "4": 15,
+            "5": 1049,
+            "6": 57,
+            "8": 242,
+            "9": 80,
+            "11": 4,
+            "12": 347
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Cleveland_C_2.tif",
+          "shape": [
+            1,
+            256,
+            256
+          ],
+          "dtype": "uint8",
+          "range": [
+            0,
+            5
+          ],
+          "crs": "None",
+          "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "nodata": null,
+          "band_descriptions": [
+            null
+          ],
+          "values_and_counts": {
+            "0": 63757,
+            "1": 1049,
+            "2": 57,
+            "3": 83,
+            "4": 239,
+            "5": 351
+          }
+        }
+      ],
+      "sample_files": [
+        {
+          "path": "train/Images/T2019/Alabama_Birmingham_C_2019_1.tif",
+          "bytes": 197062,
+          "sha256": "0a70ca4ffcd7cc4e3b010a5ffd8181601f2a91f8cb712745c0a9017f79a86273",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2019/Alabama_Birmingham_C_2019_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2019/Alabama_Birmingham_C_2019_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "0a70ca4ffcd7cc4e3b010a5ffd8181601f2a91f8cb712745c0a9017f79a86273"
+          }
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Birmingham_C_2024_1.tif",
+          "bytes": 197062,
+          "sha256": "3f26a8e01baf58fdc4f37e4161ecfcf293022353644a73f93433d15ad1a9a503",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2024/Alabama_Birmingham_C_2024_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2024/Alabama_Birmingham_C_2024_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "3f26a8e01baf58fdc4f37e4161ecfcf293022353644a73f93433d15ad1a9a503"
+          }
+        },
+        {
+          "path": "train/Images/T2019/Alabama_Cincinnati_E_2019_1.tif",
+          "bytes": 197062,
+          "sha256": "b5e800d9e91eabfb1e0457f15c73e1937284c341e023a1bdbd5600c2272748d9",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2019/Alabama_Cincinnati_E_2019_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2019/Alabama_Cincinnati_E_2019_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "b5e800d9e91eabfb1e0457f15c73e1937284c341e023a1bdbd5600c2272748d9"
+          }
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Cincinnati_E_2024_1.tif",
+          "bytes": 197062,
+          "sha256": "e579511c776a4969e2f26f4abf42e7c158f7da200748856b8e78e1385e4d5449",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2024/Alabama_Cincinnati_E_2024_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2024/Alabama_Cincinnati_E_2024_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "e579511c776a4969e2f26f4abf42e7c158f7da200748856b8e78e1385e4d5449"
+          }
+        },
+        {
+          "path": "train/Images/T2019/Alabama_Cleveland_C_2019_2.tif",
+          "bytes": 197062,
+          "sha256": "711038ae89092b863c5a802a1e8d431764487e3641d3cdd02fa1dc1a5521f98f",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2019/Alabama_Cleveland_C_2019_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2019/Alabama_Cleveland_C_2019_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "711038ae89092b863c5a802a1e8d431764487e3641d3cdd02fa1dc1a5521f98f"
+          }
+        },
+        {
+          "path": "train/Images/T2024/Alabama_Cleveland_C_2024_2.tif",
+          "bytes": 197062,
+          "sha256": "49c51f5961d5c2a9276afbfdbb2f76fd7ef7494613957db12427c3e4f65af9ec",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Images/T2024/Alabama_Cleveland_C_2024_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Images/T2024/Alabama_Cleveland_C_2024_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "49c51f5961d5c2a9276afbfdbb2f76fd7ef7494613957db12427c3e4f65af9ec"
+          }
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Birmingham_C_2019_1.tif",
+          "bytes": 131454,
+          "sha256": "36951ec881842c2b87473602cb1fa196679691f0b3ab80a53383e544ada7716c",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2019/m_Alabama_Birmingham_C_2019_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2019/m_Alabama_Birmingham_C_2019_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "36951ec881842c2b87473602cb1fa196679691f0b3ab80a53383e544ada7716c"
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Birmingham_C_2024_1.tif",
+          "bytes": 131454,
+          "sha256": "7dc46a3c59984bb29f131ebbee1499bbc5f13e3cdfe092dd8094013899dc1d42",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2024/m_Alabama_Birmingham_C_2024_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2024/m_Alabama_Birmingham_C_2024_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "7dc46a3c59984bb29f131ebbee1499bbc5f13e3cdfe092dd8094013899dc1d42"
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Birmingham_C_1.tif",
+          "bytes": 65870,
+          "sha256": "2a8393ad00fe0cc416d43ca823d1de43918199d07ce6158b5c68d988b1179cbe",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd1_Output/cd1_m_Alabama_Birmingham_C_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd1_Output/cd1_m_Alabama_Birmingham_C_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "ff854861317b004f14afd53675881bc5f2b68d5a"
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Birmingham_C_1.tif",
+          "bytes": 65870,
+          "sha256": "547f524dd708a37ff99c41ad2efae1ff119d48fe2fde2b6bf394abaf497f1295",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd2_Output/cd2_m_Alabama_Birmingham_C_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd2_Output/cd2_m_Alabama_Birmingham_C_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "f6aaa8d65576c65fbc63e00fe82e0b4d3bf5d8f4"
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Birmingham_C_1.tif",
+          "bytes": 65870,
+          "sha256": "10a2644f8ec50754394dbd1e635ddb2d2c8a9d5afc695f558151a1a153dc2f1e",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd3_Output/cd3_m_Alabama_Birmingham_C_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd3_Output/cd3_m_Alabama_Birmingham_C_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "a5547e87fc23f13b13022cdf1eaaf76872995fc6"
+          }
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Cincinnati_E_2019_1.tif",
+          "bytes": 131454,
+          "sha256": "d6654d063baaa0e09fa23ca53928b7740c0bea3f135f52b05916d65e5fd027fe",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2019/m_Alabama_Cincinnati_E_2019_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2019/m_Alabama_Cincinnati_E_2019_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "d6654d063baaa0e09fa23ca53928b7740c0bea3f135f52b05916d65e5fd027fe"
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Cincinnati_E_2024_1.tif",
+          "bytes": 131454,
+          "sha256": "171251d365ed59ee3b93a3cd81246a3ae33d57cec6486ef928e49989425326b8",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2024/m_Alabama_Cincinnati_E_2024_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2024/m_Alabama_Cincinnati_E_2024_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "171251d365ed59ee3b93a3cd81246a3ae33d57cec6486ef928e49989425326b8"
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Cincinnati_E_1.tif",
+          "bytes": 65870,
+          "sha256": "37ed4735f681b2327a692db5470cb747a95f2d25a3709f81ef42a0792bd899fc",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd1_Output/cd1_m_Alabama_Cincinnati_E_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd1_Output/cd1_m_Alabama_Cincinnati_E_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "1e36450747cf40463789c9199b2c570f4ecaac72"
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Cincinnati_E_1.tif",
+          "bytes": 65870,
+          "sha256": "d5f454a9754d1b41457432a2e09d76e7cc4588b087a630fe4a987fa16628bf8c",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd2_Output/cd2_m_Alabama_Cincinnati_E_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd2_Output/cd2_m_Alabama_Cincinnati_E_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "6d03132a934e4894bc6647312eba00a72dc88f9b"
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Cincinnati_E_1.tif",
+          "bytes": 65870,
+          "sha256": "475cad0cc1028975e30fc536109d1d11dc41c131f0cc35d82b6071e74eea3d96",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd3_Output/cd3_m_Alabama_Cincinnati_E_1.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd3_Output/cd3_m_Alabama_Cincinnati_E_1.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "45ef3bd2941c51799f2e7f081823b51f5a1423d1"
+          }
+        },
+        {
+          "path": "train/Masks/T2019/m_Alabama_Cleveland_C_2019_2.tif",
+          "bytes": 131454,
+          "sha256": "9e4518e9bd36c5f5e7aa493188583ba62894b019c780211d37beb0afedb7852b",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2019/m_Alabama_Cleveland_C_2019_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2019/m_Alabama_Cleveland_C_2019_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "9e4518e9bd36c5f5e7aa493188583ba62894b019c780211d37beb0afedb7852b"
+          }
+        },
+        {
+          "path": "train/Masks/T2024/m_Alabama_Cleveland_C_2024_2.tif",
+          "bytes": 131454,
+          "sha256": "03949dae0113a2439466ad6a4be8512c03810914b6d1ba36a57b4c39bc05062e",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/Masks/T2024/m_Alabama_Cleveland_C_2024_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/Masks/T2024/m_Alabama_Cleveland_C_2024_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "sha256",
+            "value": "03949dae0113a2439466ad6a4be8512c03810914b6d1ba36a57b4c39bc05062e"
+          }
+        },
+        {
+          "path": "train/cd1_Output/cd1_m_Alabama_Cleveland_C_2.tif",
+          "bytes": 65870,
+          "sha256": "89203439481c1c6b8f3c8b6d2e617e00b90c4407fa205fb26274822108dd753f",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd1_Output/cd1_m_Alabama_Cleveland_C_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd1_Output/cd1_m_Alabama_Cleveland_C_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "1578482b3dd00548f769d752907e26d1d98e769a"
+          }
+        },
+        {
+          "path": "train/cd2_Output/cd2_m_Alabama_Cleveland_C_2.tif",
+          "bytes": 65870,
+          "sha256": "8a53aff9e2d44e4f8562a4441ab7ba78065aa173ff2c61c7b37d8d0916b1f142",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd2_Output/cd2_m_Alabama_Cleveland_C_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd2_Output/cd2_m_Alabama_Cleveland_C_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "19e5dbe6403bf5f1f11b660e128a4ccc4620ba79"
+          }
+        },
+        {
+          "path": "train/cd3_Output/cd3_m_Alabama_Cleveland_C_2.tif",
+          "bytes": 65870,
+          "sha256": "5ea993144efbd6f72b64602ac66bd49b3746c00e8095bf11c4270fe1a1fa0a80",
+          "local_path": "data/Imagery_Data/raw/terra-cd-sample/train/cd3_Output/cd3_m_Alabama_Cleveland_C_2.tif",
+          "source_url": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/resolve/594292967d250b2e8e7fa577f2ec4b730e40819f/train/cd3_Output/cd3_m_Alabama_Cleveland_C_2.tif",
+          "publisher_hash_verified": {
+            "algorithm": "git-blob-sha1",
+            "value": "4508ca4ed62d9d6d8fda4c379a700d5043933ce6"
+          }
+        }
+      ],
+      "limitations": [
+        "Inspected images are three-band uint8 TIFFs without CRS or meaningful geotransform",
+        "No infrared or calibrated reflectance in inspected sample",
+        "Equal array sizes are not proof of geographic registration",
+        "All named city groups occur in train; published validation/test not unseen-city evaluation",
+        "Some geographic filename prefixes require independent verification",
+        "Sample checks do not certify the whole dataset or label accuracy"
+      ],
+      "collection_status": "3 exploratory training pairs and associated labels only; not cleaned or training-approved",
+      "raw_folder": "data/Imagery_Data/raw/terra-cd-sample/"
+    },
+    {
+      "id": "sen1floods11",
+      "recommendation": "Optional auxiliary water-segmentation task",
+      "sources": {
+        "authors": "https://github.com/cloudtostreet/Sen1Floods11",
+        "data_dictionary": "https://github.com/cloudtostreet/Sen1Floods11/blob/master/docs/README.md"
+      },
+      "hand_labelled_tiles": 446,
+      "weakly_labelled_tiles": 4385,
+      "bands_note": "Sentinel-1 radar and 13-band Sentinel-2 Level-1C TOA reflectance",
+      "limitations": [
+        "Not the complete before/after vegetation-water change task",
+        "Full access and dataset-specific terms not verified here"
+      ],
+      "collection_status": "not_downloaded; primary documentation reviewed"
+    }
+  ],
+  "other_reviewed": [
+    {
+      "name": "HRSCD",
+      "source": "https://rcdaudt.github.io/hrscd/",
+      "decision": "Backup: coarse map-derived labels; author BY-NC-SA versus DataPort licence metadata needs resolution"
+    },
+    {
+      "name": "Hi-UCD",
+      "source": "https://rsidea.whu.edu.cn/Hi-UCD_dataset.htm",
+      "decision": "Not selected: published terms prohibit secondary development including annotation"
+    }
+  ]
+}

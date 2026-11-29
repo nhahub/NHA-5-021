@@ -1,0 +1,15 @@
+{
+  "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/WMTSCapabilities.xml",
+  "filename": "wmts-capabilities.xml",
+  "retrieved_at_utc": "2026-10-21T18:19:00.227882+00:00",
+  "bytes_received": 5322808,
+  "status": 200,
+  "outcome": "saved",
+  "headers": {
+    "Content-Type": "text/xml; charset=UTF-8",
+    "Content-Length": "5322808",
+    "Date": "Wed, 21 Oct 2026 18:19:10 GMT"
+  },
+  "sha256": "b3195f2130877dd350666bf9bf731b59bd0f00a660bed695946fc32748277724",
+  "duration_seconds": 11.25
+}

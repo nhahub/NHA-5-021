@@ -1,0 +1,24 @@
+* text=auto
+*.md text eol=lf
+"docs/references/Nasa Features.md" -text
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.pdf binary
+*.docx binary
+
+# Keep collected evidence byte-for-byte identical to its recorded SHA-256.
+/data/** -text
+/data/AI_Data/raw/** -diff
+/data/AI_Data/project/source_snapshots/** -diff
+/data/Imagery_Data/bronze/raw/** -diff
+*.parquet binary
+*.png binary
+/models/paired-land-cover-v1/model.pt binary
+/models/rgb-change-v2/**/model.onnx binary
+/AI/models/*.json -text
+*.rar binary
+
+# Catalogue hashes include original line endings; accept CRLF without rewriting bytes.
+/data/Imagery_Data/gold/catalogs/** whitespace=cr-at-eol

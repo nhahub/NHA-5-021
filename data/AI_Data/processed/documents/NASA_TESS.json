@@ -1,0 +1,42 @@
+{
+  "document_id": "NASA_TESS",
+  "title": "TESS mission",
+  "url": "https://science.nasa.gov/mission/tess/",
+  "topics": [
+    "tess",
+    "missions",
+    "light_curves"
+  ],
+  "features": [
+    9,
+    10
+  ],
+  "audience": "beginner",
+  "extracted_title": "TESS (Transiting Exoplanet Survey Satellite)",
+  "retrieved_at_utc": "2026-10-25T17:25:11.660997+00:00",
+  "raw_sha256": "08556454662d6de6a85e11e3fe13169206d0d5b31a90e87919fc3fd2f4f2a3c1",
+  "source_url": "https://science.nasa.gov/mission/tess/",
+  "extraction_version": "shahd-source-text-v1.1",
+  "word_count": 285,
+  "page_count": null,
+  "provider_date_metadata": {
+    "article:published_time": "2025-04-22T15:26:30-04:00",
+    "article:modified_time": "2026-08-13T12:44:39-04:00"
+  },
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "text": "TESS (Transiting Exoplanet Survey Satellite)\nActive Mission\nNASA’s TESS discovers exoplanets, worlds beyond our solar system. In the course of its extended observations of the sky, TESS also finds and monitors all types of objects that change in brightness, from nearby asteroids to pulsating stars and distant galaxies containing supernovae.\nType\nSpace telescope\nLaunch\nApril 18, 2018\nWavelength\nVisible light\nStatus\nExtended mission\nLearn More About Exoplanets\nTESS's Dazzling Night Sky\nThe TESS mission has released its most complete view of the starry sky to date. Nearly 6,000 colored dots scattered across the image show the locations of either confirmed or candidate exoplanets — worlds beyond our solar system — identified by the mission as of September 2025 at the end of TESS’s second extended mission.\nLearn More\nabout TESS's Dazzling Night Sky\nLatest NASA TESS News\nExplore All NASA TESS News\nArticle5 Min ReadSuspected Second-generation Planet Solves NASA Hubble Cold Case\nArticle5 Min ReadNASA’s TESS Mission Finds Planetary System in New Way\n3 Min ReadNASA’s TESS Mission Reveals the “Puffiest” Planets Ever Found\nArticle\n3 Min ReadNASA’s Planet-Hunting TESS Reveals Dazzling Night Sky\nArticle\n4 Min ReadFor NASA’s TESS, Stellar Eclipses Shed Light on Possible New Worlds\nArticle\nFeatured Video\nPrimary Mission Complete, TESS Extends its Exploration\nNASA’s Transiting Exoplanet Survey Satellite (TESS) completed its two-year primary mission and continues its search for new worlds. Learn about some of TESS’s most interesting discoveries so far.\nLearn More\nOther TESS News\nMcMaster Univ.: New Findings Challenge Planet Formation Theories\nRead MoreUniv. Warwick: AI Approach Uncovers Dozens of Hidden Planets in NASA’s TESS Data\nRead MoreMIT: Astronomers Discover Planet That’s Rapidly Disintegrating\nRead More\nKeep Exploring\nDiscover More Topics From NASA\nGalaxies\nBlack Holes\nStars\nExoplanets"
+    }
+  ],
+  "rights": "NASA-authored editorial text: educational reference use under NASA media guidance; third-party content, branding and images excluded from extracted corpus.",
+  "permitted_use": "Local educational reference retrieval; training/redistribution approval not asserted.",
+  "review_status": "machine_extracted_requires_topic_review",
+  "language": "en",
+  "corpus_role": "reference_knowledge",
+  "institution": "NASA",
+  "publication_date": "2025-04-22T15:26:30-04:00",
+  "source_version": "retrieved snapshot 08556454662d",
+  "copyright_notice": "NASA attribution retained. Third-party materials retain their own rights; no endorsement is implied.",
+  "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

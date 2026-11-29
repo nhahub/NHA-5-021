@@ -1,0 +1,11 @@
+Bronze Targets Snapshot
+-----------------------
+Output file:        targets.parquet
+Row count:          17,594
+Kepler source:      Kepler.csv
+TESS source:        Tess.csv
+TOI release_date:   2026-10-01
+Run date:           2026-11-26
+Notes:              Dropped 2 TESS rows with missing disposition.
+                    Dropped 116 TESS rows with missing or non-positive period, epoch, or duration (15 not_planet, 18 planet, 83 to_score).
+                    Added period/epoch uncertainty columns (period_err_days, epoch_err_days, raw err1/err2, and missing flags); no rows dropped for missing errors.

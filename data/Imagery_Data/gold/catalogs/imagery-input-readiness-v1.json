@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "policy": "imagery-inputs-v1",
+  "checked_at_utc": "2026-11-20T20:43:51.521601+00:00",
+  "source_catalog_sha256": {
+    "landsat-scd-pairs-v2.jsonl": "a8c2e6292156ced3acdc59c92ba16dc676c1b312748f60611069ad34130bce7a",
+    "dynamic-earthnet-observations-v1.jsonl": "421fb75d55c02ceda61858216ef3be56e1a9d08e0a7a1f32e802e49d193c47ae",
+    "dynamic-earthnet-pairs-v1.jsonl": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+    "nile-delta-landsat-pairs.json": "726f4d8359cfc4debd52dece19fc68eb6df3092ffa2a8679dcc70c1a95886ef6",
+    "nile-delta-reference-plan.json": "521e8647bb26a548473c03c38fb0cfeeb0666589ae162d1f725f8e19e3e3a2aa"
+  },
+  "code_sha256": {
+    "scripts/prepare_imagery_inputs.py": "2759264e486b8b2f9a1b24d4bd956e197dca221214d5ee2b4e424a98f17d0d71",
+    "src/nvip_imagery/input_contracts.py": "ec5be0dabe4676aecb5a703a616620378cf0cd8e85d3413a80f069acccc0f257"
+  },
+  "benchmarks": {
+    "landsat_scd": {
+      "cloud_quality": "unknown; publisher pixel QA unavailable",
+      "geographic_independence": "not established by image-only overlap audits",
+      "training_eligibility": "exploratory benchmark only; explicit quality acknowledgement required",
+      "website_eligibility": false,
+      "pairs_checked": 2385,
+      "splits": {
+        "validation": 567,
+        "train": 606,
+        "excluded_overlap_buffer": 606,
+        "test": 606
+      },
+      "padding_excluded_pixels": 126598567,
+      "input": "HWC uint8 RGB -> CHW float32 /255; A, B, B-A for spatial model"
+    },
+    "dynamic_earthnet": {
+      "cloud_quality": "unknown; publisher pixel QA unavailable",
+      "geographic_independence": "not established by image-only overlap audits",
+      "training_eligibility": "exploratory benchmark only; explicit quality acknowledgement required",
+      "website_eligibility": false,
+      "observations_checked": 1800,
+      "splits": {
+        "test": 240,
+        "train": 1320,
+        "val": 240
+      },
+      "input": "HWC uint8 R,G,B,NIR -> CHW float32 /255; encoded colour, not reflectance"
+    }
+  },
+  "delta": {
+    "observations_checked": 8,
+    "records": [
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/delta_farmland_2018.tif",
+        "source_sha256": "8286a2f0e2179828d91363a71c40f7eb446ee2f07eadb5553614ae4d86cb0082",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_farmland_2018.npz",
+        "sha256": "113a2c921ad67c8906d6a4112c9c1807cdf6ae13c2b99cd046e0130669e0825d",
+        "area": "delta_farmland",
+        "year": 2018,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            296385.0,
+            0.0,
+            -30.0,
+            3428025.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 29030,
+        "excluded_pixels": 233114,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 233093,
+          "aerosol_interpolated": 233074,
+          "aerosol_high": 66
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/delta_farmland_2026.tif",
+        "source_sha256": "74e7818af9a6e134d92b2582b2de79c8713f4941f36b640c559826e26c8abb1e",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_farmland_2026.npz",
+        "sha256": "8201cf8cbdfaef5b450e947b48ef23072d0d53116792d7798eb84485f1c374ca",
+        "area": "delta_farmland",
+        "year": 2026,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            296385.0,
+            0.0,
+            -30.0,
+            3428025.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 29206,
+        "excluded_pixels": 232938,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 232929,
+          "aerosol_interpolated": 232903,
+          "aerosol_high": 49
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/burullus_lake_2018.tif",
+        "source_sha256": "de8259197c32ab1fadd1cc67a843d62da9e0fe288335a3f56f16855eafc94bed",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/burullus_lake_2018.npz",
+        "sha256": "b05deda402d9ff1076287c28d175b82f62fef1c1c1aed9b00bfbbcdfa70754d9",
+        "area": "burullus_lake",
+        "year": 2018,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            292845.0,
+            0.0,
+            -30.0,
+            3494625.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 9477,
+        "excluded_pixels": 252667,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 57,
+          "medium_high_or_reserved_confidence": 193,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 252533,
+          "aerosol_interpolated": 233074,
+          "aerosol_high": 17608
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/burullus_lake_2026.tif",
+        "source_sha256": "ce88983369aef068b97aaadb8101d2bb75c58be7ae8535245cb9e670b80b4238",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/burullus_lake_2026.npz",
+        "sha256": "5433b08e36afe164afcaf339e19c1a4145585a3a595daeacc95ae3d02f60246b",
+        "area": "burullus_lake",
+        "year": 2026,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            292845.0,
+            0.0,
+            -30.0,
+            3494625.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 9849,
+        "excluded_pixels": 252295,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 4,
+          "medium_high_or_reserved_confidence": 7,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 252248,
+          "aerosol_interpolated": 233074,
+          "aerosol_high": 17649
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/delta_desert_edge_2018.tif",
+        "source_sha256": "850abbdb5bcca31fcecf8a35ea8cb368995966b02d3aec6bfb1f219a6a9cf759",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_desert_edge_2018.npz",
+        "sha256": "acc58d595f828e490b24c0edc56543006410168876d969d977021eabaf864f05",
+        "area": "delta_desert_edge",
+        "year": 2018,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            233685.0,
+            0.0,
+            -30.0,
+            3407175.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 27890,
+        "excluded_pixels": 234254,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 233111,
+          "aerosol_interpolated": 233074,
+          "aerosol_high": 7292
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/delta_desert_edge_2026.tif",
+        "source_sha256": "4814eeae4019f1bf7eb39364dbd238ad7b38d743d1249ea0449c8e4a8e16afa1",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_desert_edge_2026.npz",
+        "sha256": "b4bb193bd69604fd4fe4601a6a115d1a48e0f6d333e6fdfa3beb4fe9f04bfc81",
+        "area": "delta_desert_edge",
+        "year": 2026,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            233685.0,
+            0.0,
+            -30.0,
+            3407175.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 27176,
+        "excluded_pixels": 234968,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 1,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 233138,
+          "aerosol_interpolated": 233074,
+          "aerosol_high": 12984
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/cairo_edge_2018.tif",
+        "source_sha256": "86813d96de66d0860c5434b3a831a55583a33b075c9fda57c17855d00e0f5258",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/cairo_edge_2018.npz",
+        "sha256": "9d69dd25881f67ed46b57dfda755594a0d22bbc4a89f0cd0d69cc7ef47eecc3a",
+        "area": "cairo_edge",
+        "year": 2018,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            314055.0,
+            0.0,
+            -30.0,
+            3339015.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 27624,
+        "excluded_pixels": 234520,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 234304,
+          "aerosol_interpolated": 233244,
+          "aerosol_high": 1812
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      },
+      {
+        "source_path": "data/Imagery_Data/bronze/raw/landsat-c2-delta/cairo_edge_2026.tif",
+        "source_sha256": "f6ec9db4e1fb5e348ca28cb5be296ff7993c1e4fdaeb7f8745e56fa4edcfe396",
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/cairo_edge_2026.npz",
+        "sha256": "908e101e6210118d655539f6b21ab0c3274514df20806984983fc37d5ce1dcde",
+        "area": "cairo_edge",
+        "year": 2026,
+        "bands": [
+          "blue",
+          "green",
+          "red",
+          "nir08",
+          "swir16",
+          "swir22"
+        ],
+        "grid": {
+          "crs": "EPSG:32636",
+          "transform": [
+            30.0,
+            0.0,
+            314055.0,
+            0.0,
+            -30.0,
+            3339015.0
+          ],
+          "height": 512,
+          "width": 512
+        },
+        "policy": "imagery-inputs-v1/landsat-c2-strict-qa",
+        "total_pixels": 262144,
+        "valid_pixels": 27838,
+        "excluded_pixels": 234306,
+        "exclusion_counts_overlap": {
+          "dn_fill_or_out_of_product_range": 0,
+          "fill_cloud_cirrus_shadow_snow": 0,
+          "medium_high_or_reserved_confidence": 0,
+          "saturation_or_terrain_occlusion": 0,
+          "aerosol_fill": 0,
+          "aerosol_invalid_retrieval": 233986,
+          "aerosol_interpolated": 232903,
+          "aerosol_high": 2143
+        },
+        "valid_pixels_outside_0_1_reflectance": 0,
+        "quality_status": "conservative QA screened; manual review still required"
+      }
+    ],
+    "joint_masks": [
+      {
+        "area": "delta_farmland",
+        "valid_pixels": 0,
+        "total_pixels": 262144,
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_farmland_joint_valid.png",
+        "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+      },
+      {
+        "area": "burullus_lake",
+        "valid_pixels": 0,
+        "total_pixels": 262144,
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/burullus_lake_joint_valid.png",
+        "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+      },
+      {
+        "area": "delta_desert_edge",
+        "valid_pixels": 0,
+        "total_pixels": 262144,
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/delta_desert_edge_joint_valid.png",
+        "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+      },
+      {
+        "area": "cairo_edge",
+        "valid_pixels": 0,
+        "total_pixels": 262144,
+        "path": "data/Imagery_Data/silver/processed/landsat-c2-inputs-v1/cairo_edge_joint_valid.png",
+        "sha256": "65795a5b91030a2a433dae510d1edf494082a9cfa1153cd94f3797759f68f257"
+      }
+    ],
+    "training_eligibility": "blocked: application-domain labels and model compatibility require separate acceptance",
+    "website_eligibility": false,
+    "accepted_reference_tasks": 0,
+    "reference_tasks": 64,
+    "input": "Native CHW uint16, six SR + three QA -> six CHW float32 reflectance; invalid=NaN",
+    "limitation": "Strict aerosol filtering can exclude water disproportionately; inspect coverage before using summaries. Grid equality is not proof of subpixel registration."
+  },
+  "model_training_performed": false,
+  "scientific_acceptance": false
+}

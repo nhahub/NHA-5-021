@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities",
+    "filename": "capabilities.xml",
+    "retrieved_at_utc": "2026-10-21T18:09:43.880512+00:00",
+    "bytes_received": 2287386,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "application/vnd.ogc.wms_xml; charset=UTF-8",
+      "Date": "Wed, 21 Oct 2026 18:09:44 GMT"
+    },
+    "sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8",
+    "duration_seconds": 1.579
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+    "filename": "nile-delta_terra-modis_2024-06-01.png",
+    "retrieved_at_utc": "2026-10-21T18:10:03.120803+00:00",
+    "bytes_received": 1579639,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "image/png",
+      "Date": "Wed, 21 Oct 2026 18:10:04 GMT"
+    },
+    "sha256": "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404",
+    "duration_seconds": 2.14
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-15",
+    "filename": "nile-delta_terra-modis_2024-06-15.png",
+    "retrieved_at_utc": "2026-10-21T18:10:05.421332+00:00",
+    "bytes_received": 1416710,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "image/png",
+      "Date": "Wed, 21 Oct 2026 18:10:06 GMT"
+    },
+    "sha256": "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0",
+    "duration_seconds": 1.86
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-07-01",
+    "filename": "nile-delta_terra-modis_2024-07-01.png",
+    "retrieved_at_utc": "2026-10-21T18:10:07.304486+00:00",
+    "bytes_received": 1723640,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "image/png",
+      "Date": "Wed, 21 Oct 2026 18:10:08 GMT"
+    },
+    "sha256": "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98",
+    "duration_seconds": 1.782
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=NVIP_INVALID_LAYER_TEST&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+    "filename": "invalid-layer-response.xml",
+    "retrieved_at_utc": "2026-10-21T18:10:09.110415+00:00",
+    "bytes_received": 459,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "application/vnd.ogc.se_xml; charset=UTF-8",
+      "Date": "Wed, 21 Oct 2026 18:10:09 GMT"
+    },
+    "sha256": "96a4408fb490451bd6f2401001380472a93a329dc01936298d47cdeb581646a3",
+    "duration_seconds": 0.515
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/?request=GetMetadata&layer=MODIS_Terra_CorrectedReflectance_TrueColor",
+    "filename": "product-metadata-0.xml",
+    "retrieved_at_utc": "2026-10-21T18:11:31.162485+00:00",
+    "bytes_received": 951,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "text/html;charset=ISO-8859-1",
+      "Content-Length": "951",
+      "Date": "Wed, 21 Oct 2026 18:11:31 GMT"
+    },
+    "sha256": "bf4cbc783fe443634687822363d3ced99e1b2729ca807194b7b11fe480853d22",
+    "duration_seconds": 0.437
+  },
+  {
+    "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/WMTSCapabilities.xml",
+    "filename": "wmts-capabilities.xml",
+    "retrieved_at_utc": "2026-10-21T18:19:00.227882+00:00",
+    "bytes_received": 5322808,
+    "status": 200,
+    "outcome": "saved",
+    "headers": {
+      "Content-Type": "text/xml; charset=UTF-8",
+      "Content-Length": "5322808",
+      "Date": "Wed, 21 Oct 2026 18:19:10 GMT"
+    },
+    "sha256": "b3195f2130877dd350666bf9bf731b59bd0f00a660bed695946fc32748277724",
+    "duration_seconds": 11.25
+  }
+]

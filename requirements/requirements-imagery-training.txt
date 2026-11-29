@@ -1,0 +1,4 @@
+# Isolate training dependencies from the existing viewer environment.
+-r requirements-imagery.txt
+scikit-learn==1.7.2
+rasterio==1.4.3

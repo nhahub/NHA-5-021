@@ -1,0 +1,2272 @@
+{
+  "schema_version": 1,
+  "organized_on": "2026-10-25",
+  "status": "initial collected samples; scientific acceptance pending",
+  "source_revisions": {
+    "main": "af71aa2f1f79378d6930acb5c1d2d8b4c18ec1bc",
+    "fares-ahmed": "dceb65f1364a0185804f48bc680deb4fd647551e",
+    "fares-hesham": "40fdefe0db6122b759a6785bbc32d9f81c787705",
+    "hassan-gebril": "77868d77808cfbdd70257674fa53a148c8223e9a",
+    "shahd-usama": "e0062620b297b386ab851c8605cfb10ba0876037",
+    "zeina-emad": "13b6abb2d95933fc4d877d6b9bb5909e280c7a9b"
+  },
+  "assets": [
+    {
+      "path": "data/AI_Data/coverage.json",
+      "bytes": 594,
+      "sha256": "b4a4dec0dd61195565bc85f69a6a28a3441486ca7aefa2d5017a91afa3ca70b0",
+      "previous_path": "AI_Data/coverage.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/evaluation/qa_cases.jsonl",
+      "bytes": 18906,
+      "sha256": "285661e10e3c42aeb77d0795b4c09e0dd05f0095bd5f4af7714877ef5bb3652e",
+      "previous_path": "AI_Data/evaluation/qa_cases.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/licenses/W3C-document-license-2023.txt",
+      "bytes": 3658,
+      "sha256": "d64075376a70dfe6fb238b5e0573f0e6c424a03546c00ea5854a11c176c57a2f",
+      "previous_path": "AI_Data/licenses/W3C-document-license-2023.txt",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/curated_passages.jsonl",
+      "bytes": 18312,
+      "sha256": "b67bb0ee55a7d9674686b8443864462da834295f72bb38a82da0489eb2a065c9",
+      "previous_path": "AI_Data/processed/curated_passages.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_BVAD_2022.json",
+      "bytes": 766283,
+      "sha256": "78914215af9f277002b8587720447c52cc848a9b915ec0f5057776f6a59cfd22",
+      "previous_path": "AI_Data/processed/documents/NASA_BVAD_2022.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_ECLSS.json",
+      "bytes": 5010,
+      "sha256": "4a75cb3f6386131c11e25c4ae94a1410ea2b99ce939d2d59e1124d553337ebfe",
+      "previous_path": "AI_Data/processed/documents/NASA_ECLSS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_EXOPLANETS.json",
+      "bytes": 12579,
+      "sha256": "89fb459a038f9b6451ca5c3fd990f17008620942c376b29b45710018b736c69e",
+      "previous_path": "AI_Data/processed/documents/NASA_EXOPLANETS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_EXOPLANET_METHODS.json",
+      "bytes": 8283,
+      "sha256": "1ba1720b95a287c59481d00d91b8fdc7b3d3a91e51b00475bf66222e75b96595",
+      "previous_path": "AI_Data/processed/documents/NASA_EXOPLANET_METHODS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_FALSE_COLOR.json",
+      "bytes": 22760,
+      "sha256": "758ed8222e050d231df4774cc50c5d5c44d5800ae5af157b71fc4dd802f7bb20",
+      "previous_path": "AI_Data/processed/documents/NASA_FALSE_COLOR.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_FISSION_POWER.json",
+      "bytes": 6809,
+      "sha256": "991b0721bf2af3d8420754f0d5d495135f6b0356dbff8d546b169492f1a891ef",
+      "previous_path": "AI_Data/processed/documents/NASA_FISSION_POWER.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_HABITABLE_ZONE.json",
+      "bytes": 7260,
+      "sha256": "77a8c5f02e20114e0f7bcf9705fda202b21f15f3e47ba7dc44709a8554ad7715",
+      "previous_path": "AI_Data/processed/documents/NASA_HABITABLE_ZONE.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_KEPLER.json",
+      "bytes": 9909,
+      "sha256": "9a52949457676090246ad192c47a4b78dd2cfa36286c447a1a6942e936b4e43f",
+      "previous_path": "AI_Data/processed/documents/NASA_KEPLER.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_MOON_FACTS.json",
+      "bytes": 10679,
+      "sha256": "3963893eb725fc82ce71299d04c0ffecbbac961cf92de2d7b5c815f521d088c7",
+      "previous_path": "AI_Data/processed/documents/NASA_MOON_FACTS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_MOON_WEATHER.json",
+      "bytes": 4933,
+      "sha256": "d30532437a2e9d6fb629acb927d13ca397d9e6107fdf2bee06517e48c49a8e6c",
+      "previous_path": "AI_Data/processed/documents/NASA_MOON_WEATHER.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_ORION_CREW.json",
+      "bytes": 27280,
+      "sha256": "9f552f5c3830da351fbea1f491273e9509cfcec72e15b1c6dd571fbd0732a115",
+      "previous_path": "AI_Data/processed/documents/NASA_ORION_CREW.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_REMOTE_SENSING.json",
+      "bytes": 27219,
+      "sha256": "2e016633d4b14a943db7c895ff84292d9a60b43f1a1846de9bdf7eeb88d2fe42",
+      "previous_path": "AI_Data/processed/documents/NASA_REMOTE_SENSING.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_SATELLITE_INTERPRETATION.json",
+      "bytes": 16052,
+      "sha256": "88fbd541b13b1ac624992583b914c264c978ebf6571c7c17b0936a74d9961bcc",
+      "previous_path": "AI_Data/processed/documents/NASA_SATELLITE_INTERPRETATION.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_TESS.json",
+      "bytes": 3550,
+      "sha256": "adb417915f407f5b71c89dd1841989861dcb6938e096927dbb8b07e14ea890b4",
+      "previous_path": "AI_Data/processed/documents/NASA_TESS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_TRANSITS.json",
+      "bytes": 4216,
+      "sha256": "6aff119ba60fd05458033cb4ab87306381234314ba54997b781c03ddb7e03c92",
+      "previous_path": "AI_Data/processed/documents/NASA_TRANSITS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_USE_POLICY.json",
+      "bytes": 12176,
+      "sha256": "0ede5052d92d8d3d549e184970201a97d65998c41ef73ce265caba87fd6089e2",
+      "previous_path": "AI_Data/processed/documents/NASA_USE_POLICY.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_WATER_RECOVERY_2023.json",
+      "bytes": 6861,
+      "sha256": "8687d0a30654db0c048f8b464161fc77504f4f1d781d1af2cd02a7d9adff0c6e",
+      "previous_path": "AI_Data/processed/documents/NASA_WATER_RECOVERY_2023.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/NASA_WATER_TECH_BRIEF.json",
+      "bytes": 23555,
+      "sha256": "2e1b5ad6bd3c5857b86fd6283006a553d5bfa3b38d3e646a74cc4821a9f70f1b",
+      "previous_path": "AI_Data/processed/documents/NASA_WATER_TECH_BRIEF.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/W3C_ACCESSIBILITY_INTRO.json",
+      "bytes": 11188,
+      "sha256": "2dcae2e3ae866fe062f9fea129973f97d5a24fef1713229129f0f9e1cbbea320",
+      "previous_path": "AI_Data/processed/documents/W3C_ACCESSIBILITY_INTRO.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/W3C_DOCUMENT_LICENSE.json",
+      "bytes": 5061,
+      "sha256": "3296a3cdf96d675efbcdb04aecae985ada85a61245612e37802cde762f6c017d",
+      "previous_path": "AI_Data/processed/documents/W3C_DOCUMENT_LICENSE.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/W3C_FORMS_LABELS.json",
+      "bytes": 10258,
+      "sha256": "86c472a4456f82ae14043bb93f818b40f26b528a52a9bca85bca5ac139324239",
+      "previous_path": "AI_Data/processed/documents/W3C_FORMS_LABELS.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/W3C_KEYBOARD.json",
+      "bytes": 12673,
+      "sha256": "18e17062438f045a20fd8862f571068c81f092fcca9227f32eb48800e5f3ddd7",
+      "previous_path": "AI_Data/processed/documents/W3C_KEYBOARD.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/documents/W3C_PAGE_STRUCTURE.json",
+      "bytes": 3968,
+      "sha256": "0bf3dd841ba83e1aefa05aecee698c55ec66f1e52c232952f056f08d81b81fcc",
+      "previous_path": "AI_Data/processed/documents/W3C_PAGE_STRUCTURE.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/knowledge.jsonl",
+      "bytes": 2103608,
+      "sha256": "c7c7c9516f51fd42c803d6783194d51ff380e376ce71a1c0971b1dc6b7cba2a9",
+      "previous_path": "AI_Data/processed/knowledge.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/passages.jsonl",
+      "bytes": 2036895,
+      "sha256": "d560b6fb2aa4d071ae97d14ab4a4ec7103d0e05c65ea3333146841b85de81903",
+      "previous_path": "AI_Data/processed/passages.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/processed/project_passages.jsonl",
+      "bytes": 48401,
+      "sha256": "90fdfaeb55c913879365d68d3b84e19cd61d157da0fc02a46be3bef7b3b55c89",
+      "previous_path": "AI_Data/processed/project_passages.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/project/source_snapshots/Shahd.md.txt",
+      "bytes": 9203,
+      "sha256": "23bea29a8519d954f89c6010ac51d471669fe12b140822286f98e2aad2b205be",
+      "previous_path": "AI_Data/project/source_snapshots/Shahd.md.txt",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/project/source_snapshots/pipeline.md.txt",
+      "bytes": 17473,
+      "sha256": "aab5d039f861098e667c055736ec9d261bd07246a6ad1d5ce3c765284a19077a",
+      "previous_path": "AI_Data/project/source_snapshots/pipeline.md.txt",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/project/source_snapshots/research/hassan-gebril/progress-2026-10-23.md.txt",
+      "bytes": 3701,
+      "sha256": "2911113d420504016acee5d5bc81efa48824d163ddd3e74b720a1768b03fa08a",
+      "previous_path": "AI_Data/project/source_snapshots/research/hassan-gebril/progress-2026-10-23.md.txt",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_BVAD_2022.pdf",
+      "bytes": 3134809,
+      "sha256": "b9eab584c2bc88b52f6eb6744e321eb72ca58003e8ac77dc1ebeb034aba11d1e",
+      "previous_path": "AI_Data/raw/NASA_BVAD_2022.pdf",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_ECLSS.html",
+      "bytes": 284059,
+      "sha256": "16a83db1904a6cfb2b50ff602fc834d6893c77124638e596ccfbeb8a92ce6c70",
+      "previous_path": "AI_Data/raw/NASA_ECLSS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_EXOPLANETS.html",
+      "bytes": 408227,
+      "sha256": "09bf5887f1ed21d68fd204fee7fd5958116c3c15d9679ae165859f53564e5e7b",
+      "previous_path": "AI_Data/raw/NASA_EXOPLANETS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_EXOPLANET_METHODS.html",
+      "bytes": 304236,
+      "sha256": "6ac1b3a7595cda2aa4143c2dbb7ac598ce1124c13d0a09c502b9a6c39629fa4e",
+      "previous_path": "AI_Data/raw/NASA_EXOPLANET_METHODS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_FALSE_COLOR.html",
+      "bytes": 373812,
+      "sha256": "8a7c3031b20e24d8392bdd74280542a6d3bdbf300da726f15bf0e54d0ea1b0e5",
+      "previous_path": "AI_Data/raw/NASA_FALSE_COLOR.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_FISSION_POWER.html",
+      "bytes": 345852,
+      "sha256": "79d5231c04c26fe84cc9527087ebd93dfe75eee06540d1f024abed4821409de9",
+      "previous_path": "AI_Data/raw/NASA_FISSION_POWER.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_HABITABLE_ZONE.html",
+      "bytes": 304815,
+      "sha256": "453feed657fda650158f2bb43188a12a8e890638a3e0bb7721cf4c8400940c49",
+      "previous_path": "AI_Data/raw/NASA_HABITABLE_ZONE.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_KEPLER.html",
+      "bytes": 314754,
+      "sha256": "3b755df4215f5d5e2bca05fdd71592f4ade1e43b796da6cd052bd4fb8d500b86",
+      "previous_path": "AI_Data/raw/NASA_KEPLER.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_MOON_FACTS.html",
+      "bytes": 313734,
+      "sha256": "0199dd96c12e611145354935a18846a8a3718654b76112e9e10ce4d81ffd79e2",
+      "previous_path": "AI_Data/raw/NASA_MOON_FACTS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_MOON_WEATHER.html",
+      "bytes": 295961,
+      "sha256": "202f15d25fdb3f89a6e7d49add84ea9ad00f8a25f94e9d02d8d0c2484605a18a",
+      "previous_path": "AI_Data/raw/NASA_MOON_WEATHER.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_ORION_CREW.html",
+      "bytes": 332213,
+      "sha256": "3d964d38b400df67816e3f88b80f1465d274f91becf34e7f23fc3c299f3ad160",
+      "previous_path": "AI_Data/raw/NASA_ORION_CREW.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_REMOTE_SENSING.html",
+      "bytes": 349127,
+      "sha256": "2f1750d2efc83fba25ad4572869c1d4434f5e454dd55d1952091592c833b650c",
+      "previous_path": "AI_Data/raw/NASA_REMOTE_SENSING.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_SATELLITE_INTERPRETATION.html",
+      "bytes": 347697,
+      "sha256": "3ea5b5a947635acafb5ac35a9ba9dd6437c4de4824141168ac111fa525ecacbf",
+      "previous_path": "AI_Data/raw/NASA_SATELLITE_INTERPRETATION.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_TESS.html",
+      "bytes": 302029,
+      "sha256": "08556454662d6de6a85e11e3fe13169206d0d5b31a90e87919fc3fd2f4f2a3c1",
+      "previous_path": "AI_Data/raw/NASA_TESS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_TRANSITS.html",
+      "bytes": 276303,
+      "sha256": "390748d356fadb85f2b1a296ec6fd810c78355ed21ad9d7bbe15ca4777934bca",
+      "previous_path": "AI_Data/raw/NASA_TRANSITS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_USE_POLICY.html",
+      "bytes": 311804,
+      "sha256": "ff7af529bdca86c57ce5b9a7804a5d502bf7eb2ef317ce78dcf30f5ab4867cb9",
+      "previous_path": "AI_Data/raw/NASA_USE_POLICY.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_WATER_RECOVERY_2023.html",
+      "bytes": 301481,
+      "sha256": "05d57e8ac90872ac687767eef86b7a417048131317f248eb41e7817613fdb3ee",
+      "previous_path": "AI_Data/raw/NASA_WATER_RECOVERY_2023.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/NASA_WATER_TECH_BRIEF.pdf",
+      "bytes": 1018760,
+      "sha256": "c98180afaaacc60df6a4124c142cfc8e611cfe09436b8ec82c9560221b0ac5d4",
+      "previous_path": "AI_Data/raw/NASA_WATER_TECH_BRIEF.pdf",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/W3C_ACCESSIBILITY_INTRO.html",
+      "bytes": 57249,
+      "sha256": "abb2dc1a939e47d4201af66ef14f4c965ce0f4a075ebbb69a660b4e959031483",
+      "previous_path": "AI_Data/raw/W3C_ACCESSIBILITY_INTRO.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/W3C_DOCUMENT_LICENSE.html",
+      "bytes": 28063,
+      "sha256": "8f0bf5069b42a555680ae69bd89f7aaa3c998adcaf336d7a01c0d9fe2994f3c1",
+      "previous_path": "AI_Data/raw/W3C_DOCUMENT_LICENSE.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/W3C_FORMS_LABELS.html",
+      "bytes": 60135,
+      "sha256": "7f830c91e593fcde9be5420836fcbb820bdbc09a60ec3304a983280d7a96fc32",
+      "previous_path": "AI_Data/raw/W3C_FORMS_LABELS.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/W3C_KEYBOARD.html",
+      "bytes": 44620,
+      "sha256": "fb44d4faaa9fa54a49aee794e969ccc3b7738f4b09e23aa96e3a3c9d44984feb",
+      "previous_path": "AI_Data/raw/W3C_KEYBOARD.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/raw/W3C_PAGE_STRUCTURE.html",
+      "bytes": 41566,
+      "sha256": "1556c0151a985fe1ace65c66506e3587a5987eaf7587e5e864ad841aa4acab0f",
+      "previous_path": "AI_Data/raw/W3C_PAGE_STRUCTURE.html",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/simulator/assumptions.json",
+      "bytes": 19443,
+      "sha256": "99c49df6775367c26b7e71edd0a0ab942cd62e0f8712e1a3c9fa297d50d41bd0",
+      "previous_path": "AI_Data/simulator/assumptions.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/simulator/worked_examples.json",
+      "bytes": 4039,
+      "sha256": "43331b0695ed291be0dcc8d303e98e027aa0105fed46713854595dac81f488f8",
+      "previous_path": "AI_Data/simulator/worked_examples.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/source_manifest.json",
+      "bytes": 21133,
+      "sha256": "1b62613b97030240dd0b09f36541888716b7bf882191cb9496657fac062ca8af",
+      "previous_path": "AI_Data/source_manifest.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/source_selection.json",
+      "bytes": 10499,
+      "sha256": "09cdd6f74e3ac3a9af7f2f18547fc0c29463f1a88616f4f0483d91da6b5d1b09",
+      "previous_path": "AI_Data/source_selection.json",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/student/learning_cards.jsonl",
+      "bytes": 9139,
+      "sha256": "c77244ff75e08cd3e6fc55edbf03be8892623feee5af39c44886fc3da6dd96bc",
+      "previous_path": "AI_Data/student/learning_cards.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/student/navigation_guides.jsonl",
+      "bytes": 8405,
+      "sha256": "536bb4935cbd303e4e144237e8cef8c22e8c82240bfadd5df71c8eb1a21542b2",
+      "previous_path": "AI_Data/student/navigation_guides.jsonl",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/verification/bvad-072.png",
+      "bytes": 227857,
+      "sha256": "9d279103eeca61b2ccb869370706b66a6597617c26901838327ed0719e1b7985",
+      "previous_path": "AI_Data/verification/bvad-072.png",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/verification/bvad-073.png",
+      "bytes": 294159,
+      "sha256": "22a0ef626a4ce415b8d1524e0d05f5c6a904d0ede676b9805770d962e38cc4b2",
+      "previous_path": "AI_Data/verification/bvad-073.png",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/verification/bvad-086.png",
+      "bytes": 217297,
+      "sha256": "43d61d49c1e2f5d3d2647762b9e4471864c846a66c3084dda05d2199fe9d4f6e",
+      "previous_path": "AI_Data/verification/bvad-086.png",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/verification/bvad-123.png",
+      "bytes": 197128,
+      "sha256": "6e3e846abfbccce79a2f7a714547180e1c1cd04a493c5d614deda73022600f84",
+      "previous_path": "AI_Data/verification/bvad-123.png",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/AI_Data/verification/water-04.png",
+      "bytes": 243056,
+      "sha256": "7c503d0d4408cb860014c6698b281d38ef21b55d768a5b6e93a4d3d3adda3823",
+      "previous_path": "AI_Data/verification/water-04.png",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/Kepler.csv",
+      "bytes": 10739914,
+      "sha256": "3becbfdd7797406cad7e4ebd33586ff8753412b4261d827877e7f1653bf68481",
+      "previous_path": "data/Kepler.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/Planets.rar",
+      "bytes": 5083807,
+      "sha256": "0ac51412dd5f7811c8f1fd31113e13a0a7460d23654c88c9bc6ffb06bfbae447",
+      "previous_path": "Fares Hesham/Planets.rar",
+      "source_snapshot": "pre-organization owner commits",
+      "path_history": [
+        "data/Exoplanet_Data/supplied_fares_hesham/Planets.rar"
+      ]
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/Tess.csv",
+      "bytes": 4218304,
+      "sha256": "d2e82a7ae7539f98d37662eec19033b61de2ddc9049c5bb087dfa65d81bf3051",
+      "previous_path": "data/Tess.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/confirmed_planets/K2_Planets.csv",
+      "bytes": 3787410,
+      "sha256": "fb23769ae5a30502c7ff623f3c6cdb159c815bd2be44ad6efd3da7a39a8f4f2f",
+      "previous_path": "data/PLANETS/K2_Planets.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/objects_of_interest/Kepler_OoI.csv",
+      "bytes": 3655309,
+      "sha256": "1d2c58f4ca14359bbdfe72e06c744e182b6945855f3a822bec64ce83406255c4",
+      "previous_path": "data/OBJ_INTERESTS/Kepler_OoI.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/catalogs/objects_of_interest/TESS_OoI.csv",
+      "bytes": 4191060,
+      "sha256": "6a996df176e3ee2be5e87cd4f8d10b63a17fdfdb6b0601a43135e1407a97381f",
+      "previous_path": "data/OBJ_INTERESTS/TESS_OoI.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/profiles/koi_missingness_all_columns.csv",
+      "bytes": 3403,
+      "sha256": "6ed7f1367df0567d2b226cf0c2c8c24aefba5fd9b6e729793113327858872e3d",
+      "previous_path": "koi_missingness_all_columns.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Exoplanet_Data/profiles/toi_missingness_all_columns.csv",
+      "bytes": 1784,
+      "sha256": "b7e7446fbf87387e3d0c161cd01396cdfe7721e9351a9aacf9b0c4c536da4386",
+      "previous_path": "toi_missingness_all_columns.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/General_Data/near_earth_objects/NeoWs.csv",
+      "bytes": 43035,
+      "sha256": "be5fd9653394db51cb2563e7777455d470d78ee89506c8595be63b994e953818",
+      "previous_path": "Fares Hesham/NeoWs.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/General_Data/space_weather/DONKI.csv",
+      "bytes": 4059,
+      "sha256": "4f463c59e82f2c803dfaba27a5f575c83e92f7fd0fe400d80bfe18affe01a846",
+      "previous_path": "Fares Hesham/DONKI.csv",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/capabilities.xml",
+      "bytes": 2287386,
+      "sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/capabilities.xml"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/capabilities.xml.json",
+      "bytes": 506,
+      "sha256": "9e7e7f752bd0723d7b26d4312fe2ef8f11015d8cab1e865cf206b1101ce372ab",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/capabilities.xml.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/invalid-layer-response.xml",
+      "bytes": 459,
+      "sha256": "96a4408fb490451bd6f2401001380472a93a329dc01936298d47cdeb581646a3",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/invalid-layer-response.xml"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/invalid-layer-response.xml.json",
+      "bytes": 662,
+      "sha256": "a0c9aa4b7b2704ab7dac942a4de4b497e213f604756a1c7412c955d5ea6658fe",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/invalid-layer-response.xml.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/layer-metadata.json",
+      "bytes": 1915,
+      "sha256": "84527a128861945a139e39d5af418fcafddcfe928cf5a6aaf50023dabcc030e9",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/layer-metadata.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/manifest.json",
+      "bytes": 15559,
+      "sha256": "0a12f367c470ef24e9ec882e971022e94d7d5b45811913ad5c4f6da860661dbd",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/manifest.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/negative-check.json",
+      "bytes": 840,
+      "sha256": "62893e7c0e08960863805e68a26569c86b08aad44aa77251ba9baebf9d86641f",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/negative-check.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-06-01.png",
+      "bytes": 1579639,
+      "sha256": "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-06-01.png"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-06-01.png.json",
+      "bytes": 664,
+      "sha256": "d64943eda6bb4362f8fcde4bb101f761c9c5cc80c2f14c457d15c0cb1a4c6b21",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-06-01.png.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-06-15.png",
+      "bytes": 1416710,
+      "sha256": "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-06-15.png"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-06-15.png.json",
+      "bytes": 664,
+      "sha256": "be5054b00ce271a14791a0e594750ea687176560e2cb8b2e82d2df48de683d08",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-06-15.png.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-07-01.png",
+      "bytes": 1723640,
+      "sha256": "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-07-01.png"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/nile-delta_terra-modis_2024-07-01.png.json",
+      "bytes": 664,
+      "sha256": "28662a09593d0c4fa259b358c2fe4a0d59f996304e3e837c1ab35ff1f1fbd7c4",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/nile-delta_terra-modis_2024-07-01.png.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/product-metadata-0.xml",
+      "bytes": 951,
+      "sha256": "bf4cbc783fe443634687822363d3ced99e1b2729ca807194b7b11fe480853d22",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/product-metadata-0.xml"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/product-metadata-0.xml.json",
+      "bytes": 566,
+      "sha256": "45e323a67b4c915cb4ced0824d705f4080ad9ecaf93811839b3de7d74f03d170",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/product-metadata-0.xml.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/requests.json",
+      "bytes": 4612,
+      "sha256": "911d37150945fc9123b1e36ce07406f1c266b3b030b6e63ba65ded8c5d18aaa6",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/requests.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/wmts-capabilities.xml",
+      "bytes": 5322808,
+      "sha256": "b3195f2130877dd350666bf9bf731b59bd0f00a660bed695946fc32748277724",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/wmts-capabilities.xml"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/wmts-capabilities.xml.json",
+      "bytes": 526,
+      "sha256": "4225c06223eca970747b980f3e0e1fd7515d4be311fa83aa95d7ac155295f49c",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/wmts-capabilities.xml.json"
+      ]
+    },
+    {
+      "path": "data/Imagery_Data/bronze/raw/hg-01/wmts-layer.json",
+      "bytes": 4331,
+      "sha256": "43d075361b3b04eadb1694e83753c5ef8748d642a6e099596388584ab0d53a6d",
+      "previous_path": null,
+      "source_snapshot": "Hassan local HG-01 original cache",
+      "path_history": [
+        "data/Imagery_Data/raw/hg-01/wmts-layer.json"
+      ]
+    },
+    {
+      "path": "data/lightcurves/bronze/download_failures.parquet",
+      "bytes": 5267,
+      "sha256": "7d7d7571d5feba818aa533f9cffd48969aa5c49b5973198c10ec98e8cb79e355",
+      "previous_path": "data/lightcurves/bronze/download_failures.parquet",
+      "source_snapshot": "zeina-emad 06706344014179cb090b43dc0d09b414bab92858"
+    },
+    {
+      "path": "data/lightcurves/bronze/download_plan.parquet",
+      "bytes": 30869,
+      "sha256": "79d5fdf46e3976e9b46d47bb7f0588f80703529dffefa4620597f42dcd77edc2",
+      "previous_path": "data/lightcurves/bronze/download_plan.parquet",
+      "source_snapshot": "zeina-emad 06706344014179cb090b43dc0d09b414bab92858"
+    },
+    {
+      "path": "data/lightcurves/bronze/lc_manifest.parquet",
+      "bytes": 66119,
+      "sha256": "6a52a09629c0d9e6180220a768fc3f144d91f7c292d2e05c2dc5cbbd91a01ef7",
+      "previous_path": "data/lightcurves/bronze/lc_manifest.parquet",
+      "source_snapshot": "zeina-emad 06706344014179cb090b43dc0d09b414bab92858"
+    },
+    {
+      "path": "data/lightcurves/bronze/targets.parquet",
+      "bytes": 1916250,
+      "sha256": "a502ee0795b51e9a21abe858e115a236230d269ac414b1f46b556ce74bec1dcb",
+      "previous_path": "data/lightcurves/bronze/targets.parquet",
+      "source_snapshot": "zeina-emad 06706344014179cb090b43dc0d09b414bab92858"
+    },
+    {
+      "path": "data/lightcurves/catalogs/koi.parquet",
+      "bytes": 383440,
+      "sha256": "4e3f51d670ca953b891835343301b6c6df5f177f7a4e926768f5cf19023353ac",
+      "previous_path": "data/raw/koi.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/catalogs/tce.parquet",
+      "bytes": 1016033,
+      "sha256": "09bd5af114751269553064c99244b2498ae061ef1cab0fa6dd94a34da8dad345",
+      "previous_path": "data/raw/tce.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/catalogs/toi.parquet",
+      "bytes": 353799,
+      "sha256": "1d1f06e04a1eef006b973a9d9c20aa2a4b44942e651a8ed95f3def87ef26234a",
+      "previous_path": "data/raw/toi.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10341913.parquet",
+      "bytes": 1335750,
+      "sha256": "75d611d3bbd3a673b36ae2f7b943ebe76d6e05834dbef7f31d06a25454316c92",
+      "previous_path": "data/lightcurves_raw/Kepler_10341913.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10419211.parquet",
+      "bytes": 1084091,
+      "sha256": "7a914802f23eda1ce01e892a1e606d234c324e715a06f98ffbe1ea2e734f1026",
+      "previous_path": "data/lightcurves_raw/Kepler_10419211.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10464078.parquet",
+      "bytes": 1396652,
+      "sha256": "30905ca7311fcd1990637d7792304398d8bbb98f97d4cf0833753590a3e8c9a8",
+      "previous_path": "data/lightcurves_raw/Kepler_10464078.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10480921.parquet",
+      "bytes": 1077355,
+      "sha256": "e5ca12306a8fd45db9a0a86e65a777697207333bcd6527e5f0c35853f8d45cc7",
+      "previous_path": "data/lightcurves_raw/Kepler_10480921.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10480982.parquet",
+      "bytes": 1101969,
+      "sha256": "1944bc1bef7e923056646fa0d15bd2612b026d42c9969aa5a13aca01a7637b10",
+      "previous_path": "data/lightcurves_raw/Kepler_10480982.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10485069.parquet",
+      "bytes": 1091014,
+      "sha256": "d3b0d0b538a032e417adc46897aa15c9b4e1bdbd6ec3e4dc1695d7c12cca85cb",
+      "previous_path": "data/lightcurves_raw/Kepler_10485069.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10485250.parquet",
+      "bytes": 1087431,
+      "sha256": "be04562976c40584363bd2c1c956e6b9189a581b3ef09cba55323b14706f762d",
+      "previous_path": "data/lightcurves_raw/Kepler_10485250.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10526549.parquet",
+      "bytes": 1358420,
+      "sha256": "c31aaa77519b58b085abf8514ceaaaf15760e26c84d7db521feeafd708dd00e1",
+      "previous_path": "data/lightcurves_raw/Kepler_10526549.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10583066.parquet",
+      "bytes": 1375764,
+      "sha256": "f0425c4cbaf21ffe91b3ecbcf5330757f515608f19ee06dffdd7f32e17d6e989",
+      "previous_path": "data/lightcurves_raw/Kepler_10583066.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10583180.parquet",
+      "bytes": 1356799,
+      "sha256": "c17a2e7a3807bae6015de879f799cba494e14089f549cc98e4dee006de6f34da",
+      "previous_path": "data/lightcurves_raw/Kepler_10583180.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10601284.parquet",
+      "bytes": 1360885,
+      "sha256": "fd975603df5038bb9ab10a7d513235053fc276d0a2edb6974637049faa7f6d07",
+      "previous_path": "data/lightcurves_raw/Kepler_10601284.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10662202.parquet",
+      "bytes": 1381900,
+      "sha256": "31cb367ad9ff5f66d449d6782f5d1d01248d3378be8187ff6741f05f62f5172b",
+      "previous_path": "data/lightcurves_raw/Kepler_10662202.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10666592.parquet",
+      "bytes": 1340856,
+      "sha256": "42812b86ccc776f574972f5bdd2acf6c1a9f5b22ffe7d7ac8e8d98959e5e1802",
+      "previous_path": "data/lightcurves_raw/Kepler_10666592.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10682541.parquet",
+      "bytes": 1078047,
+      "sha256": "b01387a1da91aaedb4adae98f72086c3b27c6ed3586c69156de406c2b450a2cf",
+      "previous_path": "data/lightcurves_raw/Kepler_10682541.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10797460.parquet",
+      "bytes": 1390519,
+      "sha256": "4e2e3467c5006b16787a132625feb402ae47ef7ceb181d61ad3a426685c911e9",
+      "previous_path": "data/lightcurves_raw/Kepler_10797460.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10811496.parquet",
+      "bytes": 1119080,
+      "sha256": "38751d5b279598ea6dde8cc4f457af8de39bb1c65a22d9e26a57d2f07083d1ac",
+      "previous_path": "data/lightcurves_raw/Kepler_10811496.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10848459.parquet",
+      "bytes": 1103268,
+      "sha256": "55ff79922608ca039013104a51260db3dd73d6a50573f6e3211b6ba941430e04",
+      "previous_path": "data/lightcurves_raw/Kepler_10848459.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10854555.parquet",
+      "bytes": 1349349,
+      "sha256": "6e5cbe87c76c2b08d67795ed36a96702a5fb03e21105e138443d73439d91be35",
+      "previous_path": "data/lightcurves_raw/Kepler_10854555.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10872983.parquet",
+      "bytes": 1073524,
+      "sha256": "e7bfc415f3bb4d53a319737226377072672a23900a4a6d1d9fd41df5263d676c",
+      "previous_path": "data/lightcurves_raw/Kepler_10872983.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10875245.parquet",
+      "bytes": 1059755,
+      "sha256": "011a30a3eddb588411a8039ef2e9b6ff831ff30b788d2381ae5b82096fd8af2e",
+      "previous_path": "data/lightcurves_raw/Kepler_10875245.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10910878.parquet",
+      "bytes": 1105210,
+      "sha256": "defab7de206f8f30151a823c3f1166deca099035edad0aa8b72946dda4093a9a",
+      "previous_path": "data/lightcurves_raw/Kepler_10910878.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10984090.parquet",
+      "bytes": 1325732,
+      "sha256": "cbc33709a92aa57ae991fcd6bfd6efd0cdb31b7814f5c7af59d4249bafac7830",
+      "previous_path": "data/lightcurves_raw/Kepler_10984090.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_10987985.parquet",
+      "bytes": 1029930,
+      "sha256": "1dcbcd4942356431631ff0c61671fb10897621dfb924cd586b0fd55b354965b8",
+      "previous_path": "data/lightcurves_raw/Kepler_10987985.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11018648.parquet",
+      "bytes": 1090756,
+      "sha256": "5379c1851e15d43a7e3bb748e01dbab0db2d26fdf4c656c4177ea077014f525e",
+      "previous_path": "data/lightcurves_raw/Kepler_11018648.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11138155.parquet",
+      "bytes": 1358009,
+      "sha256": "e39684fdab54368a0e92626a915230044fd68af1773aff0bc4cf51c9fbd1d42d",
+      "previous_path": "data/lightcurves_raw/Kepler_11138155.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11152159.parquet",
+      "bytes": 1064014,
+      "sha256": "a76aa95602d7b25eeae2673ea538cc3af84d202333a1550d49c69fa8548b4e35",
+      "previous_path": "data/lightcurves_raw/Kepler_11152159.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11153539.parquet",
+      "bytes": 1102019,
+      "sha256": "127e2917870d5f1702db4df9764785567a1b1f97f65d2e3f33c32a58efb3068e",
+      "previous_path": "data/lightcurves_raw/Kepler_11153539.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11192141.parquet",
+      "bytes": 1384108,
+      "sha256": "88cfe57fc2a24b880ffc8139e52fe71c7e08b440fd71f4d6a7dbe56fe50c4a32",
+      "previous_path": "data/lightcurves_raw/Kepler_11192141.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11242721.parquet",
+      "bytes": 1241663,
+      "sha256": "7b57385d5cdd3fdcc8bc8a976bc8d2eb352c265a6f24599ac52293ded4e0cec5",
+      "previous_path": "data/lightcurves_raw/Kepler_11242721.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11304958.parquet",
+      "bytes": 1350465,
+      "sha256": "03fed7923ee7bf6cd3d3898250694f9f99b5a28846258e27e15a46a4f4dc644e",
+      "previous_path": "data/lightcurves_raw/Kepler_11304958.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11391957.parquet",
+      "bytes": 1112745,
+      "sha256": "3ffed052131b80b7a0dd93616885ad9cb0f5da084962bedc417d46a9a4457bad",
+      "previous_path": "data/lightcurves_raw/Kepler_11391957.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11403044.parquet",
+      "bytes": 1334114,
+      "sha256": "4a3bb9bde294c5a0a4e57bd4e96bba98b640237d0276415b9f512b50abff2b76",
+      "previous_path": "data/lightcurves_raw/Kepler_11403044.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11414511.parquet",
+      "bytes": 1390677,
+      "sha256": "22b9416af7c9963d16f51738c2f6467351a6911892d3aa5ef6224a1a29fea866",
+      "previous_path": "data/lightcurves_raw/Kepler_11414511.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11442465.parquet",
+      "bytes": 1098888,
+      "sha256": "00035b6b436d5989b8e503a57aeab794665422f3db4739f2221c1e1b3f24ac26",
+      "previous_path": "data/lightcurves_raw/Kepler_11442465.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11446443.parquet",
+      "bytes": 1028356,
+      "sha256": "37a1e7cc0d419ca2bd3c90eb905056409bfc6866f97888706ffbb26c668a8a3a",
+      "previous_path": "data/lightcurves_raw/Kepler_11446443.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11460018.parquet",
+      "bytes": 1367085,
+      "sha256": "f280722cbdd6d0a65290c22da27c6761bdf01fe641ca250aa6a3e1b400830516",
+      "previous_path": "data/lightcurves_raw/Kepler_11460018.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11463211.parquet",
+      "bytes": 1366008,
+      "sha256": "f948334bb8fd6c2abb07bdb2af84e8bb367c5a1100d8eaa03a2c9a1953d12056",
+      "previous_path": "data/lightcurves_raw/Kepler_11463211.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11465813.parquet",
+      "bytes": 1097873,
+      "sha256": "a995548ba0b10c600f50f89ad0eb4865d0afd8797dd9c3c9c618bb445d856472",
+      "previous_path": "data/lightcurves_raw/Kepler_11465813.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11493732.parquet",
+      "bytes": 898527,
+      "sha256": "f896dbcf494273d759756e9b36f4d8aea4fa1ba74e543a802c50a5a41cd7563b",
+      "previous_path": "data/lightcurves_raw/Kepler_11493732.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11494130.parquet",
+      "bytes": 1085186,
+      "sha256": "181b745d166b80cfa65650d062c008f397d679b6789ba837455de4cb74096a0b",
+      "previous_path": "data/lightcurves_raw/Kepler_11494130.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11507101.parquet",
+      "bytes": 1364060,
+      "sha256": "4d8559d8a6a0f9731ab6fdd1c23bbf3b44c81f933e9531f04d80f2681082774c",
+      "previous_path": "data/lightcurves_raw/Kepler_11507101.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11607193.parquet",
+      "bytes": 1405594,
+      "sha256": "f98190fafe6d045ff224da13cec9e5f6a41289146c9d24498ebd354584a2130c",
+      "previous_path": "data/lightcurves_raw/Kepler_11607193.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11656840.parquet",
+      "bytes": 1396491,
+      "sha256": "3a1f57d1008694fde968f6cd81e4ead726f49b57f0fba82baca8178c11619217",
+      "previous_path": "data/lightcurves_raw/Kepler_11656840.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11673674.parquet",
+      "bytes": 1377114,
+      "sha256": "a0874b45d335e0e8fa2725e2694b672da713507ebbea5a2a42e04eecf50c75c1",
+      "previous_path": "data/lightcurves_raw/Kepler_11673674.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11754553.parquet",
+      "bytes": 1114589,
+      "sha256": "4dc7398891a258586174cd6d065d0b25f8a3a7d9bca842f48f2e20ac2e9edcd0",
+      "previous_path": "data/lightcurves_raw/Kepler_11754553.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11812062.parquet",
+      "bytes": 1371946,
+      "sha256": "7ac1630b71666bb04bda35f3d1ad9316c0c81b82dbd05aef7d058ccfb4020834",
+      "previous_path": "data/lightcurves_raw/Kepler_11812062.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11818800.parquet",
+      "bytes": 1403427,
+      "sha256": "1600526f63dbf28ef8e0e7f818baafb8b3c94014fa3b5b1b797debe5ba32ce93",
+      "previous_path": "data/lightcurves_raw/Kepler_11818800.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11853255.parquet",
+      "bytes": 1082727,
+      "sha256": "fd9f215659e6a06c6b0d7e242fa8cf43a786353db3de029ffdd04efb5c8071f4",
+      "previous_path": "data/lightcurves_raw/Kepler_11853255.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11869052.parquet",
+      "bytes": 1363005,
+      "sha256": "5cbd41c468321c0c12c4c73da16f023a0dcc58108f016ea8a7bfdca5fa2ebe79",
+      "previous_path": "data/lightcurves_raw/Kepler_11869052.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11909839.parquet",
+      "bytes": 1267438,
+      "sha256": "e462d5fa25191ee2a23311316a4c352a650e3952b42924d37498d7286d864a70",
+      "previous_path": "data/lightcurves_raw/Kepler_11909839.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11913073.parquet",
+      "bytes": 1374114,
+      "sha256": "5f83e701429de5afd75ef8730ce18d534b0f488d0096a78ab0d6a9a295370502",
+      "previous_path": "data/lightcurves_raw/Kepler_11913073.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11918099.parquet",
+      "bytes": 1372839,
+      "sha256": "bdf64f42cd2cf76efa96afbd920c4f230d0fed20aa20d13e15ad73b8b4a39e6b",
+      "previous_path": "data/lightcurves_raw/Kepler_11918099.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11923270.parquet",
+      "bytes": 1391002,
+      "sha256": "e77b3fa353c828e0e43216944f57847fdd1b6a034e0f3bdbc8b11988c879548b",
+      "previous_path": "data/lightcurves_raw/Kepler_11923270.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_11960862.parquet",
+      "bytes": 1365283,
+      "sha256": "80cd04859085d016ee2f3c8f0a4559ef823d4c50dc36dd68232bed736bc3fbb3",
+      "previous_path": "data/lightcurves_raw/Kepler_11960862.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12020329.parquet",
+      "bytes": 1373891,
+      "sha256": "f485a030661593b161f3d61e045bbf02cf21f0ee8b03cc4b28c8ba4be2555114",
+      "previous_path": "data/lightcurves_raw/Kepler_12020329.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12066335.parquet",
+      "bytes": 1396616,
+      "sha256": "f2b57546226b31f12bbd65858128c4a3d07350d6b23a18753d37234c0d8c6324",
+      "previous_path": "data/lightcurves_raw/Kepler_12066335.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12070811.parquet",
+      "bytes": 1377769,
+      "sha256": "31222209e2a8a0d452f0416c3c0f66f651243289b6dec51af928a4950ad15483",
+      "previous_path": "data/lightcurves_raw/Kepler_12070811.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12110942.parquet",
+      "bytes": 1373532,
+      "sha256": "a668b0f108d0dae0faacc005c821fd64298ebcfbb759e924e35c92cb043b4ef4",
+      "previous_path": "data/lightcurves_raw/Kepler_12110942.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12167361.parquet",
+      "bytes": 1315479,
+      "sha256": "2825d3a8e5878624ecdc77731e79d46ffc700ad68c01441fb590d252fdc8e34b",
+      "previous_path": "data/lightcurves_raw/Kepler_12167361.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12366084.parquet",
+      "bytes": 1379293,
+      "sha256": "3c5cc14c0899b9be54fc94b2ff4c198dd9bfe3b44f6854488a961c8c5ed28b02",
+      "previous_path": "data/lightcurves_raw/Kepler_12366084.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12404086.parquet",
+      "bytes": 1379379,
+      "sha256": "c74e1d334216acb310e8fbaef9aced5ebd8c97608f91a84123c8818fc2a7b79c",
+      "previous_path": "data/lightcurves_raw/Kepler_12404086.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12459725.parquet",
+      "bytes": 1379062,
+      "sha256": "a429ce4e053d68de90a359bc41d2b514453e0126529120c5e666b3c08806951b",
+      "previous_path": "data/lightcurves_raw/Kepler_12459725.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12470844.parquet",
+      "bytes": 1392762,
+      "sha256": "07133c1d4cdc792ff29a6b87f00292ee1ea86f130b448be243d0e2fcb0840a80",
+      "previous_path": "data/lightcurves_raw/Kepler_12470844.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_12644822.parquet",
+      "bytes": 1384297,
+      "sha256": "325016887ebe67d7736d5c455c9bdcbf30711655f4a73be3e5666253df508d17",
+      "previous_path": "data/lightcurves_raw/Kepler_12644822.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_1433962.parquet",
+      "bytes": 1405369,
+      "sha256": "f4681033fba14780165d13eaf653e8c77d014404aa4318d04399d0c7f887e4db",
+      "previous_path": "data/lightcurves_raw/Kepler_1433962.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_2306756.parquet",
+      "bytes": 1316809,
+      "sha256": "6acb319a67568439dd927958ca5960e6535266e1742c4ad368a1790a9aa90836",
+      "previous_path": "data/lightcurves_raw/Kepler_2306756.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_2440757.parquet",
+      "bytes": 703887,
+      "sha256": "ed73d89b692f391be90209aeeccaa4decf156ae49afe9f18d35cf9ff573dcdf7",
+      "previous_path": "data/lightcurves_raw/Kepler_2440757.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_2445129.parquet",
+      "bytes": 1370810,
+      "sha256": "4dace2d584d37880fe5b700dfd76033b6abb2e619eb6c379bd9e319045a92f8b",
+      "previous_path": "data/lightcurves_raw/Kepler_2445129.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_2713049.parquet",
+      "bytes": 1379692,
+      "sha256": "41e0bba524b615079bf818a9d8d988076919d70ac277bf7b529d869b374bd7cd",
+      "previous_path": "data/lightcurves_raw/Kepler_2713049.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_2851100.parquet",
+      "bytes": 1383388,
+      "sha256": "414d0a5bf7e7d964d41a4e7ca41357bef000d1b44939f11f98101bdc36542e44",
+      "previous_path": "data/lightcurves_raw/Kepler_2851100.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3114167.parquet",
+      "bytes": 1388838,
+      "sha256": "0ccbb3bc2bf3eac3ac3677ca6998dfcc7fe2fd14cf4a1675627bc76b4e9240f7",
+      "previous_path": "data/lightcurves_raw/Kepler_3114167.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3114661.parquet",
+      "bytes": 1373540,
+      "sha256": "6a68661e8b343c9964df9d1a01ccc4192ab79ee7603567b49583c8ca8506849c",
+      "previous_path": "data/lightcurves_raw/Kepler_3114661.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3115833.parquet",
+      "bytes": 1354796,
+      "sha256": "797a278eb555825103a64cba2651ec702a0e562682aa8f8cd8654535a641b30d",
+      "previous_path": "data/lightcurves_raw/Kepler_3115833.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3120276.parquet",
+      "bytes": 1372156,
+      "sha256": "73bf514f7f02a63a8d528e19082399a524cdc9cb8046ec30391f920d504b253f",
+      "previous_path": "data/lightcurves_raw/Kepler_3120276.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3120431.parquet",
+      "bytes": 1343460,
+      "sha256": "8bd37f997e46d3a574e83f79e15cfbf73b71a2c9f9ddaa246c073897df57e766",
+      "previous_path": "data/lightcurves_raw/Kepler_3120431.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3130300.parquet",
+      "bytes": 1084463,
+      "sha256": "3f1238b2ee2115369d83bd993299d45592e9dd281fb0d47b272561b81a260b2b",
+      "previous_path": "data/lightcurves_raw/Kepler_3130300.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3228959.parquet",
+      "bytes": 1363337,
+      "sha256": "7a4636f6f6cdf587c7942ac54c5b92c64eef05c2ba99e3a2b4c9317387be80ad",
+      "previous_path": "data/lightcurves_raw/Kepler_3228959.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3233043.parquet",
+      "bytes": 1401214,
+      "sha256": "b5fa33be71c6f8f9f996c15e2eaac94d1161ac004114a4616d809d8feac7a3f9",
+      "previous_path": "data/lightcurves_raw/Kepler_3233043.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3235672.parquet",
+      "bytes": 1373799,
+      "sha256": "07dd84da3d9fbda6b31a86b2247697dbaafef9f00899539695664d69329bcfe6",
+      "previous_path": "data/lightcurves_raw/Kepler_3235672.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3246984.parquet",
+      "bytes": 1101641,
+      "sha256": "28129425d106bf3728ad77f091d92f87014744eaaf9c1c4a04a6d4108ebb9fdb",
+      "previous_path": "data/lightcurves_raw/Kepler_3246984.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3247396.parquet",
+      "bytes": 1069007,
+      "sha256": "794299dee2d7c34468e9e8e517ad5434e5d7394b3e68bb3cd5a52e5edb0b5b58",
+      "previous_path": "data/lightcurves_raw/Kepler_3247396.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3337425.parquet",
+      "bytes": 1381308,
+      "sha256": "facb753296e9310c6303166dd648281b0d24f4b7b07c442c34c2d156f78449ae",
+      "previous_path": "data/lightcurves_raw/Kepler_3337425.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3342970.parquet",
+      "bytes": 1379605,
+      "sha256": "736f9ec11a95e520425603e6f26f951b9688e7bc82765f15a00148706619c8c7",
+      "previous_path": "data/lightcurves_raw/Kepler_3342970.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3344419.parquet",
+      "bytes": 1395301,
+      "sha256": "437a067473f324873110e48c779c89ebbbafc8479d072e2932b275980234d0ff",
+      "previous_path": "data/lightcurves_raw/Kepler_3344419.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3351888.parquet",
+      "bytes": 1105469,
+      "sha256": "73b20e1b3893cb595fbd236779bd9dbe4e2fd6f198b123392cd38dea593bd111",
+      "previous_path": "data/lightcurves_raw/Kepler_3351888.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3441784.parquet",
+      "bytes": 1402679,
+      "sha256": "d139d6f98ad2402221affc034a9a66764fd61265dbe30323512a3d9e2623cc2e",
+      "previous_path": "data/lightcurves_raw/Kepler_3441784.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3443790.parquet",
+      "bytes": 1403607,
+      "sha256": "7e721706fd1196431599567f3b2e21b55391c40ddaedf54f50659021d735ce45",
+      "previous_path": "data/lightcurves_raw/Kepler_3443790.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3453214.parquet",
+      "bytes": 1117155,
+      "sha256": "a0ce63fec1a2948ad725411d298f7c611433a19bcf27cf69a8f0b58d6e92964e",
+      "previous_path": "data/lightcurves_raw/Kepler_3453214.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3531558.parquet",
+      "bytes": 1310528,
+      "sha256": "7789bbd64eba270622059981d59c7683562656af02b982d8d8972a2520bda0e2",
+      "previous_path": "data/lightcurves_raw/Kepler_3531558.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3544689.parquet",
+      "bytes": 1387208,
+      "sha256": "d5d415b6276d8f705de7e7a52976fd6e3cb527933a6d1b97c182a9a8860e3af2",
+      "previous_path": "data/lightcurves_raw/Kepler_3544689.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3547091.parquet",
+      "bytes": 1363226,
+      "sha256": "309f1919b0466458d6a591812a69b7f6dca751f8dc3aeed6038b529ebf6f7a24",
+      "previous_path": "data/lightcurves_raw/Kepler_3547091.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3554600.parquet",
+      "bytes": 1062614,
+      "sha256": "11a525436a77cc6decf859758f21a5ed896be4ddc16a8c90ab98ad4634dc42ac",
+      "previous_path": "data/lightcurves_raw/Kepler_3554600.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3560301.parquet",
+      "bytes": 1071868,
+      "sha256": "4cb307ff6ef30f86fbb7c763a32ff083fad9c50a539c4a08b7bd7b4105b4c673",
+      "previous_path": "data/lightcurves_raw/Kepler_3560301.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3641726.parquet",
+      "bytes": 1373504,
+      "sha256": "dc2989619689ee437d7bf2c49ae4d463f46de61bed602b2cf61fbc8340f0efcc",
+      "previous_path": "data/lightcurves_raw/Kepler_3641726.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3655332.parquet",
+      "bytes": 1086103,
+      "sha256": "6c440b6ff3b7e612584496b5b6d3bab5fcac01de199e9c2d945a98c909ee091c",
+      "previous_path": "data/lightcurves_raw/Kepler_3655332.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3734868.parquet",
+      "bytes": 1272644,
+      "sha256": "6381c78e8bdf967a7e6340dd445377067641f8b98ba1b85318dfcdbb2d3c0b2b",
+      "previous_path": "data/lightcurves_raw/Kepler_3734868.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3832474.parquet",
+      "bytes": 1403098,
+      "sha256": "cd2ccd2f6e9bb47be4e93b75fa70a5a0fb460f75aab8f83536bdee64f8d464d7",
+      "previous_path": "data/lightcurves_raw/Kepler_3832474.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3836375.parquet",
+      "bytes": 1350550,
+      "sha256": "f87565c1fe2e2a826a8dbab2262ef6af8f3567023378b91593a5169efb8f8245",
+      "previous_path": "data/lightcurves_raw/Kepler_3836375.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3838486.parquet",
+      "bytes": 1385136,
+      "sha256": "dc03a6de942c8ed6a2b76972931259ef2110dd89e44f945a4f8ff3fa790ae3b1",
+      "previous_path": "data/lightcurves_raw/Kepler_3838486.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3865567.parquet",
+      "bytes": 1105008,
+      "sha256": "f213346d973692d1f31213b741c5e964bfc508619248840b563f50e459bb3f1e",
+      "previous_path": "data/lightcurves_raw/Kepler_3865567.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3869825.parquet",
+      "bytes": 1115230,
+      "sha256": "e911957d61c16cd09eda920dfe00068abb64ffeff1f3993c6ef4708801ad9c87",
+      "previous_path": "data/lightcurves_raw/Kepler_3869825.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3935914.parquet",
+      "bytes": 1269768,
+      "sha256": "1f24110d5b3b2764762b16ce05bae65cfa2dbc6dc891cfb62dcf1a5c398ea975",
+      "previous_path": "data/lightcurves_raw/Kepler_3935914.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3940418.parquet",
+      "bytes": 1389220,
+      "sha256": "55a4e4510ecf405d64b37c0cec07b6af1743f0303235a967790cb031eebcc83a",
+      "previous_path": "data/lightcurves_raw/Kepler_3940418.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_3966912.parquet",
+      "bytes": 1104807,
+      "sha256": "36a23819034202aba8bb2eb82886a5b29203ec900d8d66cb58e7f9b5a77587b0",
+      "previous_path": "data/lightcurves_raw/Kepler_3966912.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4037164.parquet",
+      "bytes": 1384485,
+      "sha256": "e99f501128c2d4b0e78bfa476974cf308b0ad29c619fe349c4b78b94fb211077",
+      "previous_path": "data/lightcurves_raw/Kepler_4037164.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4042026.parquet",
+      "bytes": 1383706,
+      "sha256": "d0431c86205df0636f4df7f72343fd2c01dd31f052f152bac90eb20c05e7aa49",
+      "previous_path": "data/lightcurves_raw/Kepler_4042026.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4044005.parquet",
+      "bytes": 1388523,
+      "sha256": "9b5563f06e1de777a7ff51e4afd1ebff7268a51226d3407a94a9f438c198d09b",
+      "previous_path": "data/lightcurves_raw/Kepler_4044005.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4049131.parquet",
+      "bytes": 1375902,
+      "sha256": "2f6907901f863d25ca684d4f563c7aa4e68a5723e95bc4b2ef46d634efdd953b",
+      "previous_path": "data/lightcurves_raw/Kepler_4049131.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4139816.parquet",
+      "bytes": 1389866,
+      "sha256": "666efada6376e751c05b8bf6209f5341e9cafc379a5785a57c6426435dac00c2",
+      "previous_path": "data/lightcurves_raw/Kepler_4139816.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4275191.parquet",
+      "bytes": 1114332,
+      "sha256": "fb383ae1af556e1afc7b5a92a8af9da6212dd3962979eabfa1749631cac563ba",
+      "previous_path": "data/lightcurves_raw/Kepler_4275191.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4476123.parquet",
+      "bytes": 1094901,
+      "sha256": "0012ed353ae7f72dfcb9dd93c5bdf19acacb3c785b651ffe687751505f997f3c",
+      "previous_path": "data/lightcurves_raw/Kepler_4476123.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4544670.parquet",
+      "bytes": 1382512,
+      "sha256": "dcf7dc783afec197a6f187ba8046d3d4fdbeef00d6163424a4c61b7384f4f2ae",
+      "previous_path": "data/lightcurves_raw/Kepler_4544670.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4664847.parquet",
+      "bytes": 1064430,
+      "sha256": "5ba7f8d2ca7126ff429fde68164e8854255c82ee8a91964900f757900846ff62",
+      "previous_path": "data/lightcurves_raw/Kepler_4664847.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4725681.parquet",
+      "bytes": 1088885,
+      "sha256": "924de71fe0976cd44d39c609f05f7b5c10c700f9e97340087aa8ca2aecd19463",
+      "previous_path": "data/lightcurves_raw/Kepler_4725681.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4913852.parquet",
+      "bytes": 1398761,
+      "sha256": "e3e04723d5a5900147d2ca5257e17c2e311cd6bb3025f1c974b9defadd7eaa9a",
+      "previous_path": "data/lightcurves_raw/Kepler_4913852.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4932348.parquet",
+      "bytes": 1093646,
+      "sha256": "68d02f132bf2369d781d6a1626270bd38edd82cb5e132919c8d0d44eb3015362",
+      "previous_path": "data/lightcurves_raw/Kepler_4932348.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_4936180.parquet",
+      "bytes": 1104600,
+      "sha256": "6b2cb2b2b4fff3281024fde073a22b3dd6aa0e909d16cfd069cf07b65304b31e",
+      "previous_path": "data/lightcurves_raw/Kepler_4936180.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5021899.parquet",
+      "bytes": 987879,
+      "sha256": "a576af3f61931ea7a6018cdd08169cb0d5b5eff8ba7c00af12aa2727d0fde7d5",
+      "previous_path": "data/lightcurves_raw/Kepler_5021899.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5077629.parquet",
+      "bytes": 1084610,
+      "sha256": "2bdf21613d5ad54b2572192b5569e1557c77c2dcbbbdacb71d990b3e47b712f0",
+      "previous_path": "data/lightcurves_raw/Kepler_5077629.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5115978.parquet",
+      "bytes": 1103303,
+      "sha256": "6488eb874110f29eb5df9546ee4d61a3fd98dd7f3d73e7d54c6a4c384ac9811f",
+      "previous_path": "data/lightcurves_raw/Kepler_5115978.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5164255.parquet",
+      "bytes": 778171,
+      "sha256": "378a0a3e1c4e1579dcd8f16b62753154f700a1ecf0fd37d91ff97fd296f269cb",
+      "previous_path": "data/lightcurves_raw/Kepler_5164255.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5252423.parquet",
+      "bytes": 1076404,
+      "sha256": "84e825b1a24d18dfa7f6075047a0786137e733033cfa2e1a663ff8ee40d152f6",
+      "previous_path": "data/lightcurves_raw/Kepler_5252423.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5272878.parquet",
+      "bytes": 1361016,
+      "sha256": "0d7c6d2f6f390995d6ae7d1954d55ac74c4986d7192693b4bc9ca2072e5d73c5",
+      "previous_path": "data/lightcurves_raw/Kepler_5272878.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5283542.parquet",
+      "bytes": 1093814,
+      "sha256": "aad05e98735fca4d379becf4c4485cdbaf6176c51e1b05ab00f91ede8b9e1cef",
+      "previous_path": "data/lightcurves_raw/Kepler_5283542.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5287983.parquet",
+      "bytes": 1059236,
+      "sha256": "dc0a4b729fa14adfd9bf90b212aec6199e648b4e4d53af5ae7140cab1f264ae3",
+      "previous_path": "data/lightcurves_raw/Kepler_5287983.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5358241.parquet",
+      "bytes": 1363740,
+      "sha256": "1b60f9f5cfae0cd1480d6ae3355452f1d0a4f86543beaea822ddc06aaafc71fd",
+      "previous_path": "data/lightcurves_raw/Kepler_5358241.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5358624.parquet",
+      "bytes": 1349668,
+      "sha256": "534c408b54622ecc7fd47ffbe92cad59a2f2fcf3f3c62ceb743bc7b37ab4aeae",
+      "previous_path": "data/lightcurves_raw/Kepler_5358624.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5370302.parquet",
+      "bytes": 1107183,
+      "sha256": "7296819b1a60a45a77f53c031a25ea4d1781591cf72fbc6aaa3f91b8c7370b33",
+      "previous_path": "data/lightcurves_raw/Kepler_5370302.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5372966.parquet",
+      "bytes": 1102259,
+      "sha256": "e69a790e8cff5bbbcf76d2bf8bbee9b75f82b114bab6b6156739ad6e9dc0e5b8",
+      "previous_path": "data/lightcurves_raw/Kepler_5372966.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5376067.parquet",
+      "bytes": 1096572,
+      "sha256": "c66ced7dc8d801f4911a6b37133a78bb1e634d81cf5739590f0de3a7dd3f22ce",
+      "previous_path": "data/lightcurves_raw/Kepler_5376067.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5436502.parquet",
+      "bytes": 1362750,
+      "sha256": "07d0d3ed476e65650dfa1201ee696a8ae0ee4a9893db761a43fa146789408c15",
+      "previous_path": "data/lightcurves_raw/Kepler_5436502.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5456651.parquet",
+      "bytes": 1094710,
+      "sha256": "65510c17f9b118827306ae8f42107a132e8003907baf2aec93ceb3abd33f1324",
+      "previous_path": "data/lightcurves_raw/Kepler_5456651.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5481416.parquet",
+      "bytes": 1366383,
+      "sha256": "77d450f1e691958f6c570257424a3c8335dc6373928addfb2c9be059200bf171",
+      "previous_path": "data/lightcurves_raw/Kepler_5481416.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5531576.parquet",
+      "bytes": 1393656,
+      "sha256": "c97a28d4ab6e385db863493be5a7692126f4cd4874863737aa034f2b39413219",
+      "previous_path": "data/lightcurves_raw/Kepler_5531576.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5534814.parquet",
+      "bytes": 1386920,
+      "sha256": "5f35910be4b23d52272b403d04bdd7abf0c1178ff83f5618dc4d274b16876372",
+      "previous_path": "data/lightcurves_raw/Kepler_5534814.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5648449.parquet",
+      "bytes": 1422418,
+      "sha256": "9c81fb6e707edd65da6df14a668ff5266b1c1f3cc6458902e6ac12d1d02847af",
+      "previous_path": "data/lightcurves_raw/Kepler_5648449.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5649215.parquet",
+      "bytes": 1369724,
+      "sha256": "0121d71cc5b4f0c4336875eaf84b4f5864ba3cc76e1ba6f0bb10e7bcd423f275",
+      "previous_path": "data/lightcurves_raw/Kepler_5649215.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5651104.parquet",
+      "bytes": 1390608,
+      "sha256": "d087023f9a5cfc4088bf6fa0ef6dee2dfdd9eeb177d82052612b765a1ca4e991",
+      "previous_path": "data/lightcurves_raw/Kepler_5651104.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5792202.parquet",
+      "bytes": 1401898,
+      "sha256": "4395fef66cbfe2ac1a4899d74e19e9d3df6f0b8ecc34786c13c361a853ddfa75",
+      "previous_path": "data/lightcurves_raw/Kepler_5792202.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5794379.parquet",
+      "bytes": 1366321,
+      "sha256": "9ebd1c75d7285a61e11e923e72749cd0e8402044528661c26b1773dbcbe9519d",
+      "previous_path": "data/lightcurves_raw/Kepler_5794379.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5802246.parquet",
+      "bytes": 1081605,
+      "sha256": "f8d4a6d75bed9c6b1edf437e48bce9ef5f9bd1fafc52dbc939ecf23898c60ba5",
+      "previous_path": "data/lightcurves_raw/Kepler_5802246.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5820218.parquet",
+      "bytes": 1402317,
+      "sha256": "6ac2ff5132bb62f1d293591a00781123b21a0108f3be2ef2f22b9230182c0286",
+      "previous_path": "data/lightcurves_raw/Kepler_5820218.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5876368.parquet",
+      "bytes": 1350989,
+      "sha256": "d70f2e01e6347a0c09eeb3208919d7aa7456e9664d5e0ce89957ba34e9641cbf",
+      "previous_path": "data/lightcurves_raw/Kepler_5876368.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5881688.parquet",
+      "bytes": 1362473,
+      "sha256": "8103313da41d48450ac1a4c9491a3a468e5704a4bf15b579f7c5a171cf627f39",
+      "previous_path": "data/lightcurves_raw/Kepler_5881688.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5897826.parquet",
+      "bytes": 1367480,
+      "sha256": "43d864a1ebe72036530baa704c27ba7c04516b0b8bc71ebb5862b9b67bac0775",
+      "previous_path": "data/lightcurves_raw/Kepler_5897826.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_5988031.parquet",
+      "bytes": 1360812,
+      "sha256": "1dd694e00edf4ea49301da0b3eb4416d5376d13836a33522eb42d8a5df291a8f",
+      "previous_path": "data/lightcurves_raw/Kepler_5988031.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6022556.parquet",
+      "bytes": 1079880,
+      "sha256": "6c587cf4f7a38d6a15218647a1b50298a8102c3520936ac5774fe5eb22f383d2",
+      "previous_path": "data/lightcurves_raw/Kepler_6022556.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6032497.parquet",
+      "bytes": 1370320,
+      "sha256": "020175f42d2083d199d87f0d105a9eacd5bf3b4d84941afc64b4dd0af4bca9be",
+      "previous_path": "data/lightcurves_raw/Kepler_6032497.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6061119.parquet",
+      "bytes": 1373864,
+      "sha256": "087a4639bd435e16308a210f166e4eec8c250c8eecddaa9d128fe0d7fe7e507f",
+      "previous_path": "data/lightcurves_raw/Kepler_6061119.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6066403.parquet",
+      "bytes": 1368629,
+      "sha256": "8d2934c633a12422c746c69e986ff91a31547650f52407153dc56a604ffa10f2",
+      "previous_path": "data/lightcurves_raw/Kepler_6066403.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6191521.parquet",
+      "bytes": 1368123,
+      "sha256": "b97748d301dd55df5f311c68c3b920e1b1b053ede4644285f26b6997509f8494",
+      "previous_path": "data/lightcurves_raw/Kepler_6191521.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6209637.parquet",
+      "bytes": 1326599,
+      "sha256": "465022f9ed94acc008d8ab4249c43b10793e92be1517a745c5e6743d0c4c283c",
+      "previous_path": "data/lightcurves_raw/Kepler_6209637.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6267425.parquet",
+      "bytes": 1045834,
+      "sha256": "721d9e0d4b22a021c5b8747e379cd4ef2d15b56b67abb94c178531874e3d4ad4",
+      "previous_path": "data/lightcurves_raw/Kepler_6267425.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6276477.parquet",
+      "bytes": 1367255,
+      "sha256": "72f6c6b10f46656f93c4fed6a5f7022948b06155ef3c07f0ceb25d67402771e6",
+      "previous_path": "data/lightcurves_raw/Kepler_6276477.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6291653.parquet",
+      "bytes": 1346636,
+      "sha256": "0101256413171c4281e5155e455112172104f1c52691b1013ea08584c109eef4",
+      "previous_path": "data/lightcurves_raw/Kepler_6291653.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6392727.parquet",
+      "bytes": 1397893,
+      "sha256": "03d1270a6c4eddd0be7fb74b44832a4b7cb8d1abc05a9c4378e5bd7f17e55b87",
+      "previous_path": "data/lightcurves_raw/Kepler_6392727.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6422070.parquet",
+      "bytes": 1069606,
+      "sha256": "7043797e548d68d817dd95a7e1ed0c10e1a46d89dbcbd31884a2330069d201bd",
+      "previous_path": "data/lightcurves_raw/Kepler_6422070.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6428700.parquet",
+      "bytes": 1379594,
+      "sha256": "27caf091c2a9a113b2af4a523a3c9776bd6cd33ff32caba728c5cad9c09ad0f7",
+      "previous_path": "data/lightcurves_raw/Kepler_6428700.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6435936.parquet",
+      "bytes": 1405986,
+      "sha256": "d9f9032e293bfbd0c76f76420e519b9f3bc33524890256a6a4895194a9a666fb",
+      "previous_path": "data/lightcurves_raw/Kepler_6435936.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6522242.parquet",
+      "bytes": 1345064,
+      "sha256": "cfb713feb0453df488edf15d4ae2738738cacf07ff7615203757a4119acd9b62",
+      "previous_path": "data/lightcurves_raw/Kepler_6522242.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6526710.parquet",
+      "bytes": 1366258,
+      "sha256": "026013d63181f0f9bf87f8a5f545956e54af07bad8564744ab4de897a0dcbf3b",
+      "previous_path": "data/lightcurves_raw/Kepler_6526710.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6579806.parquet",
+      "bytes": 1398162,
+      "sha256": "621f1c5c2a3fb42bcced5a3b3039b9b1ac42a1ee4579538b2db207e34bd15c28",
+      "previous_path": "data/lightcurves_raw/Kepler_6579806.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6587280.parquet",
+      "bytes": 1076423,
+      "sha256": "ed943ef5ed9f99df11f7c57dfbc4abb5191746c7726cfd45b9e0b987d5ef15c2",
+      "previous_path": "data/lightcurves_raw/Kepler_6587280.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6599919.parquet",
+      "bytes": 1397713,
+      "sha256": "edb2115415327de25c679664e0134be872b1903100964b806a5c5b8e654e2a9b",
+      "previous_path": "data/lightcurves_raw/Kepler_6599919.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6675056.parquet",
+      "bytes": 1328133,
+      "sha256": "f956d8ef87955d5b5045ada4fe9b897862649910461e535648159c01ec075f07",
+      "previous_path": "data/lightcurves_raw/Kepler_6675056.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6685526.parquet",
+      "bytes": 1373725,
+      "sha256": "03c615fe2e2e33156ed489dcf7ebeb530243fd25f86d0b5dec646607e96ba23d",
+      "previous_path": "data/lightcurves_raw/Kepler_6685526.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6721123.parquet",
+      "bytes": 1326897,
+      "sha256": "f9ebeecaea185fbc24f64699b047a40466918758fb9b044fbb032e4148b2d0aa",
+      "previous_path": "data/lightcurves_raw/Kepler_6721123.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6756669.parquet",
+      "bytes": 1064976,
+      "sha256": "1addf75a73e010320d321b2c475c9833cc4d5871158fa84a35c62886b7516ddf",
+      "previous_path": "data/lightcurves_raw/Kepler_6756669.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6784235.parquet",
+      "bytes": 1363070,
+      "sha256": "93ea94f550b5be01b6f1123f0c0daadc85502c8f1c0afa474688d4c9b95b5aff",
+      "previous_path": "data/lightcurves_raw/Kepler_6784235.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6849310.parquet",
+      "bytes": 1320473,
+      "sha256": "466c9129919063f9626d1733154de7ece2f17d66664b524f77d680e51ae6281c",
+      "previous_path": "data/lightcurves_raw/Kepler_6849310.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6862328.parquet",
+      "bytes": 1374979,
+      "sha256": "ce973e2c1eb20bcae3d935e48f3b753893c7ba179bbda534e534b420376b906e",
+      "previous_path": "data/lightcurves_raw/Kepler_6862328.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6862603.parquet",
+      "bytes": 1334028,
+      "sha256": "be5c48701545e3e0136b7b6284f397b4bb810ee236fa417b8356e9869c1bb5bc",
+      "previous_path": "data/lightcurves_raw/Kepler_6862603.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6863998.parquet",
+      "bytes": 1383959,
+      "sha256": "88ef218faeba2745c2265f846fc997de78bfde178fcbdbdbc74d7b2d00adeef1",
+      "previous_path": "data/lightcurves_raw/Kepler_6863998.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6867155.parquet",
+      "bytes": 1397520,
+      "sha256": "a5f2dde911e029f7b3cc14c2215720b219d416dbf8124adc29bbb81931f112cf",
+      "previous_path": "data/lightcurves_raw/Kepler_6867155.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6922244.parquet",
+      "bytes": 1357884,
+      "sha256": "415a5469d524acc15cbf884c1e7edc532fc9f5f8be7e67a46385cfb0c87c5fcd",
+      "previous_path": "data/lightcurves_raw/Kepler_6922244.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_6948054.parquet",
+      "bytes": 1392767,
+      "sha256": "28a7bcd855f31ad1f5554336e78359c91d547dedf8baad5c576aa6ac7908af92",
+      "previous_path": "data/lightcurves_raw/Kepler_6948054.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7270230.parquet",
+      "bytes": 1396735,
+      "sha256": "03155e1041c015fa445330f62f144196b39317277f94c101104270a1ee338e10",
+      "previous_path": "data/lightcurves_raw/Kepler_7270230.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7366258.parquet",
+      "bytes": 1370540,
+      "sha256": "7de25c90c266b240935ad8f59443ac28706809c8d1a72cf0007549706aa52cc7",
+      "previous_path": "data/lightcurves_raw/Kepler_7366258.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7373451.parquet",
+      "bytes": 1376435,
+      "sha256": "023d9b83d3439332947f9112162b62b85b0850946b146d99eb79ca2e825fda69",
+      "previous_path": "data/lightcurves_raw/Kepler_7373451.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7377033.parquet",
+      "bytes": 1401449,
+      "sha256": "28fdcb3ac31c1663bf978e99a6d3ec1d8e141aa4b7e2d5dac8a4ba7b3f9d80b6",
+      "previous_path": "data/lightcurves_raw/Kepler_7377033.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7552344.parquet",
+      "bytes": 1389174,
+      "sha256": "149c7805bd21f93591d7ba249c586d71a11b242a4ba615439e07df8497880d97",
+      "previous_path": "data/lightcurves_raw/Kepler_7552344.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7684873.parquet",
+      "bytes": 1376375,
+      "sha256": "adf2cf049a948a0937b763b129eaaa8f2436a6c20af3d1148de804453842f282",
+      "previous_path": "data/lightcurves_raw/Kepler_7684873.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7708215.parquet",
+      "bytes": 1399194,
+      "sha256": "16fce362691ebfe038371dd6f63b7fcbcf03bee33bf3056a0ab59ecd9cd3846c",
+      "previous_path": "data/lightcurves_raw/Kepler_7708215.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_7767559.parquet",
+      "bytes": 1394796,
+      "sha256": "4c4206d1ce30f76cab6015fe14a06a34d5eee44b81b317004c71ef749ff44566",
+      "previous_path": "data/lightcurves_raw/Kepler_7767559.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8180063.parquet",
+      "bytes": 1367270,
+      "sha256": "e8d640b49c6fdb8a5e0105210b7db44c704f2adf4256d90f34274ac4206bd2d3",
+      "previous_path": "data/lightcurves_raw/Kepler_8180063.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8256049.parquet",
+      "bytes": 1388590,
+      "sha256": "4f0845913ecb7fc10c857a8553ebcc8bcecebbb8ad60ae21348c8b3cb1abf176",
+      "previous_path": "data/lightcurves_raw/Kepler_8256049.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8395660.parquet",
+      "bytes": 1355754,
+      "sha256": "164baa13865d5589ab7725a6d6a61c14a1eca01bc72c56db0fe19cbc69530fc8",
+      "previous_path": "data/lightcurves_raw/Kepler_8395660.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8605074.parquet",
+      "bytes": 1253159,
+      "sha256": "4046aab3628a2a8be4cfdc12448e2512303e553b123655a96fb6ee6c2e42c430",
+      "previous_path": "data/lightcurves_raw/Kepler_8605074.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8607720.parquet",
+      "bytes": 1331325,
+      "sha256": "d2b5c06380e9093ea28804a4c3636a9583a7fe250f426a6965edd2f41793d1a1",
+      "previous_path": "data/lightcurves_raw/Kepler_8607720.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8655354.parquet",
+      "bytes": 1386543,
+      "sha256": "e29e8590e68ae2372cce2065428fd166c32b7bcab5669ec07492c1cf5d50372b",
+      "previous_path": "data/lightcurves_raw/Kepler_8655354.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_8686150.parquet",
+      "bytes": 1349760,
+      "sha256": "b828e3143ac1797d3a6322dfcce66f5aa41b8ff8b52b73d70f06352a39a9b14b",
+      "previous_path": "data/lightcurves_raw/Kepler_8686150.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9016295.parquet",
+      "bytes": 1345519,
+      "sha256": "037addc446c87317233305393480e78a24670becacbdf439910f1893ba3aee75",
+      "previous_path": "data/lightcurves_raw/Kepler_9016295.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9048161.parquet",
+      "bytes": 1327233,
+      "sha256": "02a941cdb87a40704b7c096f75cb8572d865da893495f7730b4bbc6e02dba4fb",
+      "previous_path": "data/lightcurves_raw/Kepler_9048161.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9097120.parquet",
+      "bytes": 1359018,
+      "sha256": "5d58a4b57967bf2f7d40432d46a09f0c76d66a4ea52ced892d17d43c6553c61b",
+      "previous_path": "data/lightcurves_raw/Kepler_9097120.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9159275.parquet",
+      "bytes": 1343667,
+      "sha256": "d6f3c0f36bce94cd1ad3aef6c6d2ebd31a4be65e165d6bea903202d82e9c7246",
+      "previous_path": "data/lightcurves_raw/Kepler_9159275.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9166870.parquet",
+      "bytes": 1389495,
+      "sha256": "72dc1e6b9e50a895b5157a00cf468ae9b8840410db2f36107efaa110a3bfd348",
+      "previous_path": "data/lightcurves_raw/Kepler_9166870.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9171801.parquet",
+      "bytes": 580814,
+      "sha256": "c823c3970298d140a310a345727173fdd4957f25c2ce22b1d31ec8f8d7f217e9",
+      "previous_path": "data/lightcurves_raw/Kepler_9171801.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9471974.parquet",
+      "bytes": 1300509,
+      "sha256": "a32239c49f02e9537be9bb47011db6dab505877bb638ac09e749761df2735e0e",
+      "previous_path": "data/lightcurves_raw/Kepler_9471974.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9579641.parquet",
+      "bytes": 1346773,
+      "sha256": "772137d0ca077d6a1647cec72d468267dc5d9c23a8219a457131de285fe329c4",
+      "previous_path": "data/lightcurves_raw/Kepler_9579641.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/legacy_sample/kepler/Kepler_9904059.parquet",
+      "bytes": 1091632,
+      "sha256": "3ce07fa24bba7a1f286a61e0ff620a2f170b1463f23881b98ec4a6b39cf00685",
+      "previous_path": "data/lightcurves_raw/Kepler_9904059.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/metadata/koi_signals.parquet",
+      "bytes": 337141,
+      "sha256": "fd28e224c2c462a9633bc844421e611b5c75386fd03acd86fa501564bfe3a413",
+      "previous_path": "data/koi_signals.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/metadata/labels.parquet",
+      "bytes": 85014,
+      "sha256": "d31e4f2811529c91eeaef0510d2330f4573a0964ca9efce3d3c96bb9c3df9a46",
+      "previous_path": "data/labels.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/metadata/lightcurves_raw_manifest.parquet",
+      "bytes": 10826,
+      "sha256": "6dcf024b3e7060cd80c3b0a3c28cda66a78dd9834d12c25e3fb7af858f4a77b3",
+      "previous_path": "data/lightcurves_raw_manifest.parquet",
+      "source_snapshot": "pre-organization owner commits"
+    },
+    {
+      "path": "data/lightcurves/silver/silver_signals.parquet",
+      "bytes": 208607,
+      "sha256": "cba304585dcf035cb6e8b8f3bbb378989369cbbbb2863ab7a85995a6fa09e9bd",
+      "previous_path": "data/lightcurves/silver/silver_signals.parquet",
+      "source_snapshot": "zeina-emad 06706344014179cb090b43dc0d09b414bab92858"
+    },
+    {
+      "path": "data/references/data_links.docx",
+      "bytes": 15358,
+      "sha256": "2e4889cd73f5ab9166fd3f6dcfe3b2699fc7ff06ec17db8b79919bb3f8408973",
+      "previous_path": "data/data_links.docx",
+      "source_snapshot": "pre-organization owner commits"
+    }
+  ],
+  "retired_assets": [
+    {
+      "path": "data/Exoplanet_Data/supplied_fares_hesham/Kepler.csv",
+      "bytes": 10749479,
+      "sha256": "37fffa141e05a4fba2a616ee8213631f8859e8770cd6137abfa5122f17c2ac5b",
+      "previous_path": "Fares Hesham/Kepler.csv",
+      "source_snapshot": "pre-organization owner commits",
+      "status": "retired_from_working_tree",
+      "retained_git_revision": "1c834e2795596c5af475e3c9978583710089081c",
+      "retained_git_path": "data/Exoplanet_Data/supplied_fares_hesham/Kepler.csv",
+      "retirement_reason": "Owner branch removed this supplied export; canonical catalogue equivalence has not been established"
+    },
+    {
+      "path": "data/Exoplanet_Data/supplied_fares_hesham/Tess.csv",
+      "bytes": 4226453,
+      "sha256": "4d61869b2dc32a6e35a0a74f86160ab6b78316f8e24070a13e1375aed8a4baa9",
+      "previous_path": "Fares Hesham/Tess.csv",
+      "source_snapshot": "pre-organization owner commits",
+      "status": "retired_from_working_tree",
+      "retained_git_revision": "1c834e2795596c5af475e3c9978583710089081c",
+      "retained_git_path": "data/Exoplanet_Data/supplied_fares_hesham/Tess.csv",
+      "retirement_reason": "Owner branch removed this supplied export; canonical catalogue equivalence has not been established"
+    }
+  ],
+  "layout_updates": [
+    {
+      "date": "2026-11-20",
+      "branch": "fares-hesham",
+      "reason": "Retain owner archive relocation and removed-export provenance while synchronizing main",
+      "verified_against_revision": "1c834e2795596c5af475e3c9978583710089081c",
+      "active_assets": 303,
+      "retired_assets": 2
+    },
+    {
+      "date": "2026-11-27",
+      "branch": "integrate-cleanup-2026-11-27",
+      "reason": "Preserve the original shared sample under lightcurves/legacy_sample; inventory latest Bronze and Silver tables.",
+      "verified_against_revision": "06706344014179cb090b43dc0d09b414bab92858",
+      "active_assets": 308
+    }
+  ]
+}

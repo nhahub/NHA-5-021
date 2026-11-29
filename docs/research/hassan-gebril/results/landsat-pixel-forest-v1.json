@@ -1,0 +1,273 @@
+{
+  "export_schema_version": 1,
+  "source_metrics_path": "output/landsat-scd-baseline/metrics.json",
+  "source_metrics_sha256": "e50435d70396a6b5af662cc55bba44ce70e694388ac8f6308185cb64f14120b4",
+  "export_note": "Numerical results preserved; repository-root machine paths made relative. Model binaries stay local.",
+  "metrics": {
+    "model": "Random Forest over paired rendered RGB colors and differences",
+    "created_at_utc": "2026-11-19T12:57:57.423937+00:00",
+    "config": {
+      "n_estimators": 64,
+      "max_depth": 18,
+      "min_samples_leaf": 8,
+      "max_features": "sqrt",
+      "class_weight": "balanced_subsample",
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    "dataset_index_sha256": "69eaa1f523e5dd4d5f53c81609c97eda01049dca92be7c8b1438bd3636844dfe",
+    "model_sha256": "e3e42cfc31bce3094f6b20670af043991097e1635a51eefa9db7c4e12dd5fe5d",
+    "code_sha256": {
+      "scripts\\train_landsat_baseline.py": "1b33e54bd8583c8a6f179cc9bef6788880133080470ea3a5e67ed7c7a1777588",
+      "src\\nvip_imagery\\landsat_scd.py": "a11189cb2531fbff24cb669920ee7817c03e659c770f022a34bb9ee579f289f5"
+    },
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "training_pairs": 1212,
+    "training_pixels_sampled": 618934,
+    "training_sample_class_counts": [
+      77568,
+      77568,
+      68840,
+      77568,
+      72744,
+      47996,
+      58109,
+      51085,
+      38737,
+      48719
+    ],
+    "validation_pairs": 567,
+    "validation_pixels_sampled": 290304,
+    "validation_sampling": "Up to 512 uniformly sampled valid pixels per pair; weight = valid pixels / sampled pixels",
+    "classification_report": {
+      "unchanged": {
+        "precision": 0.9380803433175162,
+        "recall": 0.5487067425647446,
+        "f1-score": 0.6924071567925004,
+        "support": 51380092.40234375
+      },
+      "farmland_to_desert": {
+        "precision": 0.17251846160049217,
+        "recall": 0.24624713144628654,
+        "f1-score": 0.2028923913331247,
+        "support": 1794391.056640625
+      },
+      "farmland_to_building": {
+        "precision": 0.06730656216743494,
+        "recall": 0.1708396613961479,
+        "f1-score": 0.09656781550729344,
+        "support": 1272185.85546875
+      },
+      "desert_to_farmland": {
+        "precision": 0.7046158382279883,
+        "recall": 0.4682071184495029,
+        "f1-score": 0.5625847436772621,
+        "support": 12738840.904296875
+      },
+      "desert_to_building": {
+        "precision": 0.029569576132240025,
+        "recall": 0.20039725439139097,
+        "f1-score": 0.0515349266407287,
+        "support": 708790.9375
+      },
+      "desert_to_water": {
+        "precision": 0.0020614228373456974,
+        "recall": 0.13695828259998888,
+        "f1-score": 0.00406171097294588,
+        "support": 22856.498046875
+      },
+      "building_to_farmland": {
+        "precision": 0.03118089460961446,
+        "recall": 0.307736548685535,
+        "f1-score": 0.05662441448157523,
+        "support": 729654.708984375
+      },
+      "building_to_desert": {
+        "precision": 0.009628065586301297,
+        "recall": 0.4239934587316979,
+        "f1-score": 0.018828570999800207,
+        "support": 169421.94140625
+      },
+      "water_to_farmland": {
+        "precision": 0.0018894518439101027,
+        "recall": 0.3999688117186848,
+        "f1-score": 0.0037611360886731534,
+        "support": 12524.736328125
+      },
+      "water_to_desert": {
+        "precision": 0.01872768171236617,
+        "recall": 0.21325279892052407,
+        "f1-score": 0.034431608483257596,
+        "support": 85159.958984375
+      },
+      "accuracy": 0.5119566345221022,
+      "macro avg": {
+        "precision": 0.19755782980352093,
+        "recall": 0.3116307808904503,
+        "f1-score": 0.17236944749771616,
+        "support": 68913919.0
+      },
+      "weighted avg": {
+        "precision": 0.836069743666954,
+        "recall": 0.5119566345221022,
+        "f1-score": 0.6285181316297774,
+        "support": 68913919.0
+      }
+    },
+    "weighted_confusion_matrix": [
+      [
+        28192603.134765625,
+        1653570.9296875,
+        2376433.623046875,
+        2174001.748046875,
+        2978201.68359375,
+        696350.150390625,
+        4974008.453125,
+        5500807.9453125,
+        2143030.234375,
+        691084.5
+      ],
+      [
+        152035.298828125,
+        441863.650390625,
+        153936.728515625,
+        56069.21484375,
+        147883.052734375,
+        43490.630859375,
+        118782.552734375,
+        544213.306640625,
+        50589.83984375,
+        85526.78125
+      ],
+      [
+        36359.0546875,
+        219951.59765625,
+        217339.80078125,
+        44541.396484375,
+        78937.033203125,
+        25160.580078125,
+        214419.87109375,
+        257566.82421875,
+        103247.091796875,
+        74662.60546875
+      ],
+      [
+        1517834.822265625,
+        149397.5390625,
+        330308.732421875,
+        5964415.9921875,
+        1375272.615234375,
+        685184.2890625,
+        1581598.78515625,
+        846443.841796875,
+        219186.94921875,
+        69197.337890625
+      ],
+      [
+        126728.6015625,
+        23882.673828125,
+        32032.064453125,
+        115249.0859375,
+        142039.7578125,
+        29494.935546875,
+        61261.892578125,
+        157369.60546875,
+        13506.185546875,
+        7226.134765625
+      ],
+      [
+        0.0,
+        0.0,
+        1565.3359375,
+        626.080078125,
+        0.0,
+        3130.38671875,
+        6262.189453125,
+        626.36328125,
+        10646.142578125,
+        0.0
+      ],
+      [
+        16015.62109375,
+        34927.390625,
+        87397.8984375,
+        105494.294921875,
+        55220.51171875,
+        31987.828125,
+        224541.421875,
+        65733.107421875,
+        91365.515625,
+        16971.119140625
+      ],
+      [
+        10990.109375,
+        19811.984375,
+        13808.416015625,
+        3440.279296875,
+        25397.0078125,
+        2505.662109375,
+        10357.41796875,
+        71833.794921875,
+        5326.310546875,
+        5950.958984375
+      ],
+      [
+        313.18359375,
+        939.5390625,
+        1565.34375,
+        313.18359375,
+        313.18359375,
+        0.0,
+        1878.814453125,
+        1252.443359375,
+        5009.50390625,
+        939.541015625
+      ],
+      [
+        626.076171875,
+        16908.98828125,
+        14714.744140625,
+        625.796875,
+        312.8984375,
+        1251.876953125,
+        8138.748046875,
+        15027.880859375,
+        9392.349609375,
+        18160.599609375
+      ]
+    ],
+    "per_class_iou": {
+      "unchanged": 0.5295281022600576,
+      "farmland_to_desert": 0.1128994114512896,
+      "farmland_to_building": 0.05073352037127093,
+      "desert_to_farmland": 0.39138637300712414,
+      "desert_to_building": 0.026448986612769704,
+      "desert_to_water": 0.0020349882535325345,
+      "building_to_farmland": 0.029137144103037506,
+      "building_to_desert": 0.009503756577643595,
+      "water_to_farmland": 0.001884111243733517,
+      "water_to_desert": 0.017517380026999846
+    },
+    "macro_iou": 0.1171073773907459,
+    "binary_change_iou": 0.38488254853912535,
+    "binary_change_precision": 0.40331336135547646,
+    "binary_change_recall": 0.8938678469748941,
+    "test_set_evaluated": false,
+    "elapsed_seconds": 90.45,
+    "limitations": [
+      "One study region in China; no Nile Delta examples",
+      "Years from filenames only; exact dates and georeferencing unavailable",
+      "Rendered RGB; no calibrated NIR/SWIR or provider quality masks",
+      "Class zero does not identify unchanged land cover",
+      "Farmland transitions do not cover all vegetation changes",
+      "Tile-ID split is provisional; spatial overlap not established",
+      "Exact black/white exclusion is heuristic and may exclude genuine pixels",
+      "One fixed exploratory configuration, no hyperparameter search",
+      "Pixel colors alone ignore spatial context",
+      "Metrics use sampled validation pixels and reused years within one study region",
+      "No calibrated probabilities, geographic-generalization or Egypt accuracy claim"
+    ]
+  }
+}

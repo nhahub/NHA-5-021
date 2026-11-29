@@ -1,0 +1,30 @@
+{
+  "model_id": "change-yolo-v2",
+  "sha256": "bbc8648f2b25f7325d19a7af33eb65075411dd64b61409513ce0a85c6116a063",
+  "input_size": 768,
+  "output_size": 256,
+  "water_threshold": 0.85,
+  "median_cpu_ms": 267.82019999518525,
+  "source": "Ultralytics YOLO26n-sem Cityscapes",
+  "checkpoint_sha256": "a7697008082fabf008251f03ce74c1bb4b2f4cb6ce23b4f53c3bb1fe48a5776f",
+  "benchmark": {
+    "dataset": "DynamicEarthNet compressed RGB",
+    "test_pairs": 120,
+    "test_locations": 10,
+    "change_miou": 0.09720667495658751,
+    "exact_pixel_accuracy": 0.7278455098470052,
+    "water_precision": 0.10088707082777956,
+    "water_recall": 0.05224324645959776,
+    "dry_land_false_alarm_rate": 0.004269861652121762,
+    "direction_correct": {
+      "vegetation": 55,
+      "water": 78
+    },
+    "class_iou": {
+      "Vegetation gain": 0.08716226339709335,
+      "Vegetation loss": 0.22983465959900984,
+      "Water gain": 0.015238110506360569,
+      "Water loss": 0.056591666323886305
+    }
+  }
+}

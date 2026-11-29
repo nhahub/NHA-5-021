@@ -1,0 +1,35 @@
+Bronze Light-Curve Download Notes (short)
+=========================================
+Author: Zeina   Download dates: 2026-11-20 to [fill in end]   Lightkurve: 2.6.0
+Catalog snapshot: see snapshot_note.txt   Raw folders kepler/ and tess/ are not committed to git.
+
+1. How the files were made
+--------------------------
+- MAST via Lightkurve. Flux = PDCSAP. Columns kept: time, flux, flux_err, quality, quarter (Kepler) or sector (TESS).
+- Quality mask: Lightkurve default, applied at download (quality_bitmask=17087 in warnings).
+  Some TESS sectors lost 21% to 33% of cadences to it. Silver should also keep only quality == 0.
+- Kepler: author Kepler, 30-minute cadence, time in BKJD (BJD - 2454833).
+- TESS: author SPOC, 2-minute cadence only, time in BTJD (BJD - 2457000).
+- Segments are in the order MAST returned them (not sorted by time). Files were never edited after download.
+- Stars: random sample, seed 42, per mission 200 planet / 200 not_planet / 100 to_score (download_plan.parquet).
+
+2. Results
+----------
+Planned 1,000 stars, saved 940, size 1.33 GB.
+Kepler: 500 of 500 (200 / 200 / 100).
+TESS:   440 of 500 (planet 196, not_planet 157, to_score 87).
+The 60 missing stars are all TESS and all "no_data" (no SPOC 2-minute data).
+download_failures.parquet still lists 27 stars that were later saved; real failures = planned minus files on disk.
+All 940 files read without errors and are on the expected time clock (lc_manifest.parquet).
+
+3. Known issues for Silver
+--------------------------
+- TESS 2-minute data exists for 98% of planet stars, 87% of to_score and only 78.5% of not_planet stars.
+  The TESS not_planet set is therefore a special subset (reason not verified). Report TESS separately from Kepler.
+- 15 TESS stars have time out of order: sort by time after loading.
+- 12 TESS stars have more points per sector than normal (up to 27,695): check for repeated timestamps.
+- Thin stars: Kepler 9780149, 8155584, 8345473 (few points), Kepler 10141938 (good_frac 0.4998),
+  79 TESS stars with a single sector.
+- Odd catalog values: TESS 1017.01 and 1020.01 have epochs about 700 days before their data (folds are displaced);
+  Kepler K00820.01 has an implausible duration. 345 signals have duration over 20% of the period
+  (330 Kepler not_planet, 13 Kepler to_score, 2 TESS not_planet, 0 planet): flag them, do not drop them.

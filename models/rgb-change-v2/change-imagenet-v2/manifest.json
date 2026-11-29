@@ -1,0 +1,30 @@
+{
+  "model_id": "change-imagenet-v2",
+  "sha256": "ab8a1cf32deee8d3f7933923e20c90d497b2ebfc22508595779a452fdb412a1b",
+  "input_size": 512,
+  "output_size": 256,
+  "water_threshold": 0.55,
+  "median_cpu_ms": 397.75299999746494,
+  "source": "https://huggingface.co/timm/resnet18.a1_in1k/tree/491b427b45c94c7fb0e78b5474cc919aff584bbf",
+  "checkpoint_sha256": "1e10b73bc7748b7decfd6aa3f306a7ada40725786ab7f14204b3cd6b712fedc6",
+  "benchmark": {
+    "dataset": "DynamicEarthNet compressed RGB",
+    "test_pairs": 120,
+    "test_locations": 10,
+    "change_miou": 0.14169225720821665,
+    "exact_pixel_accuracy": 0.7683024088541667,
+    "water_precision": 0.2166793638253247,
+    "water_recall": 0.2741639890515292,
+    "dry_land_false_alarm_rate": 0.018823730517438915,
+    "direction_correct": {
+      "vegetation": 53,
+      "water": 79
+    },
+    "class_iou": {
+      "Vegetation gain": 0.07806476259919173,
+      "Vegetation loss": 0.20079150420925684,
+      "Water gain": 0.12485033982986002,
+      "Water loss": 0.16306242219455808
+    }
+  }
+}

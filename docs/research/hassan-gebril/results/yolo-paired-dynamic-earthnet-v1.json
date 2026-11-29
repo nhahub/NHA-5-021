@@ -1,0 +1,370 @@
+{
+  "dataset": "DynamicEarthNet (SitsSCD compressed release)",
+  "training": {
+    "architecture": "yolo26n-sem.yaml",
+    "channels": [
+      "R",
+      "G",
+      "B",
+      "R",
+      "G",
+      "B"
+    ],
+    "classes": [
+      "other",
+      "vegetation",
+      "water"
+    ],
+    "seed": 42,
+    "input_size": 256,
+    "batch": 8,
+    "epochs": 16,
+    "weights_sha256": "f3f293cca764de1f93044030d8d5612de9c5ffbf37c9c8ea1b69418b73038999",
+    "pretrained_source": "Ultralytics YOLO26n-sem Cityscapes",
+    "learning_rate": 0.0008,
+    "optimizer": "AdamW + cosine",
+    "source_index_sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+    "ultralytics": "8.4.218",
+    "torch": "2.7.1+cu118",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce GTX 1660 SUPER",
+    "splits": {
+      "test": 120,
+      "train": 660,
+      "val": 120
+    },
+    "allow_unverified_quality": true,
+    "resolution": "Full scene resized to model grid, BOX for RGB, nearest for reference classes",
+    "code_sha256": {
+      "train_yolo_pair_change.py": "b79b63fc30f3cc41debd189e762fa05ad18c98533eb16ce879b87d13af3fed52",
+      "yolo_pairs.py": "4a945ad305db6bfaa59760d97556b6308762a58ce6917f3dee659c0f2c18e005"
+    }
+  },
+  "optimizer_steps": 1328,
+  "best_epoch": 16,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7385215065696022,
+      "validation_macro_iou": 0.039626212058983715
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.5636846368963069,
+      "validation_macro_iou": 0.03652415576123633
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.467277480616714,
+      "validation_macro_iou": 0.0497296239202857
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.4393470532966384,
+      "validation_macro_iou": 0.04779765300153316
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.421516649650805,
+      "validation_macro_iou": 0.04479961566731833
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.3711353648792615,
+      "validation_macro_iou": 0.06394676292849807
+    },
+    {
+      "epoch": 7,
+      "train_loss": 1.3333600593335702,
+      "validation_macro_iou": 0.06509865938337862
+    },
+    {
+      "epoch": 8,
+      "train_loss": 1.2864560213955967,
+      "validation_macro_iou": 0.05347783391364706
+    },
+    {
+      "epoch": 9,
+      "train_loss": 1.255492794152462,
+      "validation_macro_iou": 0.05547362667135503
+    },
+    {
+      "epoch": 10,
+      "train_loss": 1.228673114198627,
+      "validation_macro_iou": 0.06127413839846435
+    },
+    {
+      "epoch": 11,
+      "train_loss": 1.1938904733368845,
+      "validation_macro_iou": 0.06374758467150599
+    },
+    {
+      "epoch": 12,
+      "train_loss": 1.2008857495857008,
+      "validation_macro_iou": 0.06735948181803855
+    },
+    {
+      "epoch": 13,
+      "train_loss": 1.1728953968394886,
+      "validation_macro_iou": 0.058021006056757064
+    },
+    {
+      "epoch": 14,
+      "train_loss": 1.154210038618608,
+      "validation_macro_iou": 0.06477089195905032
+    },
+    {
+      "epoch": 15,
+      "train_loss": 1.1616775050307766,
+      "validation_macro_iou": 0.061166356617427003
+    },
+    {
+      "epoch": 16,
+      "train_loss": 1.156653386896307,
+      "validation_macro_iou": 0.06814008106899491
+    }
+  ],
+  "resolution_selection": {
+    "validation": {
+      "256": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 44783,
+            "fp": 441970,
+            "fn": 298034,
+            "iou": 0.057063891221439705,
+            "precision": 0.09200354183744117,
+            "recall": 0.13063237820761514
+          },
+          "Vegetation loss": {
+            "tp": 102478,
+            "fp": 653236,
+            "fn": 291518,
+            "iou": 0.09785606245798448,
+            "precision": 0.13560421005830248,
+            "recall": 0.2600990873003787
+          },
+          "Water gain": {
+            "tp": 728,
+            "fp": 81599,
+            "fn": 55236,
+            "iou": 0.005292120701060605,
+            "precision": 0.00884278547742539,
+            "recall": 0.013008362518762062
+          },
+          "Water loss": {
+            "tp": 24780,
+            "fp": 121020,
+            "fn": 74764,
+            "iou": 0.11234834333798807,
+            "precision": 0.1699588477366255,
+            "recall": 0.24893514425781563
+          }
+        },
+        "macro_iou": 0.06814010442961821,
+        "pairs": 120,
+        "valid_pixels": 7864320
+      },
+      "512": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56008,
+            "fp": 479779,
+            "fn": 286809,
+            "iou": 0.06808688590754149,
+            "precision": 0.10453407790782532,
+            "recall": 0.16337579524936044
+          },
+          "Vegetation loss": {
+            "tp": 132945,
+            "fp": 635649,
+            "fn": 261051,
+            "iou": 0.12911731713357516,
+            "precision": 0.17297168596163903,
+            "recall": 0.3374272835257211
+          },
+          "Water gain": {
+            "tp": 1078,
+            "fp": 86195,
+            "fn": 54886,
+            "iou": 0.007583058406432234,
+            "precision": 0.012352044733193542,
+            "recall": 0.01926238296047459
+          },
+          "Water loss": {
+            "tp": 34782,
+            "fp": 187292,
+            "fn": 64762,
+            "iou": 0.12126092959042797,
+            "precision": 0.156623467853058,
+            "recall": 0.34941332476090975
+          }
+        },
+        "macro_iou": 0.08151204775949421,
+        "pairs": 120,
+        "valid_pixels": 7864320
+      },
+      "768": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 801,
+            "fp": 119133,
+            "fn": 55163,
+            "iou": 0.00457460721771361,
+            "precision": 0.006678673270298664,
+            "recall": 0.01431277249660496
+          },
+          "Water loss": {
+            "tp": 37609,
+            "fp": 208604,
+            "fn": 61935,
+            "iou": 0.12204849617716163,
+            "precision": 0.15274985480051825,
+            "recall": 0.3778128264887889
+          }
+        },
+        "macro_iou": 0.08398680430699934,
+        "pairs": 120,
+        "valid_pixels": 7864320
+      }
+    },
+    "selected_input_size": 768,
+    "checkpoint_sha256": "b2853fa766d821debeaad031683512a421b95054430d3841d3d61837435e3cad",
+    "evaluation_grid": 256,
+    "selection": "Highest four-change macro IoU on validation, smaller size breaks ties"
+  },
+  "held_out_test_at_common_256_grid": {
+    "classes": {
+      "Vegetation gain": {
+        "tp": 111696,
+        "fp": 844562,
+        "fn": 325214,
+        "iou": 0.08716226339709335,
+        "precision": 0.11680529731515972,
+        "recall": 0.25564990501476276
+      },
+      "Vegetation loss": {
+        "tp": 283740,
+        "fp": 691235,
+        "fn": 259569,
+        "iou": 0.22983384958332792,
+        "precision": 0.29102284673966,
+        "recall": 0.5222442477485189
+      },
+      "Water gain": {
+        "tp": 22914,
+        "fp": 150679,
+        "fn": 91288,
+        "iou": 0.08650677096507488,
+        "precision": 0.13199841007413893,
+        "recall": 0.20064447207579553
+      },
+      "Water loss": {
+        "tp": 28722,
+        "fp": 268081,
+        "fn": 25136,
+        "iou": 0.08921565886705246,
+        "precision": 0.09677125905061607,
+        "recall": 0.5332912473541536
+      }
+    },
+    "macro_iou": 0.12317963570313716,
+    "pairs": 120,
+    "valid_pixels": 7864320
+  },
+  "net_direction_at_display_grid": {
+    "checkpoint_sha256": "b2853fa766d821debeaad031683512a421b95054430d3841d3d61837435e3cad",
+    "split": "test",
+    "locations": 10,
+    "grid": 768,
+    "direction_tolerance_pp": 0.25,
+    "classes": {
+      "vegetation": {
+        "correct": 55,
+        "total": 120,
+        "reference_directions": {
+          "gain": 44,
+          "loss": 55,
+          "stable": 21
+        },
+        "always_stable_correct": 21,
+        "accuracy": 0.4583333333333333,
+        "mean_absolute_net_error_pp": 13.882201865867334
+      },
+      "water": {
+        "correct": 66,
+        "total": 120,
+        "reference_directions": {
+          "stable": 66,
+          "gain": 35,
+          "loss": 19
+        },
+        "always_stable_correct": 66,
+        "accuracy": 0.55,
+        "mean_absolute_net_error_pp": 5.273698877405237
+      }
+    },
+    "control_pixels": 5898240,
+    "identical_date_change_pixels": 0,
+    "reversed_date_asymmetry_pixels": 0
+  },
+  "example": {
+    "source": "DynamicEarthNet / SitsSCD · 4666_2369_13 · val split · nominal dates",
+    "pair_id": "den-4666_2369_13-04-2018-2019",
+    "before_label": "Before · 2018-04-01",
+    "after_label": "After · 2019-04-01",
+    "checkpoint_sha256": "b2853fa766d821debeaad031683512a421b95054430d3841d3d61837435e3cad",
+    "before_sha256": "a95bca696a4a57e5de9ec765d8a5e19ccf57d0459a6611f2c653a6c3db15b324",
+    "after_sha256": "6c3f0c2446cc3d8482f52a75874cd81945f0a914eada247adfe4f9d291b09c68",
+    "size": 768,
+    "source_dimensions": [
+      1024,
+      1024
+    ],
+    "valid_pixels": 589824,
+    "changes": {
+      "Vegetation gain": {
+        "pixels": 36029,
+        "percent": 6.108432345920139
+      },
+      "Vegetation loss": {
+        "pixels": 53143,
+        "percent": 9.00997585720486
+      },
+      "Water gain": {
+        "pixels": 1339,
+        "percent": 0.2270168728298611
+      },
+      "Water loss": {
+        "pixels": 7396,
+        "percent": 1.2539333767361112
+      }
+    },
+    "description": [
+      "Vegetation cover is predicted to decrease by 2.90 percentage points.",
+      "Water cover is predicted to decrease by 1.03 percentage points."
+    ],
+    "reference_net_pp": {
+      "Vegetation": 0.3853691948784722,
+      "Water": -0.004069010416666667
+    },
+    "benchmark_note": "On 120 held-out pairs, this model correctly described net vegetation direction 55 times and water direction 66 times. Use the overlay for exploratory review."
+  },
+  "qualification": "Exploratory benchmark only. Water includes open water, vegetation includes agriculture and forest/other vegetation. Wetlands are a distinct original class grouped as other here. No per-pixel cloud QA or independent Delta references."
+}

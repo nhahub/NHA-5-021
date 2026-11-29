@@ -1,0 +1,154 @@
+name: Deploy NVIP demo to Azure
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'AI/**'
+      - 'frontend/**'
+      - 'src/nvip_imagery/__init__.py'
+      - 'src/nvip_imagery/change_prediction.py'
+      - 'src/nvip_imagery/change_upload.py'
+      - 'src/nvip_imagery/data_paths.py'
+      - 'src/nvip_imagery/yolo_pairs.py'
+      - 'models/rgb-change-v2/**'
+      - '.github/workflows/deploy-exoplanet-demo.yml'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: exoplanet-demo
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'HassanG04/AI_in_Space' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_CORE_OUTPUT: none
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      AZURE_EXOPLANET_APP: ${{ vars.AZURE_EXOPLANET_APP }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Build and test the frontend
+        working-directory: frontend
+        env:
+          VITE_ENABLE_PUBLIC_DEMO: '1'
+        run: |
+          npm ci --ignore-scripts
+          npm run lint
+          npm test
+          npm run build
+      - name: Prepare demo-only package
+        run: |
+          set -euo pipefail
+          test -n "$AZURE_RESOURCE_GROUP" && test -n "$AZURE_EXOPLANET_APP"
+          package_dir="$RUNNER_TEMP/exoplanet-package"
+          mkdir "$package_dir"
+          git archive HEAD AI \
+            src/nvip_imagery/__init__.py src/nvip_imagery/change_prediction.py \
+            src/nvip_imagery/change_upload.py src/nvip_imagery/data_paths.py src/nvip_imagery/yolo_pairs.py \
+            models/rgb-change-v2 \
+            | tar -x -C "$package_dir"
+          mkdir "$package_dir/frontend"
+          cp -R frontend/dist "$package_dir/frontend/dist"
+          printf '%s\n' "$GITHUB_SHA" > "$package_dir/AI/deployment-commit.txt"
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-compile \
+            --target "$package_dir/.python_packages" -r AI/runtime-requirements.txt
+          (
+            cd "$package_dir"
+            PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 \
+              python -B -c 'from AI.app import MODELS, CATALOG; assert set(MODELS) == {"tabular", "visual"} and CATALOG'
+            PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 python -B - <<'PY'
+          import os
+          from pathlib import Path
+          from PIL import Image, features
+          from AI.app import load_satellite_model
+          from src.nvip_imagery.change_upload import IMAGE_FORMATS
+          assert 'HEIF' in IMAGE_FORMATS and features.check('avif') and features.check('webp')
+          temp = Path(os.environ['RUNNER_TEMP'])
+          with Image.open('AI/static/examples/satellite-2018.jpg') as before, Image.open('AI/static/examples/satellite-2019.jpg') as after:
+              catalog = load_satellite_model()
+              assert len(catalog.options) == 3
+              for option in catalog.options:
+                  result = catalog.predict(before, after, model_id=option['id'])
+                  assert result['model_id'] == option['id'] and result['valid_pixels'] > 0
+                  assert len(result['description']) == 2 and result['overlay_png'].startswith('data:image/png;base64,')
+              before.resize((605, 680)).save(temp / 'earlier.heic', 'HEIF')
+              after.resize((598, 665)).save(temp / 'later.webp', 'WEBP')
+          with Image.open(temp / 'earlier.heic') as heic:
+              assert heic.format == 'HEIF' and heic.convert('RGB').size == (605, 680)
+          PY
+            zip -q -r "$GITHUB_WORKSPACE/demo.zip" AI frontend src models .python_packages
+          )
+      - name: Sign in with GitHub OIDC
+        id: azure-login
+        uses: azure/login@7ddb5af1ef8758cf1353cf3b42f940aee27ba21c # v3.0.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          audience: api://AzureADTokenExchange
+      - name: Configure and deploy the approved web app
+        run: |
+          set -euo pipefail
+          app=(--resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_EXOPLANET_APP")
+          expected=(SCM_DO_BUILD_DURING_DEPLOYMENT=false PYTHONPATH=/home/site/wwwroot/.python_packages
+                    OPENBLAS_NUM_THREADS=1 NVIP_ENABLE_SATELLITE_CHANGE=1)
+          query="[?contains(['SCM_DO_BUILD_DURING_DEPLOYMENT', 'PYTHONPATH', 'OPENBLAS_NUM_THREADS', 'NVIP_ENABLE_SATELLITE_CHANGE'], name)].{name:name,value:value}"
+          current=$(az webapp config appsettings list "${app[@]}" --query "$query" --output json)
+          if ! python -c 'import json,sys; have={item["name"]:item["value"] for item in json.load(sys.stdin)}; want=dict(item.split("=",1) for item in sys.argv[1:]); sys.exit(have != want)' "${expected[@]}" <<< "$current"; then
+            az webapp config appsettings set "${app[@]}" --settings "${expected[@]}"
+          fi
+          # Queue extraction and let Azure CLI poll for completion instead of holding the upload request open.
+          az webapp deploy "${app[@]}" --src-path demo.zip --type zip \
+            --async true --track-status false --restart false --clean true --timeout 300000
+          az webapp config set "${app[@]}" --startup-file 'cd /home/site/wwwroot && exec python -m AI.app'
+          az webapp start "${app[@]}"
+          az webapp restart "${app[@]}"
+      - name: Verify live backend
+        run: |
+          set -euo pipefail
+          host=$(az webapp show --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_EXOPLANET_APP" --query defaultHostName --output tsv)
+          test -n "$host"
+          for attempt in {1..18}; do
+            if curl --fail --silent --show-error --max-time 12 "https://$host/api/health" \
+              | python -c 'import json,sys; health=json.load(sys.stdin); sys.exit(not (health.get("satellite_change") and health.get("deployment_commit") == sys.argv[1]))' "$GITHUB_SHA"; then
+              break
+            fi
+            if [[ "$attempt" -eq 18 ]]; then exit 1; fi
+            sleep 10
+          done
+          curl --fail --silent --show-error --max-time 20 "https://$host/" -o "$RUNNER_TEMP/landing.html"
+          curl --fail --silent --show-error --max-time 20 "https://$host/exoplanets/catalog" -o "$RUNNER_TEMP/catalog.html"
+          cmp "$RUNNER_TEMP/landing.html" "$RUNNER_TEMP/catalog.html"
+          asset=$(python -c 'import re,sys; print(re.search(r"src=\"(/assets/[^\"]+\.js)\"",open(sys.argv[1]).read()).group(1))' "$RUNNER_TEMP/landing.html")
+          curl --fail --silent --show-error --max-time 20 "https://$host$asset" -o /dev/null
+          curl --fail --silent --show-error --max-time 20 "https://$host/api/catalog?mission=TESS" \
+            | python -c 'import json,sys; rows=json.load(sys.stdin)["results"]; assert rows and all(r["mission"] == "TESS" for r in rows)'
+          curl --fail --max-time 20 --retry 3 --retry-all-errors -H 'Content-Type: application/json' -d '{"mission":"Kepler","period_days":9.488,"duration_hr":2.9575,"depth_ppm":615.8}' "https://$host/api/classify/tabular"
+          curl --fail --max-time 30 --retry 2 --retry-all-errors "https://$host/satellite-change" -o /dev/null
+          for model in $(jq -r '.models[].id' models/rgb-change-v2/catalog.json); do
+            curl --fail --max-time 60 --retry 2 --retry-all-errors \
+              -F "before=@$RUNNER_TEMP/earlier.heic;type=image/heic" \
+              -F "after=@$RUNNER_TEMP/later.webp;type=image/webp" \
+              "https://$host/api/v1/images/predict-change?previews=1&model=$model" \
+              | python -c 'import json,sys; result=json.load(sys.stdin); assert result["model_id"] == sys.argv[1]; geometry=result["input_geometry"]; assert geometry["earlier_resized"] and geometry["before_dimensions"] == [605,680] and geometry["comparison_dimensions"] == [598,665]; assert result["overlay_png"].startswith("data:image/png;base64,") and len(result["previews"]) == 2; print(result["model_id"], geometry)' "$model"
+          done
+      - name: Read startup errors if deployment fails
+        if: failure() && steps.azure-login.outcome == 'success'
+        run: |
+          timeout 30s az webapp log deployment show --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_EXOPLANET_APP" --output tsv | tail -n 25
+          az webapp log startup show --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_EXOPLANET_APP" --output tsv | tail -n 35

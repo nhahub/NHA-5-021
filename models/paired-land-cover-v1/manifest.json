@@ -1,0 +1,27 @@
+{
+  "model_id": "paired-land-cover-v1",
+  "candidate": "sentinel",
+  "sha256": "7e7ebee26a8eb18be38cadba228e77ac846f707574e9f3d8a8523f12f54e85fb",
+  "bytes": 11709735,
+  "format": "TorchScript",
+  "input_size": 512,
+  "output_size": 256,
+  "input": "uint8 [2,3,S,S], earlier then later, RGB",
+  "output": "uint8 [256,256] directional bits before QA masking",
+  "environment": "2.7.1+cu118",
+  "cpu_threads": 4,
+  "median_warm_forward_ms": 177.95995000051335,
+  "validation_native_export_exact_matches": 4,
+  "pretrained_source": "https://huggingface.co/torchgeo/resnet18_sentinel2_rgb_moco/tree/d39326d30542fa9f6e034f457316e1d16cacd4cb",
+  "benchmark": {
+    "dataset": "DynamicEarthNet (compressed RGB)",
+    "test_pairs": 120,
+    "test_locations": 10,
+    "change_miou": 0.13812722267199876,
+    "exact_pixel_accuracy": 0.7427886962890625,
+    "direction_correct": {
+      "vegetation": 60,
+      "water": 76
+    }
+  }
+}

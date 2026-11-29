@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIP Visual Intelligence Explorer &middot; Hassan Gebril (F3, F4, F5)</title>
+  <!-- INLINE_CSS -->
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main comparison workspace</a>
+
+  <header class="app-header">
+    <div class="brand-block">
+      <h1>NVIP Visual Intelligence Explorer</h1>
+      <div class="brand-meta">
+        <span>Owner: Hassan Gebril</span>
+        <span>Branch: <code>hassan-gebril</code></span>
+        <span>Features: F3 (Comparison), F4 (Difference Baseline), F5 (Annotations)</span>
+        <span id="pair-status-badge" class="badge badge-candidate">Candidate Prototype</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <small style="color:var(--text-muted);font-size:12px;">NASA Terra/MODIS Nile Delta &middot; EPSG:4326 &middot; 1200&times;900</small>
+    </div>
+  </header>
+
+  <!-- Primary Science Guardrail Notice Banner -->
+  <aside class="notice-banner notice-guardrail" role="region" aria-label="Scientific guardrail notice">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <div>
+      <strong>LOCAL RESEARCH PROTOTYPE · F3/F4/F5 PREPARATION:</strong>
+      June 1 and June 15, 2024 are the candidate visual prototype pair. Dates are daily visualization labels;
+      <code>observation_time_utc</code> is unmeasured (no midnight fabrication).
+      Integer shift is estimated at <code>[0, 0]</code> pixels; this does not certify subpixel registration, rotation, or geolocation accuracy.
+      Scientific change detection is not approved by this diagnostic.
+    </div>
+  </aside>
+
+  <!-- Quality Alert Banner (visible when July is selected) -->
+  <aside id="july-warning-banner" class="notice-banner notice-alert" style="display:none;" role="alert" aria-label="Data quality warning">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <div>
+      <strong>DATA QUALITY WARNING:</strong>
+      The July 1, 2024 visualization contains 0.099% exact opaque-black pixels along its southeast boundary, softer striping, and cloud cover.
+      Its global integer estimate is flagged. Do not interpret brightness or atmospheric discrepancies as physical ground change.
+    </div>
+  </aside>
+
+  <!-- Rejection Alert Banner (visible when pair is rejected / incompatible) -->
+  <aside id="pair-rejection-banner" class="notice-banner" style="display:none;background:var(--status-danger-bg);color:var(--status-danger-text);border-left:4px solid var(--status-danger-text);" role="alert" aria-label="Pair rejection alert">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+      <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+    </svg>
+    <div>
+      <strong>PAIR COMPARISON REJECTED:</strong>
+      <span id="pair-rejection-reason">This image pair is incompatible for registration or visual comparison.</span>
+    </div>
+  </aside>
+
+  <!-- Interactive Controls Toolbar -->
+  <nav class="toolbar" aria-label="Image Explorer Controls">
+    <!-- Pair Selection -->
+    <div class="toolbar-group">
+      <label for="pair-select" class="toolbar-label">Pair:</label>
+      <select id="pair-select" aria-label="Select image pair for comparison">
+        <!-- PAIR_OPTIONS -->
+      </select>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="toolbar-group" role="tablist" aria-label="Comparison Modes">
+      <button class="btn-active" data-mode="side-by-side" role="tab" aria-selected="true" title="Side-by-side synchronized view [Key: 1]">Side-by-Side</button>
+      <button data-mode="swipe" role="tab" aria-selected="false" title="Interactive swipe curtain [Key: 2]">Swipe Splitter</button>
+      <button data-mode="overlay" role="tab" aria-selected="false" title="Opacity blending overlay [Key: 3]">Opacity Overlay</button>
+      <button data-mode="difference" role="tab" aria-selected="false" title="Exploratory visual difference [Key: 4]">Exploratory Diff</button>
+    </div>
+
+    <!-- Mode-specific dynamic controls -->
+    <div class="toolbar-group">
+      <!-- Swipe Slider Control -->
+      <div id="swipe-range-container" class="slider-container" style="display:none;">
+        <label for="swipe-range-input" class="toolbar-label">Split:</label>
+        <input type="range" id="swipe-range-input" min="0" max="100" value="50" step="1" aria-label="Swipe curtain position percentage">
+        <span id="swipe-val-display" class="slider-val">50%</span>
+      </div>
+
+      <!-- Opacity Slider Control -->
+      <div id="opacity-range-container" class="slider-container" style="display:none;">
+        <label for="opacity-range-input" class="toolbar-label">Opacity:</label>
+        <input type="range" id="opacity-range-input" min="0" max="100" value="50" step="1" aria-label="Overlay layer opacity percentage">
+        <span id="opacity-val-display" class="slider-val">50%</span>
+      </div>
+    </div>
+
+    <!-- Zoom & Pan Controls -->
+    <div class="toolbar-group" role="group" aria-label="Zoom and Viewport Controls">
+      <button id="zoom-out-btn" title="Zoom Out [Key: -]" aria-label="Zoom Out">−</button>
+      <button id="zoom-in-btn" title="Zoom In [Key: +]" aria-label="Zoom In">+</button>
+      <button id="zoom-reset-btn" title="Reset Zoom to 100% [Key: 0]">1:1</button>
+      <button id="zoom-fit-btn" title="Fit Entire Image in Viewport [Key: F]">Fit</button>
+    </div>
+
+    <!-- F5 Annotation Tools -->
+    <div class="toolbar-group" role="group" aria-label="Annotation Drawing Tools">
+      <button class="btn-active" data-tool="pan" title="Pan and Select Mode [Key: V]" aria-label="Pan and Select Mode">Pan (V)</button>
+      <button data-tool="draw_rect" title="Draw Rectangle in Image Pixels [Key: R]" aria-label="Draw Rectangle">Rect (R)</button>
+      <button data-tool="draw_poly" title="Draw Polygon in Image Pixels [Key: P]" aria-label="Draw Polygon">Poly (P)</button>
+    </div>
+
+    <!-- Storage & Import/Export -->
+    <div class="toolbar-group" role="group" aria-label="Annotation Data Management">
+      <button id="export-annotations-btn" class="btn-primary" title="Export Annotations as JSON file">Export JSON</button>
+      <button id="import-annotations-btn" title="Import Annotations from JSON file">Import JSON</button>
+      <button id="reset-samples-btn" title="Reload reference Nile Delta annotations">Reset Samples</button>
+      <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;" aria-label="Import annotations JSON file">
+    </div>
+  </nav>
+
+  <!-- Main Split Layout -->
+  <main id="main-content" class="main-layout">
+    <!-- Comparison Workspace -->
+    <div class="workspace-area">
+      <div id="viewport-container" class="viewports-container" tabindex="0" role="region" aria-label="Interactive Image Viewport. Use mouse drag or arrow keys to pan, wheel to zoom.">
+
+        <!-- 1. Side by Side Mode -->
+        <div id="side-by-side-wrap" class="side-by-side-wrap">
+          <div class="viewport-panel" data-panel-role="image-a">
+            <div id="label-badge-a" class="panel-header-badge">2024-06-01 (Terra/MODIS)</div>
+            <div class="viewport-content">
+              <img class="img-target-a" src="" alt="First observation visualization" width="1200" height="900">
+              <svg class="annotation-svg-overlay interactive" data-panel-role="image-a" viewBox="0 0 1200 900" aria-label="Annotations layer Image A"></svg>
+            </div>
+          </div>
+          <div class="viewport-panel" data-panel-role="image-b">
+            <div id="label-badge-b" class="panel-header-badge">2024-06-15 (Terra/MODIS)</div>
+            <div class="viewport-content">
+              <img class="img-target-b" src="" alt="Second observation visualization" width="1200" height="900">
+              <svg class="annotation-svg-overlay interactive" data-panel-role="image-b" viewBox="0 0 1200 900" aria-label="Annotations layer Image B"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Swipe Mode -->
+        <div id="swipe-wrap" class="swipe-wrap" style="display:none;">
+          <div class="viewport-panel" data-panel-role="combined">
+            <div class="viewport-content">
+              <img class="img-target-a" src="" alt="First observation" width="1200" height="900">
+            </div>
+          </div>
+          <div id="swipe-layer-b" class="swipe-layer-b">
+            <div class="viewport-panel" data-panel-role="combined">
+              <div class="viewport-content">
+                <img class="img-target-b" src="" alt="Second observation overlaid" width="1200" height="900">
+              </div>
+            </div>
+          </div>
+          <div id="swipe-divider" class="swipe-divider" title="Drag to swipe between images" role="separator" aria-label="Swipe Splitter Divider"></div>
+          <div class="viewport-panel" data-panel-role="combined" style="position:absolute;inset:0;pointer-events:none;">
+            <div class="viewport-content" style="pointer-events:none;">
+              <svg class="annotation-svg-overlay interactive" data-panel-role="combined" viewBox="0 0 1200 900" aria-label="Annotations layer"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Opacity Overlay Mode -->
+        <div id="overlay-wrap" class="overlay-wrap" style="display:none;">
+          <div class="viewport-panel" data-panel-role="combined">
+            <div class="viewport-content">
+              <img class="img-target-a" src="" alt="Base observation" width="1200" height="900">
+            </div>
+          </div>
+          <div id="overlay-layer-b" class="overlay-layer-b">
+            <div class="viewport-panel" data-panel-role="combined">
+              <div class="viewport-content">
+                <img class="img-target-b" src="" alt="Overlay observation" width="1200" height="900">
+              </div>
+            </div>
+          </div>
+          <div class="viewport-panel" data-panel-role="combined" style="position:absolute;inset:0;pointer-events:none;">
+            <div class="viewport-content" style="pointer-events:none;">
+              <svg class="annotation-svg-overlay interactive" data-panel-role="combined" viewBox="0 0 1200 900" aria-label="Annotations layer"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Exploratory Difference Mode (F4 Baseline preview) -->
+        <div id="diff-wrap" class="diff-wrap" style="display:none;">
+          <div class="viewport-panel" data-panel-role="combined">
+            <div class="viewport-content">
+              <img class="img-target-a" src="" alt="Base observation for diff" width="1200" height="900">
+            </div>
+          </div>
+          <div class="diff-layer">
+            <div class="viewport-panel" data-panel-role="combined">
+              <div class="viewport-content">
+                <img class="img-target-b" src="" alt="Comparison observation for diff" width="1200" height="900">
+              </div>
+            </div>
+          </div>
+          <div class="diff-disclaimer-card" role="note">
+            <strong>EXPLORATORY VISUAL DIFFERENCE ONLY (F4 Baseline):</strong>
+            Highlighted regions show raw code-value differences resulting from solar illumination, sunglint over water, cloud cover, and sensor geometry.
+            This is <em>not</em> verified physical change and does <em>not</em> represent a trained AI model. Calibrated science data with reference ground truth are required for scientific evaluation.
+          </div>
+          <div class="viewport-panel" data-panel-role="combined" style="position:absolute;inset:0;pointer-events:none;">
+            <div class="viewport-content" style="pointer-events:none;">
+              <svg class="annotation-svg-overlay interactive" data-panel-role="combined" viewBox="0 0 1200 900" aria-label="Annotations layer"></svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Zoom Status Pill -->
+      <div class="floating-status-pill">
+        Zoom: <span id="zoom-level-display">100%</span>
+      </div>
+    </div>
+
+    <!-- Sidebar Area -->
+    <aside class="sidebar" aria-label="Image Metadata, Diagnostics, and Annotations">
+      <div class="sidebar-tabs" role="tablist">
+        <button class="sidebar-tab-btn active" data-tab="tab-metadata" role="tab" aria-selected="true">Metadata</button>
+        <button class="sidebar-tab-btn" data-tab="tab-diagnostics" role="tab" aria-selected="false">Diagnostics</button>
+        <button class="sidebar-tab-btn" data-tab="tab-difference" role="tab" aria-selected="false">Difference (F4)</button>
+        <button class="sidebar-tab-btn" data-tab="tab-annotations" role="tab" aria-selected="false">
+          Annotations (<span id="annotation-count-badge">0</span>)
+        </button>
+      </div>
+
+      <!-- Pane 1: Metadata & Lineage -->
+      <div id="tab-metadata" class="sidebar-pane active" role="tabpanel">
+        <h2 style="font-size:15px;margin:0 0 12px 0;">Observation Metadata</h2>
+        <h3 style="font-size:13px;color:var(--text-secondary);margin:8px 0;">Image A (First Observation)</h3>
+        <div id="meta-record-a"></div>
+
+        <h3 style="font-size:13px;color:var(--text-secondary);margin:16px 0 8px 0;">Image B (Second Observation)</h3>
+        <div id="meta-record-b"></div>
+
+        <h3 style="font-size:13px;color:var(--text-secondary);margin:16px 0 8px 0;">Platform Invariants</h3>
+        <ul style="font-size:12px;color:var(--text-secondary);padding-left:18px;margin:4px 0;">
+          <li>Daily visualization labels only; exact observation time is unmeasured (null).</li>
+          <li>Requested grid: EPSG:4326, bbox <code>[29, 29, 33, 32]</code>, spacing 1/300°/px.</li>
+          <li>Product version and science processing level remain unverified.</li>
+          <li>Original source PNGs remain unmodified and checksum-verified.</li>
+        </ul>
+      </div>
+
+      <!-- Pane 2: Registration Diagnostics -->
+      <div id="tab-diagnostics" class="sidebar-pane" role="tabpanel">
+        <h2 style="font-size:15px;margin:0 0 8px 0;">Registration Screening</h2>
+        <p style="font-size:12px;color:var(--text-secondary);margin:0 0 12px 0;">
+          Gradient phase correlation integer shift <code>[down, right]</code> and normalized edge correlation (NCC).
+          Screening criteria: NCC &ge; 0.6, PSR &ge; 8.0, shift &le; 16 px.
+        </p>
+
+        <table class="diag-table" aria-label="Patch registration diagnostics">
+          <thead>
+            <tr>
+              <th>Sample Region</th>
+              <th>Estimated Shift</th>
+              <th>Edge NCC</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="diag-table-body">
+            <!-- DIAGNOSTIC_ROWS -->
+          </tbody>
+        </table>
+
+        <h3 style="font-size:13px;color:var(--text-secondary);margin:16px 0 8px 0;">Diagnostic Limits</h3>
+        <ul style="font-size:12px;color:var(--text-secondary);padding-left:18px;margin:4px 0;">
+          <li>Shift <code>[0, 0]</code> indicates no whole-pixel translation detected at 1/300&deg; grid spacing.</li>
+          <li>Does not measure subpixel registration, rotation, or geolocation accuracy.</li>
+          <li>July 1 global peak is flagged due to exact opaque-black border pixels.</li>
+        </ul>
+        <p style="font-size:12px;margin-top:12px;">
+          <a href="pair-validation.json" target="_blank" style="color:var(--border-focus)">Download Full Diagnostic Report (JSON)</a>
+        </p>
+      </div>
+
+      <!-- Pane 3: F4 Difference Baseline -->
+      <div id="tab-difference" class="sidebar-pane" role="tabpanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <h2 style="font-size:15px;margin:0;">F4 Change Baseline</h2>
+          <span class="badge badge-warning">Exploratory CV</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin:0 0 12px 0;">
+          Versioned CV baseline (<code>hg01-photometric-difference-baseline-v1</code>).
+          Identifies localized high-variance delta regions across registered observations.
+        </p>
+
+        <div id="diff-metrics-container" style="background:var(--bg-surface-elevated);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:12px;font-size:12px;">
+          <!-- Injected metrics -->
+        </div>
+
+        <h3 style="font-size:13px;color:var(--text-secondary);margin:12px 0 6px 0;">Candidate Change Regions</h3>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 8px 0;">
+          Screening proposals requiring human review. Click <em>Annotate</em> to convert directly into an F5 annotation.
+        </p>
+
+        <div id="diff-candidate-list" class="annotation-list">
+          <!-- Candidate regions list -->
+        </div>
+
+        <div style="background:rgba(245,158,11,0.08);border:1px solid var(--status-warn-border);border-radius:var(--radius-sm);padding:8px 10px;margin-top:16px;font-size:11px;color:var(--status-warn-text);">
+          <strong>Scientific Disclaimers:</strong>
+          <br>&bull; Uncalibrated RGB code values include illumination, atmosphere, and sunglint.
+          <br>&bull; No physical ground change or trained AI model performance is claimed.
+        </div>
+      </div>
+
+      <!-- Pane 4: F5 Annotations -->
+      <div id="tab-annotations" class="sidebar-pane" role="tabpanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <h2 style="font-size:15px;margin:0;">F5 Image Annotations</h2>
+          <span class="badge badge-candidate">Local Prototype</span>
+        </div>
+        <p style="font-size:12px;color:var(--text-secondary);margin:0 0 12px 0;">
+          Annotations are stored in original image pixel coordinates (origin top-left, 1200&times;900).
+          Saved locally in browser <code>localStorage</code>; use Export to retain across sessions.
+        </p>
+
+        <div style="background:var(--bg-surface-elevated);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:12px;font-size:12px;">
+          <strong>How to draw:</strong>
+          <br>&bull; <strong>Rectangle:</strong> Click <em>Rect (R)</em>, then drag on image.
+          <br>&bull; <strong>Polygon:</strong> Click <em>Poly (P)</em>, click vertices, then click first vertex or press <em>Enter</em> to finish.
+        </div>
+
+        <div class="search-box-wrap" style="margin-bottom:12px;">
+          <input type="text" id="annotation-search-input" placeholder="Search annotations (label, category, note)..." aria-label="Search annotations" style="width:100%;box-sizing:border-box;padding:7px 10px;background:var(--bg-surface-elevated);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:12px;">
+        </div>
+
+        <div id="annotation-list" class="annotation-list">
+          <!-- ANNOTATION_ITEMS -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Create/Edit Annotation Modal Dialog -->
+  <div id="annotation-modal" class="modal-overlay" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Annotation</h2>
+        <button id="modal-cancel-btn" title="Close" aria-label="Close Modal" style="background:none;border:none;font-size:18px;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="ann-target-select">Observation Target:</label>
+          <select id="ann-target-select">
+            <option value="image-a">Image A (First Observation)</option>
+            <option value="image-b">Image B (Second Observation)</option>
+            <option value="pair">Pair / Both Images (Comparison)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ann-label-input">Label / Feature Name:</label>
+          <input type="text" id="ann-label-input" placeholder="e.g. Lake Burullus, Delta Apex, Urban Core">
+        </div>
+        <div class="form-group">
+          <label for="ann-category-select">Category:</label>
+          <select id="ann-category-select">
+            <option value="water_body">Water Body (Lagoon / Coast / River)</option>
+            <option value="agriculture">Agriculture / Floodplain</option>
+            <option value="urban">Urban / Settlement</option>
+            <option value="coastline">Coastline / Beach</option>
+            <option value="cloud_or_haze">Cloud / Haze / Atmosphere</option>
+            <option value="diagnostic_patch">Diagnostic Patch Reference</option>
+            <option value="sensor_artifact">Sensor / Glint Artifact</option>
+            <option value="other">Other Observation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ann-note-input">Observation Notes:</label>
+          <textarea id="ann-note-input" rows="3" placeholder="Describe the visual feature, alignment behavior, or seasonal appearance..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ann-coords-input">Image Pixel Coordinates (Keyboard Entry / Geometry Editing):</label>
+          <textarea id="ann-coords-input" rows="2" placeholder="e.g. [100, 150, 200, 180] for Rect or [[x1, y1], [x2, y2], ...] for Poly" style="width:100%;box-sizing:border-box;font-family:monospace;font-size:12px;padding:6px 8px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:4px;color:var(--text-primary);"></textarea>
+          <code id="ann-coords-display" style="display:none;"></code>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">
+            Edit coordinates manually in <code>[x, y, w, h]</code> or <code>[[x, y], ...]</code> format. Origin (0,0) is top-left, bounded to 1200&times;900.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-delete-btn" style="color:var(--status-danger-text);margin-right:auto;">Delete</button>
+        <button onclick="document.getElementById('annotation-modal').style.display='none'">Cancel</button>
+        <button id="modal-save-btn" class="btn-primary">Save Annotation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INLINE_DATA -->
+  <!-- INLINE_JS -->
+</body>
+</html>

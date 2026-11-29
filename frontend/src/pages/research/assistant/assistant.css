@@ -1,0 +1,58 @@
+.ask-workspace, .ask-main { display: grid; min-width: 0; gap: var(--space-6); }
+.ask-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-4) var(--space-8);
+  border-bottom: var(--border) solid var(--orbital-border);
+}
+.ask-intro > div { max-width: 41rem; }
+.ask-intro nav { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: .875rem; color: var(--cosmic-dust); }
+.ask-intro h1 { max-width: 16ch; margin-block: var(--space-4); font-size: clamp(2.4rem, 5.5vw, 4.75rem); line-height: 1; letter-spacing: -.055em; }
+.ask-intro p { max-width: 52ch; }
+.ask-orbit { position: absolute; z-index: -1; right: 2%; top: 0; width: min(30%, 17rem); color: var(--accent); opacity: .65; }
+.ask-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.ask-panel { display: grid; gap: var(--space-4); min-width: 0; padding: clamp(1rem, 3vw, 1.75rem); background: var(--midnight); border: var(--border) solid var(--orbital-border); border-radius: var(--radius-card); }
+.ask-panel-title { display: flex; align-items: center; gap: var(--space-2); }
+.ask-panel-title svg, .ask-availability svg, .ask-suggestions svg { flex: none; color: var(--accent); }
+.ask-panel h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+.ask-form { display: grid; gap: var(--space-3); }
+.ask-form label { font-weight: 650; }
+.ask-form textarea {
+  width: 100%; min-width: 0; padding: var(--space-3); resize: vertical; min-height: 9rem;
+  background: var(--deep-space); color: var(--starlight); border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-input); font: inherit;
+}
+.ask-form textarea::placeholder { color: var(--cosmic-dust); }
+.ask-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.ask-actions .button { gap: var(--space-2); }
+.ask-count { color: var(--cosmic-dust); font: .75rem/1.5 var(--font-mono); }
+.ask-availability { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); border-left: 2px solid var(--accent); background: var(--observatory); }
+.ask-availability svg { margin-top: .2rem; }
+.ask-note, .ask-context { color: var(--cosmic-dust); font-size: .875rem; }
+.ask-suggestions ul, .ask-evidence-list { list-style: none; padding: 0; margin: 0; }
+.ask-suggestions ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.ask-suggestions li { display: flex; }
+.ask-suggestions button {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  width: 100%; min-height: 3rem; text-align: left; padding: var(--space-3); background: var(--deep-space);
+  color: var(--starlight); border: var(--border) solid var(--orbital-border); border-radius: var(--radius-input);
+  transition: border-color var(--interaction);
+}
+.ask-suggestions button:hover { border-color: var(--accent); }
+.ask-evidence-empty { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--deep-space); border-radius: var(--radius-input); }
+.ask-evidence summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.ask-evidence details > p { margin-top: var(--space-2); font-size: .875rem; }
+.ask-evidence-list > li, .ask-conversation article { border-top: var(--border) solid var(--orbital-border); padding-block: var(--space-3); }
+.ask-evidence-list dl > div { margin-top: var(--space-2); }
+.ask-evidence-list dt { color: var(--cosmic-dust); font-size: .8125rem; }
+.ask-evidence-list dd { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.ask-evidence-list blockquote { margin: var(--space-3) 0; border-left: 2px solid var(--accent); padding-left: var(--space-3); }
+.ask-preline { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ask-related { padding-block: var(--space-4); border-top: var(--border) solid var(--orbital-border); font-size: .9375rem; }
+@media (max-width: 65rem) { .ask-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 38rem) {
+  .ask-suggestions ul { grid-template-columns: minmax(0, 1fr); }
+  .ask-orbit { opacity: .24; }
+}
+@media (prefers-reduced-motion: reduce) { .ask-suggestions button { transition: none; } }

@@ -1,0 +1,83 @@
+import hashlib
+import json
+from pathlib import Path
+import sys
+import unittest
+from tempfile import TemporaryDirectory
+from threading import Thread
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import urlopen
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from AI.inference import Classifier, research_priority
+from AI.transit import numeric_features, visual_features
+from AI.app import DemoServer
+
+
+class ExoplanetDemoTests(unittest.TestCase):
+    def test_frontend_and_api_share_one_origin(self):
+        with TemporaryDirectory() as directory, DemoServer(("127.0.0.1", 0)) as server:
+            frontend = Path(directory)
+            index = b"<title>NVIP React</title>"
+            (frontend / "index.html").write_bytes(index)
+            (frontend / "assets").mkdir()
+            (frontend / "assets" / "demo.js").write_text("export {};", encoding="utf-8")
+            thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+            with patch("AI.app.FRONTEND", frontend):
+                thread.start()
+                try:
+                    origin = f"http://127.0.0.1:{server.server_port}"
+                    for route in ("/", "/exoplanets/catalog", "/earth/change-detection"):
+                        with urlopen(origin + route, timeout=5) as response:
+                            self.assertEqual(response.read(), index)
+                    with urlopen(origin + "/assets/demo.js", timeout=5) as response:
+                        self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                    with urlopen(origin + "/api/catalog?mission=TESS", timeout=5) as response:
+                        rows = json.load(response)["results"]
+                        self.assertTrue(rows)
+                        self.assertTrue(all(row["mission"] == "TESS" for row in rows))
+                    for route in ("/api/unknown", "/assets/missing.js"):
+                        with self.assertRaises(HTTPError) as error:
+                            urlopen(origin + route, timeout=5)
+                        error.exception.close()
+                        self.assertEqual(error.exception.code, 404)
+                finally:
+                    server.shutdown()
+                    thread.join()
+
+    def test_models_and_manifest(self):
+        manifest = json.loads((ROOT / "AI/models/manifest.json").read_text())
+        self.assertEqual(hashlib.sha256((ROOT/"AI/models/priority_policy.json").read_bytes()).hexdigest(),
+                         manifest["priority_policy_sha256"])
+        for name in ("tabular", "visual"):
+            path = ROOT / f"AI/models/{name}.json"
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), manifest["models"][name]["sha256"])
+            self.assertEqual(manifest["models"][name]["test"]["n"],
+                             manifest["models"][name]["partitions"]["test"]["signals"])
+        model = Classifier("tabular")
+        prediction = model.predict(numeric_features("Kepler", 9.488, 2.9575, 615.8))
+        self.assertIn(prediction["classification"], {"planet-like transit", "likely false positive"})
+        self.assertTrue(np.isfinite(prediction["decision_score"]))
+
+    def test_image_contract(self):
+        with Image.open(ROOT / "AI/static/examples/planet.png") as image:
+            prediction = Classifier("visual").predict(visual_features(image))
+            self.assertTrue(np.isfinite(prediction["decision_score"]))
+        with self.assertRaises(ValueError):
+            visual_features(Image.new("L", (200, 200)))
+        with self.assertRaises(ValueError):
+            visual_features(Image.new("L", (96, 64), 255))
+
+    def test_priority_and_invalid_data(self):
+        self.assertEqual(research_priority("Kepler",1.2,1,600,11)["priority"], "high priority")
+        self.assertEqual(research_priority("TESS",None,1,600,11)["priority"], "insufficient evidence")
+        self.assertEqual(research_priority("TESS",12,100,80,16)["priority"], "low priority")
+        with self.assertRaises(ValueError):
+            numeric_features("TESS", -1, 2, 100)
+        with self.assertRaises(ValueError):
+            research_priority("TESS", 1, float("nan"), 600, 11)

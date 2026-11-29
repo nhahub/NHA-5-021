@@ -1,0 +1,4 @@
+# Template only. Confirm the single admin's real GitHub login before activating.
+# Do not rename this file while ADMIN_GITHUB_HANDLE remains a placeholder.
+# GitHub settings must require code-owner review; this does not restrict merging.
+* @ADMIN_GITHUB_HANDLE

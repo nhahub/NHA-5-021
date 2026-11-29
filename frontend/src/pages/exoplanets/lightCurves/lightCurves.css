@@ -1,0 +1,55 @@
+.lc-modes, .lc-controls, .lc-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.lc-modes { padding-bottom: var(--space-3); border-bottom: var(--border) solid var(--orbital-border); }
+.lc-modes [aria-pressed="true"] { color: var(--deep-space); background: var(--accent); border-color: var(--accent); }
+.lc-panel, .lc-fieldset {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-card);
+  background: var(--midnight);
+}
+.lc-panel > a, .lc-panel .button { justify-self: start; }
+.lc-fieldset { margin: 0; background: var(--deep-space); }
+.lc-fieldset legend { padding-inline: var(--space-2); font-weight: 650; }
+.lc-controls { align-items: end; }
+.lc-controls > .field { flex: 1 1 12rem; min-width: 0; }
+.lc-controls select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  background: var(--midnight);
+  color: var(--starlight);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-input);
+  padding: var(--space-2);
+  font: inherit;
+}
+.lc-drop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+  padding: var(--space-4);
+  border: var(--border) dashed var(--orbital-border);
+  border-radius: var(--radius-input);
+}
+.lc-drop .field, .lc-drop input { min-width: 0; max-width: 100%; }
+.lc-check { display: inline-flex; align-items: baseline; gap: var(--space-2); min-height: 2.75rem; }
+.lc-check input, .lc-controls input[type="range"] { accent-color: var(--accent); }
+.lc-error { color: var(--error); }
+.lc-preview { min-width: 28rem; overflow-wrap: anywhere; }
+.lc-metadata { gap: var(--space-4) var(--space-8); }
+.lc-metadata > div { min-width: 0; }
+.lc-metadata dt, .lc-plot figcaption, .lc-geometry figcaption { color: var(--cosmic-dust); font-size: .875rem; }
+.lc-metadata dd, .lc-sim-controls output { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.lc-sim-controls label { display: grid; flex: 1 1 11rem; min-width: 0; gap: var(--space-2); }
+.lc-sim-controls input { width: 100%; }
+.lc-plot, .lc-geometry { margin: 0; min-width: 0; }
+.lc-plot { display: grid; gap: var(--space-2); }
+.lc-graph { min-width: 0; width: 100%; min-height: 400px; overflow: hidden; }
+.lc-geometry svg { display: block; max-width: 100%; width: 330px; height: auto; }

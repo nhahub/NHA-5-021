@@ -1,0 +1,2776 @@
+{
+  "rule": "Maximize the harmonic mean of four-direction change IoU and pooled directional water F0.5 on validation. Break ties by lower dry-land water false alarm rate, then higher change IoU, then lower threshold and candidate order. Freeze three distinct checkpoints before test.",
+  "index_sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+  "thresholds": {
+    "flair": 0.0,
+    "mobile": 0.0,
+    "efficient": 0.0,
+    "sentinel": 0.7,
+    "imagenet": 0.55,
+    "yolo": 0.85,
+    "flair-paired": 0.0,
+    "flair-native": 0.7
+  },
+  "ranking": [
+    "sentinel",
+    "imagenet",
+    "yolo",
+    "flair-native",
+    "flair-paired",
+    "efficient",
+    "mobile",
+    "flair"
+  ],
+  "validation": {
+    "flair": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 58711,
+            "fp": 435298,
+            "fn": 284106,
+            "iou": 0.07545285722547439,
+            "precision": 0.11884601292689,
+            "recall": 0.17126046841317671
+          },
+          "Vegetation loss": {
+            "tp": 112989,
+            "fp": 650928,
+            "fn": 281007,
+            "iou": 0.10813130907128174,
+            "precision": 0.1479074297338585,
+            "recall": 0.28677702311698594
+          },
+          "Water gain": {
+            "tp": 987,
+            "fp": 83669,
+            "fn": 54977,
+            "iou": 0.00706852964557089,
+            "precision": 0.01165894915894916,
+            "recall": 0.017636337645629333
+          },
+          "Water loss": {
+            "tp": 2472,
+            "fp": 93148,
+            "fn": 97072,
+            "iou": 0.012828763000020758,
+            "precision": 0.025852332148086174,
+            "recall": 0.024833239572450375
+          }
+        },
+        "macro_iou": 0.05087036473558694,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.780981699625651,
+        "water_precision": 0.019187246222458897,
+        "water_recall": 0.022243228644185507,
+        "water_f05": 0.01972936715445374,
+        "direction_correct": {
+          "vegetation": 64,
+          "water": 61
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 99001,
+        "dry_fpr": 0.013625492129912663,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 67574,
+        "selection_score": 0.028431838939913922
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 58711,
+            "fp": 435298,
+            "fn": 284106,
+            "iou": 0.07545285722547439,
+            "precision": 0.11884601292689,
+            "recall": 0.17126046841317671
+          },
+          "Vegetation loss": {
+            "tp": 112989,
+            "fp": 650928,
+            "fn": 281007,
+            "iou": 0.10813130907128174,
+            "precision": 0.1479074297338585,
+            "recall": 0.28677702311698594
+          },
+          "Water gain": {
+            "tp": 474,
+            "fp": 52222,
+            "fn": 55490,
+            "iou": 0.0043813432421939994,
+            "precision": 0.008994990132078336,
+            "recall": 0.008469730541062112
+          },
+          "Water loss": {
+            "tp": 1371,
+            "fp": 59303,
+            "fn": 98173,
+            "iou": 0.008630946760089898,
+            "precision": 0.02259616969377328,
+            "recall": 0.013772803986176967
+          }
+        },
+        "macro_iou": 0.049149114074760004,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7829991658528646,
+        "water_precision": 0.016274146599629533,
+        "water_recall": 0.011864341384366078,
+        "water_f05": 0.015148081735600701,
+        "direction_correct": {
+          "vegetation": 64,
+          "water": 65
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 63047,
+        "dry_fpr": 0.008677148739049137,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 47759,
+        "selection_score": 0.023158546429698505
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 58711,
+            "fp": 435298,
+            "fn": 284106,
+            "iou": 0.07545285722547439,
+            "precision": 0.11884601292689,
+            "recall": 0.17126046841317671
+          },
+          "Vegetation loss": {
+            "tp": 112989,
+            "fp": 650928,
+            "fn": 281007,
+            "iou": 0.10813130907128174,
+            "precision": 0.1479074297338585,
+            "recall": 0.28677702311698594
+          },
+          "Water gain": {
+            "tp": 142,
+            "fp": 19661,
+            "fn": 55822,
+            "iou": 0.0018776859504132232,
+            "precision": 0.0071706307125183055,
+            "recall": 0.0025373454363519406
+          },
+          "Water loss": {
+            "tp": 475,
+            "fp": 21761,
+            "fn": 99069,
+            "iou": 0.003915749556902024,
+            "precision": 0.021361755711458895,
+            "recall": 0.00477175922205256
+          }
+        },
+        "macro_iou": 0.047344400451017836,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7849896748860677,
+        "water_precision": 0.014676847689050643,
+        "water_recall": 0.0039676415361267585,
+        "water_f05": 0.009531489445845073,
+        "direction_correct": {
+          "vegetation": 64,
+          "water": 79
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 25003,
+        "dry_fpr": 0.0034411589754063726,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 20226,
+        "selection_score": 0.015868328532073813
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 58711,
+            "fp": 435298,
+            "fn": 284106,
+            "iou": 0.07545285722547439,
+            "precision": 0.11884601292689,
+            "recall": 0.17126046841317671
+          },
+          "Vegetation loss": {
+            "tp": 112989,
+            "fp": 650928,
+            "fn": 281007,
+            "iou": 0.10813130907128174,
+            "precision": 0.1479074297338585,
+            "recall": 0.28677702311698594
+          },
+          "Water gain": {
+            "tp": 25,
+            "fp": 4511,
+            "fn": 55939,
+            "iou": 0.00041339396444811904,
+            "precision": 0.005511463844797178,
+            "recall": 0.00044671574583660925
+          },
+          "Water loss": {
+            "tp": 114,
+            "fp": 4652,
+            "fn": 99430,
+            "iou": 0.0010940919037199124,
+            "precision": 0.023919429290809903,
+            "recall": 0.0011452222132926142
+          }
+        },
+        "macro_iou": 0.04627291304123104,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7862070719401042,
+        "water_precision": 0.014943023005805203,
+        "water_recall": 0.0008938446896622681,
+        "water_f05": 0.003606343012515826,
+        "direction_correct": {
+          "vegetation": 64,
+          "water": 82
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 6935,
+        "dry_fpr": 0.0009544629642220211,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 6197,
+        "selection_score": 0.00669119829835395
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 58711,
+            "fp": 435298,
+            "fn": 284106,
+            "iou": 0.07545285722547439,
+            "precision": 0.11884601292689,
+            "recall": 0.17126046841317671
+          },
+          "Vegetation loss": {
+            "tp": 112989,
+            "fp": 650928,
+            "fn": 281007,
+            "iou": 0.10813130907128174,
+            "precision": 0.1479074297338585,
+            "recall": 0.28677702311698594
+          },
+          "Water gain": {
+            "tp": 4,
+            "fp": 580,
+            "fn": 55960,
+            "iou": 7.074136955291455e-05,
+            "precision": 0.00684931506849315,
+            "recall": 7.147451933385748e-05
+          },
+          "Water loss": {
+            "tp": 26,
+            "fp": 478,
+            "fn": 99518,
+            "iou": 0.0002599428125812321,
+            "precision": 0.051587301587301584,
+            "recall": 0.0002611910311018243
+          }
+        },
+        "macro_iou": 0.04597871261972256,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7866048177083333,
+        "water_precision": 0.027573529411764705,
+        "water_recall": 0.00019291612007099314,
+        "water_f05": 0.0009383210309020393,
+        "direction_correct": {
+          "vegetation": 64,
+          "water": 89
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 922,
+        "dry_fpr": 0.00012689471564710937,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 883,
+        "selection_score": 0.0018391100062359687
+      }
+    },
+    "mobile": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56178,
+            "fp": 405543,
+            "fn": 286639,
+            "iou": 0.07506814901918862,
+            "precision": 0.12167087916728933,
+            "recall": 0.16387168664331114
+          },
+          "Vegetation loss": {
+            "tp": 112651,
+            "fp": 569310,
+            "fn": 281345,
+            "iou": 0.11694207240482256,
+            "precision": 0.16518686552456813,
+            "recall": 0.28591914638727295
+          },
+          "Water gain": {
+            "tp": 936,
+            "fp": 60012,
+            "fn": 55028,
+            "iou": 0.00807063530385597,
+            "precision": 0.01535735380980508,
+            "recall": 0.01672503752412265
+          },
+          "Water loss": {
+            "tp": 2868,
+            "fp": 92856,
+            "fn": 96676,
+            "iou": 0.014906444906444907,
+            "precision": 0.029961138272533532,
+            "recall": 0.02881137989230893
+          }
+        },
+        "macro_iou": 0.05374682540857802,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7942169189453125,
+        "water_precision": 0.024280024509803922,
+        "water_recall": 0.024461764025001928,
+        "water_f05": 0.024316156052958594,
+        "direction_correct": {
+          "vegetation": 65,
+          "water": 61
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 74975,
+        "dry_fpr": 0.010318797511542327,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 57939,
+        "selection_score": 0.033483635124288716
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56178,
+            "fp": 405543,
+            "fn": 286639,
+            "iou": 0.07506814901918862,
+            "precision": 0.12167087916728933,
+            "recall": 0.16387168664331114
+          },
+          "Vegetation loss": {
+            "tp": 112651,
+            "fp": 569310,
+            "fn": 281345,
+            "iou": 0.11694207240482256,
+            "precision": 0.16518686552456813,
+            "recall": 0.28591914638727295
+          },
+          "Water gain": {
+            "tp": 495,
+            "fp": 39055,
+            "fn": 55469,
+            "iou": 0.005209484418905693,
+            "precision": 0.012515802781289507,
+            "recall": 0.008844971767564862
+          },
+          "Water loss": {
+            "tp": 1949,
+            "fp": 60940,
+            "fn": 97595,
+            "iou": 0.012144512848632886,
+            "precision": 0.030991111323124872,
+            "recall": 0.01957928152374829
+          }
+        },
+        "macro_iou": 0.052341054672887445,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.795849609375,
+        "water_precision": 0.023858100918595457,
+        "water_recall": 0.01571623324845024,
+        "water_f05": 0.021618217328540294,
+        "direction_correct": {
+          "vegetation": 65,
+          "water": 67
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 48186,
+        "dry_fpr": 0.006631831635760968,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 39200,
+        "selection_score": 0.030598470333825
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56178,
+            "fp": 405543,
+            "fn": 286639,
+            "iou": 0.07506814901918862,
+            "precision": 0.12167087916728933,
+            "recall": 0.16387168664331114
+          },
+          "Vegetation loss": {
+            "tp": 112651,
+            "fp": 569310,
+            "fn": 281345,
+            "iou": 0.11694207240482256,
+            "precision": 0.16518686552456813,
+            "recall": 0.28591914638727295
+          },
+          "Water gain": {
+            "tp": 158,
+            "fp": 15539,
+            "fn": 55806,
+            "iou": 0.002209697495209991,
+            "precision": 0.010065617633942791,
+            "recall": 0.0028232435136873704
+          },
+          "Water loss": {
+            "tp": 971,
+            "fp": 26302,
+            "fn": 98573,
+            "iou": 0.007715779603642547,
+            "precision": 0.035602977303560296,
+            "recall": 0.009754480430764285
+          }
+        },
+        "macro_iou": 0.05048392463071594,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7976025899251302,
+        "water_precision": 0.026274144752152666,
+        "water_recall": 0.007260076652005042,
+        "water_f05": 0.017242537906093078,
+        "direction_correct": {
+          "vegetation": 65,
+          "water": 81
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 19926,
+        "dry_fpr": 0.0027424122602866608,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 17033,
+        "selection_score": 0.025705490925954345
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56178,
+            "fp": 405543,
+            "fn": 286639,
+            "iou": 0.07506814901918862,
+            "precision": 0.12167087916728933,
+            "recall": 0.16387168664331114
+          },
+          "Vegetation loss": {
+            "tp": 112651,
+            "fp": 569310,
+            "fn": 281345,
+            "iou": 0.11694207240482256,
+            "precision": 0.16518686552456813,
+            "recall": 0.28591914638727295
+          },
+          "Water gain": {
+            "tp": 9,
+            "fp": 3270,
+            "fn": 55955,
+            "iou": 0.00015193976432454332,
+            "precision": 0.0027447392497712718,
+            "recall": 0.00016081766850117933
+          },
+          "Water loss": {
+            "tp": 418,
+            "fp": 6535,
+            "fn": 99126,
+            "iou": 0.003940459468886396,
+            "precision": 0.060117934704444126,
+            "recall": 0.004199148115406253
+          }
+        },
+        "macro_iou": 0.049025655164305536,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7987630208333333,
+        "water_precision": 0.04173182173573104,
+        "water_recall": 0.002745839442343802,
+        "water_f05": 0.010868679875379258,
+        "direction_correct": {
+          "vegetation": 65,
+          "water": 83
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 5585,
+        "dry_fpr": 0.0007686626755847135,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 5012,
+        "selection_score": 0.01779280632495607
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56178,
+            "fp": 405543,
+            "fn": 286639,
+            "iou": 0.07506814901918862,
+            "precision": 0.12167087916728933,
+            "recall": 0.16387168664331114
+          },
+          "Vegetation loss": {
+            "tp": 112651,
+            "fp": 569310,
+            "fn": 281345,
+            "iou": 0.11694207240482256,
+            "precision": 0.16518686552456813,
+            "recall": 0.28591914638727295
+          },
+          "Water gain": {
+            "tp": 0,
+            "fp": 229,
+            "fn": 55964,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "Water loss": {
+            "tp": 119,
+            "fp": 762,
+            "fn": 99425,
+            "iou": 0.0011863697086914042,
+            "precision": 0.13507377979568672,
+            "recall": 0.001195451257735273
+          }
+        },
+        "macro_iou": 0.04829914778317565,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7992022196451823,
+        "water_precision": 0.10720720720720721,
+        "water_recall": 0.0007652339429482728,
+        "water_f05": 0.003719958986670668,
+        "direction_correct": {
+          "vegetation": 65,
+          "water": 88
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 749,
+        "dry_fpr": 0.00010308475273284699,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 671,
+        "selection_score": 0.006907879046808544
+      }
+    },
+    "efficient": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 59546,
+            "fp": 406947,
+            "fn": 283271,
+            "iou": 0.07941965738552398,
+            "precision": 0.12764607400325406,
+            "recall": 0.1736961702599346
+          },
+          "Vegetation loss": {
+            "tp": 114489,
+            "fp": 589446,
+            "fn": 279507,
+            "iou": 0.11641662650161372,
+            "precision": 0.16264143706450168,
+            "recall": 0.29058416836719153
+          },
+          "Water gain": {
+            "tp": 589,
+            "fp": 65103,
+            "fn": 55375,
+            "iou": 0.0048650747106973825,
+            "precision": 0.00896608415027705,
+            "recall": 0.010524622971910515
+          },
+          "Water loss": {
+            "tp": 3261,
+            "fp": 72735,
+            "fn": 96283,
+            "iou": 0.018928598378212085,
+            "precision": 0.0429101531659561,
+            "recall": 0.03275938278550189
+          }
+        },
+        "macro_iou": 0.054907489244011794,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7928413391113281,
+        "water_precision": 0.02717237874767094,
+        "water_recall": 0.024757568742444117,
+        "water_f05": 0.026652452025586353,
+        "direction_correct": {
+          "vegetation": 62,
+          "water": 56
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 67552,
+        "dry_fpr": 0.009297171183724005,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 49899,
+        "selection_score": 0.03588573508369897
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 59546,
+            "fp": 406947,
+            "fn": 283271,
+            "iou": 0.07941965738552398,
+            "precision": 0.12764607400325406,
+            "recall": 0.1736961702599346
+          },
+          "Vegetation loss": {
+            "tp": 114489,
+            "fp": 589446,
+            "fn": 279507,
+            "iou": 0.11641662650161372,
+            "precision": 0.16264143706450168,
+            "recall": 0.29058416836719153
+          },
+          "Water gain": {
+            "tp": 325,
+            "fp": 40994,
+            "fn": 55639,
+            "iou": 0.0033519668309989893,
+            "precision": 0.007865630823592052,
+            "recall": 0.00580730469587592
+          },
+          "Water loss": {
+            "tp": 2203,
+            "fp": 44565,
+            "fn": 97341,
+            "iou": 0.015287039671359873,
+            "precision": 0.04710485802257954,
+            "recall": 0.022130916981435347
+          }
+        },
+        "macro_iou": 0.05361882259737413,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7944690704345703,
+        "water_precision": 0.028698899951184624,
+        "water_recall": 0.016256398384649023,
+        "water_f05": 0.024888944897766295,
+        "direction_correct": {
+          "vegetation": 62,
+          "water": 65
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 39075,
+        "dry_fpr": 0.005377886132224293,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 30383,
+        "selection_score": 0.03399704166066769
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 59546,
+            "fp": 406947,
+            "fn": 283271,
+            "iou": 0.07941965738552398,
+            "precision": 0.12764607400325406,
+            "recall": 0.1736961702599346
+          },
+          "Vegetation loss": {
+            "tp": 114489,
+            "fp": 589446,
+            "fn": 279507,
+            "iou": 0.11641662650161372,
+            "precision": 0.16264143706450168,
+            "recall": 0.29058416836719153
+          },
+          "Water gain": {
+            "tp": 149,
+            "fp": 14897,
+            "fn": 55815,
+            "iou": 0.00210270811871128,
+            "precision": 0.00990296424298817,
+            "recall": 0.002662425845186191
+          },
+          "Water loss": {
+            "tp": 941,
+            "fp": 15394,
+            "fn": 98603,
+            "iou": 0.008187022568689205,
+            "precision": 0.057606366697275785,
+            "recall": 0.009453106164108334
+          }
+        },
+        "macro_iou": 0.05153150364363454,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7961573282877604,
+        "water_precision": 0.034734393422771744,
+        "water_recall": 0.007009285695912751,
+        "water_f05": 0.01939280935978821,
+        "direction_correct": {
+          "vegetation": 62,
+          "water": 80
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 12206,
+        "dry_fpr": 0.0016799098689681312,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 9167,
+        "selection_score": 0.028180480962459484
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 59546,
+            "fp": 406947,
+            "fn": 283271,
+            "iou": 0.07941965738552398,
+            "precision": 0.12764607400325406,
+            "recall": 0.1736961702599346
+          },
+          "Vegetation loss": {
+            "tp": 114489,
+            "fp": 589446,
+            "fn": 279507,
+            "iou": 0.11641662650161372,
+            "precision": 0.16264143706450168,
+            "recall": 0.29058416836719153
+          },
+          "Water gain": {
+            "tp": 32,
+            "fp": 2580,
+            "fn": 55932,
+            "iou": 0.0005465974309920743,
+            "precision": 0.01225114854517611,
+            "recall": 0.0005717961546708598
+          },
+          "Water loss": {
+            "tp": 199,
+            "fp": 2704,
+            "fn": 99345,
+            "iou": 0.0019462483373757923,
+            "precision": 0.06854977609369618,
+            "recall": 0.001999115968817809
+          }
+        },
+        "macro_iou": 0.0495822824138764,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7971458435058594,
+        "water_precision": 0.04188576609247507,
+        "water_recall": 0.001485454124546647,
+        "water_f05": 0.0065045503694359345,
+        "direction_correct": {
+          "vegetation": 62,
+          "water": 86
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 2013,
+        "dry_fpr": 0.00027704887483474095,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 1438,
+        "selection_score": 0.01150039812868927
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 59546,
+            "fp": 406947,
+            "fn": 283271,
+            "iou": 0.07941965738552398,
+            "precision": 0.12764607400325406,
+            "recall": 0.1736961702599346
+          },
+          "Vegetation loss": {
+            "tp": 114489,
+            "fp": 589446,
+            "fn": 279507,
+            "iou": 0.11641662650161372,
+            "precision": 0.16264143706450168,
+            "recall": 0.29058416836719153
+          },
+          "Water gain": {
+            "tp": 1,
+            "fp": 124,
+            "fn": 55963,
+            "iou": 1.782912565967765e-05,
+            "precision": 0.008,
+            "recall": 1.786862983346437e-05
+          },
+          "Water loss": {
+            "tp": 35,
+            "fp": 205,
+            "fn": 99509,
+            "iou": 0.00035088071058356473,
+            "precision": 0.14583333333333334,
+            "recall": 0.0003516033110986097
+          }
+        },
+        "macro_iou": 0.04905124843084523,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7973969777425131,
+        "water_precision": 0.09863013698630137,
+        "water_recall": 0.00023149934408519176,
+        "water_f05": 0.0011467305438051067,
+        "direction_correct": {
+          "vegetation": 62,
+          "water": 90
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 170,
+        "dry_fpr": 2.339707338395726e-05,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 105,
+        "selection_score": 0.0022410689010339525
+      }
+    },
+    "sentinel": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 74868,
+            "fp": 477424,
+            "fn": 267949,
+            "iou": 0.09127561289913574,
+            "precision": 0.13555872618107812,
+            "recall": 0.21839056989589198
+          },
+          "Vegetation loss": {
+            "tp": 141619,
+            "fp": 596908,
+            "fn": 252377,
+            "iou": 0.14291899114344073,
+            "precision": 0.19175873055419776,
+            "recall": 0.35944273545924327
+          },
+          "Water gain": {
+            "tp": 1336,
+            "fp": 70805,
+            "fn": 54628,
+            "iou": 0.010538854136263598,
+            "precision": 0.018519288615350495,
+            "recall": 0.0238724894575084
+          },
+          "Water loss": {
+            "tp": 28369,
+            "fp": 126829,
+            "fn": 71175,
+            "iou": 0.12531971569047545,
+            "precision": 0.1827923040245364,
+            "recall": 0.28498955235875595
+          }
+        },
+        "macro_iou": 0.09251329346732888,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7826552073160807,
+        "water_precision": 0.13066389840722445,
+        "water_recall": 0.1910191115569617,
+        "water_f05": 0.13947790515971992,
+        "direction_correct": {
+          "vegetation": 56,
+          "water": 62
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 133363,
+        "dry_fpr": 0.0183547288100276,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 90869,
+        "selection_score": 0.11124180959117606
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 74868,
+            "fp": 477424,
+            "fn": 267949,
+            "iou": 0.09127561289913574,
+            "precision": 0.13555872618107812,
+            "recall": 0.21839056989589198
+          },
+          "Vegetation loss": {
+            "tp": 141619,
+            "fp": 596908,
+            "fn": 252377,
+            "iou": 0.14291899114344073,
+            "precision": 0.19175873055419776,
+            "recall": 0.35944273545924327
+          },
+          "Water gain": {
+            "tp": 830,
+            "fp": 30224,
+            "fn": 55134,
+            "iou": 0.009630110920313732,
+            "precision": 0.026727635731306754,
+            "recall": 0.014830962761775427
+          },
+          "Water loss": {
+            "tp": 23189,
+            "fp": 79724,
+            "fn": 76355,
+            "iou": 0.12935381663208156,
+            "precision": 0.22532624644116875,
+            "recall": 0.2329522623161617
+          }
+        },
+        "macro_iou": 0.09329463289874294,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.78638916015625,
+        "water_precision": 0.17929042226817052,
+        "water_recall": 0.1544550762661728,
+        "water_f05": 0.17370432297331698,
+        "direction_correct": {
+          "vegetation": 56,
+          "water": 71
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 67975,
+        "dry_fpr": 0.009355388607497028,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 49283,
+        "selection_score": 0.12139134396080332
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 74868,
+            "fp": 477424,
+            "fn": 267949,
+            "iou": 0.09127561289913574,
+            "precision": 0.13555872618107812,
+            "recall": 0.21839056989589198
+          },
+          "Vegetation loss": {
+            "tp": 141619,
+            "fp": 596908,
+            "fn": 252377,
+            "iou": 0.14291899114344073,
+            "precision": 0.19175873055419776,
+            "recall": 0.35944273545924327
+          },
+          "Water gain": {
+            "tp": 260,
+            "fp": 7936,
+            "fn": 55704,
+            "iou": 0.004068857589984351,
+            "precision": 0.0317227916056613,
+            "recall": 0.004645843756700736
+          },
+          "Water loss": {
+            "tp": 15198,
+            "fp": 32777,
+            "fn": 84346,
+            "iou": 0.11485705216859002,
+            "precision": 0.3167899947889526,
+            "recall": 0.15267620348790484
+          }
+        },
+        "macro_iou": 0.08828012845028771,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7893171946207682,
+        "water_precision": 0.2751953855192181,
+        "water_recall": 0.09940324613524706,
+        "water_f05": 0.20329202087366383,
+        "direction_correct": {
+          "vegetation": 56,
+          "water": 87
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 21425,
+        "dry_fpr": 0.00294871939559579,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 15900,
+        "selection_score": 0.12310260604284241
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 74868,
+            "fp": 477424,
+            "fn": 267949,
+            "iou": 0.09127561289913574,
+            "precision": 0.13555872618107812,
+            "recall": 0.21839056989589198
+          },
+          "Vegetation loss": {
+            "tp": 141619,
+            "fp": 596908,
+            "fn": 252377,
+            "iou": 0.14291899114344073,
+            "precision": 0.19175873055419776,
+            "recall": 0.35944273545924327
+          },
+          "Water gain": {
+            "tp": 64,
+            "fp": 1252,
+            "fn": 55900,
+            "iou": 0.0011185682326621924,
+            "precision": 0.0486322188449848,
+            "recall": 0.0011435923093417197
+          },
+          "Water loss": {
+            "tp": 6246,
+            "fp": 8007,
+            "fn": 93298,
+            "iou": 0.05807477382823033,
+            "precision": 0.4382235318880236,
+            "recall": 0.06274612231776902
+          }
+        },
+        "macro_iou": 0.07334698652586724,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7904464721679687,
+        "water_precision": 0.4052925685657396,
+        "water_recall": 0.04057669058826555,
+        "water_f05": 0.1448683098850237,
+        "direction_correct": {
+          "vegetation": 56,
+          "water": 93
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 2885,
+        "dry_fpr": 0.0003970620983100982,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 2211,
+        "selection_score": 0.09738688486030143
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 74868,
+            "fp": 477424,
+            "fn": 267949,
+            "iou": 0.09127561289913574,
+            "precision": 0.13555872618107812,
+            "recall": 0.21839056989589198
+          },
+          "Vegetation loss": {
+            "tp": 141619,
+            "fp": 596908,
+            "fn": 252377,
+            "iou": 0.14291899114344073,
+            "precision": 0.19175873055419776,
+            "recall": 0.35944273545924327
+          },
+          "Water gain": {
+            "tp": 11,
+            "fp": 91,
+            "fn": 55953,
+            "iou": 0.00019623583980019624,
+            "precision": 0.10784313725490197,
+            "recall": 0.00019655492816810806
+          },
+          "Water loss": {
+            "tp": 729,
+            "fp": 1099,
+            "fn": 98815,
+            "iou": 0.007243424778673132,
+            "precision": 0.39879649890590807,
+            "recall": 0.007323394679739612
+          }
+        },
+        "macro_iou": 0.060408566165262446,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7904318491617839,
+        "water_precision": 0.38341968911917096,
+        "water_recall": 0.004758597628417831,
+        "water_f05": 0.022667679564780552,
+        "direction_correct": {
+          "vegetation": 56,
+          "water": 90
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 420,
+        "dry_fpr": 5.780453424271793e-05,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 378,
+        "selection_score": 0.032965428535411616
+      }
+    },
+    "imagenet": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56167,
+            "fp": 403915,
+            "fn": 286650,
+            "iou": 0.07521707921985397,
+            "precision": 0.12208041175268756,
+            "recall": 0.16383959955311433
+          },
+          "Vegetation loss": {
+            "tp": 84613,
+            "fp": 445803,
+            "fn": 309383,
+            "iou": 0.1007538708667193,
+            "precision": 0.15952196012186662,
+            "recall": 0.21475598737043017
+          },
+          "Water gain": {
+            "tp": 2085,
+            "fp": 94602,
+            "fn": 53879,
+            "iou": 0.013847747831515747,
+            "precision": 0.021564429551025475,
+            "recall": 0.03725609320277321
+          },
+          "Water loss": {
+            "tp": 30146,
+            "fp": 152873,
+            "fn": 69398,
+            "iou": 0.1194293569767488,
+            "precision": 0.1647151388653637,
+            "recall": 0.3028409547536768
+          }
+        },
+        "macro_iou": 0.07731201372370945,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.8005480448404948,
+        "water_precision": 0.11523170757867189,
+        "water_recall": 0.20726264886693932,
+        "water_f05": 0.12646233477618077,
+        "direction_correct": {
+          "vegetation": 52,
+          "water": 64
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 197527,
+        "dry_fpr": 0.02718561008419368,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 104590,
+        "selection_score": 0.09595965177877816
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56167,
+            "fp": 403915,
+            "fn": 286650,
+            "iou": 0.07521707921985397,
+            "precision": 0.12208041175268756,
+            "recall": 0.16383959955311433
+          },
+          "Vegetation loss": {
+            "tp": 84613,
+            "fp": 445803,
+            "fn": 309383,
+            "iou": 0.1007538708667193,
+            "precision": 0.15952196012186662,
+            "recall": 0.21475598737043017
+          },
+          "Water gain": {
+            "tp": 781,
+            "fp": 16196,
+            "fn": 55183,
+            "iou": 0.010823170731707316,
+            "precision": 0.04600341638687636,
+            "recall": 0.013955399899935673
+          },
+          "Water loss": {
+            "tp": 24800,
+            "fp": 71018,
+            "fn": 74744,
+            "iou": 0.14540167211922936,
+            "precision": 0.2588240205389384,
+            "recall": 0.24913606043558628
+          }
+        },
+        "macro_iou": 0.08304894823437749,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.8065966288248698,
+        "water_precision": 0.226791967729066,
+        "water_recall": 0.16449957558453585,
+        "water_f05": 0.21082500395590484,
+        "direction_correct": {
+          "vegetation": 52,
+          "water": 74
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 57263,
+        "dry_fpr": 0.007881097724620851,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 38965,
+        "selection_score": 0.11915853521246747
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56167,
+            "fp": 403915,
+            "fn": 286650,
+            "iou": 0.07521707921985397,
+            "precision": 0.12208041175268756,
+            "recall": 0.16383959955311433
+          },
+          "Vegetation loss": {
+            "tp": 84613,
+            "fp": 445803,
+            "fn": 309383,
+            "iou": 0.1007538708667193,
+            "precision": 0.15952196012186662,
+            "recall": 0.21475598737043017
+          },
+          "Water gain": {
+            "tp": 189,
+            "fp": 1948,
+            "fn": 55775,
+            "iou": 0.0032635723166183172,
+            "precision": 0.08844174075807207,
+            "recall": 0.003377171038524766
+          },
+          "Water loss": {
+            "tp": 14806,
+            "fp": 29436,
+            "fn": 84738,
+            "iou": 0.11479299116142037,
+            "precision": 0.33465937344604674,
+            "recall": 0.14873824640360042
+          }
+        },
+        "macro_iou": 0.07350687839115298,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.8079616546630859,
+        "water_precision": 0.32331443110028246,
+        "water_recall": 0.09642590734881806,
+        "water_f05": 0.2198525616965375,
+        "direction_correct": {
+          "vegetation": 52,
+          "water": 89
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 18019,
+        "dry_fpr": 0.0024799521488560344,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 14313,
+        "selection_score": 0.11017661822493334
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56167,
+            "fp": 403915,
+            "fn": 286650,
+            "iou": 0.07521707921985397,
+            "precision": 0.12208041175268756,
+            "recall": 0.16383959955311433
+          },
+          "Vegetation loss": {
+            "tp": 84613,
+            "fp": 445803,
+            "fn": 309383,
+            "iou": 0.1007538708667193,
+            "precision": 0.15952196012186662,
+            "recall": 0.21475598737043017
+          },
+          "Water gain": {
+            "tp": 30,
+            "fp": 190,
+            "fn": 55934,
+            "iou": 0.0005342451116572283,
+            "precision": 0.13636363636363635,
+            "recall": 0.0005360588950039311
+          },
+          "Water loss": {
+            "tp": 2911,
+            "fp": 7426,
+            "fn": 96633,
+            "iou": 0.027213237356268113,
+            "precision": 0.2816097513785431,
+            "recall": 0.029243349674515792
+          }
+        },
+        "macro_iou": 0.050929608138624655,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.8076983133951823,
+        "water_precision": 0.2785829307568438,
+        "water_recall": 0.018912210304293027,
+        "water_f05": 0.07436683254440264,
+        "direction_correct": {
+          "vegetation": 52,
+          "water": 93
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 3165,
+        "dry_fpr": 0.0004355984544719102,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 2533,
+        "selection_score": 0.060456204810775564
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 56167,
+            "fp": 403915,
+            "fn": 286650,
+            "iou": 0.07521707921985397,
+            "precision": 0.12208041175268756,
+            "recall": 0.16383959955311433
+          },
+          "Vegetation loss": {
+            "tp": 84613,
+            "fp": 445803,
+            "fn": 309383,
+            "iou": 0.1007538708667193,
+            "precision": 0.15952196012186662,
+            "recall": 0.21475598737043017
+          },
+          "Water gain": {
+            "tp": 1,
+            "fp": 9,
+            "fn": 55963,
+            "iou": 1.7865756704125205e-05,
+            "precision": 0.1,
+            "recall": 1.786862983346437e-05
+          },
+          "Water loss": {
+            "tp": 406,
+            "fp": 1051,
+            "fn": 99138,
+            "iou": 0.004035985883990258,
+            "precision": 0.2786547700754976,
+            "recall": 0.004078598408743872
+          }
+        },
+        "macro_iou": 0.04500620043181691,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.8078338623046875,
+        "water_precision": 0.2774369461486026,
+        "water_recall": 0.002617228695629807,
+        "water_f05": 0.012610301407892127,
+        "direction_correct": {
+          "vegetation": 52,
+          "water": 92
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 145,
+        "dry_fpr": 1.9956327298081192e-05,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 61,
+        "selection_score": 0.01970066680716353
+      }
+    },
+    "yolo": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 801,
+            "fp": 119133,
+            "fn": 55163,
+            "iou": 0.00457460721771361,
+            "precision": 0.006678673270298664,
+            "recall": 0.01431277249660496
+          },
+          "Water loss": {
+            "tp": 37609,
+            "fp": 208604,
+            "fn": 61935,
+            "iou": 0.12204849617716163,
+            "precision": 0.15274985480051825,
+            "recall": 0.3778128264887889
+          }
+        },
+        "macro_iou": 0.08398680430699934,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7691759745279948,
+        "water_precision": 0.10490322192998987,
+        "water_recall": 0.2469969390642282,
+        "water_f05": 0.11854235798372442,
+        "direction_correct": {
+          "vegetation": 57,
+          "water": 67
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 211267,
+        "dry_fpr": 0.02907664413299117,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 176873,
+        "selection_score": 0.0983166444719485
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 371,
+            "fp": 95516,
+            "fn": 55593,
+            "iou": 0.0024491682070240297,
+            "precision": 0.0038691376307528652,
+            "recall": 0.006629261668215281
+          },
+          "Water loss": {
+            "tp": 34239,
+            "fp": 168431,
+            "fn": 65305,
+            "iou": 0.12776938147215225,
+            "precision": 0.16893965559776977,
+            "recall": 0.343958450534437
+          }
+        },
+        "macro_iou": 0.08488566587807461,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7709738413492838,
+        "water_precision": 0.11592426236865992,
+        "water_recall": 0.22256089718856908,
+        "water_f05": 0.12821025741330155,
+        "direction_correct": {
+          "vegetation": 57,
+          "water": 68
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 166477,
+        "dry_fpr": 0.022912203445535604,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 147163,
+        "selection_score": 0.10214379425782183
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 125,
+            "fp": 65016,
+            "fn": 55839,
+            "iou": 0.001033228632831873,
+            "precision": 0.001918914355014507,
+            "recall": 0.0022335787291830464
+          },
+          "Water loss": {
+            "tp": 28085,
+            "fp": 104179,
+            "fn": 71459,
+            "iou": 0.13785875919753784,
+            "precision": 0.21234047057400351,
+            "recall": 0.2821365426344129
+          }
+        },
+        "macro_iou": 0.08705402541587297,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7726919809977214,
+        "water_precision": 0.14290418175831412,
+        "water_recall": 0.18140545824009055,
+        "water_f05": 0.14923904487011283,
+        "direction_correct": {
+          "vegetation": 57,
+          "water": 70
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 110738,
+        "dry_fpr": 0.01524085360230976,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 101882,
+        "selection_score": 0.10996394934002378
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 23,
+            "fp": 37471,
+            "fn": 55941,
+            "iou": 0.0002461604323861508,
+            "precision": 0.0006134314823705126,
+            "recall": 0.0004109784861696805
+          },
+          "Water loss": {
+            "tp": 19563,
+            "fp": 42496,
+            "fn": 79981,
+            "iou": 0.1377288087862574,
+            "precision": 0.31523227896034417,
+            "recall": 0.19652615928634573
+          }
+        },
+        "macro_iou": 0.08682477076294143,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7740877787272136,
+        "water_precision": 0.19673942523078158,
+        "water_recall": 0.1259485042570157,
+        "water_f05": 0.17685833995521202,
+        "direction_correct": {
+          "vegetation": 57,
+          "water": 79
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 57971,
+        "dry_fpr": 0.00797853965377286,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 55619,
+        "selection_score": 0.11647074992633176
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 65572,
+            "fp": 523052,
+            "fn": 277245,
+            "iou": 0.07572970045122299,
+            "precision": 0.11139878768110033,
+            "recall": 0.19127406167138736
+          },
+          "Vegetation loss": {
+            "tp": 143958,
+            "fp": 683579,
+            "fn": 250038,
+            "iou": 0.13359441338189917,
+            "precision": 0.17395959334748778,
+            "recall": 0.3653793439527305
+          },
+          "Water gain": {
+            "tp": 4,
+            "fp": 17445,
+            "fn": 55960,
+            "iou": 5.4489231565611846e-05,
+            "precision": 0.00022923949796549946,
+            "recall": 7.147451933385748e-05
+          },
+          "Water loss": {
+            "tp": 7267,
+            "fp": 13971,
+            "fn": 92277,
+            "iou": 0.06401797119323438,
+            "precision": 0.3421696958282324,
+            "recall": 0.0730028931929599
+          }
+        },
+        "macro_iou": 0.06834914356448055,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7740343729654948,
+        "water_precision": 0.1879442706852431,
+        "water_recall": 0.04675643696787304,
+        "water_f05": 0.11717742767263163,
+        "direction_correct": {
+          "vegetation": 57,
+          "water": 82
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 25329,
+        "dry_fpr": 0.003486026304366197,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 24941,
+        "selection_score": 0.08633778733804512
+      }
+    },
+    "flair-paired": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 64298,
+            "fp": 431081,
+            "fn": 278519,
+            "iou": 0.08308330038325464,
+            "precision": 0.1297955706640774,
+            "recall": 0.18755779322495675
+          },
+          "Vegetation loss": {
+            "tp": 144655,
+            "fp": 586613,
+            "fn": 249341,
+            "iou": 0.1475154725277863,
+            "precision": 0.19781393415273196,
+            "recall": 0.36714839744565936
+          },
+          "Water gain": {
+            "tp": 3767,
+            "fp": 104216,
+            "fn": 52197,
+            "iou": 0.02351729304532401,
+            "precision": 0.034885120806052806,
+            "recall": 0.06731112858266028
+          },
+          "Water loss": {
+            "tp": 9550,
+            "fp": 116153,
+            "fn": 89994,
+            "iou": 0.044275071048739664,
+            "precision": 0.07597272937002299,
+            "recall": 0.09593747488547778
+          }
+        },
+        "macro_iou": 0.07459778425127615,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7825448354085286,
+        "water_precision": 0.05698672577732513,
+        "water_recall": 0.08563546569951386,
+        "water_f05": 0.06107303632554675,
+        "direction_correct": {
+          "vegetation": 53,
+          "water": 78
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 165281,
+        "dry_fpr": 0.022747598152787294,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 33027,
+        "selection_score": 0.06716128299384355
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 64298,
+            "fp": 431081,
+            "fn": 278519,
+            "iou": 0.08308330038325464,
+            "precision": 0.1297955706640774,
+            "recall": 0.18755779322495675
+          },
+          "Vegetation loss": {
+            "tp": 144655,
+            "fp": 586613,
+            "fn": 249341,
+            "iou": 0.1475154725277863,
+            "precision": 0.19781393415273196,
+            "recall": 0.36714839744565936
+          },
+          "Water gain": {
+            "tp": 1644,
+            "fp": 30568,
+            "fn": 54320,
+            "iou": 0.018998751906809042,
+            "precision": 0.051036880665590464,
+            "recall": 0.029376027446215425
+          },
+          "Water loss": {
+            "tp": 4200,
+            "fp": 39590,
+            "fn": 95344,
+            "iou": 0.03018672646513433,
+            "precision": 0.0959123087462891,
+            "recall": 0.04219239733183316
+          }
+        },
+        "macro_iou": 0.06994606282074607,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7933021545410156,
+        "water_precision": 0.0768927133496487,
+        "water_recall": 0.03758006018982946,
+        "water_f05": 0.06358864544433708,
+        "direction_correct": {
+          "vegetation": 53,
+          "water": 84
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 46476,
+        "dry_fpr": 0.006396484603487045,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 16233,
+        "selection_score": 0.06661601986063964
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 64298,
+            "fp": 431081,
+            "fn": 278519,
+            "iou": 0.08308330038325464,
+            "precision": 0.1297955706640774,
+            "recall": 0.18755779322495675
+          },
+          "Vegetation loss": {
+            "tp": 144655,
+            "fp": 586613,
+            "fn": 249341,
+            "iou": 0.1475154725277863,
+            "precision": 0.19781393415273196,
+            "recall": 0.36714839744565936
+          },
+          "Water gain": {
+            "tp": 589,
+            "fp": 6728,
+            "fn": 55375,
+            "iou": 0.009395138135647291,
+            "precision": 0.08049747164138309,
+            "recall": 0.010524622971910515
+          },
+          "Water loss": {
+            "tp": 1010,
+            "fp": 8493,
+            "fn": 98534,
+            "iou": 0.009348649073928376,
+            "precision": 0.1062822266652636,
+            "recall": 0.010146266977417022
+          }
+        },
+        "macro_iou": 0.06233564003015415,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7975382486979167,
+        "water_precision": 0.0950653983353151,
+        "water_recall": 0.010282429199783933,
+        "water_f05": 0.03588613390308275,
+        "direction_correct": {
+          "vegetation": 53,
+          "water": 87
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 9915,
+        "dry_fpr": 0.0013645998976584484,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 4425,
+        "selection_score": 0.04554967876220594
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 64298,
+            "fp": 431081,
+            "fn": 278519,
+            "iou": 0.08308330038325464,
+            "precision": 0.1297955706640774,
+            "recall": 0.18755779322495675
+          },
+          "Vegetation loss": {
+            "tp": 144655,
+            "fp": 586613,
+            "fn": 249341,
+            "iou": 0.1475154725277863,
+            "precision": 0.19781393415273196,
+            "recall": 0.36714839744565936
+          },
+          "Water gain": {
+            "tp": 76,
+            "fp": 867,
+            "fn": 55888,
+            "iou": 0.0013372983055022786,
+            "precision": 0.08059384941675504,
+            "recall": 0.0013580158673432922
+          },
+          "Water loss": {
+            "tp": 160,
+            "fp": 785,
+            "fn": 99384,
+            "iou": 0.0015947532617687807,
+            "precision": 0.1693121693121693,
+            "recall": 0.0016073294221650727
+          }
+        },
+        "macro_iou": 0.05838270611957799,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7988196055094401,
+        "water_precision": 0.125,
+        "water_recall": 0.001517606811225146,
+        "water_f05": 0.007236600024530847,
+        "direction_correct": {
+          "vegetation": 53,
+          "water": 89
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 1161,
+        "dry_fpr": 0.00015978824822808458,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 718,
+        "selection_score": 0.012877072842229248
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 64298,
+            "fp": 431081,
+            "fn": 278519,
+            "iou": 0.08308330038325464,
+            "precision": 0.1297955706640774,
+            "recall": 0.18755779322495675
+          },
+          "Vegetation loss": {
+            "tp": 144655,
+            "fp": 586613,
+            "fn": 249341,
+            "iou": 0.1475154725277863,
+            "precision": 0.19781393415273196,
+            "recall": 0.36714839744565936
+          },
+          "Water gain": {
+            "tp": 0,
+            "fp": 165,
+            "fn": 55964,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "Water loss": {
+            "tp": 24,
+            "fp": 22,
+            "fn": 99520,
+            "iou": 0.00024104614024867926,
+            "precision": 0.5217391304347826,
+            "recall": 0.0002410994133247609
+          }
+        },
+        "macro_iou": 0.057709954762822396,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7989588419596354,
+        "water_precision": 0.11374407582938388,
+        "water_recall": 0.00015433289605679452,
+        "water_f05": 0.0007674989766680311,
+        "direction_correct": {
+          "vegetation": 53,
+          "water": 89
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 165,
+        "dry_fpr": 2.2708924166782045e-05,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 164,
+        "selection_score": 0.0015148515672840758
+      }
+    },
+    "flair-native": {
+      "0.0": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 15787,
+            "fp": 443816,
+            "fn": 327030,
+            "iou": 0.020069079227543214,
+            "precision": 0.03434921007913351,
+            "recall": 0.04605080844882255
+          },
+          "Vegetation loss": {
+            "tp": 65989,
+            "fp": 749056,
+            "fn": 328007,
+            "iou": 0.0577305319443035,
+            "precision": 0.08096362777515352,
+            "recall": 0.1674864719438776
+          },
+          "Water gain": {
+            "tp": 3338,
+            "fp": 439463,
+            "fn": 52626,
+            "iou": 0.006737622293496317,
+            "precision": 0.0075383750262533284,
+            "recall": 0.059645486384104066
+          },
+          "Water loss": {
+            "tp": 44992,
+            "fp": 175491,
+            "fn": 54552,
+            "iou": 0.1635864526333012,
+            "precision": 0.20406108407450915,
+            "recall": 0.45198103351281843
+          }
+        },
+        "macro_iou": 0.06203092152466106,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7295880635579427,
+        "water_precision": 0.07286471556678586,
+        "water_recall": 0.3107878694343699,
+        "water_f05": 0.08603795995505305,
+        "direction_correct": {
+          "vegetation": 35,
+          "water": 61
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 554256,
+        "dry_fpr": 0.07628216650293303,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 159683,
+        "selection_score": 0.0720882590423973
+      },
+      "0.55": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 15787,
+            "fp": 443816,
+            "fn": 327030,
+            "iou": 0.020069079227543214,
+            "precision": 0.03434921007913351,
+            "recall": 0.04605080844882255
+          },
+          "Vegetation loss": {
+            "tp": 65989,
+            "fp": 749056,
+            "fn": 328007,
+            "iou": 0.0577305319443035,
+            "precision": 0.08096362777515352,
+            "recall": 0.1674864719438776
+          },
+          "Water gain": {
+            "tp": 2368,
+            "fp": 344341,
+            "fn": 53596,
+            "iou": 0.005915489439302532,
+            "precision": 0.006829935190606532,
+            "recall": 0.042312915445643626
+          },
+          "Water loss": {
+            "tp": 41079,
+            "fp": 124559,
+            "fn": 58465,
+            "iou": 0.18330410570139624,
+            "precision": 0.2480046849152972,
+            "recall": 0.4126717833319939
+          }
+        },
+        "macro_iou": 0.06675480157813637,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7379343668619792,
+        "water_precision": 0.08479995003386377,
+        "water_recall": 0.27938755562414797,
+        "water_f05": 0.09852392130966721,
+        "direction_correct": {
+          "vegetation": 35,
+          "water": 61
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 419941,
+        "dry_fpr": 0.057796414081955266,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 115594,
+        "selection_score": 0.07958610404064405
+      },
+      "0.7": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 15787,
+            "fp": 443816,
+            "fn": 327030,
+            "iou": 0.020069079227543214,
+            "precision": 0.03434921007913351,
+            "recall": 0.04605080844882255
+          },
+          "Vegetation loss": {
+            "tp": 65989,
+            "fp": 749056,
+            "fn": 328007,
+            "iou": 0.0577305319443035,
+            "precision": 0.08096362777515352,
+            "recall": 0.1674864719438776
+          },
+          "Water gain": {
+            "tp": 1133,
+            "fp": 193219,
+            "fn": 54831,
+            "iou": 0.0045468591356553215,
+            "precision": 0.005829628714909031,
+            "recall": 0.020245157601315133
+          },
+          "Water loss": {
+            "tp": 29834,
+            "fp": 51701,
+            "fn": 69710,
+            "iou": 0.197256107639922,
+            "precision": 0.3659042129146992,
+            "recall": 0.29970666238045485
+          }
+        },
+        "macro_iou": 0.06990064448685601,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7494881947835287,
+        "water_precision": 0.11224523083726308,
+        "water_recall": 0.1991344496746148,
+        "water_f05": 0.12297705582595214,
+        "direction_correct": {
+          "vegetation": 35,
+          "water": 75
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 218228,
+        "dry_fpr": 0.0300346854731425,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 43696,
+        "selection_score": 0.08913602189769879
+      },
+      "0.85": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 15787,
+            "fp": 443816,
+            "fn": 327030,
+            "iou": 0.020069079227543214,
+            "precision": 0.03434921007913351,
+            "recall": 0.04605080844882255
+          },
+          "Vegetation loss": {
+            "tp": 65989,
+            "fp": 749056,
+            "fn": 328007,
+            "iou": 0.0577305319443035,
+            "precision": 0.08096362777515352,
+            "recall": 0.1674864719438776
+          },
+          "Water gain": {
+            "tp": 167,
+            "fp": 96359,
+            "fn": 55797,
+            "iou": 0.0010963544573045435,
+            "precision": 0.0017301038062283738,
+            "recall": 0.00298406118218855
+          },
+          "Water loss": {
+            "tp": 14564,
+            "fp": 10262,
+            "fn": 84980,
+            "iou": 0.13263391800083785,
+            "precision": 0.5866430355272698,
+            "recall": 0.14630716065257574
+          }
+        },
+        "macro_iou": 0.05288247090749727,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7548358917236329,
+        "water_precision": 0.12139066517239105,
+        "water_recall": 0.09472824549219333,
+        "water_f05": 0.1149214561658626,
+        "direction_correct": {
+          "vegetation": 35,
+          "water": 90
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 98230,
+        "dry_fpr": 0.013519379520624245,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 4616,
+        "selection_score": 0.07243371079964758
+      },
+      "0.95": {
+        "classes": {
+          "Vegetation gain": {
+            "tp": 15787,
+            "fp": 443816,
+            "fn": 327030,
+            "iou": 0.020069079227543214,
+            "precision": 0.03434921007913351,
+            "recall": 0.04605080844882255
+          },
+          "Vegetation loss": {
+            "tp": 65989,
+            "fp": 749056,
+            "fn": 328007,
+            "iou": 0.0577305319443035,
+            "precision": 0.08096362777515352,
+            "recall": 0.1674864719438776
+          },
+          "Water gain": {
+            "tp": 2,
+            "fp": 42592,
+            "fn": 55962,
+            "iou": 2.02930313730265e-05,
+            "precision": 4.6954970183593935e-05,
+            "recall": 3.573725966692874e-05
+          },
+          "Water loss": {
+            "tp": 1817,
+            "fp": 424,
+            "fn": 97727,
+            "iou": 0.018175816261203584,
+            "precision": 0.8107987505577867,
+            "recall": 0.018253234750462106
+          }
+        },
+        "macro_iou": 0.023998930116105828,
+        "pairs": 120,
+        "valid_pixels": 7864320,
+        "exact_accuracy": 0.7549851735432943,
+        "water_precision": 0.040570982491357196,
+        "water_recall": 0.011697147413637884,
+        "water_f05": 0.027161577790519878,
+        "direction_correct": {
+          "vegetation": 35,
+          "water": 94
+        },
+        "dry_pixels": 7265866,
+        "dry_false_water": 42634,
+        "dry_fpr": 0.00586771074500961,
+        "fully_dry_pairs": 24,
+        "fully_dry_pixels": 1572864,
+        "fully_dry_false_water": 0,
+        "selection_score": 0.02548249944772104
+      }
+    }
+  },
+  "sources": {
+    "flair": {
+      "source": "https://huggingface.co/IGNF/FLAIR-INC_rgb_15cl_resnet34-deeplabv3/tree/8c7c239d9205d93e8d051ea659e2522f5bda2668",
+      "upstream_sha256": "b872ab0a4940bf1344e194df6e9a71b1f1847d5771ae450459cabacd42a05541",
+      "head_sha256": "4a020f52f1bd8bf8411b16d5bfbb9563cda75620181255777ea030b759f2a414"
+    },
+    "mobile": {
+      "source": "https://huggingface.co/timm/mobilenetv3_large_100.ra_in1k/tree/96f46a1c52932f27492dff66c72378eb99b443a7",
+      "upstream_sha256": "f2ab36b2846db4c33c5472b0f7fdd46aca0836b0eeb5ccf469492f8709db0c08",
+      "head_sha256": "20457bf1df066a2fc84e05399fae122f24f2b440a04766a961f3fdbbdd74f6e2"
+    },
+    "efficient": {
+      "source": "https://huggingface.co/timm/efficientnet_b0.ra_in1k/tree/1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a",
+      "upstream_sha256": "52487d0cd13681cf2ae61fdae3c913f45c1d4967e69432a2065da4695ae343fd",
+      "head_sha256": "4e6379d1bf8955e67dc71edd57bd373f115f8d0b910715026966cf9d014f8503"
+    },
+    "sentinel": {
+      "source": "https://huggingface.co/torchgeo/resnet18_sentinel2_rgb_moco/tree/d39326d30542fa9f6e034f457316e1d16cacd4cb",
+      "checkpoint_sha256": "61228ad519d2256544d89f0b9b4c4a60ede36b28b496e1b6fb91660a6b3d97b6"
+    },
+    "imagenet": {
+      "source": "https://huggingface.co/timm/resnet18.a1_in1k/tree/491b427b45c94c7fb0e78b5474cc919aff584bbf",
+      "checkpoint_sha256": "1e10b73bc7748b7decfd6aa3f306a7ada40725786ab7f14204b3cd6b712fedc6"
+    },
+    "yolo": {
+      "source": "Ultralytics YOLO26n-sem Cityscapes",
+      "checkpoint_sha256": "a7697008082fabf008251f03ce74c1bb4b2f4cb6ce23b4f53c3bb1fe48a5776f"
+    },
+    "flair-paired": {
+      "source": "https://huggingface.co/IGNF/FLAIR-INC_rgb_15cl_resnet34-deeplabv3/tree/8c7c239d9205d93e8d051ea659e2522f5bda2668",
+      "checkpoint_sha256": "f449f2d15a0ead476aae6901072db28b1279f34867b3d1d533a8d9f29abd6d1c",
+      "upstream_sha256": "b872ab0a4940bf1344e194df6e9a71b1f1847d5771ae450459cabacd42a05541",
+      "best_epoch": 7,
+      "epochs": 16
+    },
+    "flair-native": {
+      "source": "https://huggingface.co/IGNF/FLAIR-INC_rgb_15cl_resnet34-deeplabv3/tree/8c7c239d9205d93e8d051ea659e2522f5bda2668",
+      "upstream_sha256": "b872ab0a4940bf1344e194df6e9a71b1f1847d5771ae450459cabacd42a05541",
+      "segmentation_models_pytorch": "0.4.0"
+    }
+  },
+  "sizes": {
+    "flair": 512,
+    "mobile": 512,
+    "efficient": 512,
+    "sentinel": 512,
+    "imagenet": 512,
+    "yolo": 768,
+    "flair-paired": 512,
+    "flair-native": 512
+  },
+  "validation_locations": 10,
+  "dataset": "DynamicEarthNet compressed RGB",
+  "test": {
+    "sentinel": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 100307,
+          "fp": 572973,
+          "fn": 336603,
+          "iou": 0.09932536739404466,
+          "precision": 0.14898259268060837,
+          "recall": 0.22958275159643862
+        },
+        "Vegetation loss": {
+          "tp": 257071,
+          "fp": 597969,
+          "fn": 286238,
+          "iou": 0.22524836192408862,
+          "precision": 0.30065377058383236,
+          "recall": 0.473158000327622
+        },
+        "Water gain": {
+          "tp": 24220,
+          "fp": 59530,
+          "fn": 89982,
+          "iou": 0.1394101259411047,
+          "precision": 0.28919402985074627,
+          "recall": 0.21208034885553667
+        },
+        "Water loss": {
+          "tp": 6500,
+          "fp": 55820,
+          "fn": 47358,
+          "iou": 0.059264392129688724,
+          "precision": 0.10430038510911425,
+          "recall": 0.12068773441271492
+        }
+      },
+      "macro_iou": 0.13081206184723168,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7574275970458985,
+      "water_precision": 0.21031012528239884,
+      "water_recall": 0.18279186004998216,
+      "water_f05": 0.20416301140441823,
+      "direction_correct": {
+        "vegetation": 60,
+        "water": 86
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 84098,
+      "dry_fpr": 0.01222423234791952,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 75,
+      "selection_score": 0.15945654830673453
+    },
+    "imagenet": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 80511,
+          "fp": 594426,
+          "fn": 356399,
+          "iou": 0.07806476259919173,
+          "precision": 0.11928668897986035,
+          "recall": 0.1842736490352704
+        },
+        "Vegetation loss": {
+          "tp": 188639,
+          "fp": 396168,
+          "fn": 354670,
+          "iou": 0.20079150420925684,
+          "precision": 0.3225662483520204,
+          "recall": 0.3472038931804921
+        },
+        "Water gain": {
+          "tp": 27738,
+          "fp": 107968,
+          "fn": 86464,
+          "iou": 0.12485033982986002,
+          "precision": 0.2043977421779435,
+          "recall": 0.2428854135654367
+        },
+        "Water loss": {
+          "tp": 18338,
+          "fp": 58602,
+          "fn": 35520,
+          "iou": 0.16306242219455808,
+          "precision": 0.23834156485573174,
+          "recall": 0.3404879497939025
+        }
+      },
+      "macro_iou": 0.14169225720821665,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7683024088541667,
+      "water_precision": 0.2166793638253247,
+      "water_recall": 0.2741639890515292,
+      "water_f05": 0.22616340939523524,
+      "direction_correct": {
+        "vegetation": 53,
+        "water": 79
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 129500,
+      "dry_fpr": 0.018823730517438915,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 29,
+      "selection_score": 0.17422922566889262
+    },
+    "yolo": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 111696,
+          "fp": 844562,
+          "fn": 325214,
+          "iou": 0.08716226339709335,
+          "precision": 0.11680529731515972,
+          "recall": 0.25564990501476276
+        },
+        "Vegetation loss": {
+          "tp": 283741,
+          "fp": 691235,
+          "fn": 259568,
+          "iou": 0.22983465959900984,
+          "precision": 0.2910235739136143,
+          "recall": 0.5222460883217469
+        },
+        "Water gain": {
+          "tp": 1901,
+          "fp": 10551,
+          "fn": 112301,
+          "iou": 0.015238110506360569,
+          "precision": 0.15266623835528428,
+          "recall": 0.016645943153359835
+        },
+        "Water loss": {
+          "tp": 6879,
+          "fp": 67697,
+          "fn": 46979,
+          "iou": 0.056591666323886305,
+          "precision": 0.09224147178717014,
+          "recall": 0.12772475769616398
+        }
+      },
+      "macro_iou": 0.09720667495658751,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7278455098470052,
+      "water_precision": 0.10088707082777956,
+      "water_recall": 0.05224324645959776,
+      "water_f05": 0.08504916965662608,
+      "direction_correct": {
+        "vegetation": 55,
+        "water": 78
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 29375,
+      "dry_fpr": 0.004269861652121762,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 4,
+      "selection_score": 0.0907224348024001
+    },
+    "flair-native": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 72421,
+          "fp": 841737,
+          "fn": 364489,
+          "iou": 0.056638775205353785,
+          "precision": 0.07922153500817146,
+          "recall": 0.16575724977684192
+        },
+        "Vegetation loss": {
+          "tp": 127979,
+          "fp": 649292,
+          "fn": 415330,
+          "iou": 0.10731082734292526,
+          "precision": 0.1646517109219307,
+          "recall": 0.23555472116235882
+        },
+        "Water gain": {
+          "tp": 1888,
+          "fp": 40948,
+          "fn": 112314,
+          "iou": 0.012168868836609732,
+          "precision": 0.044075077038005415,
+          "recall": 0.01653210977040682
+        },
+        "Water loss": {
+          "tp": 10480,
+          "fp": 294129,
+          "fn": 43378,
+          "iou": 0.030116067554247717,
+          "precision": 0.03440476151394082,
+          "recall": 0.19458576256080806
+        }
+      },
+      "macro_iou": 0.05155863473478412,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.6951995849609375,
+      "water_precision": 0.035597000964181384,
+      "water_recall": 0.07359276448887302,
+      "water_f05": 0.03969598931854362,
+      "direction_correct": {
+        "vegetation": 54,
+        "water": 60
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 288114,
+      "dry_fpr": 0.04187938451197989,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 9082,
+      "selection_score": 0.04485626969466536
+    },
+    "flair-paired": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 97195,
+          "fp": 526601,
+          "fn": 339715,
+          "iou": 0.10087585922734665,
+          "precision": 0.15581215653835548,
+          "recall": 0.22246000320432124
+        },
+        "Vegetation loss": {
+          "tp": 228991,
+          "fp": 509617,
+          "fn": 314318,
+          "iou": 0.2174806206703985,
+          "precision": 0.3100304897861924,
+          "recall": 0.42147470408183924
+        },
+        "Water gain": {
+          "tp": 30488,
+          "fp": 162402,
+          "fn": 83714,
+          "iou": 0.11022255643446949,
+          "precision": 0.158058997356006,
+          "recall": 0.2669655522670356
+        },
+        "Water loss": {
+          "tp": 13913,
+          "fp": 149181,
+          "fn": 39945,
+          "iou": 0.06852378114549422,
+          "precision": 0.08530663298465915,
+          "recall": 0.25832745367447735
+        }
+      },
+      "macro_iou": 0.12427570436942723,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.753026835123698,
+      "water_precision": 0.12472751584340869,
+      "water_recall": 0.2641973104843508,
+      "water_f05": 0.13945072726313382,
+      "direction_correct": {
+        "vegetation": 62,
+        "water": 76
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 217153,
+      "dry_fpr": 0.031564706973385426,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 1065,
+      "selection_score": 0.13142662453796422
+    },
+    "efficient": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 92138,
+          "fp": 726667,
+          "fn": 344772,
+          "iou": 0.07918513342907259,
+          "precision": 0.11252740273935796,
+          "recall": 0.21088553706713054
+        },
+        "Vegetation loss": {
+          "tp": 238790,
+          "fp": 572483,
+          "fn": 304519,
+          "iou": 0.21400942111074467,
+          "precision": 0.2943398831219577,
+          "recall": 0.43951048114424757
+        },
+        "Water gain": {
+          "tp": 9233,
+          "fp": 82709,
+          "fn": 104969,
+          "iou": 0.04688920375194885,
+          "precision": 0.10042200517717692,
+          "recall": 0.08084797113885922
+        },
+        "Water loss": {
+          "tp": 7184,
+          "fp": 102578,
+          "fn": 46674,
+          "iou": 0.045922933340151885,
+          "precision": 0.0654507024288916,
+          "recall": 0.1333877975416837
+        }
+      },
+      "macro_iou": 0.0965016729079795,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7464658101399739,
+      "water_precision": 0.08139154404473882,
+      "water_recall": 0.09768535047007021,
+      "water_f05": 0.08420045216006959,
+      "direction_correct": {
+        "vegetation": 60,
+        "water": 58
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 27370,
+      "dry_fpr": 0.003978420882334387,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 487,
+      "selection_score": 0.08993236233381431
+    },
+    "mobile": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 83087,
+          "fp": 655851,
+          "fn": 353823,
+          "iou": 0.07603400926643612,
+          "precision": 0.11244109789995912,
+          "recall": 0.19016960014648326
+        },
+        "Vegetation loss": {
+          "tp": 250897,
+          "fp": 611765,
+          "fn": 292412,
+          "iou": 0.21721292315470697,
+          "precision": 0.29084044504104734,
+          "recall": 0.4617943012171711
+        },
+        "Water gain": {
+          "tp": 13757,
+          "fp": 114129,
+          "fn": 100445,
+          "iou": 0.060250250732489234,
+          "precision": 0.10757236914126644,
+          "recall": 0.12046198840650776
+        },
+        "Water loss": {
+          "tp": 10617,
+          "fp": 110040,
+          "fn": 43241,
+          "iou": 0.06477809369241845,
+          "precision": 0.08799323702727567,
+          "recall": 0.19712948865535296
+        }
+      },
+      "macro_iou": 0.10456881921151269,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7490287780761719,
+      "water_precision": 0.09806753760918634,
+      "water_recall": 0.1450315363560633,
+      "water_f05": 0.1048585824516964,
+      "direction_correct": {
+        "vegetation": 58,
+        "water": 58
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 52017,
+      "dry_fpr": 0.007561034674329112,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 1020,
+      "selection_score": 0.1047135003737497
+    },
+    "flair": {
+      "classes": {
+        "Vegetation gain": {
+          "tp": 84375,
+          "fp": 742076,
+          "fn": 352535,
+          "iou": 0.07156573530135218,
+          "precision": 0.10209316704801616,
+          "recall": 0.19311757570208968
+        },
+        "Vegetation loss": {
+          "tp": 230798,
+          "fp": 643118,
+          "fn": 312511,
+          "iou": 0.19453198553303322,
+          "precision": 0.26409632047015963,
+          "recall": 0.42480061990506324
+        },
+        "Water gain": {
+          "tp": 8395,
+          "fp": 93434,
+          "fn": 105807,
+          "iou": 0.040431331753645806,
+          "precision": 0.08244213338047118,
+          "recall": 0.07351009614542653
+        },
+        "Water loss": {
+          "tp": 15925,
+          "fp": 94515,
+          "fn": 37933,
+          "iou": 0.10733084860453047,
+          "precision": 0.14419594349873235,
+          "recall": 0.2956849493111515
+        }
+      },
+      "macro_iou": 0.10346497529814043,
+      "pairs": 120,
+      "valid_pixels": 7864320,
+      "exact_accuracy": 0.7360504150390625,
+      "water_precision": 0.11457160489755923,
+      "water_recall": 0.1447102225395692,
+      "water_f05": 0.11955136776202986,
+      "direction_correct": {
+        "vegetation": 57,
+        "water": 64
+      },
+      "dry_pixels": 6879614,
+      "dry_false_water": 38068,
+      "dry_fpr": 0.0055334499871649775,
+      "fully_dry_pairs": 12,
+      "fully_dry_pixels": 786432,
+      "fully_dry_false_water": 673,
+      "selection_score": 0.11092800772022378
+    }
+  },
+  "deployed_v1": {
+    "classes": {
+      "Vegetation gain": {
+        "tp": 100307,
+        "fp": 572973,
+        "fn": 336603,
+        "iou": 0.09932536739404466,
+        "precision": 0.14898259268060837,
+        "recall": 0.22958275159643862
+      },
+      "Vegetation loss": {
+        "tp": 257071,
+        "fp": 597969,
+        "fn": 286238,
+        "iou": 0.22524836192408862,
+        "precision": 0.30065377058383236,
+        "recall": 0.473158000327622
+      },
+      "Water gain": {
+        "tp": 39579,
+        "fp": 151598,
+        "fn": 74623,
+        "iou": 0.14890519187358917,
+        "precision": 0.20702804207619116,
+        "recall": 0.346570112607485
+      },
+      "Water loss": {
+        "tp": 17090,
+        "fp": 162389,
+        "fn": 36768,
+        "iou": 0.07902999810401994,
+        "precision": 0.09522005359958546,
+        "recall": 0.3173159047866612
+      }
+    },
+    "macro_iou": 0.13812722982393558,
+    "pairs": 120,
+    "valid_pixels": 7864320,
+    "exact_accuracy": 0.7427892049153646,
+    "water_precision": 0.1528883924717258,
+    "water_recall": 0.33719504938712364,
+    "water_f05": 0.1716530844183381,
+    "direction_correct": {
+      "vegetation": 60,
+      "water": 76
+    },
+    "dry_pixels": 6879614,
+    "dry_false_water": 223291,
+    "dry_fpr": 0.032456908192814306,
+    "fully_dry_pairs": 12,
+    "fully_dry_pixels": 786432,
+    "fully_dry_false_water": 5908,
+    "selection_score": 0.15307599580324563
+  },
+  "test_locations": 10,
+  "training": {
+    "seed": 42,
+    "train_pairs": 660,
+    "train_locations": 55,
+    "paired_samples": 337920,
+    "input_size": 512,
+    "epochs": 16,
+    "index_sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+    "torch": "2.7.1+cu118",
+    "timm": "1.0.22",
+    "device": "cuda",
+    "sources": {
+      "flair": {
+        "repo": "IGNF/FLAIR-INC_rgb_15cl_resnet34-deeplabv3",
+        "revision": "8c7c239d9205d93e8d051ea659e2522f5bda2668",
+        "sha256": "b872ab0a4940bf1344e194df6e9a71b1f1847d5771ae450459cabacd42a05541",
+        "head_sha256": "4a020f52f1bd8bf8411b16d5bfbb9563cda75620181255777ea030b759f2a414"
+      },
+      "mobile": {
+        "repo": "timm/mobilenetv3_large_100.ra_in1k",
+        "revision": "96f46a1c52932f27492dff66c72378eb99b443a7",
+        "sha256": "f2ab36b2846db4c33c5472b0f7fdd46aca0836b0eeb5ccf469492f8709db0c08",
+        "head_sha256": "20457bf1df066a2fc84e05399fae122f24f2b440a04766a961f3fdbbdd74f6e2"
+      },
+      "efficient": {
+        "repo": "timm/efficientnet_b0.ra_in1k",
+        "revision": "1b5383e5f79cc0f7fc067e372f8f26a5fa73f26a",
+        "sha256": "52487d0cd13681cf2ae61fdae3c913f45c1d4967e69432a2065da4695ae343fd",
+        "head_sha256": "4e6379d1bf8955e67dc71edd57bd373f115f8d0b910715026966cf9d014f8503"
+      }
+    }
+  }
+}

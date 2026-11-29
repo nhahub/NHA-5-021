@@ -1,0 +1,11 @@
+{
+  "version": "priority-rubric-v1",
+  "weights": {
+    "small_radius": 0.30,
+    "moderate_irradiation": 0.35,
+    "transit_depth": 0.20,
+    "host_brightness": 0.15
+  },
+  "high_priority_threshold": 60,
+  "minimum_evidence_coverage": 0.85
+}

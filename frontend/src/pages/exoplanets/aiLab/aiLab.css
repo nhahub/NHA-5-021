@@ -1,0 +1,45 @@
+.analysis-panel, .analysis-stack {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.analysis-panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-card);
+  border-top: 2px solid var(--accent);
+  background: var(--midnight);
+}
+.analysis-stack[hidden] { display: none; }
+.analysis-panel > .button { justify-self: start; }
+.analysis-modes [aria-pressed="true"] { color: var(--deep-space); background: var(--accent); border-color: var(--accent); }
+.analysis-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-4);
+}
+.analysis-fields label { font-weight: 650; font-size: .9375rem; min-width: 0; }
+.analysis-fields select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: var(--space-2);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-input);
+  background: var(--deep-space);
+  color: var(--starlight);
+  font: inherit;
+}
+.analysis-fields input { min-height: 2.75rem; }
+.analysis-error { color: var(--error); }
+.analysis-outcome { color: var(--accent); font: 650 clamp(1.35rem, 3vw, 2rem) var(--font-display); }
+.analysis-file { padding: var(--space-4); border: var(--border) dashed var(--orbital-border); border-radius: var(--radius-input); }
+.analysis-file input { max-width: 100%; }
+.analysis-image { margin: 0; }
+.analysis-image img { width: min(100%, 18rem); height: auto; display: block; image-rendering: pixelated; }
+.analysis-image figcaption { margin-top: var(--space-2); color: var(--cosmic-dust); }
+.analysis-check { display: flex; align-items: baseline; gap: var(--space-2); }
+.analysis-check input { accent-color: var(--accent); }
+.analysis-panel meter { display: block; width: min(100%, 9rem); height: .75rem; }
+.analysis-panel meter::-webkit-meter-optimum-value { background: var(--accent); }
+.analysis-panel meter::-moz-meter-bar { background: var(--accent); }
+.analysis-eval td { white-space: nowrap; font-variant-numeric: tabular-nums; }

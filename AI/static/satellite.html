@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVIP | Satellite Change</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/satellite.css">
+  <script defer src="/satellite.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="orbit" aria-hidden="true">✦</span><span>NVIP <small>EARTH OBSERVATION</small></span></div>
+    <nav class="site-nav" aria-label="NVIP demos">
+      <a href="/">Exoplanet Lab</a>
+      <a href="/satellite-change" aria-current="page">Satellite Change</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro satellite-intro">
+      <div>
+        <h1>Satellite change</h1>
+        <p>Compare the same area on two dates to see where vegetation and water may have changed.</p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Choose an image pair</h2>
+      <p id="pair-guide">Use two images of the same map footprint, in the same orientation. JPG, PNG, TIFF, WebP, GIF, BMP, AVIF and HEIC are supported. If sizes differ, the earlier image is resized to the later one. Each side can be up to 4,096 pixels. Total upload limit: 16 MiB.</p>
+      <form id="satellite-form" aria-describedby="pair-guide">
+        <fieldset id="satellite-inputs">
+          <legend class="visually-hidden">Satellite image inputs</legend>
+          <button type="button" id="satellite-example" class="secondary">Try the April 2018–2019 example</button>
+          <div class="fields">
+            <div>
+              <div class="drop-zone" data-drop-role="before">
+                <label for="before-image">Earlier image</label>
+                <p id="before-file-help">Drop one image here, or choose a file.</p>
+                <input type="file" id="before-image" name="before" accept="image/*,.heic,.heif,.tif,.tiff,.jp2,.j2k,.tga,.pcx,.ppm,.pgm,.pbm" aria-describedby="before-file-help before-file-name">
+                <p class="muted" id="before-file-name" hidden></p>
+              </div>
+              <label>Earlier date (optional) <input type="date" name="before_date" aria-describedby="date-guide"></label>
+            </div>
+            <div>
+              <div class="drop-zone" data-drop-role="after">
+                <label for="after-image">Later image</label>
+                <p id="after-file-help">Drop one image here, or choose a file.</p>
+                <input type="file" id="after-image" name="after" accept="image/*,.heic,.heif,.tif,.tiff,.jp2,.j2k,.tga,.pcx,.ppm,.pgm,.pbm" aria-describedby="after-file-help after-file-name">
+                <p class="muted" id="after-file-name" hidden></p>
+              </div>
+              <label>Later date (optional) <input type="date" name="after_date" aria-describedby="date-guide"></label>
+            </div>
+          </div>
+          <p id="date-guide" class="muted">The dates label your previews. The model uses the images in the order you put them, so reversing the images reverses gains and losses.</p>
+          <details class="mask-options">
+            <summary>Quality mask (optional)</summary>
+            <p id="mask-guide" class="muted">A mask keeps clouds, shadows, and gaps out of the estimates. If you have one, upload a grayscale PNG that matches the earlier or later image. White keeps usable pixels and black excludes them.</p>
+            <label>Mask PNG <input type="file" name="valid_mask" accept="image/png,.png" aria-describedby="mask-guide"></label>
+          </details>
+          <label id="satellite-model-field" hidden>Change detection model
+            <select id="satellite-model"></select>
+          </label>
+          <button type="submit">Compare images</button>
+        </fieldset>
+      </form>
+      <p id="satellite-status" role="status" aria-live="polite">Choose two images or try the sample pair.</p>
+      <p id="sample-credit" class="muted" hidden>
+        April 1, 2018 and April 1, 2019. DynamicEarthNet imagery by Toker et al., compressed by Vincent et al.
+        <a href="https://mediatum.ub.tum.de/1650201">Dataset</a> · <a href="https://github.com/ElliotVincent/SitsSCD">Compressed source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </p>
+    </section>
+    <section class="card comparison" aria-labelledby="preview-title">
+      <h2 id="preview-title">Compare the two dates</h2>
+      <div class="satellite-pair">
+        <figure>
+          <figcaption id="before-caption">Earlier image</figcaption>
+          <div class="satellite-frame"><img id="before-preview" alt="Earlier satellite image" hidden><span id="before-empty">Choose an earlier image</span></div>
+        </figure>
+        <figure>
+          <figcaption id="after-caption">Later image</figcaption>
+          <div class="satellite-frame"><img id="after-preview" alt="Later satellite image" hidden><img id="satellite-overlay" alt="Estimated vegetation and water changes" hidden><span id="after-empty">Choose a later image</span></div>
+        </figure>
+      </div>
+      <div id="satellite-result" hidden>
+        <p id="satellite-input-note" class="muted"></p>
+        <label class="opacity-control">Overlay opacity <input id="overlay-opacity" type="range" min="0" max="100" value="70"></label>
+        <h3>Estimated change</h3>
+        <ul id="satellite-summary" class="summary"></ul>
+        <ul id="satellite-legend" class="legend" aria-label="Change overlay legend"></ul>
+        <p id="satellite-coverage" class="muted"></p>
+      </div>
+    </section>
+    <section class="note" aria-labelledby="limitations-title">
+      <h2 id="limitations-title">How to interpret the overlay</h2>
+      <p id="satellite-benchmark">Use the overlay to guide inspection. Clouds, shadows and misalignment can resemble change.</p>
+      <p>On a separate test of 36 Landsat pairs from Xinjiang, each of the three released models found fewer than 1% of labeled water changes. <a href="https://github.com/HassanG04/AI_in_Space/blob/main/docs/research/hassan-gebril/water-change-benchmark.md">Read the benchmark and limitations</a>.</p>
+    </section>
+  </main>
+  <footer>NVIP research prototype</footer>
+</body>
+</html>

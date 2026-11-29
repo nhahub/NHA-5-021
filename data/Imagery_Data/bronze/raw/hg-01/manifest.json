@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-21T18:25:09.113970+00:00",
+  "limits": {
+    "requests": 20,
+    "total_bytes": 52428800,
+    "response_bytes": 10485760,
+    "timeout_seconds": 30
+  },
+  "product_metadata_responses": [
+    {
+      "response": {
+        "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/?request=GetMetadata&layer=MODIS_Terra_CorrectedReflectance_TrueColor",
+        "filename": "product-metadata-0.xml",
+        "retrieved_at_utc": "2026-10-21T18:11:31.162485+00:00",
+        "bytes_received": 951,
+        "status": 200,
+        "outcome": "saved",
+        "headers": {
+          "Content-Type": "text/html;charset=ISO-8859-1",
+          "Content-Length": "951",
+          "Date": "Wed, 21 Oct 2026 18:11:31 GMT"
+        },
+        "sha256": "bf4cbc783fe443634687822363d3ced99e1b2729ca807194b7b11fe480853d22",
+        "duration_seconds": 0.437
+      },
+      "usable_metadata": false,
+      "reason": "Expected successful XML metadata; received another response type"
+    }
+  ],
+  "alternate_service_metadata": {
+    "response": {
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/WMTSCapabilities.xml",
+      "filename": "wmts-capabilities.xml",
+      "retrieved_at_utc": "2026-10-21T18:19:00.227882+00:00",
+      "bytes_received": 5322808,
+      "status": 200,
+      "outcome": "saved",
+      "headers": {
+        "Content-Type": "text/xml; charset=UTF-8",
+        "Content-Length": "5322808",
+        "Date": "Wed, 21 Oct 2026 18:19:10 GMT"
+      },
+      "sha256": "b3195f2130877dd350666bf9bf731b59bd0f00a660bed695946fc32748277724",
+      "duration_seconds": 11.25
+    },
+    "identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
+    "title": "Corrected Reflectance (True Color, MODIS, Terra)",
+    "tile_matrix_sets": [
+      "250m"
+    ],
+    "formats": [
+      "image/jpeg"
+    ],
+    "time_values": [
+      "2000-02-24/2000-04-25/P1D",
+      "2000-04-28/2000-08-06/P1D",
+      "2000-08-18/2001-06-15/P1D",
+      "2001-07-03/2002-03-19/P1D",
+      "2002-03-28/2003-12-16/P1D",
+      "2003-12-24/2008-12-20/P1D",
+      "2008-12-23/2016-02-18/P1D",
+      "2016-02-27/2022-10-10/P1D",
+      "2022-10-23/2026-10-22/P1D"
+    ],
+    "layer_xml": "<ns0:Layer xmlns:ns0=\"http://www.opengis.net/wmts/1.0\" xmlns:ns1=\"http://www.opengis.net/ows/1.1\"><ns1:Title xml:lang=\"en\">Corrected Reflectance (True Color, MODIS, Terra)</ns1:Title><ns1:WGS84BoundingBox crs=\"urn:ogc:def:crs:OGC:2:84\"><ns1:LowerCorner>-180 -90</ns1:LowerCorner><ns1:UpperCorner>180 90</ns1:UpperCorner></ns1:WGS84BoundingBox><ns1:Identifier>MODIS_Terra_CorrectedReflectance_TrueColor</ns1:Identifier><ns0:Style isDefault=\"true\"><ns1:Title xml:lang=\"en\">default</ns1:Title><ns1:Identifier>default</ns1:Identifier></ns0:Style><ns0:Dimension><ns1:Identifier>Time</ns1:Identifier><ns1:UOM>ISO8601</ns1:UOM><ns0:Default>2026-10-22</ns0:Default><ns0:Current>false</ns0:Current><ns0:Value>2000-02-24/2000-04-25/P1D</ns0:Value><ns0:Value>2000-04-28/2000-08-06/P1D</ns0:Value><ns0:Value>2000-08-18/2001-06-15/P1D</ns0:Value><ns0:Value>2001-07-03/2002-03-19/P1D</ns0:Value><ns0:Value>2002-03-28/2003-12-16/P1D</ns0:Value><ns0:Value>2003-12-24/2008-12-20/P1D</ns0:Value><ns0:Value>2008-12-23/2016-02-18/P1D</ns0:Value><ns0:Value>2016-02-27/2022-10-10/P1D</ns0:Value><ns0:Value>2022-10-23/2026-10-22/P1D</ns0:Value></ns0:Dimension><ns0:TileMatrixSetLink><ns0:TileMatrixSet>250m</ns0:TileMatrixSet></ns0:TileMatrixSetLink><ns0:Format>image/jpeg</ns0:Format><ns0:ResourceURL format=\"image/jpeg\" resourceType=\"tile\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{Time}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg\" /><ns0:ResourceURL format=\"image/jpeg\" resourceType=\"tile\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg\" /><ns0:ResourceURL format=\"image/jpeg\" resourceType=\"tile\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/default/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}.jpeg\" /><ns0:ResourceURL format=\"text/xml\" resourceType=\"Domains\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/{BBOX}/{TimeStart}.xml\" /><ns0:ResourceURL format=\"text/xml\" resourceType=\"Domains\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/all/{TimeStart}.xml\" /><ns0:ResourceURL format=\"text/xml\" resourceType=\"Domains\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/all/--{TimeEnd}.xml\" /><ns0:ResourceURL format=\"text/xml\" resourceType=\"Domains\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/all/{TimeStart}--{TimeEnd}.xml\" /><ns0:ResourceURL format=\"text/xml\" resourceType=\"Domains\" template=\"https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/1.0.0/MODIS_Terra_CorrectedReflectance_TrueColor/default/{TileMatrixSet}/{BBOX}/all.xml\" /></ns0:Layer>",
+    "scope": "Visualization service metadata; no granule IDs or exact capture times"
+  },
+  "records": [
+    {
+      "asset_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-01",
+      "source_id": "NASA_GIBS",
+      "source_record_id": "WMS:MODIS_Terra_CorrectedReflectance_TrueColor:2024-06-01:EPSG4326:29,29,33,32:1200x900",
+      "source_record_id_note": "Client-composed visualization request key; not a granule ID",
+      "domain": "imagery",
+      "mission": "Terra",
+      "instrument": "MODIS",
+      "observation_time_utc": null,
+      "visualization_date": "2024-06-01",
+      "time_semantics": "Daily visualization label; exact acquisition time unavailable",
+      "target_id": "nile-delta-egypt",
+      "spatial_footprint": {
+        "bbox": [
+          29.0,
+          29.0,
+          33.0,
+          32.0
+        ],
+        "crs": "EPSG:4326",
+        "axis_order": "west,south,east,north"
+      },
+      "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+      "content_format": "PNG",
+      "processing_level": null,
+      "retrieved_at_utc": "2026-10-21T18:10:03.120803+00:00",
+      "raw_sha256": "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404",
+      "dataset_version": "GIBS best-available snapshot; underlying product version unresolved",
+      "source_metadata_json": {
+        "capabilities_sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8",
+        "layer_identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
+        "time_extent": "2000-02-24/2000-04-25/P1D,2000-04-28/2000-08-06/P1D,2000-08-18/2001-06-15/P1D,2001-07-03/2002-03-19/P1D,2002-03-28/2003-12-16/P1D,2003-12-24/2008-12-20/P1D,2008-12-23/2016-02-18/P1D,2016-02-27/2022-10-10/P1D,2022-10-23/2026-10-22/P1D",
+        "http": {
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-01",
+          "filename": "nile-delta_terra-modis_2024-06-01.png",
+          "retrieved_at_utc": "2026-10-21T18:10:03.120803+00:00",
+          "bytes_received": 1579639,
+          "status": 200,
+          "outcome": "saved",
+          "headers": {
+            "Content-Type": "image/png",
+            "Date": "Wed, 21 Oct 2026 18:10:04 GMT"
+          },
+          "sha256": "5685c0012f46719b046817c095abb8dc43386d8ec3f8f7eb80a2ba7877d3c404"
+        }
+      },
+      "local_filename": "nile-delta_terra-modis_2024-06-01.png",
+      "byte_size": 1579639,
+      "inspection": {
+        "width": 1200,
+        "height": 900,
+        "mode": "RGBA",
+        "transparent_fraction": 0.0,
+        "opaque_black_fraction": 0.0,
+        "channel_stddev": [
+          49.255,
+          41.439,
+          31.563
+        ],
+        "decoding": "passed",
+        "cloud_mask": null
+      },
+      "pixel_grid_degrees": {
+        "x": 0.0033333333333333335,
+        "y": 0.0033333333333333335
+      },
+      "status": "retrieved; scientific suitability pending"
+    },
+    {
+      "asset_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-06-15",
+      "source_id": "NASA_GIBS",
+      "source_record_id": "WMS:MODIS_Terra_CorrectedReflectance_TrueColor:2024-06-15:EPSG4326:29,29,33,32:1200x900",
+      "source_record_id_note": "Client-composed visualization request key; not a granule ID",
+      "domain": "imagery",
+      "mission": "Terra",
+      "instrument": "MODIS",
+      "observation_time_utc": null,
+      "visualization_date": "2024-06-15",
+      "time_semantics": "Daily visualization label; exact acquisition time unavailable",
+      "target_id": "nile-delta-egypt",
+      "spatial_footprint": {
+        "bbox": [
+          29.0,
+          29.0,
+          33.0,
+          32.0
+        ],
+        "crs": "EPSG:4326",
+        "axis_order": "west,south,east,north"
+      },
+      "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-15",
+      "content_format": "PNG",
+      "processing_level": null,
+      "retrieved_at_utc": "2026-10-21T18:10:05.421332+00:00",
+      "raw_sha256": "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0",
+      "dataset_version": "GIBS best-available snapshot; underlying product version unresolved",
+      "source_metadata_json": {
+        "capabilities_sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8",
+        "layer_identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
+        "time_extent": "2000-02-24/2000-04-25/P1D,2000-04-28/2000-08-06/P1D,2000-08-18/2001-06-15/P1D,2001-07-03/2002-03-19/P1D,2002-03-28/2003-12-16/P1D,2003-12-24/2008-12-20/P1D,2008-12-23/2016-02-18/P1D,2016-02-27/2022-10-10/P1D,2022-10-23/2026-10-22/P1D",
+        "http": {
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-06-15",
+          "filename": "nile-delta_terra-modis_2024-06-15.png",
+          "retrieved_at_utc": "2026-10-21T18:10:05.421332+00:00",
+          "bytes_received": 1416710,
+          "status": 200,
+          "outcome": "saved",
+          "headers": {
+            "Content-Type": "image/png",
+            "Date": "Wed, 21 Oct 2026 18:10:06 GMT"
+          },
+          "sha256": "87f7693956221527d0789a3978176c441eb328c40a4c48b196ef80fc31c018b0"
+        }
+      },
+      "local_filename": "nile-delta_terra-modis_2024-06-15.png",
+      "byte_size": 1416710,
+      "inspection": {
+        "width": 1200,
+        "height": 900,
+        "mode": "RGBA",
+        "transparent_fraction": 0.0,
+        "opaque_black_fraction": 0.0,
+        "channel_stddev": [
+          66.394,
+          54.794,
+          37.2
+        ],
+        "decoding": "passed",
+        "cloud_mask": null
+      },
+      "pixel_grid_degrees": {
+        "x": 0.0033333333333333335,
+        "y": 0.0033333333333333335
+      },
+      "status": "retrieved; scientific suitability pending"
+    },
+    {
+      "asset_id": "gibs:MODIS_Terra_CorrectedReflectance_TrueColor:nile-delta:2024-07-01",
+      "source_id": "NASA_GIBS",
+      "source_record_id": "WMS:MODIS_Terra_CorrectedReflectance_TrueColor:2024-07-01:EPSG4326:29,29,33,32:1200x900",
+      "source_record_id_note": "Client-composed visualization request key; not a granule ID",
+      "domain": "imagery",
+      "mission": "Terra",
+      "instrument": "MODIS",
+      "observation_time_utc": null,
+      "visualization_date": "2024-07-01",
+      "time_semantics": "Daily visualization label; exact acquisition time unavailable",
+      "target_id": "nile-delta-egypt",
+      "spatial_footprint": {
+        "bbox": [
+          29.0,
+          29.0,
+          33.0,
+          32.0
+        ],
+        "crs": "EPSG:4326",
+        "axis_order": "west,south,east,north"
+      },
+      "source_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-07-01",
+      "content_format": "PNG",
+      "processing_level": null,
+      "retrieved_at_utc": "2026-10-21T18:10:07.304486+00:00",
+      "raw_sha256": "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98",
+      "dataset_version": "GIBS best-available snapshot; underlying product version unresolved",
+      "source_metadata_json": {
+        "capabilities_sha256": "16b01e1735da6acdcf1da4c88475fcb436ea0725ed1676cc096145e1257917b8",
+        "layer_identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
+        "time_extent": "2000-02-24/2000-04-25/P1D,2000-04-28/2000-08-06/P1D,2000-08-18/2001-06-15/P1D,2001-07-03/2002-03-19/P1D,2002-03-28/2003-12-16/P1D,2003-12-24/2008-12-20/P1D,2008-12-23/2016-02-18/P1D,2016-02-27/2022-10-10/P1D,2022-10-23/2026-10-22/P1D",
+        "http": {
+          "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&STYLES=&SRS=EPSG%3A4326&BBOX=29.0%2C29.0%2C33.0%2C32.0&WIDTH=1200&HEIGHT=900&FORMAT=image%2Fpng&TRANSPARENT=TRUE&TIME=2024-07-01",
+          "filename": "nile-delta_terra-modis_2024-07-01.png",
+          "retrieved_at_utc": "2026-10-21T18:10:07.304486+00:00",
+          "bytes_received": 1723640,
+          "status": 200,
+          "outcome": "saved",
+          "headers": {
+            "Content-Type": "image/png",
+            "Date": "Wed, 21 Oct 2026 18:10:08 GMT"
+          },
+          "sha256": "942e41520f44c9f25fdf31bf2a83799231bd0a28fee623feae5d3c5be1863e98"
+        }
+      },
+      "local_filename": "nile-delta_terra-modis_2024-07-01.png",
+      "byte_size": 1723640,
+      "inspection": {
+        "width": 1200,
+        "height": 900,
+        "mode": "RGBA",
+        "transparent_fraction": 0.0,
+        "opaque_black_fraction": 0.0009944444444444445,
+        "channel_stddev": [
+          55.626,
+          43.181,
+          31.85
+        ],
+        "decoding": "passed",
+        "cloud_mask": null
+      },
+      "pixel_grid_degrees": {
+        "x": 0.0033333333333333335,
+        "y": 0.0033333333333333335
+      },
+      "status": "retrieved; scientific suitability pending"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "document_id": "NASA_FISSION_POWER",
+  "title": "Fission Surface Power",
+  "url": "https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/",
+  "topics": [
+    "moon",
+    "power",
+    "technology_targets"
+  ],
+  "features": [
+    9,
+    10
+  ],
+  "audience": "intermediate",
+  "extracted_title": "Fission Surface Power",
+  "retrieved_at_utc": "2026-10-25T17:25:44.662251+00:00",
+  "raw_sha256": "79d5231c04c26fe84cc9527087ebd93dfe75eee06540d1f024abed4821409de9",
+  "source_url": "https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/",
+  "extraction_version": "shahd-source-text-v1.1",
+  "word_count": 784,
+  "page_count": null,
+  "provider_date_metadata": {},
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "text": "Fission Surface Power\nUnless disrupted by storms or grid problems, electrical power for most people is no further than an outlet away. However, the solar system does not provide easy access to electricity as we know it on Earth. Astronauts could take advantage of a reliable power supply to explore both the Moon and Mars. The system will need to be lightweight and capable of running regardless of its location, the weather, or available sunlight and other natural resources.\nRelatively small and lightweight, fission systems are powerful and could enable robust operations on the Moon and Mars.\nNASA’s fission surface power project expands on the efforts of the agency’s Kilopower project, which ended in 2018. Currently, NASA is working with the Department of Energy (DOE) and industry to design a fission power system that would provide at least 40 kilowatts of power – enough to continuously run 30 households for ten years. A future lunar demonstration will pave the way for sustainable operations and even base camps on the Moon and Mars.\nFission Surface Power News\nNASA Fission Instrumentation and Controls Workshop\nLearn MoreNASA’s Fission Surface Power Project Energizes Lunar Exploration\nRead MoreFission System to Power Exploration on the Moon’s Surface and Beyond\nRead More6 Technologies NASA is Advancing to Send Humans to Mars\nRead MoreDemonstration Proves Nuclear Fission System Can Provide Space Exploration Power\nRead MoreKilopower\nRead More\nFeatured Video\nFaces of Technology – Meet Lindsay Kaldon\nMeeting Sally Ride as a young girl inspired Lindsay Kaldon to join the United States Air Force with the hope of someday becoming an astronaut.\nNow at NASA’s Glenn Research Center, Lindsay is working on something that’s never been done before – getting a safe, efficient nuclear fission system on the surface of the Moon that could power Artemis habitats and rovers.\nWatch The Video on YouTube\nMilestones:\nNASA and DOE selected three design concept proposals in June 2022 for a fission surface power system design that could be ready to launch by the end of the decade for a demonstration on the Moon. This technology would benefit future exploration under the Artemis umbrella.\nIn 2021, in partnership with NASA, the DOE issued a Request for Proposal asking American companies for design concepts for a fission surface power system that could be ready to launch within a decade for a demonstration on the Moon.\nA 2016 memorandum of understanding between NASA and DOE serves as the basis of this inter-agency work. An October 2020 NASA-DOE memorandum of understanding expands on it, establishing working groups that focus on space nuclear power and propulsion.\nA DOE reactor study completed in March 2020 identified low-enriched uranium reactor solutions roughly the same weight as the high-enriched system.\nNASA and DOE conducted an experiment to demonstrate heat transfer technologies using highly enriched uranium fuel in May 2018. The Kilopower Reactor Using Stirling Technology (KRUSTY) experiment showed that the system performed as expected under both normal and off-normal conditions.\nFast facts:\nFission surface power can provide abundant and continuous power regardless of environmental conditions on the Moon and Mars.\nNASA plans to demonstrate and use a fission surface power system on the Moon first, then Mars.\nNASA is collaborating with DOE and industry to design, fabricate, and test a 40-kilowatt class fission power system to operate on the Moon by the early 2030s.\nNASA’s fission surface power project builds on heritage projects spanning 50 years, including SNAP-10A, NASA’s Kilopower project, and recent developments in commercial nuclear power and fuel technology.\nPartners:\nNASA’s fission surface power project is managed by NASA’s Glenn Research Center in Cleveland. The technology development and demonstration are funded by the Space Technology Mission Directorate’s Technology Demonstration Missions program, which is located at Marshall Space Flight Center in Huntsville, Alabama.\nNASA is partnered with DOE and its national laboratories on the fission surface power project. The space agency will define the mission and system requirements.\nTechnical papers:\nA Comparison of Energy Conversion Technologies for Space Nuclear Power Systems\nThe Kilopower Reactor Using Stirling TechnologY (KRUSTY) Nuclear Ground Test Results and Lessons Learned\nNASA’s Kilopower Reactor Development and the Path to Higher Power Missions\nDevelopment of NASA’s Small Fission Power System for Science and Human Exploration\nNuclear Power Assessment Study Final Report\nHeat Pipe Powered Stirling Conversion for the Demonstration Using Flattop Fission (DUFF) Test\nA Small Fission Power System for NASA Planetary Science Missions\nA Small Fission Power System with Stirling Power Conversion for NASA Science Missions\nSurface Power System Initial Concept Definition\nA Comparison of Fission Power System Options for Lunar and Mars Surface Applications\nKeep Exploring\nDiscover More Topics From NASA\nSpace Technology Mission Directorate\nSTMD Solicitations and Opportunities\nTechnology Transfer & Spinoffs\nTechnology Demonstration Missions (TDM)"
+    }
+  ],
+  "rights": "NASA-authored editorial text: educational reference use under NASA media guidance; third-party content, branding and images excluded from extracted corpus.",
+  "permitted_use": "Local educational reference retrieval; training/redistribution approval not asserted.",
+  "review_status": "machine_extracted_requires_topic_review",
+  "language": "en",
+  "corpus_role": "reference_knowledge",
+  "institution": "NASA",
+  "publication_date": null,
+  "source_version": "retrieved snapshot 79d5231c04c2",
+  "copyright_notice": "NASA attribution retained. Third-party materials retain their own rights; no endorsement is implied.",
+  "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

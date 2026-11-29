@@ -1,0 +1,240 @@
+{
+  "tables": [
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Kepler/Kepler_cleaned.csv",
+      "rows": 7397,
+      "columns": 107,
+      "encoding_read": "utf-8-sig",
+      "sha256": "456c620b8d0edfe578323b257fb22610bf7104b75722c5edcb7070c4dc3c8530",
+      "bytes": 5498616
+    },
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Kepler/Kepler_dropped_columns.csv",
+      "rows": 9564,
+      "columns": 29,
+      "encoding_read": "utf-8-sig",
+      "sha256": "6fb9bf66c863e8f63b1545ec24a30dece6b1fdc8f9419e5b19c6a9dfbd06a188",
+      "bytes": 427499
+    },
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Kepler/Kepler_metadata.csv",
+      "rows": 7397,
+      "columns": 12,
+      "encoding_read": "utf-8-sig",
+      "sha256": "6b07ea5de014497007451350448468f968c25d287a2cc6a935f9318f2a7b321e",
+      "bytes": 2448919
+    },
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Tess/Tess_cleaned.csv",
+      "rows": 6893,
+      "columns": 37,
+      "encoding_read": "utf-8-sig",
+      "sha256": "b0fad87b406275413f0338c98ab4a04038c8ef300164b8f2d714080b9fb6ac36",
+      "bytes": 2089164
+    },
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Tess/Tess_dropped_columns.csv",
+      "rows": 8148,
+      "columns": 27,
+      "encoding_read": "utf-8-sig",
+      "sha256": "d131a0843aad39b34600ed6c84cce65eda8a6af303f858736c0193ce4c757971",
+      "bytes": 358002
+    },
+    {
+      "path": "data/Exoplanet_Data/Cleaned/Tess/Tess_metadata.csv",
+      "rows": 6893,
+      "columns": 4,
+      "encoding_read": "utf-8-sig",
+      "sha256": "6e3434306a3f27d2453d8b19c6818792404c56178307eecbc40f04849796b05c",
+      "bytes": 487916
+    },
+    {
+      "path": "data/catalog/column_dictionary.csv",
+      "rows": 922,
+      "columns": 15,
+      "encoding_read": "utf-8-sig",
+      "sha256": "19dceb1d3bec7b197e359bdc89be8f8a524567d76ad8bd1eea6f72431087fd4a",
+      "bytes": 192598
+    },
+    {
+      "path": "data/planets info.csv",
+      "rows": 51,
+      "columns": 11,
+      "encoding_read": "cp1252 fallback; publisher encoding unspecified",
+      "sha256": "c506976c2710b71acfe5e15c5eebc32a1fad8d38efbb37477c897a680d34eb6d",
+      "bytes": 28461
+    },
+    {
+      "path": "data/scientific_parameters (2).csv",
+      "rows": 156,
+      "columns": 15,
+      "encoding_read": "utf-8-sig",
+      "sha256": "79afe0911e207bda7a4c5bd06c6a4ae28f76efd14943ccd6092a25eb13ed4c33",
+      "bytes": 68331
+    },
+    {
+      "path": "data/scientific_sources (1).csv",
+      "rows": 37,
+      "columns": 10,
+      "encoding_read": "utf-8-sig",
+      "sha256": "74abe0f9b20bc32cea312d0f585ff7126e9edecb346a13d1f5ae8e16df1205c8",
+      "bytes": 14868
+    },
+    {
+      "path": "data/solar system info.csv",
+      "rows": 22,
+      "columns": 7,
+      "encoding_read": "utf-8-sig",
+      "sha256": "a15ba52768c09c069830adbf2fd82c39852c115c439ede9fdfced016c2dda55a",
+      "bytes": 16054
+    }
+  ],
+  "tess": [
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_140706664.parquet",
+      "rows": 14146,
+      "sectors": 1,
+      "missing": {
+        "time": 0,
+        "flux": 366,
+        "flux_err": 366,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        0
+      ],
+      "sha256": "f0671f850501560441b20645e39b44b8c02a423d6dc3e20cdbc1a1256c7abb50",
+      "bytes": 274811
+    },
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_149603524.parquet",
+      "rows": 714615,
+      "sectors": 38,
+      "missing": {
+        "time": 0,
+        "flux": 85150,
+        "flux_err": 85150,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        1
+      ],
+      "sha256": "bb43710dfaee8d3ec297301538d3e3f5257ffa9b6bf452162ab182ad2be7a7e0",
+      "bytes": 11173442
+    },
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_182943944.parquet",
+      "rows": 31522,
+      "sectors": 2,
+      "missing": {
+        "time": 0,
+        "flux": 785,
+        "flux_err": 785,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        0
+      ],
+      "sha256": "d5f32b99c62d2dc565c8bd9b50d49183587d5094fd0276f2f0585e0a9842049e",
+      "bytes": 622890
+    },
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_231670397.parquet",
+      "rows": 137949,
+      "sectors": 8,
+      "missing": {
+        "time": 0,
+        "flux": 13526,
+        "flux_err": 13526,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        1
+      ],
+      "sha256": "f65964f24e086baf4cf65c79fa0dd2c53a0c800b47502fe9b9caf75f4e9df483",
+      "bytes": 2629258
+    },
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_291555748.parquet",
+      "rows": 48973,
+      "sectors": 3,
+      "missing": {
+        "time": 0,
+        "flux": 1060,
+        "flux_err": 1060,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        0
+      ],
+      "sha256": "5114502eae9ff3e458615a6e1e899c4e7f7fe5516f28aca6de32736db61f8884",
+      "bytes": 1009868
+    },
+    {
+      "path": "data/Light_Curve_Data/tess/TESS_336732616.parquet",
+      "rows": 36304,
+      "sectors": 2,
+      "missing": {
+        "time": 0,
+        "flux": 2651,
+        "flux_err": 2651,
+        "quality": 0,
+        "sector": 0
+      },
+      "duplicate_sector_time": 0,
+      "label_values": [
+        1
+      ],
+      "sha256": "d4aeb5a1bb0347c466187d0918c97fb25cf7ac66c0f23460f434985535c95d83",
+      "bytes": 740521
+    }
+  ],
+  "notebooks": [
+    {
+      "path": "Kepler.ipynb",
+      "code_cells": 33,
+      "saved_errors": [],
+      "parse": "pass (IPython magic excluded)"
+    },
+    {
+      "path": "Tess.ipynb",
+      "code_cells": 27,
+      "saved_errors": [],
+      "parse": "pass (IPython magic excluded)"
+    },
+    {
+      "path": "lightExtract.ipynb",
+      "code_cells": 17,
+      "saved_errors": [],
+      "parse": "pass (IPython magic excluded)"
+    }
+  ],
+  "secret_pattern_paths": [],
+  "large_new_files": [],
+  "json_dictionary": {
+    "path": "data/catalog/column_dictionary.json",
+    "records": 922,
+    "sha256": "d5737335a6f9ae561b44eec54cd32c66e79df337dc896e9424fc2deda152d51c",
+    "bytes": 518737
+  },
+  "review_date": "2026-11-20",
+  "scope": "Offline structural inspection; no scientific acceptance, notebook re-execution or model evaluation",
+  "source_revisions": {
+    "main": "1e20170d4e10fc2ab13c47477a971fb986521ad4",
+    "fares-ahmed": "89aeff566d2d9ee85300ac1d265a616c45b5acc5",
+    "fares-hesham": "10a464d18103c739525e5007aac57fe055a3d75c",
+    "hassan-gebril": "6a9915b6abcfa6d75420acf2aa97469c4899d1a4",
+    "shahd-usama": "7f7785d5f47f10260c8f248f4223f9f66efbde4f",
+    "zeina-emad": "7dabdc6ad525372042d255523825417849cfb88c"
+  }
+}

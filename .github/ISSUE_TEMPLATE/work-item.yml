@@ -1,0 +1,58 @@
+name: Scoped work item
+description: Source research, implementation, or repository maintenance with an owner and acceptance criteria.
+title: "[F#] "
+body:
+  - type: input
+    id: features
+    attributes:
+      label: Feature IDs or repository bootstrap
+      placeholder: F3, F4, F5
+    validations:
+      required: true
+  - type: dropdown
+    id: branch
+    attributes:
+      label: Owner branch
+      options:
+        - fares-ahmed
+        - fares-hesham
+        - hassan-gebril
+        - shahd-usama
+        - zeina-emad
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Human owner and scope
+      description: Name the accountable owner, intended behavior and excluded work.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Input sources and dependencies
+      description: Exact source links or local documents, access constraints, upstream contracts.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable outcomes and evidence required to accept the work.
+    validations:
+      required: true
+  - type: textarea
+    id: testing
+    attributes:
+      label: Test plan
+      description: Reproduction commands, failure cases and unavailable checks.
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Output paths and reviewers
+      description: Owned paths, consuming lanes, review request and handoff location.
+    validations:
+      required: true

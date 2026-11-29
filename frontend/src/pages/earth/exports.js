@@ -1,0 +1,41 @@
+import { classes, limitations } from './changeApi.js';
+
+export function resultExport({ result, inputs, origin, timestamp }) {
+  const { model_id, model_sha256, runtime_artifact_sha256, grid_size, valid_pixels, quality_mask_applied,
+    changes, net, input_geometry, input_formats } = result;
+  return {
+    analysis: 'Estimated land-cover change', analyzed_at: timestamp, input_origin: origin, inputs,
+    model_id, model_sha256, runtime_artifact_sha256, grid_size, comparable_cells: valid_pixels,
+    excluded_cells: grid_size ** 2 - valid_pixels, quality_mask_applied, input_geometry, input_formats,
+    units: { net: 'percentage points', changes: 'percent of comparable analysis cells', counts: 'analysis cells' },
+    changes: Object.fromEntries(Object.keys(classes).map((key) => [key, { pixels: changes[key].pixels, percent: changes[key].percent }])),
+    net: Object.fromEntries(['vegetation', 'water'].map((key) => [key, {
+      percentage_points: net[key].percentage_points, direction: net[key].direction,
+    }])),
+    limitations,
+  };
+}
+
+export function resultCsv(result) {
+  return [
+    'metric,value,unit,denominator_cells',
+    ...Object.entries(classes).flatMap(([key]) => [
+      `${key},${result.changes[key].percent},percent_of_comparable_cells,${result.valid_pixels}`,
+      `${key}_cells,${result.changes[key].pixels},analysis_cells,${result.valid_pixels}`,
+    ]),
+    ...['vegetation', 'water'].map((key) => `net_${key},${result.net[key].percentage_points},percentage_points,${result.valid_pixels}`),
+    `comparable_cells,${result.valid_pixels},analysis_cells,${result.grid_size ** 2}`,
+    `excluded_cells,${result.grid_size ** 2 - result.valid_pixels},analysis_cells,${result.grid_size ** 2}`,
+  ].join('\r\n');
+}
+
+export function download(name, content, type) {
+  const url = type ? URL.createObjectURL(new Blob([content], { type })) : content;
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = name;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  if (type) setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

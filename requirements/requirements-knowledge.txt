@@ -1,0 +1,3 @@
+# SH-01 collection/extraction runtime, verified with Python 3.12.
+lxml==6.1.1
+pypdf==6.10.0
