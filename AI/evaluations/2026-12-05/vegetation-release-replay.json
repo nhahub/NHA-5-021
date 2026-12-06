@@ -1,0 +1,94 @@
+{
+  "source_splits": {
+    "train": {
+      "pairs": 237,
+      "cities": 98,
+      "cells": 15532032,
+      "water_changes": 78425,
+      "water_positive_pairs": 133,
+      "vegetation_changes": 1608617,
+      "vegetation_positive_pairs": 237
+    },
+    "validation": {
+      "pairs": 10,
+      "cities": 10,
+      "cells": 655360,
+      "water_changes": 1987,
+      "water_positive_pairs": 6,
+      "vegetation_changes": 68256,
+      "vegetation_positive_pairs": 10
+    },
+    "diagnosis": {
+      "pairs": 20,
+      "cities": 20,
+      "cells": 1310720,
+      "water_changes": 3248,
+      "water_positive_pairs": 11,
+      "vegetation_changes": 113213,
+      "vegetation_positive_pairs": 20
+    },
+    "fresh": {
+      "pairs": 20,
+      "cities": 20,
+      "cells": 1310720,
+      "water_changes": 3954,
+      "water_positive_pairs": 11,
+      "vegetation_changes": 128066,
+      "vegetation_positive_pairs": 20
+    }
+  },
+  "controlled_assessments": {
+    "identity": {
+      "evaluated": 20
+    },
+    "dim_20pct": {
+      "global_color_transform": 20
+    },
+    "channel_cast": {
+      "global_color_transform": 20
+    },
+    "shift_2px": {
+      "grid_translation": 20
+    }
+  },
+  "matched_serving_pixels": {
+    "Massachussets_Worcester_SE_2019_3.tif": 65536,
+    "Tennessee_Memphis_NW_2019_2.tif": 65536,
+    "Tennessee_Nashville_NE_2019_4.tif": 65536,
+    "Iowa_DesMoines_SE_2019_4.tif": 65536,
+    "Oklahoma_OklahomaCity_SE_2019_3.tif": 65536,
+    "Tennessee_Clarksville_NE_2019_4.tif": 65536,
+    "Virginia_NewportNews_E_2019_1.tif": 65536,
+    "Oklahoma_SanAntonio_SW_2019_1.tif": 65536,
+    "Kentucky_Louisville_E_2019_4.tif": 65536,
+    "NewHampshire_Nashua_SW_2019_1.tif": 65536,
+    "NewYork_Syracuse_W_2019_2.tif": 65536,
+    "Nebraska_Omaha_W_2019_3.tif": 65536,
+    "Oklahoma_Austin_E_2019_2.tif": 65536,
+    "Ukraine_Odessa_W_2019_4.tif": 65536,
+    "Illinois_Evansville_C_2019_3.tif": 65536,
+    "Germany_Dortmund_S_2019_1.tif": 65536,
+    "Pennsylvania_Pittsburgh_C_2019_2.tif": 65536,
+    "Maine_Portland_S_2019_3.tif": 65536,
+    "Portugal_Lisbon_NE_2019_2.tif": 65536,
+    "Maine_Bangor_N_2019_1.tif": 65536
+  },
+  "controlled_unchanged": {
+    "identity": {
+      "false_flags": 0,
+      "cells": 1152000
+    },
+    "dim_20pct": {
+      "false_flags": 0,
+      "cells": 1152000
+    },
+    "channel_cast": {
+      "false_flags": 0,
+      "cells": 1152000
+    },
+    "shift_2px": {
+      "false_flags": 0,
+      "cells": 1152000
+    }
+  }
+}

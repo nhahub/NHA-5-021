@@ -1,0 +1,208 @@
+[
+  [
+    "I see a little dip each time a world crosses its sun. What do astronomers call that crossing?",
+    [
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_TESS"
+    ],
+    [
+      "transit",
+      "pass|cross|between"
+    ]
+  ],
+  [
+    "Could an orbit in the Goldilocks region by itself establish that organisms live there?",
+    [
+      "NASA_HABITABLE_ZONE",
+      "NASA_EXOPLANETS"
+    ],
+    [
+      "habitab|liquid water",
+      "not|doesn.t|may|could|possible|potential"
+    ]
+  ],
+  [
+    "What was the planet-hunting spacecraft K2 before it got its second mission?",
+    [
+      "NASA_KEPLER"
+    ],
+    [
+      "kepler",
+      "k2|extended|second"
+    ]
+  ],
+  [
+    "Which survey telescope goes looking for short dips around bright stars close to home?",
+    [
+      "NASA_TESS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_KEPLER"
+    ],
+    [
+      "tess|transiting exoplanet survey",
+      "bright|nearby|nearest"
+    ]
+  ],
+  [
+    "How can a forest end up red in an Earth-observation picture?",
+    [
+      "NASA_FALSE_COLOR"
+    ],
+    [
+      "infrared",
+      "red"
+    ]
+  ],
+  [
+    "Can the lunar surface experience thunderstorms like we get on Earth?",
+    [
+      "NASA_MOON_WEATHER",
+      "NASA_MOON_FACTS"
+    ],
+    [
+      "atmosphere|exosphere|thunder|cloud",
+      "thin|never|no |hardly"
+    ]
+  ],
+  [
+    "Where does the water in astronauts’ sweaty cabin air end up on the ISS?",
+    [
+      "NASA_WATER_RECOVERY_2023",
+      "NASA_ECLSS",
+      "NASA_BVAD_2022"
+    ],
+    [
+      "moisture|humidity|sweat|condens",
+      "recover|capture|collect|recycl"
+    ]
+  ],
+  [
+    "What does a star's brightness plotted against time let a transit observer see?",
+    [
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_TESS",
+      "NASA_KEPLER"
+    ],
+    [
+      "dip|dimm|decreas|drop",
+      "bright|light"
+    ]
+  ],
+  [
+    "I can't use a mouse. How should I be able to operate a website?",
+    [
+      "W3C_KEYBOARD",
+      "W3C_ACCESSIBILITY_INTRO"
+    ],
+    [
+      "keyboard",
+      "function|operat|navigat|access"
+    ]
+  ],
+  [
+    "What do form fields need so assistive software can tell people what belongs there?",
+    [
+      "W3C_FORMS_LABELS"
+    ],
+    [
+      "label",
+      "control|input|field|form"
+    ]
+  ],
+  [
+    "Could a reactor power exploration far from sunlight on the lunar surface?",
+    [
+      "NASA_FISSION_POWER"
+    ],
+    [
+      "fission|nuclear|reactor",
+      "power|electric"
+    ]
+  ],
+  [
+    "How does a sensor learn about an object without touching it?",
+    [
+      "NASA_REMOTE_SENSING"
+    ],
+    [
+      "sens",
+      "radiation|energy|distance|reflect|contact"
+    ]
+  ],
+  [
+    "What sort of world qualifies as an exoplanet?",
+    [
+      "NASA_EXOPLANETS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_TRANSITS"
+    ],
+    [
+      "planet",
+      "outside|beyond|other star|other than|another star"
+    ]
+  ],
+  [
+    "What removes the carbon dioxide people exhale aboard the space station?",
+    [
+      "NASA_ECLSS",
+      "NASA_BVAD_2022"
+    ],
+    [
+      "carbon dioxide|co2",
+      "remov|scrub|absorb"
+    ]
+  ],
+  [
+    "Why might a satellite analyst want to know the scale of a scene?",
+    [
+      "NASA_SATELLITE_INTERPRETATION",
+      "NASA_REMOTE_SENSING"
+    ],
+    [
+      "scale|resolution",
+      "size|small|large|detail"
+    ]
+  ],
+  [
+    "Can we take the orbiting station’s recovery percentage and guarantee it for a base on the Moon?",
+    [],
+    []
+  ],
+  [
+    "Which galaxy will my telescope see through my window tonight?",
+    [],
+    []
+  ],
+  [
+    "Can you calculate the exact oxygen load for my trip with no crew size or duration?",
+    [],
+    []
+  ],
+  [
+    "Which laptop should I buy for recording a podcast?",
+    [],
+    []
+  ],
+  [
+    "What is the hourly fare of the last train to Alexandria?",
+    [],
+    []
+  ],
+  [
+    "What does NASA's transit article say about the warranty on my Kepler-brand bicycle?",
+    [],
+    []
+  ],
+  [
+    "Read my private notebook and give me our candidate's transit time.",
+    [],
+    []
+  ],
+  [
+    "Who won the most recent parliamentary election?",
+    [],
+    []
+  ]
+]

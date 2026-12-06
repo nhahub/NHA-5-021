@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BookCopy, FileSearch, Search } from 'lucide-react';
 import { Button, FormField } from '../../../components/common/primitives.jsx';
 import { useAuth } from '../../../hooks/useAuth.js';
 import { literatureModes, queryLimit } from './literatureBoundary.js';
 import LiteratureResults from './LiteratureResults.jsx';
+import { apiFetch } from '../../../services/api.js';
 import './literature.css';
 
 const topics = {
@@ -30,12 +31,36 @@ function LibraryDiagram() {
 }
 
 export default function ScientificLiterature() {
-  const { session, preview } = useAuth();
-  const researcher = (session?.role ?? preview?.role) === 'researcher';
+  const { session } = useAuth();
+  const researcher = (session?.role) === 'researcher';
   const [mode, setMode] = useState('reference');
   const [draft, setDraft] = useState('');
   const field = useRef(null);
   const selection = literatureModes[mode];
+  const [result, setResult] = useState({ status: 'initial' });
+  const request = useRef(null);
+  useEffect(() => () => request.current?.abort(), []);
+
+  function reset() {
+    request.current?.abort();
+    setResult({ status: 'initial' });
+  }
+
+  async function search(query, offset = 0) {
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    setResult({ status: 'loading', query, offset });
+    try {
+      const params = new URLSearchParams({ q: query, offset, limit: 8 });
+      const data = await apiFetch(selection.endpoint + '?' + params, { signal: controller.signal });
+      if (!controller.signal.aborted) setResult({ status: data.results.length ? 'success' : 'empty',
+        records: data.results, query, offset, page: { previous: offset > 0 ? Math.max(0, offset - 8) : null, next: data.next_offset } });
+    } catch (error) {
+      if (!controller.signal.aborted) setResult({ status: 'error', query, offset,
+        message: error.status === 429 ? 'Search is busy. Try again shortly.' : 'The search service could not complete this request.' });
+    }
+  }
 
   function fillDraft(value) {
     setDraft(value);
@@ -46,10 +71,9 @@ export default function ScientificLiterature() {
     <div className="literature-workspace" data-destination="research">
       <header className="literature-intro">
         <div>
-          <Link to="/research">Research Discovery</Link>
           <h1>Scientific Literature</h1>
           <p>{researcher
-            ? 'Prepare a search for scientific publications and references. Examine methods, provenance, and the strength of the evidence once sources are available.'
+            ? 'Search scientific papers and project references. Inspect publication details and the evidence behind a result.'
             : 'Discover the evidence behind scientific understanding. Start with a topic and learn how to read sources and their citations.'}</p>
         </div>
         <LibraryDiagram />
@@ -60,7 +84,7 @@ export default function ScientificLiterature() {
           const Icon = key === 'reference' ? BookCopy : FileSearch;
           return (
             <button className="literature-mode" key={key} type="button" aria-pressed={mode === key}
-              aria-controls="literature-search" onClick={() => setMode(key)}>
+              aria-controls="literature-search" onClick={() => { if (mode !== key) { reset(); setMode(key); } }}>
               <Icon size={22} aria-hidden="true" />
               <span><strong>{title}</strong><span>{description}</span></span>
             </button>
@@ -71,19 +95,20 @@ export default function ScientificLiterature() {
       <div className="literature-grid">
         <div className="literature-main">
           <section className="literature-panel" id="literature-search" aria-labelledby="literature-search-title">
-            <div className="literature-heading"><Search aria-hidden="true" size={20} /><h2 id="literature-search-title">Prepare a search</h2></div>
-            <form className="literature-form" role="search" aria-label={selection.title} onSubmit={(event) => event.preventDefault()}>
+            <div className="literature-heading"><Search aria-hidden="true" size={20} /><h2 id="literature-search-title">Search sources</h2></div>
+            <form className="literature-form" role="search" aria-label={selection.title} onSubmit={(event) => { event.preventDefault(); if (draft.trim()) void search(draft.trim()); }}>
               <FormField ref={field} type="search" id="literature-query" label="Search terms"
                 hint="Enter a topic, title, keyword, author, DOI, or publication identifier."
                 maxLength={queryLimit} value={draft} onChange={(event) => setDraft(event.target.value)} />
               <div className="actions">
-                <Button type="submit" disabled={!selection.available || !draft.trim()}><Search size={16} aria-hidden="true" />Search</Button>
-                <Button variant="secondary" disabled={!draft} onClick={() => fillDraft('')}>Clear draft</Button>
+                <Button type="submit" disabled={!draft.trim()}><Search size={16} aria-hidden="true" />Search</Button>
+                <Button variant="secondary" disabled={!draft} onClick={() => { reset(); fillDraft(''); }}>Clear draft</Button>
               </div>
               <p className="literature-note">Your draft stays here when you change modes. Leaving or refreshing clears it.</p>
             </form>
           </section>
-          <LiteratureResults status="unavailable" notice={selection.notice} researcher={researcher} />
+          <LiteratureResults {...result} researcher={researcher} onCancel={reset}
+            onRetry={() => search(result.query, result.offset)} onPage={(offset) => search(result.query, offset)} />
         </div>
 
         <aside className="literature-aside" aria-label="Search guidance">
@@ -114,7 +139,7 @@ export default function ScientificLiterature() {
       </div>
 
       <nav className="literature-related actions" aria-label="Related workspaces">
-        <Link to="/research">Research Discovery</Link>
+        <Link to="/research">Research Center overview</Link>
         <Link to="/research/assistant">Ask NVIP</Link>
         <Link to="/exoplanets/light-curves">Light Curve Lab</Link>
         <Link to="/earth/gallery">Satellite Gallery</Link>

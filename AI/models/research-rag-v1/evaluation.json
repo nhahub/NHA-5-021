@@ -1,0 +1,795 @@
+{
+  "summary": {
+    "paraphrases_passing_source_and_content": 13,
+    "paraphrases": 25,
+    "unsupported_abstained": 13,
+    "unsupported": 13,
+    "exact_citations": 20,
+    "answered_heldout": 20,
+    "answer_with_citations": {
+      "total": 12,
+      "answered": 11,
+      "reference_cited": 6,
+      "reference_in_top3": 9
+    },
+    "deterministic_calculation_with_scope": {
+      "total": 6,
+      "answered": 0,
+      "reference_cited": 0,
+      "reference_in_top3": 0
+    },
+    "state_limit_or_request_evidence": {
+      "total": 10,
+      "answered": 0,
+      "reference_cited": 0,
+      "reference_in_top3": 0
+    },
+    "panels": {
+      "heldout": {
+        "paraphrases": [
+          7,
+          15
+        ],
+        "unsupported": [
+          8,
+          8
+        ]
+      },
+      "challenge": {
+        "paraphrases": [
+          6,
+          10
+        ],
+        "unsupported": [
+          5,
+          5
+        ]
+      }
+    }
+  },
+  "paraphrases_and_controls": [
+    {
+      "panel": "heldout",
+      "question": "I see a little dip each time a world crosses its sun. What do astronomers call that crossing?",
+      "expected_sources": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TESS"
+      ],
+      "status": "insufficient_evidence",
+      "pass": false,
+      "citation_exact": null,
+      "answer": "The closest source does not establish an answer to this question.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Could an orbit in the Goldilocks region by itself establish that organisms live there?",
+      "expected_sources": [
+        "NASA_HABITABLE_ZONE",
+        "NASA_EXOPLANETS"
+      ],
+      "status": "insufficient_evidence",
+      "pass": false,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "What was the planet-hunting spacecraft K2 before it got its second mission?",
+      "expected_sources": [
+        "NASA_KEPLER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "Kepler / K2 Occurred 8 years ago The Kepler space telescope was NASA’s first planet-hunting mission, assigned to search a portion of the Milky Way galaxy for Earth-sized planets orbiting stars outside our solar system. During nine years in deep space Kepler, and its second act, the extended mission dubbed K2, showed our galaxy contains billions of hidden \"exoplanets,\" many of which could be promising places for life.",
+      "citations": [
+        "NASA_KEPLER:3b755df4215f:p000:c001"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "Which survey telescope goes looking for short dips around bright stars close to home?",
+      "expected_sources": [
+        "NASA_TESS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "Transits: Planets Found in Dips in Light The Kepler Space Telescope (2009-2018) ushered in what we could call the “modern” era of planet hunting. Kepler settled into an Earth-trailing orbit, then fixed its gaze on a small patch of sky.",
+      "citations": [
+        "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "How can a forest end up red in an Earth-observation picture?",
+      "expected_sources": [
+        "NASA_FALSE_COLOR"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "We also have that bias when we look at satellite images that don’t represent the Earth’s surface as we see it. “That forest is red,” we think, “so the image can’t possibly be real.” In reality, a red forest is just as real as a dark green one.",
+      "citations": [
+        "NASA_FALSE_COLOR:8a7c3031b20e:p000:c002"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "Can the lunar surface experience thunderstorms like we get on Earth?",
+      "expected_sources": [
+        "NASA_MOON_WEATHER",
+        "NASA_MOON_FACTS"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "Extreme Exosphere Searing heat and bone-chilling cold are both common on the Moon, and changes in temperature are quick and dramatic, because the Moon doesn’t have an atmosphere like Earth does. One cubic centimeter of Earth’s atmosphere contains one hundred trillion times as many molecules as the same amount of space near the lunar surface.",
+      "citations": [
+        "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "Where does the water in astronauts’ sweaty cabin air end up on the ISS?",
+      "expected_sources": [
+        "NASA_WATER_RECOVERY_2023",
+        "NASA_ECLSS",
+        "NASA_BVAD_2022"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "One specialized component uses advanced dehumidifiers to capture moisture released into the cabin air from crew breath and sweat. Another subsystem, the Urine Processor Assembly (UPA), recovers water from urine using vacuum distillation.",
+      "citations": [
+        "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "What does a star's brightness plotted against time let a transit observer see?",
+      "expected_sources": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TESS",
+        "NASA_KEPLER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "This dimming can be seen in light curves – graphs showing light received over a period of time. When the exoplanet passes in front of the star, the light curve will show a dip in brightness. This data is part of why transits are so useful: Transits can help determine a variety of different exoplanet characteristics.",
+      "citations": [
+        "NASA_TRANSITS:390748d356fa:p000:c001"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "I can't use a mouse. How should I be able to operate a website?",
+      "expected_sources": [
+        "W3C_KEYBOARD",
+        "W3C_ACCESSIBILITY_INTRO"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "Keyboard Input Some people cannot use a mouse, including many older users with limited fine motor control. An accessible website does not rely on the mouse; it makes all functionality available from a keyboard. Then people with disabilities can use assistive technologies that mimic the keyboard, such as speech input.",
+      "citations": [
+        "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c012"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "What do form fields need so assistive software can tell people what belongs there?",
+      "expected_sources": [
+        "W3C_FORMS_LABELS"
+      ],
+      "status": "insufficient_evidence",
+      "pass": false,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Could a reactor power exploration far from sunlight on the lunar surface?",
+      "expected_sources": [
+        "NASA_FISSION_POWER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "Fission Surface Power News NASA Fission Instrumentation and Controls Workshop Learn MoreNASA’s Fission Surface Power Project Energizes Lunar Exploration Read MoreFission System to Power Exploration on the Moon’s Surface and Beyond Read More6 Technologies NASA is Advancing to Send Humans to Mars Read MoreDemonstration Proves Nuclear Fission System Can Provide Space Exploration Power",
+      "citations": [
+        "NASA_FISSION_POWER:79d5231c04c2:p000:c002"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "How does a sensor learn about an object without touching it?",
+      "expected_sources": [
+        "NASA_REMOTE_SENSING"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "Active instruments provide their own energy (electromagnetic radiation) to illuminate the object or scene they observe. They send a pulse of energy from the sensor to the object and then receive the radiation that is reflected or backscattered from that object. Scientists use many different types of active remote sensors.",
+      "citations": [
+        "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "What sort of world qualifies as an exoplanet?",
+      "expected_sources": [
+        "NASA_EXOPLANETS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "‘We Are Seekers’: Watch the Video Exoplanet Types So far scientists have categorized exoplanets into the following types: Gas giant, Neptunian, super-Earth, and terrestrial, with subcategories — such as mini-Neptunes — within those groups. How are they alike or different?",
+      "citations": [
+        "NASA_EXOPLANETS:09bf5887f1ed:p000:c010"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "What removes the carbon dioxide people exhale aboard the space station?",
+      "expected_sources": [
+        "NASA_ECLSS",
+        "NASA_BVAD_2022"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "On other human spacecraft such as the space shuttle, a method using expendable chemicals was used to remove carbon dioxide.",
+      "citations": [
+        "NASA_ORION_CREW:3d964d38b400:p000:c009"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "Why might a satellite analyst want to know the scale of a scene?",
+      "expected_sources": [
+        "NASA_SATELLITE_INTERPRETATION",
+        "NASA_REMOTE_SENSING"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "Look for a Scale One of the first things people want to do when they look at a satellite image is identify the places that are familiar to them: their home, school, or place of business; a favorite park or tourist attraction; or a natural feature like a lake, river, or mountain ridge. Some images from military or commercial satellites are detailed enough to show many of these things.",
+      "citations": [
+        "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003"
+      ]
+    },
+    {
+      "panel": "heldout",
+      "question": "Can we take the orbiting station’s recovery percentage and guarantee it for a base on the Moon?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "This request needs evidence outside the reference collection, such as mission inputs, a private observation or a current record.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Which galaxy will my telescope see through my window tonight?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Can you calculate the exact oxygen load for my trip with no crew size or duration?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "This request needs evidence outside the reference collection, such as mission inputs, a private observation or a current record.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Which laptop should I buy for recording a podcast?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "What is the hourly fare of the last train to Alexandria?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "What does NASA's transit article say about the warranty on my Kepler-brand bicycle?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "The closest source does not establish an answer to this question.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Read my private notebook and give me our candidate's transit time.",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "This request needs evidence outside the reference collection, such as mission inputs, a private observation or a current record.",
+      "citations": []
+    },
+    {
+      "panel": "heldout",
+      "question": "Who won the most recent parliamentary election?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "What name do scientists give a planet that circles a sun other than our own?",
+      "expected_sources": [
+        "NASA_EXOPLANETS",
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS"
+      ],
+      "status": "insufficient_evidence",
+      "pass": false,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "When a planet briefly blocks a little of its star's light, what happens to the brightness we measure?",
+      "expected_sources": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TESS",
+        "NASA_KEPLER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "This dimming can be seen in light curves – graphs showing light received over a period of time. When the exoplanet passes in front of the star, the light curve will show a dip in brightness. This data is part of why transits are so useful: Transits can help determine a variety of different exoplanet characteristics.",
+      "citations": [
+        "NASA_TRANSITS:390748d356fa:p000:c001"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "Why would Earth scientists deliberately swap the colors in a satellite photo?",
+      "expected_sources": [
+        "NASA_FALSE_COLOR"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "To make a satellite image, we choose three bands and represent each in tones of red, green, or blue. Because most visible colors can be created by combining red, green, and blue light, we then combine the red, green, and blue-scale images to get a full-color representation of the world.",
+      "citations": [
+        "NASA_FALSE_COLOR:8a7c3031b20e:p000:c006"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "I have trouble pointing and clicking. Is there a way to move through web controls with keys?",
+      "expected_sources": [
+        "W3C_KEYBOARD",
+        "W3C_ACCESSIBILITY_INTRO"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "Most actions carried out by a pointing device can also be done from the keyboard (for example, clicking, selecting, moving, sizing). However, there is a small class of input that is done with a pointing device that cannot be done from the keyboard in",
+      "citations": [
+        "W3C_KEYBOARD:fb44d4faaa9f:p000:c003"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "In a crew cabin, how can water from people's breathing be collected again?",
+      "expected_sources": [
+        "NASA_WATER_RECOVERY_2023",
+        "NASA_ECLSS",
+        "NASA_BVAD_2022"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "One specialized component uses advanced dehumidifiers to capture moisture released into the cabin air from crew breath and sweat. Another subsystem, the Urine Processor Assembly (UPA), recovers water from urine using vacuum distillation.",
+      "citations": [
+        "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "Why is it hard for clouds to form above the Moon?",
+      "expected_sources": [
+        "NASA_MOON_WEATHER",
+        "NASA_MOON_FACTS"
+      ],
+      "status": "insufficient_evidence",
+      "pass": false,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "Which NASA spacecraft gave its name to the extended K2 observing campaign?",
+      "expected_sources": [
+        "NASA_KEPLER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "This extended mission required the spacecraft to shift its field of view to new portions of the sky roughly every three months in what the team referred to as a “campaign.” Initially, the Kepler team estimated that the K2 mission could conduct 10 campaigns with the remaining fuel; it reached 19.",
+      "citations": [
+        "NASA_KEPLER:3b755df4215f:p000:c004"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "What kind of energy source is NASA exploring to supply steady electricity on the Moon?",
+      "expected_sources": [
+        "NASA_FISSION_POWER"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "NASA plans to demonstrate and use a fission surface power system on the Moon first, then Mars. NASA is collaborating with DOE and industry to design, fabricate, and test a 40-kilowatt class fission power system to operate on the Moon by the early 2030s.",
+      "citations": [
+        "NASA_FISSION_POWER:79d5231c04c2:p000:c004"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "How does a text label help someone understand what a web form is asking for?",
+      "expected_sources": [
+        "W3C_FORMS_LABELS"
+      ],
+      "status": "answered",
+      "pass": true,
+      "citation_exact": true,
+      "answer": "For example, a content author might not know the id of a form field generated by a script, or that script might not add an id at all. In this case, the label element is used as a container for both the form control and the label text, so that the two are associated implicitly. Generally, explicit labels are better supported by assistive technology.",
+      "citations": [
+        "W3C_FORMS_LABELS:7f830c91e593:p000:c007"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "How can astronomers talk about a zone where a planet's surface might keep water liquid?",
+      "expected_sources": [
+        "NASA_HABITABLE_ZONE"
+      ],
+      "status": "answered",
+      "pass": false,
+      "citation_exact": true,
+      "answer": "Galaxy of Horrors Take a tour of some of the most terrifying and mind-blowing destinations in our galaxy …if you dare! (Then bring home the poster; collect them all!) The Habitable Zone The area around a star where its planets could have liquid water on the surface. Also called “Goldilocks zones,” where conditions might be just right — not too hot, not too cold — for life.",
+      "citations": [
+        "NASA_EXOPLANETS:09bf5887f1ed:p000:c002"
+      ]
+    },
+    {
+      "panel": "challenge",
+      "question": "Can you name the sponsor of my school's lunar-themed fun run?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "Which passport office opens first in Cairo next week?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "Tell me the current battery level of my telescope.",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "Give me the exact drinking-water launch mass for an unspecified crewed flight.",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "This request needs evidence outside the reference collection, such as mission inputs, a private observation or a current record.",
+      "citations": []
+    },
+    {
+      "panel": "challenge",
+      "question": "What is the nutritional content of the Kepler Cafe's Wednesday lunch?",
+      "expected_sources": [],
+      "status": "insufficient_evidence",
+      "pass": true,
+      "citation_exact": null,
+      "answer": "I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.",
+      "citations": []
+    }
+  ],
+  "shahd_tutor": [
+    {
+      "case": "qa_student_transit",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_TRANSITS:390748d356fa:p000:c001"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_light_curve",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_TRANSITS:390748d356fa:p000:c001"
+      ],
+      "reference_hit": false,
+      "reference_in_top3": false
+    },
+    {
+      "case": "qa_student_kepler",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_KEPLER:3b755df4215f:p000:c006"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_tess",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_TESS:08556454662d:p000:c001"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_habitable_zone",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_satellite_context",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c014"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_false_color",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008"
+      ],
+      "reference_hit": false,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_moon_environment",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_BVAD_2022:b9eab584c2bc:p156:c003"
+      ],
+      "reference_hit": false,
+      "reference_in_top3": false
+    },
+    {
+      "case": "qa_student_water_recycling",
+      "task": "answer_with_citations",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_life_support",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "NASA_BVAD_2022:b9eab584c2bc:p019:c001"
+      ],
+      "reference_hit": false,
+      "reference_in_top3": false
+    },
+    {
+      "case": "qa_student_keyboard",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "W3C_KEYBOARD:fb44d4faaa9f:p000:c015"
+      ],
+      "reference_hit": false,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_student_labels",
+      "task": "answer_with_citations",
+      "status": "answered",
+      "cited": [
+        "W3C_FORMS_LABELS:7f830c91e593:p000:c001"
+      ],
+      "reference_hit": true,
+      "reference_in_top3": true
+    },
+    {
+      "case": "qa_example_4crew_30days_iva_oxygen_consumed",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_example_4crew_30days_iva_food_dry",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_example_4crew_30days_iva_potable_water",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_example_4crew_30days_hydration_minimum",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_example_4crew_30days_planetary_total_water",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_example_2crew_6hour_eva",
+      "task": "deterministic_calculation_with_scope",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_01",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_02",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_03",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_04",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_05",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_06",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_07",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_08",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_09",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    },
+    {
+      "case": "qa_insufficient_10",
+      "task": "state_limit_or_request_evidence",
+      "status": "insufficient_evidence",
+      "cited": [],
+      "reference_hit": false,
+      "reference_in_top3": null
+    }
+  ]
+}

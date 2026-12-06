@@ -9,14 +9,39 @@ import json
 from mimetypes import guess_type
 import os
 from pathlib import Path
-from threading import BoundedSemaphore
+from socket import SHUT_WR
+from threading import BoundedSemaphore, Lock
+from time import monotonic
 from urllib.parse import parse_qs, urlsplit
 
 from PIL import Image, ImageOps, UnidentifiedImageError
+from AI.auth import (
+    DuplicateEmailError,
+    get_user_for_token,
+    get_user_preferences,
+    login_user,
+    logout_user,
+    register_user,
+    update_user_preferences,
+)
 from AI.inference import Classifier, ROOT, research_priority
-from AI.transit import numeric_features, visual_features
+from AI.rag.assistant import ROUTE as RESEARCH_ROUTE, get_assistant, validate_question
+from AI.rag.discovery import CONVERSATION, KNOWLEDGE, PAPERS, conversation_query, serve_discovery
+from AI.studentchatbot import (
+    get_student_chatbot,
+    validate_chat_payload,
+    validate_simulation_payload,
+)
+from AI.sql_catalog import CatalogUnavailable, search_sql_catalog
+from AI.science_api import pagination, parameters, serve_science
+from AI.workspace_messages import MESSAGE_ROUTE, handle_messages
+from AI.web_accounts import ACCOUNT_PATHS, RequestError, handle_account
+from AI.transit import numeric_features, screen_plot
+from src.nvip_imagery.city_cover import ARTIFACT as URBAN_MODEL, UrbanModelUnavailable, analyze_urban_pair
 from src.nvip_imagery.change_prediction import ChangeModelCatalog
-from src.nvip_imagery.change_upload import ChangeUploadError, ROUTE, prepare_comparison, read_upload
+from src.nvip_imagery.change_upload import (
+    ChangeUploadError, MAX_BYTES, ROUTE, check_upload_type, prepare_comparison, read_upload, upload_length,
+)
 
 STATIC = Path(__file__).resolve().parent / "static"
 FRONTEND = STATIC.parents[1] / "frontend" / "dist"
@@ -32,6 +57,48 @@ if hashlib.sha256(catalog_bytes).hexdigest()!=MANIFEST["priority_catalog"]["sha2
 CATALOG = json.loads(catalog_bytes)
 CATALOG.sort(key=lambda r:(r["priority"]!="high priority",-r["score"],r["id"]))
 CHANGE_SLOT = BoundedSemaphore(1)
+RESEARCH_SLOT = BoundedSemaphore(1)
+STUDENT_OVERVIEW_ROUTE = "/api/student/overview"
+STUDENT_CHAT_ROUTE = "/api/student/chat"
+STUDENT_SIMULATE_ROUTE = "/api/student/simulate"
+REJECTED_UPLOAD_TIMEOUT = 5
+REJECTED_FRAMING_LINGER = 1
+LOGIN_WINDOW_SECONDS = 15 * 60
+LOGIN_MAX_FAILURES = 5
+LOGIN_FAILURES = {}
+LOGIN_FAILURES_LOCK = Lock()
+
+
+def _recent_login_failures(client_ip, now):
+    failures = LOGIN_FAILURES.get(client_ip, [])
+    failures = [
+        timestamp
+        for timestamp in failures
+        if now - timestamp < LOGIN_WINDOW_SECONDS
+    ]
+    if failures:
+        LOGIN_FAILURES[client_ip] = failures
+    else:
+        LOGIN_FAILURES.pop(client_ip, None)
+    return failures
+
+
+def login_is_limited(client_ip):
+    with LOGIN_FAILURES_LOCK:
+        return len(_recent_login_failures(client_ip, monotonic())) >= LOGIN_MAX_FAILURES
+
+
+def record_login_failure(client_ip):
+    with LOGIN_FAILURES_LOCK:
+        now = monotonic()
+        failures = _recent_login_failures(client_ip, now)
+        failures.append(now)
+        LOGIN_FAILURES[client_ip] = failures
+
+
+def clear_login_failures(client_ip):
+    with LOGIN_FAILURES_LOCK:
+        LOGIN_FAILURES.pop(client_ip, None)
 
 
 def load_satellite_model():
@@ -46,7 +113,7 @@ def satellite_preview(image):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def respond(self, code, body, kind="application/json"):
+    def respond(self, code, body, kind="application/json", *, cookie=None):
         if kind=="application/json":
             body=json.dumps(body,allow_nan=False).encode("utf-8")
         self.send_response(code)
@@ -54,32 +121,73 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length",str(len(body)))
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Cache-Control","no-store")
+        if cookie:
+            self.send_header("Set-Cookie",cookie)
         self.end_headers()
         self.wfile.write(body)
 
     def do_GET(self):
         url=urlsplit(self.path)
-        static={"/":("index.html","text/html; charset=utf-8"),
-                "/style.css":("style.css","text/css"),
-                "/app.js":("app.js","application/javascript"),
-                "/satellite-change":("satellite.html","text/html; charset=utf-8"),
-                "/satellite.css":("satellite.css","text/css"),
-                "/satellite.js":("satellite.js","application/javascript"),
-                "/examples/satellite-2018.jpg":("examples/satellite-2018.jpg","image/jpeg"),
-                "/examples/satellite-2019.jpg":("examples/satellite-2019.jpg","image/jpeg"),
-                "/examples/planet.png":("examples/planet.png","image/png"),
-                "/examples/not_planet.png":("examples/not_planet.png","image/png"),
-                "/examples/negative_correct.png":("examples/negative_correct.png","image/png")}
+        if url.path in ACCOUNT_PATHS:
+            return handle_account(self, url.path)
+        if url.path == "/api/auth/me":
+            scheme, separator, token = self.headers.get("Authorization", "").partition(" ")
+            if not separator or scheme.lower() != "bearer" or not token.strip():
+                return self.respond(401, {"error": "Authentication required."})
+            try:
+                user = get_user_for_token(token.strip())
+            except Exception as error:
+                self.log_error("Session lookup failed: %s", type(error).__name__)
+                return self.respond(503, {"error": "Authentication is temporarily unavailable."})
+            if user is None:
+                return self.respond(401, {"error": "Invalid or expired session."})
+            return self.respond(200, {"user": user})
+        if url.path == "/api/user/preferences":
+            scheme, separator, token = self.headers.get("Authorization", "").partition(" ")
+            if not separator or scheme.lower() != "bearer" or not token.strip():
+                return self.respond(401, {"error": "Authentication required."})
+            try:
+                user = get_user_for_token(token.strip())
+                if user is None:
+                    return self.respond(401, {"error": "Invalid or expired session."})
+                preferences = get_user_preferences(user["user_id"])
+                return self.respond(200, {"preferences": preferences})
+            except Exception as error:
+                self.log_error("Preferences lookup failed: %s", type(error).__name__)
+                return self.respond(503, {"error": "Preferences are temporarily unavailable."})
+        if url.path.startswith("/api/science/"):
+            return serve_science(self, url)
+        if url.path in (KNOWLEDGE, PAPERS):
+            return serve_discovery(self, url, RESEARCH_SLOT)
+        if url.path == STUDENT_OVERVIEW_ROUTE:
+            try:
+                return self.respond(200, get_student_chatbot().store.overview_payload())
+            except FileNotFoundError as error:
+                self.log_error("Student chatbot data unavailable: %s", str(error))
+                return self.respond(503, {"error": "The student learning and simulation datasets are unavailable."})
+            except Exception as error:
+                self.log_error("Student overview failed: %s", type(error).__name__)
+                return self.respond(503, {"error": "The student chatbot service is unavailable."})
+        if match := MESSAGE_ROUTE.fullmatch(url.path):
+            return handle_messages(self, match[1], url.query)
         frontend_index = FRONTEND / "index.html"
         has_frontend = frontend_index.is_file()
-        if url.path in static and (url.path != "/" or not has_frontend):
-            rel,mime=static[url.path]
-            return self.respond(200,(STATIC/rel).read_bytes(),mime)
+        if url.path == "/satellite-change":
+            self.send_response(301)
+            self.send_header("Location", "/earth/change-detection")
+            self.end_headers()
+            return
+        if url.path in {"/examples/" + name for name in (
+            "satellite-2018.jpg", "satellite-2019.jpg", "planet.png", "not_planet.png", "negative_correct.png"
+        )}:
+            mime = "image/png" if url.path.endswith(".png") else "image/jpeg"
+            return self.respond(200, (STATIC / url.path[1:]).read_bytes(), mime)
         if url.path=="/api/health":
             return self.respond(200,{"status":"ok","version":MANIFEST["version"],"models":list(MODELS),
                                      "deployment_commit":DEPLOYMENT_COMMIT,
                                      "satellite_change":self.server.change_predictor is not None,
                                      "satellite_models":self.server.satellite_models,
+                                     "urban_vegetation": self.server.change_predictor is not None and URBAN_MODEL.is_file(),
                                      "satellite_default_model":self.server.satellite_default_model,
                                      "satellite_upload_policy":"raster-resize-v1"})
         if url.path=="/api/metrics":
@@ -89,32 +197,92 @@ class Handler(BaseHTTPRequestHandler):
             search=q.get("q",[""])[0].strip().casefold()[:100]
             mission=q.get("mission",[""])[0]
             priority=q.get("priority",[""])[0]
-            rows=(r for r in CATALOG if (not search or search in r["id"].casefold()) and
-                  (not mission or r["mission"]==mission) and (not priority or r["priority"]==priority))
-            return self.respond(200,{"results":list(islice(rows,40))})
-        if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(("/assets/", "/imagery/"))):
+            paged = any(k in parse_qs(url.query, keep_blank_values=True) for k in ("limit", "offset"))
+            try:
+                limit, offset = pagination(parameters(url.query, {"q","mission","priority","limit","offset"})) if paged else (40, 0)
+            except ValueError:
+                return self.respond(400, {"error": "Invalid catalog pagination."})
+            server = os.environ.get("NVIP_SQL_SERVER")
+            if server:
+                try:
+                    results = search_sql_catalog(
+                        server, MANIFEST["priority_catalog"]["sha256"], search, mission, priority,
+                        **({"limit": limit+1, "offset": offset} if paged else {})
+                    )
+                except CatalogUnavailable as error:
+                    self.log_error("SQL catalog unavailable: %s", str(error))
+                    return self.respond(503, {"error": "The catalog database is unavailable."})
+            else:
+                rows=(r for r in CATALOG if (not search or search in r["id"].casefold()) and
+                      (not mission or r["mission"]==mission) and (not priority or r["priority"]==priority))
+                results = list(islice(rows, offset, offset+limit+int(paged)))
+            response = {"results": results[:limit]}
+            if server:
+                response["source"] = "azure-sql"
+            if paged:
+                response.update(limit=limit, offset=offset, next_offset=offset+limit if len(results)>limit else None)
+            return self.respond(200,response)
+        if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(("/assets/", "/imagery/", "/audio/music/"))):
             relative_path = url.path.lstrip("/")
             asset = (FRONTEND / relative_path).resolve()
             if asset.is_relative_to(FRONTEND.resolve()) and asset.is_file():
-                media_type = guess_type(asset.name)[0] or "application/octet-stream"
+                media_type = "audio/ogg" if asset.suffix.lower() == ".ogg" else guess_type(asset.name)[0]
+                media_type = media_type or "application/octet-stream"
                 return self.respond(200, asset.read_bytes(), media_type)
         elif (has_frontend and url.path != "/api" and not url.path.startswith("/api/")
               and "." not in url.path.rstrip("/").rsplit("/", 1)[-1]):
             return self.respond(200, frontend_index.read_bytes(), "text/html; charset=utf-8")
         self.respond(404,{"error":"Unknown endpoint."})
 
+    def do_PATCH(self):
+        url = urlsplit(self.path)
+        if url.path != "/api/user/preferences":
+            return self.respond(404, {"error": "Unknown endpoint."})
+        scheme, separator, token = self.headers.get("Authorization", "").partition(" ")
+        if not separator or scheme.lower() != "bearer" or not token.strip():
+            return self.respond(401, {"error": "Authentication required."})
+        try:
+            user = get_user_for_token(token.strip())
+        except Exception as error:
+            self.log_error("Session lookup failed: %s", type(error).__name__)
+            return self.respond(503, {"error": "Authentication is temporarily unavailable."})
+        if user is None:
+            return self.respond(401, {"error": "Invalid or expired session."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= 10_000:
+                return self.respond(413, {"error": "Invalid request size."})
+            if self.headers.get_content_type() != "application/json":
+                return self.respond(415, {"error": "Use application/json."})
+            payload = json.loads(self.rfile.read(size))
+            if not isinstance(payload, dict):
+                raise ValueError("Expected a JSON object.")
+            preferences = update_user_preferences(user["user_id"], payload)
+            return self.respond(200, {"preferences": preferences})
+        except (ValueError, TypeError) as error:
+            return self.respond(400, {"error": str(error)})
+        except Exception as error:
+            self.log_error("Preferences update failed: %s", type(error).__name__)
+            return self.respond(503, {"error": "Preferences are temporarily unavailable."})
+
     def do_POST(self):
         url = urlsplit(self.path)
+        if url.path in ACCOUNT_PATHS:
+            return handle_account(self, url.path)
+        if match := MESSAGE_ROUTE.fullmatch(url.path):
+            return handle_messages(self, match[1], url.query)
         if url.path == ROUTE:
-            query = parse_qs(url.query, keep_blank_values=True)
-            requested = query.get("model", [self.server.satellite_default_model])
-            if len(requested) != 1:
-                return self.respond(400, {"error": "Choose one satellite model."})
-            return self.predict_satellite_change(requested[0], previews=query.get("previews") == ["1"])
-        if self.path not in ("/api/classify/tabular","/api/classify/image","/api/priority"):
+            return self.handle_satellite_upload(parse_qs(url.query, keep_blank_values=True))
+        if self.path not in ("/api/classify/tabular", "/api/classify/image", "/api/priority", RESEARCH_ROUTE, CONVERSATION,
+                             STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE,
+                             "/api/auth/register", "/api/auth/login", "/api/auth/logout"):
             return self.respond(404,{"error":"Unknown endpoint."})
         try:
             size=int(self.headers.get("Content-Length","0"))
+            if self.path == RESEARCH_ROUTE and size > 32_768:
+                return self.respond(413, {"error":"Research request exceeds 32 KiB."})
+            if self.path in (CONVERSATION, STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE) and size > 65_536:
+                return self.respond(413, {"error":"Conversation request exceeds 64 KiB."})
             if not 0<size<=1_500_000:
                 return self.respond(413,{"error":"Request size must be between 1 byte and 1.5 MB."})
             if self.headers.get_content_type()!="application/json":
@@ -122,6 +290,81 @@ class Handler(BaseHTTPRequestHandler):
             payload=json.loads(self.rfile.read(size))
             if not isinstance(payload,dict):
                 raise ValueError("Expected a JSON object.")
+            if url.path == "/api/auth/register":
+                try:
+                    user = register_user(payload.get("full_name"), payload.get("email"), payload.get("password"))
+                except RequestError as error:
+                    return self.respond(error.status, {"error": str(error)})
+                except DuplicateEmailError:
+                    return self.respond(409, {"error": "Email already registered."})
+                except ValueError as error:
+                    return self.respond(400, {"error": str(error)})
+                except Exception as error:
+                    self.log_error("Registration failed: %s", type(error).__name__)
+                    return self.respond(503, {"error": "Registration is temporarily unavailable."})
+                return self.respond(201, {"user": user})
+            if url.path == "/api/auth/login":
+                client_ip = self.client_address[0]
+                if login_is_limited(client_ip):
+                    return self.respond(429, {"error": "Too many login attempts. Try again later."})
+                try:
+                    result = login_user(payload.get("email"), payload.get("password"))
+                except RequestError as error:
+                    return self.respond(error.status, {"error": str(error)})
+                except Exception as error:
+                    self.log_error("Login failed: %s", type(error).__name__)
+                    return self.respond(503, {"error": "Login is temporarily unavailable."})
+                if result is None:
+                    record_login_failure(client_ip)
+                    return self.respond(401, {"error": "Invalid email or password."})
+                clear_login_failures(client_ip)
+                return self.respond(200, result)
+            if url.path == "/api/auth/logout":
+                scheme, separator, token = self.headers.get("Authorization", "").partition(" ")
+                if not separator or scheme.lower() != "bearer" or not token.strip():
+                    return self.respond(401, {"error": "Authentication required."})
+                try:
+                    logged_out = logout_user(token.strip())
+                except Exception as error:
+                    self.log_error("Logout failed: %s", type(error).__name__)
+                    return self.respond(503, {"error": "Logout is temporarily unavailable."})
+                if not logged_out:
+                    return self.respond(401, {"error": "Invalid or expired session."})
+                return self.respond(200, {"message": "Logged out."})
+            if self.path == STUDENT_CHAT_ROUTE:
+                validate_chat_payload(payload)
+                try:
+                    chatbot = get_student_chatbot()
+                except FileNotFoundError as error:
+                    self.log_error("Student chatbot data unavailable: %s", str(error))
+                    return self.respond(503, {"error": "The student learning and simulation datasets are unavailable."})
+                except Exception as error:
+                    self.log_error("Student chatbot unavailable: %s", type(error).__name__)
+                    return self.respond(503, {"error": "The student chatbot is unavailable."})
+                return self.respond(200, chatbot.answer(payload))
+            if self.path == STUDENT_SIMULATE_ROUTE:
+                try:
+                    chatbot = get_student_chatbot()
+                except FileNotFoundError as error:
+                    self.log_error("Student simulation data unavailable: %s", str(error))
+                    return self.respond(503, {"error": "The student learning and simulation datasets are unavailable."})
+                except Exception as error:
+                    self.log_error("Student simulator unavailable: %s", type(error).__name__)
+                    return self.respond(503, {"error": "The student simulator is unavailable."})
+                inputs = validate_simulation_payload(payload, chatbot.store)
+                return self.respond(200, chatbot.simulator.run(inputs))
+            if self.path in (RESEARCH_ROUTE, CONVERSATION):
+                question = conversation_query(payload) if self.path == CONVERSATION else validate_question(payload)
+                if not RESEARCH_SLOT.acquire(blocking=False):
+                    return self.respond(429, {"error":"Another research question is running. Please retry."})
+                try:
+                    result = get_assistant().answer(question)
+                except Exception as error:
+                    self.log_error("Research model unavailable: %s", type(error).__name__)
+                    return self.respond(503, {"error":"The research assistant is unavailable."})
+                finally:
+                    RESEARCH_SLOT.release()
+                return self.respond(200, result)
             if self.path=="/api/classify/tabular":
                 vector=numeric_features(payload["mission"],payload["period_days"],payload["duration_hr"],payload["depth_ppm"])
                 result=MODELS["tabular"].predict(vector)
@@ -130,7 +373,7 @@ class Handler(BaseHTTPRequestHandler):
                 with Image.open(BytesIO(blob)) as im:
                     if im.format!="PNG":
                         raise ValueError("Upload a standardized PNG plot.")
-                    result=MODELS["visual"].predict(visual_features(im))
+                    result=screen_plot(MODELS["visual"], im)
             else:
                 result=research_priority(payload["mission"],payload.get("planet_radius"),
                      payload.get("insolation"),payload.get("depth_ppm"),payload.get("magnitude"))
@@ -139,19 +382,76 @@ class Handler(BaseHTTPRequestHandler):
                 OSError, Image.DecompressionBombError) as error:
             self.respond(400,{"error":"Invalid input: "+str(error)[:220]})
 
-    def predict_satellite_change(self, model_id, previews=False):
+    def discard_satellite_body(self, length, timeout):
+        deadline = monotonic() + timeout
+        prior_timeout = self.connection.gettimeout()
+        try:
+            while length:
+                remaining_time = deadline - monotonic()
+                if remaining_time <= 0:
+                    raise TimeoutError
+                self.connection.settimeout(remaining_time)
+                chunk = self.rfile.read1(min(length, 64 * 1024))
+                if not chunk:
+                    raise ChangeUploadError(400, "Incomplete upload")
+                length -= len(chunk)
+        finally:
+            self.connection.settimeout(prior_timeout)
+
+    def reject_satellite_upload(self, length, status, message):
+        # A proxy can still be writing the request when a small JSON error is ready.
+        try:
+            self.discard_satellite_body(length, REJECTED_UPLOAD_TIMEOUT)
+        except ChangeUploadError as error:
+            return self.respond(error.status, {"error": str(error)})
+        except TimeoutError:
+            return self.respond(408, {"error": "The upload timed out. Try a smaller image pair."})
+        except ConnectionError:
+            return
+        return self.respond(status, {"error": message})
+
+    def reject_satellite_framing(self, error):
+        # Reply before reading an oversized or untrusted length. Send a FIN first
+        # and give in-flight bytes a brief, capped discard window to avoid a reset.
+        self.close_connection = True
+        try:
+            self.respond(error.status, {"error": str(error)})
+            self.connection.shutdown(SHUT_WR)
+            self.discard_satellite_body(MAX_BYTES, REJECTED_FRAMING_LINGER)
+        except (OSError, ChangeUploadError):
+            pass
+
+    def handle_satellite_upload(self, query):
+        try:
+            length = upload_length(self.headers)
+        except ChangeUploadError as error:
+            return self.reject_satellite_framing(error)
+        urban = query.get("urban_vegetation", ["0"])
+        if urban not in (["0"], ["1"]):
+            return self.reject_satellite_upload(length, 400, "Choose one urban vegetation setting.")
+        requested = query.get("model", [self.server.satellite_default_model])
+        if len(requested) != 1:
+            return self.reject_satellite_upload(length, 400, "Choose one satellite model.")
+        model_id = requested[0]
         predictor = self.server.change_predictor
         if predictor is None:
-            return self.respond(503, {"error": "Satellite comparison is unavailable."})
+            return self.reject_satellite_upload(length, 503, "Satellite comparison is unavailable.")
         if model_id not in self.server.satellite_ids:
-            return self.respond(400, {"error": "Unknown satellite model."})
+            return self.reject_satellite_upload(length, 400, "Unknown satellite model.")
+        try:
+            check_upload_type(self.headers)
+        except ChangeUploadError as error:
+            return self.reject_satellite_upload(length, error.status, str(error))
         if not CHANGE_SLOT.acquire(blocking=False):
-            return self.respond(429, {"error": "One comparison is already running. Try again shortly."})
+            return self.reject_satellite_upload(length, 429, "One comparison is already running. Try again shortly.")
+        return self.predict_satellite_change(predictor, model_id, previews=query.get("previews") == ["1"], urban=urban == ["1"])
+
+    def predict_satellite_change(self, predictor, model_id, previews=False, urban=False):
         prior_timeout = self.connection.gettimeout()
         try:
             self.connection.settimeout(30)
             details = {}
-            images, geometry = prepare_comparison(read_upload(self.headers, self.rfile, details))
+            images, geometry = prepare_comparison(read_upload(self.headers, self.rfile, details), register=model_id not in ("change-registered-v3", "change-registered-v3-1"))
             if isinstance(predictor, ChangeModelCatalog):
                 try:
                     predictor = predictor.select(model_id)
@@ -159,6 +459,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.log_error("Satellite release unavailable: %s", type(error).__name__)
                     return self.respond(503, {"error": "The selected satellite model is unavailable."})
             result = predictor.predict(**images)
+            if urban and not result.get("inconclusive_reason"):
+                try:
+                    result["urban_vegetation"] = analyze_urban_pair(**images)
+                except UrbanModelUnavailable:
+                    return self.respond(503, {"error": "The urban vegetation model is unavailable."})
             result["input_geometry"] = geometry
             result["input_formats"] = details
             if previews:

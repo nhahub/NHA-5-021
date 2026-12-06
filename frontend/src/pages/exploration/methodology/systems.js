@@ -1,0 +1,93 @@
+export const statuses = {
+  repository: { label: 'Repository verified', description: 'Code, artifacts, or frontend behavior verified in the checkout.' },
+  configured: { label: 'Implemented · live unverified', description: 'Runnable service or deployment configuration exists. Hosted operation was not verified here.' },
+  conditional: { label: 'Conditional or unavailable', description: 'Requires a configured runtime or an integration the current interface cannot reach.' },
+  planned: { label: 'Planned or incomplete', description: 'Documented target with no verified serving path in this checkout.' },
+};
+
+export const nodes = {
+  sources: ['Scientific source artifacts', 'repository',
+    'The project keeps downloaded Kepler and TESS catalogs, light-curve metadata, and Earth Observation pair indexes. The analytics generator reads these reviewed local inputs.',
+    'NASA Exoplanet Archive catalog CSVs, MAST-derived Parquet metadata, and imagery JSONL indexes. See the Scientific Data Catalog below.'],
+  snapshot: ['Offline snapshot generator', 'repository',
+    'A Node script checks artifact identity, counts and cohort definitions, then emits bounded statistics and checksums.',
+    'frontend/scripts/generate-analytics-snapshot.mjs reads local sources and generates schema 2. Raw catalogs and weights stay outside this frontend path.'],
+  analytics: ['Scientific Analytics', 'repository',
+    'React and Vite deliver the generated aggregates. Explorer and Researcher see the same numbers and can inspect exact tables.',
+    'frontend/src/pages/analytics/snapshot.json is read by the browser. Population controls do not query the bounded catalog endpoint.'],
+  apiClients: ['Scientific workspace clients', 'repository',
+    'Exoplanet Explorer requests catalog records and submits inference inputs. Change Detection Lab submits aligned image pairs when the runtime advertises a model.',
+    'The frontend checks response contracts and exposes unavailable states. A hosted response was not tested for this review.'],
+  api: ['Python scientific API', 'configured',
+    'The service handles catalog queries, exoplanet inference and follow-up scoring. It also exposes release and health metadata.',
+    'AI/app.py implements GET /api/health, /api/metrics and /api/catalog, plus POST /api/classify/tabular, /api/classify/image and /api/priority. The catalog is a bounded in-memory view over an on-disk JSON artifact.'],
+  intelligence: ['Models and follow-up rubric', 'configured',
+    'Checksum-identified exoplanet classifiers return a transit interpretation. The follow-up rubric scores available evidence separately.',
+    'AI/models/manifest.json records the exoplanet release. The satellite upload endpoint POST /api/v1/images/predict-change is conditional on the configured runtime and loaded ONNX artifacts.'],
+  csv: ['User CSV', 'repository',
+    'The user opens a local CSV in Dashboard Builder. Its contents stay in the browser tab during the tested workflow.',
+    'The file input sends the selected file to the browser worker. This path does not depend on Python or cloud storage.'],
+  worker: ['Browser analysis worker', 'repository',
+    'A dedicated worker profiles values, applies filters, and calculates statistics and chart inputs.',
+    'frontend/src/pages/analytics/builder/dataset.worker.js owns the input and selected rows. Leaving the workspace disposes of the local dataset session.'],
+  builder: ['Dashboard Builder and exports', 'repository',
+    'React renders the selected cohort and generates local downloads. Tables expose the displayed chart values.',
+    'The local workflow supports selected CSV, PNG and an allowlisted configuration JSON. Chart recommendations use deterministic rules.'],
+  knowledge: ['Prepared reference corpus', 'repository',
+    'The repository contains retrieved sources, passage metadata, rights information and authored evaluation cases.',
+    'data/AI_Data/source_manifest.json records source URLs and checksums. The prepared collection is evidence of data preparation.'],
+  research: ['Research Center', 'conditional',
+    'Ask NVIP sends independent questions to the local research service and displays cited passages from the Gold corpus when the model is available.',
+    'Scientific Literature uses a separate workflow. Independent document retrieval and external paper search remain unavailable.'],
+  satellite: ['Satellite inference runtime', 'conditional',
+    'Python can accept an ordered RGB image pair when satellite serving is enabled and a model is loaded. The Change Detection Lab uses the model list advertised by service health.',
+    'models/rgb-change-v2/catalog.json describes configured release identifiers. Live availability depends on the Python host and ONNX runtime.'],
+  access: ['Explorer and Researcher access', 'repository',
+    'The public page is open to visitors. Workspace access uses in-memory preview roles in development or an explicitly enabled public demo.',
+    'AuthProvider and RequireAccess reserve backend-verified sessions for future integration. Preview roles are temporary presentation modes.'],
+  azure: ['Azure demo deployment', 'configured',
+    'A GitHub Actions workflow builds the public demo and configures deployment to Azure App Service. There is a separate Azure connection check.',
+    'The checked-in workflows describe packaging, deployment and probes. No hosted deployment or service health result is asserted by this page.'],
+  storage: ['Storage and identity roadmap', 'planned',
+    'Versioned repository artifacts and local files supply the paths documented here. Persistent account identity and managed analytical serving remain future work.',
+    'Azure SQL-backed APIs, persistent account sessions, and reporting views are planned integrations. No live database connection, cloud data pipeline execution, or authorized Power BI report was verified.'],
+};
+
+export const flows = [
+  { name: 'Repository analytics', steps: ['sources', 'snapshot', 'analytics'],
+    text: 'Reviewed local files feed the offline generator. The frontend reads the resulting aggregate snapshot for Scientific Analytics.' },
+  { name: 'Scientific requests', steps: ['apiClients', 'api', 'intelligence'],
+    text: 'Workspace requests reach Python when configured. The service loads release artifacts and returns results to the requesting workspace.' },
+  { name: 'Browser-only analytics', steps: ['csv', 'worker', 'builder'],
+    text: 'A user CSV goes to a worker in the same browser tab. The worker returns summaries for display and local export.' },
+];
+
+export const otherNodes = ['knowledge', 'research', 'satellite', 'access', 'azure', 'storage'];
+
+export const pipelines = [
+  { name: 'Exoplanet catalogs', stages: [
+    ['Acquisition', 'repository', 'Original mission catalogs', 'NASA Exoplanet Archive KOI and TOI records supply the canonical CSVs. One row identifies a mission signal. The TESS snapshot carries a source release date.'],
+    ['Bronze', 'repository', 'Preserved source rows', 'The original CSVs preserve source identifiers, disposition codes and catalog fields. Two TESS records have blank dispositions. Host identifiers are mission-specific.'],
+    ['Validation', 'repository', 'Typed cohort counts', 'The snapshot generator checks identifiers, schemas, finite numeric values and provisional measurement thresholds. It keeps missing, invalid and screening exclusions distinct.'],
+    ['Downstream', 'repository', 'Snapshot and bounded catalog', 'Scientific Analytics reads full-catalog aggregates. Catalog search reads a separate bounded priority artifact. These are distinct populations and outputs.'],
+  ] },
+  { name: 'Light curves', stages: [
+    ['Acquisition', 'repository', 'MAST via Lightkurve', 'The Bronze notebook requests Kepler long-cadence and TESS SPOC two-minute data. The download plan and failure log preserve sample membership and missing outcomes.'],
+    ['Bronze', 'repository', 'Target, plan and acquisition metadata', 'Parquet products distinguish signals, planned stars, readable acquisitions and historical failures. Downloaded stellar files may contain multiple quarters or sectors.'],
+    ['Silver', 'repository', 'Signal-level processing', 'The Silver notebook uses quality filtering, phase and epoch handling, and per-signal output. The checked-in metadata records baseline, coverage and quality flags.'],
+    ['Gold', 'planned', 'Gold light-curve product incomplete', 'The inspected Gold directory is empty and no Gold light-curve product is tracked. Curated Azure SQL analytical views are the proposed serving layer. Their implementation is unverified. The frontend supports local CSV and simulation. Live retrieval of these observations is unavailable.'],
+  ] },
+  { name: 'Earth Observation imagery', stages: [
+    ['Acquisition', 'repository', 'Rendered RGB archives', 'The prepared inputs include DynamicEarthNet compressed RGB and Landsat-SCD rendered image pairs. The archive evidence records retrieval and checksums.'],
+    ['Bronze', 'repository', 'Source layout and manifests', 'Source paths and source-image hashes remain traceable in the imagery inventory. Bulk imagery lives outside Git.'],
+    ['Silver', 'repository', 'Image and split checks', 'Preparation tracks decoded duplicates, padding validity, observation pairing and spatial splits. Landsat-SCD excludes an overlap buffer from experiments.'],
+    ['Gold', 'repository', 'Curated pair and quality indexes', 'Gold catalog artifacts expose observation or pair identities, split membership and validation summaries. Scientific Analytics reads their aggregates, and offline model evaluation uses a defined subset.'],
+    ['Downstream', 'conditional', 'Change Detection Lab', 'The lab can submit two user-aligned RGB observations to a configured runtime. Pair catalogs and released evaluation results describe separate offline inputs.'],
+  ] },
+  { name: 'Scientific literature', stages: [
+    ['Acquisition', 'repository', 'Curated reference selection', 'The prepared collection includes NASA, W3C and project references. Bounded retrieval recorded source URLs, dates, rights notes and failed fetches.'],
+    ['Preservation', 'repository', 'Raw bytes and attribution', 'Original HTML and PDF bytes and source checksums are preserved alongside the source manifest. Retrieval and publication dates have separate meaning.'],
+    ['Processing', 'repository', 'Passages and evaluation cases', 'The project extracts bounded passages with locators and checksums, adds authored learning and project material, and stores evaluation cases.'],
+    ['Downstream', 'conditional', 'Research Center availability', 'Ask NVIP uses the Gold retrieval bundle for cited question answering when the model is available. Scientific Literature has no verified live search for documents or external papers.'],
+  ] },
+];

@@ -1,0 +1,12 @@
+{
+  "source_sha256": "23d2bcb3216d91ebed4cf2ec6051a79f15fa46a36e6ffce63c9f2fcc3df09407",
+  "sha256": "6a2b2107f2283acadf6e49f7d9db3489cdf8ef59bce23b872a238afbaaf1ebce",
+  "opset": 18,
+  "parity_cells_per_case": 65536,
+  "differing_cells": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

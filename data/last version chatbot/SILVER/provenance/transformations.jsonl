@@ -1,0 +1,6 @@
+{"step": "clean_html_tail", "rule": "drop known site chrome after 55% of text", "affected_documents": 18}
+{"step": "sentence_boundary_chunking", "target_words": 240, "max_words": 320, "overlap": 0}
+{"step": "cross_document_dedupe", "containment_threshold": 0.85, "clusters": 0}
+{"step": "passage_crosswalk", "rows": 675, "method": "shingle containment plus word-offset overlap"}
+{"step": "rights_assignment", "rule": "NASA US-government attribution; BVAD NTRS public use; W3C 2023 document license; internal verification renders excluded from retrieval"}
+{"step": "simulator_verification", "tables": ["BVAD_T3_31", "BVAD_T4_20", "BVAD_T4_47", "BVAD_T4_48", "OCHMO_WATER_T4"], "arithmetic_all_ok": true}

@@ -1,0 +1,145 @@
+{
+  "generated_at_utc": "2026-11-29T22:05:42+00:00",
+  "rule": "Each passage carries its own notice. W3C passages must keep the original URL and copyright notice; no source text is modified.",
+  "w3c_license": "https://www.w3.org/copyright/document-license-2023/",
+  "documents": [
+    {
+      "document_id": "NASA_BVAD_2022",
+      "rights_tier": "public_use_permitted_attribution",
+      "required_notice": "Ewert, M.K., Chen, T.T., and Powell, C.D. Life Support Baseline Values and Assumptions Document, NASA/TP-2015-218570, Revision 2, February 2022. NASA NTRS record 20210024855, public use permitted; third-party material retains its own rights.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_ECLSS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Environmental Control and Life Support Systems', https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_EXOPLANET_METHODS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'How We Find and Characterize Exoplanets', https://science.nasa.gov/exoplanets/how-we-find-and-characterize/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_EXOPLANETS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Exoplanets overview', https://science.nasa.gov/exoplanets/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_FALSE_COLOR",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'How to Interpret a False-Color Satellite Image', https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_FISSION_POWER",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Fission Surface Power', https://www.nasa.gov/exploration-systems-development-mission-directorate/fission-surface-power/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_HABITABLE_ZONE",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'The Habitable Zone', https://science.nasa.gov/exoplanets/habitable-zone/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_KEPLER",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Kepler / K2 mission', https://science.nasa.gov/mission/kepler/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_MOON_FACTS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Moon Facts', https://science.nasa.gov/moon/facts/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_MOON_WEATHER",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Weather on the Moon', https://science.nasa.gov/moon/weather-on-the-moon/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_ORION_CREW",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Orion Crew Systems', https://www.nasa.gov/reference/crew-systems/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_REMOTE_SENSING",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'Remote Sensing', https://science.nasa.gov/earth/earth-observatory/remote-sensing/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_SATELLITE_INTERPRETATION",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'How to Interpret a Satellite Image', https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-satellite-image/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_TESS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'TESS mission', https://science.nasa.gov/mission/tess/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_TRANSITS",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'What is a transit?', https://science.nasa.gov/exoplanets/whats-a-transit/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_USE_POLICY",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'NASA Images and Media Usage Guidelines', https://www.nasa.gov/nasa-brand-center/images-and-media/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_WATER_RECOVERY_2023",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'NASA Achieves Water Recovery Milestone on International Space Station', https://www.nasa.gov/missions/station/nasa-achieves-water-recovery-milestone-on-international-space-station/. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "NASA_WATER_TECH_BRIEF",
+      "rights_tier": "us_government_work_attribution",
+      "required_notice": "Source: NASA, 'NASA-STD-3001 Technical Brief: Water - Human Consumption', https://www.nasa.gov/wp-content/uploads/2023/12/ochmo-tb-027-water.pdf. NASA content generally is not subject to copyright in the United States; attribution retained. Third-party material and NASA identifiers retain their own restrictions; no NASA endorsement implied.",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "document_id": "W3C_ACCESSIBILITY_INTRO",
+      "rights_tier": "license_attribution_required_no_modification",
+      "required_notice": "Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. Original notices are retained in raw HTML; extraction changes formatting. Source: https://www.w3.org/WAI/fundamentals/accessibility-intro/. W3C Document License 2023: https://www.w3.org/copyright/document-license-2023/",
+      "license_url": "https://www.w3.org/copyright/document-license-2023/"
+    },
+    {
+      "document_id": "W3C_DOCUMENT_LICENSE",
+      "rights_tier": "license_attribution_required_no_modification",
+      "required_notice": "Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. Original notices are retained in raw HTML; extraction changes formatting. Source: https://www.w3.org/copyright/document-license-2023/. W3C Document License 2023: https://www.w3.org/copyright/document-license-2023/",
+      "license_url": "https://www.w3.org/copyright/document-license-2023/"
+    },
+    {
+      "document_id": "W3C_FORMS_LABELS",
+      "rights_tier": "license_attribution_required_no_modification",
+      "required_notice": "Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. Original notices are retained in raw HTML; extraction changes formatting. Source: https://www.w3.org/WAI/tutorials/forms/labels/. W3C Document License 2023: https://www.w3.org/copyright/document-license-2023/",
+      "license_url": "https://www.w3.org/copyright/document-license-2023/"
+    },
+    {
+      "document_id": "W3C_KEYBOARD",
+      "rights_tier": "license_attribution_required_no_modification",
+      "required_notice": "Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. Original notices are retained in raw HTML; extraction changes formatting. Source: https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html. W3C Document License 2023: https://www.w3.org/copyright/document-license-2023/",
+      "license_url": "https://www.w3.org/copyright/document-license-2023/"
+    },
+    {
+      "document_id": "W3C_PAGE_STRUCTURE",
+      "rights_tier": "license_attribution_required_no_modification",
+      "required_notice": "Copyright © 2026 World Wide Web Consortium. W3C® liability, trademark and permissive license rules apply unless otherwise noted. Original notices are retained in raw HTML; extraction changes formatting. Source: https://www.w3.org/WAI/tutorials/page-structure/. W3C Document License 2023: https://www.w3.org/copyright/document-license-2023/",
+      "license_url": "https://www.w3.org/copyright/document-license-2023/"
+    }
+  ]
+}

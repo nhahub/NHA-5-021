@@ -33,7 +33,6 @@ export default function AIAnalysisLab() {
   return (
     <div className="exo-page analysis-lab" data-destination="exoplanets">
       <header className="exo-heading">
-        <nav aria-label="Breadcrumb"><Link to="/exoplanets">Exoplanet Explorer</Link></nav>
         <p className="exo-label">Model-assisted investigation</p>
         <h1>AI Analysis Lab</h1>
         <p>{researcher ? 'Review measurement provenance, model output and held-out evaluation before interpreting results.'
@@ -48,7 +47,7 @@ export default function AIAnalysisLab() {
       {candidate.loading && <LoadingState message="Resolving exact catalog measurements…" />}
       {candidate.error && <ErrorState message={`${analyzeError(candidate.error)} Manual analysis is available.`} onRetry={candidate.retry} />}
       {candidate.data && !record && <ScientificNotice>The bounded catalog lookup did not resolve a unique exact match. Manual analysis is available.</ScientificNotice>}
-      <div className="actions analysis-modes" role="group" aria-label="Analysis mode">
+      <div className="actions analysis-modes workspace-tool-switch" role="group" aria-label="Analysis mode">
         {modes.map(([key, label, accent]) => <Button key={key} variant="secondary" data-destination={accent}
           aria-pressed={mode === key} onClick={() => setMode(key)}>{label}</Button>)}
       </div>

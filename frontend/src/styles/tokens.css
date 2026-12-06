@@ -5,6 +5,7 @@
     --midnight: #0e1625;
     --observatory: #172334;
     --orbital-border: #2b394d;
+    --control-border: #647a98;
     --starlight: #f0f4fa;
     --cosmic-dust: #a1b0c5;
     --celestial-blue: #8cb9f5;
@@ -22,6 +23,10 @@
     --font-display: 'Space Grotesk Variable', 'Arial', sans-serif;
     --font-body: 'Inter Variable', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --type-page: clamp(2.25rem, 5vw, 4.25rem);
+    --type-section: clamp(1.5rem, 2.8vw, 2.35rem);
+    --type-caption: .8125rem;
+    --reading-width: 65ch;
     --space-1: .25rem;
     --space-2: .5rem;
     --space-3: .75rem;
@@ -31,18 +36,28 @@
     --space-12: 3rem;
     --space-16: 4rem;
     --space-24: 6rem;
-    --radius-input: 8px;
-    --radius-card: 12px;
-    --radius-image: 16px;
+    --radius-button: 999px;
+    --radius-input: 6px;
+    --radius-card: 10px;
+    --radius-image: 12px;
     --border: 1px;
     --icon-sm: 16px;
     --icon-md: 20px;
     --icon-lg: 24px;
-    --interaction: 180ms;
-    --section-motion: 500ms;
+    --button-motion: 140ms;
+    --selection-motion: 180ms;
+    --interaction: 200ms;
+    --card-motion: 240ms;
+    --section-motion: 480ms;
+    --hero-motion: 740ms;
+    --page-motion: 250ms;
+    --ease-enter: cubic-bezier(.2, .65, .24, 1);
+    --ease-interaction: cubic-bezier(.2, .55, .35, 1);
     --sidebar: 15rem;
     --frame: 90rem;
     --gutter: clamp(1rem, 5vw, 5rem);
+    --workspace-gutter: clamp(1rem, 3.5vw, 3.5rem);
+    --page-inset: clamp(1.5rem, 4vw, 3.25rem);
   }
 
   [data-destination="exoplanets"] { --accent: var(--exoplanets); }
@@ -50,4 +65,13 @@
   [data-destination="research"] { --accent: var(--research); }
   [data-destination="analytics"] { --accent: var(--analytics); }
   [data-destination="methodology"] { --accent: var(--methodology); }
+}
+
+@layer tokens {
+:root[data-theme="light"] {
+ color-scheme:light; --deep-space:#f6f8fc; --midnight:#fff; --observatory:#e6edf6;
+ --orbital-border:#b6c4d5; --control-border:#64758a; --starlight:#152338; --cosmic-dust:#415269;
+ --celestial-blue:#17589e; --earth:#166657; --research:#66419b; --analytics:#805710;
+ --methodology:#3e5c78; --success:#136446; --warning:#805200; --error:#a22d38;
+}
 }

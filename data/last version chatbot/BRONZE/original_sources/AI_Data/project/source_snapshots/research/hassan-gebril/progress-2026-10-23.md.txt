@@ -1,0 +1,58 @@
+# Hassan imagery prototype — integration review, 23 October 2026
+
+The owner authorized publishing the local implementation and merging `hassan-gebril`
+and `fares-ahmed` into `main`. This integrates research and a local prototype;
+it does not certify scientific accuracy, cloud deployment or completion of all features.
+
+## Data collected
+
+Three original NASA GIBS Terra/MODIS true-colour PNG visualizations of the Nile Delta:
+1 June, 15 June and 1 July 2024; 1200 × 900 pixels; requested bounds 29–33°E and
+29–32°N. Source URLs, retrieval records and original hashes are in the
+[manifest](imagery-manifest.json). Originals are retained locally and excluded from Git.
+Rebuilding pair diagnostics checks every original's hash before processing it.
+
+These are RGB browse visualizations. Exact acquisition times, calibrated spectral
+bands, provider cloud masks, ground-truth change labels and a training/evaluation
+dataset have not been collected. The [calibrated-source proposal](calibrated-source.md)
+and calibration helper code do not establish actual Level-2 data retrieval.
+
+## Implemented and reviewed
+
+- Bounded download script, source manifest, grid checks and registration diagnostics.
+- Generated viewer with comparison modes, pan/zoom and image-coordinate annotations.
+- Exploratory brightness-difference regions and saved score maps, validity masks and metadata.
+- Local HTTP service, file-backed SQLite persistence, version checks, comments/history API
+  and transactional batch import. The import UI now submits one batch request and
+  retains committed server versions; the earlier per-item loop could partially write a batch.
+- Calibration formula/quality-bit helpers and a local proposed workspace adapter.
+- CI installs the imagery dependencies before running the expanded tests.
+
+## Verification and limits
+
+On the reviewed integration tree: 107 non-browser Python tests, five Edge checks,
+two JavaScript import regression tests, documentation structure and whitespace checks.
+The pair validator regenerated three diagnostic comparisons and analysis artifacts,
+checking all three input hashes. June 1/15 has four supported patches out of six;
+this is a provisional alignment diagnostic, not a scientific acceptance decision.
+
+The Edge checks need a generated review page and run outside the restricted sandbox.
+Their setup now allocates its own DevTools port, waits for the exact page to load,
+cleans up failed starts, and draws using real mouse input within the displayed image.
+The exact rebuilt tree passed all 112 Python tests with no skips. They use file-mode viewer interactions,
+not a complete browser-to-HTTP-to-database acceptance test. Linux CI skips these five
+checks because Microsoft Edge and the local imagery review artifact are absent.
+
+## Remaining work
+
+1. Obtain and validate a bounded calibrated same-area pair with spectral bands and quality rasters.
+2. Apply an accepted quality/registration policy before interpreting differences.
+3. Review an independent set of changed/unchanged regions and measure false detections.
+4. Implement verified user identity, per-image access and shared comments UI before collaboration.
+   Current identity headers and predefined roles are a loopback demo mechanism.
+5. Agree the shared contract with Fares Hesham and Shahd, and test their actual consumers.
+6. Verify the complete browser/API/database journey, including restart and failed writes.
+
+No trained AI model, scientifically validated physical-change result, accepted Azure
+deployment or completed shared platform is claimed. Assistant prompts, local handoffs,
+credentials, imagery originals, generated HTML/maps and databases are excluded from this publication.

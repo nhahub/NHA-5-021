@@ -1,0 +1,16 @@
+parameter_id,method,table_id,cell,expected,ok
+iva_oxygen_consumed,verified_table_cell,BVAD_T3_31,0.895 (1)(3),0.895,True
+iva_carbon_dioxide,verified_table_cell,BVAD_T3_31,1.085 (1)(2),1.085,True
+iva_food_dry,verified_table_cell,BVAD_T3_31,0.800 (1),0.8,True
+iva_potable_water,verified_table_cell,BVAD_T3_31,3.217 (1)(2),3.217,True
+iva_water_in_food,verified_table_cell,BVAD_T3_31,0.760 (1)(2),0.76,True
+iva_food_energy,verified_table_cell,BVAD_T3_31,12.778 (1)(3),12.778,True
+iss_packaged_food,verified_table_cell,BVAD_T4_47,1.83 (4) - 2.39 (5),1.83-2.39,True
+planetary_drinking_water,verified_table_cell,BVAD_T4_20,2.00 (2),2.0,True
+planetary_food_rehydration,verified_table_cell,BVAD_T4_20,0.50 (2),0.5,True
+planetary_hygiene_water,verified_table_cell,BVAD_T4_20,1.98,1.98,True
+planetary_total_water,verified_table_cell,BVAD_T4_20,4.48,4.48,True
+hydration_minimum,verified_table_cell,OCHMO_WATER_T4,Minimum 2.5 L (84.5 fl oz) per crewmember per day (allocation to include 600 mL per meal per crewmember to be available as Hot Water),2.5,True
+eva_hydration_minimum,verified_table_cell,OCHMO_WATER_T4,Minimum 240 mL (8.1 fl oz) per EVA hour,0.24,True
+iss_water_recovery,literal_text_check,,,0.98,True
+fission_design_target,literal_text_check,,,40,True

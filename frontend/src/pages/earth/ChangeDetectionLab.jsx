@@ -15,14 +15,17 @@ function UploadSlot({ role, input, status, choose, remove, changeDate }) {
   const mask = role === 'valid_mask';
   return (
     <div className={`earth-upload ${mask ? 'earth-upload-mask' : ''}`} onDragOver={(event) => event.preventDefault()}
-      onDrop={(event) => { event.preventDefault(); choose(role, event.dataTransfer.files[0]); }}>
+      onPaste={(event) => {
+        const file = Array.from(event.clipboardData.files).find(item => item.type.startsWith('image/'));
+        if (file) { event.preventDefault(); choose(role, file); }
+      }} onDrop={(event) => { event.preventDefault(); choose(role, event.dataTransfer.files[0]); }}>
       <div className="earth-toolbar">
         <h3>{roles[role]}</h3>
         {input && <Button variant="secondary" onClick={() => remove(role)}>Clear {mask ? 'mask' : 'image'}</Button>}
       </div>
       {!mask && <div className="earth-image-stage"><ObservationImage image={input} label={roles[role]} /></div>}
-      <label className="field">{input ? 'Replace' : 'Choose or drop'} {roles[role].toLowerCase()}
-        <input type="file" accept={mask ? '.png,image/png' : '.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp'}
+      <label className="field">{input ? 'Replace' : 'Choose, drop or paste'} {roles[role].toLowerCase()}
+        <input type="file" accept={mask ? '.png,image/png' : 'image/*,.heic,.heif,.jp2,.j2k,.tga,.pcx,.ppm,.pgm,.pbm,.tif,.tiff'}
           onChange={(event) => {
             const file = event.target.files[0];
             event.target.value = '';
@@ -31,7 +34,7 @@ function UploadSlot({ role, input, status, choose, remove, changeDate }) {
       </label>
       {status?.loading && <p role="status">Decoding image…</p>}
       {status?.error && <p role="alert" className="earth-error">{status.error}</p>}
-      {input && <p className="earth-note">{input.name} · {input.width} × {input.height} px · {input.size.toLocaleString('en-US')} bytes</p>}
+      {input && <p className="earth-note">{input.name} · {input.serverPreview ? 'Dimensions checked by the service' : [input.width,input.height].join(' × ') + ' px'} · {input.size.toLocaleString('en-US')} bytes</p>}
       {!mask && <label className="field">Observation date (optional)
         <input type="date" disabled={!input} value={input?.date ?? ''} onChange={(event) => changeDate(role, event.target.value)} />
       </label>}
@@ -50,10 +53,11 @@ async function loadReference(signal) {
   return Object.fromEntries(entries);
 }
 
-function Lab({ example, unknownPair }) {
+export function ComparisonWorkbench({ example, unknownPair = false, gallery = false }) {
   const [uploads, setUploads] = useState({});
   const [checking, setChecking] = useState({});
   const [aligned, setAligned] = useState(false);
+  const [urban, setUrban] = useState(false);
   const [chosenModel, setChosenModel] = useState('');
   const [state, setState] = useState({});
   const current = useRef(null);
@@ -62,8 +66,8 @@ function Lab({ example, unknownPair }) {
   const health = useCatalogRequest(getHealth, 'satellite');
   const models = health.data?.satellite_models ?? [];
   const modelId = models.some((model) => model.id === chosenModel) ? chosenModel : health.data?.satellite_default_model || '';
-  const { session, preview } = useAuth();
-  const researcher = (session?.role ?? preview?.role) === 'researcher';
+  const { session } = useAuth();
+  const researcher = (session?.role) === 'researcher';
   const shown = example ? exampleInputs : uploads;
   const disabled = health.data?.satellite_change === false;
   const validating = Object.values(checking).some((status) => status?.loading);
@@ -140,13 +144,16 @@ function Lab({ example, unknownPair }) {
     setState({ pending: true });
     try {
       const source = example ? await loadReference(controller.signal) : uploads;
-      const result = await runChange(source, controller.signal, modelId);
+      const result = await runChange(source, controller.signal, modelId, urban);
       if (current.current !== controller) return;
       const inputs = Object.fromEntries(Object.entries(source).flatMap(([role, value]) => value ? [[role, {
         name: value.name, size: value.size, width: value.width, height: value.height, date: value.date || null, format: value.format,
       }]] : []));
       const origin = example ? { kind: 'reference', pair_id: referencePair.id, source: referencePair.source,
         source_url: referencePair.sourceUrl, license: referencePair.license } : { kind: 'user-supplied', alignment_acknowledged: true };
+      for (const role of ['before','after']) {
+        [inputs[role].width, inputs[role].height] = result.input_geometry[role + '_dimensions'];
+      }
       setState({ completed: { result, inputs, origin, shown, timestamp: new Date().toISOString() } });
     } catch (error) {
       if (current.current === controller) setState({ error: error.message === 'Reference imagery unavailable.' ? error.message : comparisonError(error) });
@@ -157,20 +164,20 @@ function Lab({ example, unknownPair }) {
 
   return (
     <div className="earth-page" data-destination="earth">
-      <header className="earth-heading"><nav aria-label="Breadcrumb"><Link to="/earth">Earth Observation</Link></nav>
-        <p className="earth-label">Paired raster analysis</p><h1>Change Detection Lab</h1>
+      {!gallery && <><header className="earth-heading">
+        <p className="earth-label">Paired raster analysis</p><h1>Compare images</h1>
         <p>{researcher ? 'Compare aligned RGB rasters and inspect directional model outputs, joint support and release provenance.'
           : 'Compare two views of the same place to see where the model estimates gains or losses in vegetation and surface water.'}</p>
       </header>
-      <div className="actions" aria-label="Analysis input source" role="group">
+      <div className="actions workspace-tool-switch" aria-label="Analysis input source" role="group">
         <Button to={`?pair=${referencePair.id}`} variant={example ? 'primary' : 'secondary'}>Verified example</Button>
         <Button to="/earth/change-detection" variant={example ? 'secondary' : 'primary'}>Upload a pair</Button>
         <Link to="/earth/gallery">Satellite Gallery</Link>
-      </div>
+      </div></>}
       {unknownPair && <ScientificNotice>The requested gallery pair is unavailable. Choose the verified example or upload your own aligned pair.</ScientificNotice>}
       {disabled && <ScientificNotice>Satellite comparison is disabled or the model is unavailable on this service. You can still inspect the imagery.</ScientificNotice>}
       {health.error && <div className="actions"><p>Service availability could not be confirmed.</p><Button onClick={health.retry} variant="secondary">Check service again</Button></div>}
-      <form className="earth-panel" onSubmit={analyze}>
+      <form className="earth-panel earth-workbench" onSubmit={analyze}>
         <div className="earth-toolbar"><h2>{example ? referencePair.title : 'Prepare a comparison'}</h2>
           {!example && <Button variant="secondary" disabled={!uploads.before || !uploads.after || validating} onClick={swap}>Swap observations and dates</Button>}
         </div>
@@ -181,7 +188,7 @@ function Lab({ example, unknownPair }) {
           </>
         ) : (
           <>
-            <p>Use rendered, still JPEG, PNG or WebP, up to 4,096 px per side. Files share a budget of 16 MiB minus 8 KiB for multipart framing. Dates are optional labels and are kept with the analysis in this tab.</p>
+            <p>Upload a still raster up to 4,096 px per side. JPEG, PNG and WebP support local previews. TIFF, HEIC/HEIF and other supported raster formats use the service preview after analysis. Files share a budget of 16 MiB minus 8 KiB for multipart framing. Dates are optional labels and are kept with the analysis in this tab.</p>
             <div className="earth-pair">
               {['before', 'after'].map((role) => <UploadSlot key={role} role={role} input={uploads[role]} status={checking[role]}
                 choose={choose} remove={remove} changeDate={changeDate} />)}
@@ -197,21 +204,28 @@ function Lab({ example, unknownPair }) {
               I verified the same geographic footprint, orientation and spatial alignment for both observations.</label>
           </>
         )}
-        {models.length > 0 && <label className="field">Change detection model
-          <select value={modelId} onChange={(event) => { reset(); setChosenModel(event.target.value); }}>
-            {models.map((model) => <option key={model.id} value={model.id}>
-              {model.label}{model.id === health.data.satellite_default_model ? ' (recommended)' : ''}
-            </option>)}
-          </select>
-        </label>}
-        <ScientificNotice>Analyze sends the selected images and optional mask to the configured scientific service. Clouds, shadows, season and sensor or viewing differences can affect the estimates.</ScientificNotice>
-        <div className="actions">
-          <Button type="submit" disabled={state.pending || disabled || validating}>Analyze comparison</Button>
-          {state.pending && <Button variant="secondary" onClick={reset}>Cancel request</Button>}
+        <div className="earth-analysis-controls">
+          {models.length > 0 && <label className="field">Change detection model
+            <select value={modelId} onChange={(event) => { reset(); setChosenModel(event.target.value); }}>
+              {models.map((model) => <option key={model.id} value={model.id}>
+                {model.label}{model.id === health.data.satellite_default_model ? ' (recommended)' : ''}
+              </option>)}
+            </select>
+          </label>}
+          {health.data?.urban_vegetation && <label className="field"><span><input type="checkbox" checked={urban}
+            onChange={(event) => { reset(); setUrban(event.target.checked); }} /> Check urban vegetation</span>
+            Use for aligned Sentinel-2 RGB images of a city. Other sensors and scales are unverified.</label>}
+          <ScientificNotice>Analyze sends the selected images and optional mask to the configured scientific service. Clouds, shadows, season and sensor or viewing differences can affect the estimates.</ScientificNotice>
+          <div className="actions">
+            <Button type="submit" disabled={state.pending || disabled || validating}>{gallery ? 'Run model on this pair' : 'Run comparison'}</Button>
+            {state.pending && <Button variant="secondary" onClick={reset}>Cancel request</Button>}
+          </div>
+          {state.pending && <LoadingState message="The scientific service is processing the pair…" />}
+          {state.error && <p role="alert" className="earth-error">{state.error} You can retry with Run comparison.</p>}
         </div>
-        {state.pending && <LoadingState message="The scientific service is processing the pair…" />}
-        {state.error && <p role="alert" className="earth-error">{state.error} You can retry with Analyze comparison.</p>}
       </form>
+      <p className="sr-only" role="status" aria-atomic="true">{state.completed &&
+        `Comparison complete. ${state.completed.result.valid_pixels.toLocaleString()} comparable analysis cells. Review Estimated change for the results.`}</p>
       {state.completed && <ChangeResults completed={state.completed} researcher={researcher} />}
     </div>
   );
@@ -223,5 +237,5 @@ export default function ChangeDetectionLab() {
   const [params] = useSearchParams();
   const pairs = params.getAll('pair');
   const example = pairs.length === 1 && pairs[0] === referencePair.id;
-  return <Lab key={params.toString()} example={example} unknownPair={pairs.length > 0 && !example} />;
+  return <ComparisonWorkbench key={params.toString()} example={example} unknownPair={pairs.length > 0 && !example} />;
 }

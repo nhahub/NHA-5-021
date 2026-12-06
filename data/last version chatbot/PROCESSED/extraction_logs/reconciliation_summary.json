@@ -1,0 +1,10 @@
+{
+  "generated_at_utc": "2026-11-29T20:35:00+00:00",
+  "documents_extracted": 23,
+  "documents_with_warnings": 0,
+  "total_extracted_words": 142113,
+  "total_preexisting_words": 140769,
+  "mean_new_to_preexisting_containment": 0.9243,
+  "mean_preexisting_to_new_containment": 0.9958,
+  "note": "Text extraction changes whitespace and layout. Containment below 1.0 shows where the pre-existing reader kept content our main-content extractor dropped (or vice versa). Pre-existing passage text is retained in Silver for chunk-level provenance."
+}

@@ -1,207 +1,173 @@
-# NASA Visual Intelligence Platform (NVIP)
+<p align="center"><img src="frontend/public/favicon.svg" width="76" height="76" alt="NVIP orbital monogram"></p>
 
-> **From Raw NASA Data to Research Intelligence**  
-> A proposed cloud-native, reproducible research platform for exploring NASA imagery, investigating exoplanet candidates, and learning from scientific datasets.
+![NVIP Saturn banner. Beyond observation. Into discovery.](docs/assets/readme/hero-banner.png)
 
-![Status](https://img.shields.io/badge/status-planning%20%26%20source%20validation-2563eb) ![Project](https://img.shields.io/badge/project-academic%20MVP-64748b) ![Features](https://img.shields.io/badge/features-13-0f766e) ![Data](https://img.shields.io/badge/data-NASA%20%2F%20MAST-475569)
+<h1 align="center">NVIP · NASA Visual Intelligence Platform</h1>
+<p align="center"><strong>Beyond observation. Into discovery.</strong></p>
+<p align="center">Explore planet candidates, compare Earth observations, follow research back to its sources, and turn scientific data into interactive analyses.</p>
 
-**Project status (25 October 2026):** initial samples collected across the team and
-organized under [data/](data/README.md). Read the [collection audit](docs/research/team-data-audit-2026-10-25.md)
-for verified files and remaining source/science gaps. Hassan's
-imagery comparison, exploratory difference and annotation prototype has executable
-code and tests; see the [integration review](docs/research/hassan-gebril/progress-2026-10-23.md).
-Scientific performance, actual shared-consumer integration and Azure deployment remain
-unverified. The proposed architecture and timelines below are design targets.
+<p align="center"><a href="https://ai-in-space.azurewebsites.net/"><strong>Open the live platform ↗</strong></a></p>
 
-The imagery team's [model and website integration guide](models/rgb-change-v2/README.md)
-documents three selectable CPU models for aligned RGB dates. The
-[comparison report](docs/research/hassan-gebril/water-change-benchmark.md) measures
-vegetation change, water-change precision and recall, and false alarms on dry ground.
+<p align="center">
+  <img alt="React and Vite" src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-244566">
+  <img alt="Python and ONNX Runtime" src="https://img.shields.io/badge/intelligence-Python%20%2B%20ONNX-59471F">
+  <img alt="Azure SQL and App Service" src="https://img.shields.io/badge/platform-Azure%20SQL%20%2B%20App%20Service-23486E">
+</p>
 
-**Repository:** [HassanG04/AI_in_Space](https://github.com/HassanG04/AI_in_Space).
-The repository has six branches, documentation checks and automatic owner-branch
-synchronization. See [current repository status](docs/setup/branch-sync.md) and
-the [original setup audit](docs/setup/repository-readiness.md).
-The [data index](data/README.md) links `AI_Data`, `Exoplanet_Data`,
-`lightcurves`, `Imagery_Data`, `General_Data` and supplied references.
-Catalog variants are preserved separately. Actual files establish initial
-collection; they do not establish source acceptance, model quality or deployment.
+<p align="center"><strong>Digital Egypt Pioneers Initiative (DEPI)</strong> · Microsoft Data Engineering · Round 5 · ALX5_AIS5_S1</p>
 
-## Why NVIP?
+| Catalog serving release | Photometry preparation | Research retrieval |
+| :--- | :--- | :--- |
+| **11,457** versioned research-priority records | **17,594** target signals in the Bronze target list | **1,640** indexed windows derived from 567 eligible passages |
 
-NASA science data is spread across imagery archives, mission catalogs, and telescope observations, with different identifiers, formats, metadata and processing needs. NVIP aims to make selected data discoverable, comparable, traceable, and explainable in one workflow. It has **two main research experiences** supported by a **shared lakehouse and ML infrastructure**.
+[Catalog manifest](AI/models/manifest.json) · [Light-curve inventory](data/lightcurves/README.md) · [Retrieval manifest](AI/models/research-rag-v1/manifest.json)
 
-| Visual Intelligence Explorer | Exoplanet Candidate Explorer |
-|---|---|
-| Browse NASA observations by mission, instrument, location and date. | Explore Kepler/TESS planet candidates and host-star metadata. |
-| Zoom, pan, compare images across time, and annotate regions. | Visualize light curves and evaluate planet-like transit signals. |
-| Use computer vision to flag *possible* changes for review. | Show **candidate confidence** separately from **research priority**, with evidence and limitations. |
+**Contents** · [I. Discover](#chapter-i--discover-nvip) · [II. Data](#chapter-ii--behind-the-data) · [III. Intelligence](#chapter-iii--behind-the-intelligence) · [IV. Platform](#chapter-iv--behind-the-platform) · [V. Engineering](#chapter-v--engineering-reference)
 
-For learners and research teams, the concept also includes dataset preparation, a source-grounded assistant, guided education, collaborative workspaces, exports, accessibility, and a lunar mission simulation.
+## Chapter I — Discover NVIP
 
-## System at a glance
+Scientific observations arrive as mission-specific tables, time series, raster imagery and publications. Each uses its own identifiers, units and quality conventions. NVIP brings selected datasets into a common web experience so a user can inspect an observation, understand how it was prepared, and see what an analysis can support. The project has three practical objectives: make evidence traceable, put scientific tools within reach of learners and researchers, and document the limits of every model-driven interpretation.
 
-```mermaid
-flowchart LR
-    A[Selected NASA / MAST sources] --> B[Azure Data Factory ingestion]
-    B --> C[(ADLS Gen2 Bronze: raw + provenance)]
-    C --> D[Databricks / PySpark validation & preparation]
-    D --> E[(ADLS Gen2 Silver: standardized)]
-    E --> F[Feature engineering + metadata catalog]
-    F --> G[(ADLS Gen2 Gold / Delta: analysis-ready)]
-    G --> H[MLflow-tracked CV / exoplanet models]
-    G --> I[SQL / Synapse analytical serving]
-    H --> I
-    I --> J[Unified NVIP web app / API]
-    I --> K[Power BI dashboards]
-    J --> L[Visual Explorer]
-    J --> M[Candidate Explorer]
-    J --> N[Student & research tools]
+### Project Overview & Key Metrics
+
+The infographic below summarizes the end-to-end journey of NVIP—from raw astronomical and Earth observation data ingestion through our Medallion pipeline, Azure SQL warehousing, and AI/RAG evaluation benchmarks, down to the user-facing scientific workspaces and DEPI curriculum alignment.
+
+![NVIP Project Overview Infographic: Data sources, Medallion pipeline, Azure SQL architecture, AI evaluation metrics, and platform workspaces](docs/assets/readme/Infographic.png)
+
+| Destination | What you can do |
+| --- | --- |
+| **Exoplanet Explorer** | Look up Kepler and TESS records and inspect a candidate’s supporting measurements. Upload photometry or try a simulated transit, examine phase and normalized flux, and try tabular or folded-curve image classification. |
+| **Earth Observation** | Inspect a documented satellite pair or upload two views of the same footprint. Compare dates, optionally exclude invalid cells with a mask, and review estimated vegetation and water gains or losses with the model’s provenance. |
+| **Research Center** | Ask questions about the supported references, inspect quoted evidence, search curated passages or Crossref records, and use private research rooms with invitations and messages. |
+| **Analytics & Insights** | Explore prepared scientific summaries or upload a CSV to build charts. Review profiling results, adjust column interpretations, filter cohorts, and export selected data and charts. |
+
+**Explorer** presents guided explanations and entry points. **Researcher** brings methods and detailed evidence forward. Private room access is enforced by backend membership and ownership.
+
+The public experience uses astronomical observations, a transit story, cinematic motion and an orbital Exploration Hub. **Voices of the Universe** pairs narration with a transcript and captions. **Light Curve Lab** maps observations to sound with synchronized chart position and explicit gaps for unusable observations. Motion and sound can be controlled independently. [Frontend routes](frontend/src/App.jsx) · [Audio system](frontend/AUDIO_SYSTEM.md) · [Light Curve Lab](frontend/LIGHT_CURVE_LAB.md)
+
+<!-- Website showcase: landing-page.webp, exploration-hub.webp, exoplanet-explorer.webp, light-curve-lab.webp, ai-analysis-lab.webp, earth-observation.webp, ask-nvip.webp, dashboard-builder.webp, platform-walkthrough.mp4. See docs/assets/readme/README.md. -->
+
+## Chapter II — Behind the Data
+
+We preserve supplied observations and provenance in **Bronze**, validate and standardize domain-specific products in **Silver**, and build **Gold** products around named consumers. Examples include the versioned candidate release, spatial imagery manifests and the research retrieval bundle. The layers describe how artifacts are prepared and consumed, with different completion points for each domain.
+
+![Domain-specific Bronze and Silver preparation, release products and consumers](docs/assets/readme/data-engineering-pipeline.svg)
+
+
+| Domain | Source or upstream inventory | Prepared product or serving release |
+| --- | --- | --- |
+| Kepler and TESS | 9,564 Kepler and 8,148 TESS catalog rows | 7,397 + 6,893 = **14,290** cleaned rows. The **11,457**-row priority release is built from a separate eligibility screen on the original catalogs. |
+| Confirmed planets and stellar context | Planet archive exports and mission host-star measurements | **6,425** cleaned planetary records. Mission identifiers and host properties remain part of catalog context. |
+| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. A complete shared Gold light-curve release is pending. |
+| Near-Earth objects and solar flares | Ten supplied NeoWs rows and ten supplied DONKI rows | NeoWs expands to **34** close-approach rows. DONKI yields **10** processed flare rows. These are bounded samples. |
+| Earth observation | **900** DynamicEarthNet pairs and **2,385** original Landsat-SCD pairs | Spatial split, pair and quality manifests support reproduction. Bulk imagery and intermediate training data have separate acquisition instructions. |
+| Research and education | **72** Bronze input files and **23** extracted documents | **727** Silver passages, **669** cited Gold passages, **567** retrieval-eligible passages and **1,640** indexed windows. Student materials, tutor cases and simulator packages are separately curated. |
+
+The main engineering decisions concern units and lineage. Catalog views preserve KIC/TIC identities, expose period in days, duration in hours and depth in parts per million, and keep unresolved joins visible. Profile reports track missing observations and define screening rules. Historical cleaned exports contain imputation and error-column simplifications. Inference and the priority rubric use their own documented source and missingness contracts.
+
+The database uses domain tables, three scientific views, a checksum-keyed serving catalog and separate identity and research schemas. The catalog loader validates file identity and relational keys before a transaction, then re-reads the stored release for an exact match. [Data lineage, metric sources and reproducibility](docs/nvip-data-engineering.md)
+
+![Scientific SQL tables, foreign keys and read views](docs/assets/readme/scientific-database-erd.svg)
+![Account and research workspace SQL foreign keys](docs/assets/readme/accounts-research-erd.svg)
+
+## Chapter III — Behind the Intelligence
+
+![Transit, satellite change, research retrieval and priority processing](docs/assets/readme/ai-nlp-architecture.svg)
+
+| Trained system | Held-out population | Measured result |
+| --- | --- | --- |
+| Tabular RBF SVM | 2,018 catalog signals | 79.8% accuracy · 81.6% balanced accuracy |
+| Visual RBF SVM | 40 phase-folded transit plots | 77.5% accuracy · 78.1% balanced accuracy |
+| Sentinel-2 ResNet18 | 120 held-out DynamicEarthNet RGB pairs | 0.131 mean directional change IoU |
+| ImageNet ResNet18 | Same 120 pairs | 0.142 mean directional change IoU |
+| YOLO26n-sem | Same 120 pairs | 0.097 mean directional change IoU |
+
+The transit classifiers use mission-and-star partitions. Their scores are **uncalibrated decision margins**. The visual test has limited TESS coverage and the input contract is a phase-folded line plot. Satellite IoU averages four directional classes. The default model balances validation performance and water false alarms. Alignment, clouds, seasonal variation and transfer to other sensors can affect the result. [Transit manifest](AI/models/manifest.json) · [Satellite benchmark](docs/research/hassan-gebril/water-change-benchmark.md)
+
+**Ask NVIP** combines lexical retrieval with MiniLM semantic representations, a fitted ranker and a cross-encoder. A pinned FLAN-T5 reader drafts an answer and evidence checks select supported text, return a sourced excerpt or abstain. Citations carry passage IDs, locators, excerpts and rights notices. On the recorded 50-question evaluation, normal retrieval and answer selection produced 17 fully correct, 9 partial, 6 wrong and 5 declined responses among 37 answerable questions. The assistant declined all 13 unsupported questions in that set. The result is specific to this evaluation. **Scientific Literature** searches curated evidence and Crossref publication metadata. Full-text availability follows the original publication and access terms. [RAG architecture and limits](AI/models/research-rag-v1/README.md) · [Evaluation](AI/models/research-rag-v1/evaluation.json) · [Literature integration](frontend/SCIENTIFIC_LITERATURE.md)
+
+**Deterministic tools** include the research-priority rubric, transit simulation, sonification and dashboard calculations. Priority uses radius, irradiation, transit depth and host brightness to screen follow-up value, with explicit coverage thresholds. Its score does not measure habitability. Scientific Analytics reads prepared, versioned snapshots. Dashboard Builder profiles and analyzes uploaded CSVs in browser workers and produces local exports. [Priority and model contracts](AI/README.md) · [Analytics snapshot](frontend/ANALYTICS_SNAPSHOT.md) · [Dashboard Builder](frontend/DASHBOARD_BUILDER.md)
+
+## Chapter IV — Behind the Platform
+
+### End-to-End System Architecture
+
+The diagram below illustrates how NVIP integrates multi-source NASA and scientific inputs through the Bronze–Silver–Gold pipeline into a cloud-hosted application on Microsoft Azure. It highlights the interaction between the React (Vite) frontend, the Python REST API service layer, ONNX/RAG inference modules, Azure SQL persistence, external Crossref metadata services, and the automated GitHub Actions CI/CD workflow.
+
+![NVIP End-to-End System Architecture across NASA data sources, Medallion pipeline, Azure App Service, AI models, and CI/CD](docs/assets/readme/NVIP%20End-to-End%20System%20Architecture.png)
+
+![Browser, Python service, SQL, inference, Crossref and Azure deployment architecture](docs/assets/readme/system-architecture.svg)
+
+
+| Layer | Implemented stack |
+| --- | --- |
+| Web application | React, React Router, Vite, CSS, Lucide, Plotly, Papa Parse and Web Workers |
+| Acquisition and preparation | Python, pandas, NumPy, PyArrow, Jupyter, CSV, Parquet, JSON and JSONL |
+| Intelligence | scikit-learn training and exported SVM artifacts, Pillow, paired PyTorch training and ONNX Runtime inference |
+| Backend | Python standard-library `ThreadingHTTPServer` and JSON or multipart HTTP |
+| Persistence and hosting | Azure SQL, T-SQL, pyodbc and ODBC Driver 18, Azure App Service managed identity |
+| Interaction and verification | Web Audio, local accessibility preferences, responsive layouts, ESLint, Node tests, Python unittest, Playwright and axe |
+| CI/CD | GitHub Actions for repository checks, packaging, Azure deployment and smoke tests |
+
+The server serves the production React build and routes APIs before SPA fallback. Web sign-in uses a secure, HttpOnly host-only session cookie. SQL procedures enforce session validity and private workspace access. Invitations are expiring and single-use, and message operations enforce membership. The legacy bearer-token API has its own contract. The deployment workflow prepares model assets and verifies the packaged revision through health and scientific smoke requests. A health response establishes endpoint availability. A signed-in workflow, SQL access and a final deployed frontend need their own verification. [SQL and account setup](docs/setup/research-communication.md) · [Deployment workflow](.github/workflows/deploy-exoplanet-demo.yml)
+
+<details>
+<summary>What runs in the browser?</summary>
+
+The browser handles CSV profiling and chart exports, transit simulation, audio playback and sonification. The server handles account sessions, private research data and scientific model requests. This boundary lets Dashboard Builder analyze local uploads without sending the CSV to the API.
+
+</details>
+
+**Microsoft Data Engineering in practice.** The project applies source inventory, incremental preparation, data quality checks, relational modeling, transaction boundaries, reproducible serving and managed identities. The [original proposal](<docs/references/NASA Visual Intelligence Platform Proposal.pdf>) and [roadmap](docs/roadmap.md) describe possible extensions involving Data Factory, ADLS, Databricks, Synapse and Power BI. The implementation documented here uses the stack above.
+
+## Chapter V — Engineering Reference
+
+| Directory | Responsibility |
+| --- | --- |
+| [data/](data/README.md) · [notebooks/](notebooks) | Domain datasets, manifests, notebooks and scientific preparation |
+| [scripts/](scripts) · [src/](src) | Acquisition, validation, experiments and reusable data/imagery code |
+| [Database/](Database) · [AI/sql/](AI/sql) | Scientific and account schema, views and stored procedures |
+| [AI/](AI/README.md) · [models/](models) | HTTP backend, research retrieval and released model artifacts |
+| [frontend/](frontend/README.md) · [tests/](tests) | React application, browser validation and repository checks |
+| [docs/](docs) · [.github/workflows/](.github/workflows) | Evidence, operational guides and automation |
+
+### Run on Windows
+
+Use Python **3.12** for the packaged runtime and Node.js **24** with npm to match deployment CI. Make sure `python --version` reports 3.12 in your shell. From the repository root, start the backend in PowerShell.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r AI/runtime-requirements.txt
+.\.venv\Scripts\python.exe -m AI.rag.assets
+$env:NVIP_ENABLE_SATELLITE_CHANGE = '1'
+.\.venv\Scripts\python.exe -m AI.app
 ```
 
-This is the **target** Azure architecture described in the proposal, not a claim that infrastructure has been provisioned. See [pipeline.md](docs/pipeline.md) for the local-first validation path, contracts and testing gates.
+In another PowerShell window, start the frontend.
 
-## The 13 features and owners
-
-The **13 feature IDs** below come from the team's detailed feature notes. The proposal uses a different, higher-level numbering system for its two primary modules; these IDs are the canonical IDs for implementation planning.
-
-| # | Feature | Owner | MVP treatment |
-|---|---|---|---|
-| 1 | Data Discovery & Profiling | **Fares Hesham** | Core |
-| 2 | Automatic Data Preparation & Visualization | **Fares Hesham** | Core, controlled datasets |
-| 3 | Visual Intelligence Explorer & Image Comparison | **Hassan Gebril** | Core |
-| 4 | AI Change Detection | **Hassan Gebril** | Baseline + review disclaimer |
-| 5 | Image Annotations | **Hassan Gebril** | Core |
-| 6 | Exoplanet Candidate Explorer | **Fares Ahmed** | Core |
-| 7 | Light Curve Analysis & Candidate Confidence | **Zeina Emad** | Core, measured baseline |
-| 8 | Research Priority Scoring | **Fares Ahmed** | Core, transparent prototype |
-| 9 | AI Research Assistant | **Shahd Usama** | Limited, grounded prototype |
-| 10 | Student Experience + Lunar Mission Simulator | **Shahd Usama** | Guided learning first; simulator stretch |
-| 11 | Research Workspace | **Shahd Usama** | Basic save/reopen first |
-| 12 | Reports & Export | **Shahd Usama** | Basic CSV/JSON/PDF design; advanced later |
-| 13 | Accessibility | **Shahd Usama** | Baseline requirement from day one |
-
-**Owner instructions:** [FaresAhmed.md](docs/research/fares-ahmed/FaresAhmed.md) · [Fareshesham.md](docs/research/fares-hesham/Fareshesham.md) · [Hassan.md](docs/research/hassan-gebril/Hassan.md) · [Zeina.md](docs/research/zeina-emad/Zeina.md) · [Shahd.md](docs/research/shahd-usama/Shahd.md)
-
-## Team and branch ownership
-
-| Engineer | Git branch | Focus |
-|---|---|---|
-| Fares Ahmed | `fares-ahmed` | Exoplanet candidate metadata, ranking |
-| Fares Hesham | `fares-hesham` | General NASA datasets, profiling, preparation |
-| Hassan Gebril | `hassan-gebril` | Imagery sources, comparison, changes, annotations |
-| Shahd Usama | `shahd-usama` | AI knowledge, student UX, workspace, exports, accessibility |
-| Zeina Emad | `zeina-emad` | Kepler/TESS light curves, labels, confidence model |
-
-There are **five engineer branches plus `main`** (six branches total). Engineers
-work on their assigned branches and open pull requests. Main updates require the
-repository administrator's authorization. **No branch is protected as of
-21 October 2026:** GitHub reports that this private repository needs a supported
-plan to enable protection. See [the audit and sync behavior](docs/setup/branch-sync.md)
-and [the intended access policy](docs/github.md).
-
-## MVP demonstration paths
-
-**Visual path:** choose a trusted NASA image source → load two images of the *same area* at different dates → validate and align → compare → highlight possible changes → annotate and save with source/model provenance.
-
-**Exoplanet path:** ingest a small Kepler/TESS sample and catalog labels → standardize light curves → train/evaluate an honest baseline → show candidate confidence (only as a probability if calibrated) → compute a **separate** explainable research-priority score → display limitations and next steps.
-
-Both paths must reuse the core source registry, provenance model, Bronze/Silver/Gold conventions, quality checks, and serving interface. **A candidate is not a confirmed planet; a priority score is not proof of habitability.**
-
-## Getting started (engineers)
-
-**Organized layout (20 November 2026):** project plans live in `docs/`, owner
-plans and research in `docs/research/<branch>/`, notebooks in `notebooks/`,
-dependency files in `requirements/`, and profiling commands in
-`scripts/profiling/`. Data remains grouped by domain under `data/`.
-Populated notebooks locate the repository when started from a nested notebook
-folder or the checkout root; collection notebooks still make live requests.
-The empty light-curve silver/gold notebooks are placeholders.
-
-For the current imagery layer mapping and model gates, read
-[imagery data readiness](docs/research/hassan-gebril/imagery-data-readiness-2026-11-20.md).
-Validated benchmark inputs and experimental gold outputs exist; baseline
-weights are local and are not an accepted website prediction service.
-
-1. Read [the proposal](docs/references/NASA%20Visual%20Intelligence%20Platform%20Proposal.pdf) and [the detailed feature notes](docs/references/Nasa%20Features.md), then your assigned `.md` file.
-2. Read [roadmap.md](docs/roadmap.md), [pipeline.md](docs/pipeline.md), and [github.md](docs/github.md).
-3. Confirm your assigned branch and repository access with the administrator;
-   review the protection limitation above.
-4. Clone the initialized repository, then check out your assigned branch:
-
-   ```bash
-   git clone https://github.com/HassanG04/AI_in_Space.git
-   cd AI_in_Space
-   git fetch origin
-   git switch --track origin/<YOUR_ASSIGNED_BRANCH>
-   ```
-
-5. Create a source investigation record from [the research template](docs/templates/source-investigation.md) and put it under `docs/research/<your-branch>/`. Validate real sample downloads and metadata rather than relying on a landing-page link.
-6. Commit evidence, tests and documentation to your own branch; open a **draft pull request** to `main` when ready for technical feedback.
-
-Verify the shared data first with Python 3.12:
-
-```text
-python -m pip install -r requirements/requirements-data.txt -r requirements/requirements-imagery.txt
-python scripts/validate_project_data.py
-python scripts/validate_shahd_ai_data.py --data data/AI_Data
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
 ```
 
-The local imagery prototype can then be reproduced:
+Vite normally listens on port 5173 and forwards `/api` to port 8000. Use `npm.cmd run build` to create `frontend/dist`. RAG setup downloads pinned ONNX assets and verifies their hashes. Some training inputs require separate acquisition. Real account access needs the Azure SQL-backed environment, or a local preview proxied to the approved Azure App Service. [Setup, API examples and test commands](docs/nvip-engineering-reference.md)
 
-```text
-python -m pip install -r requirements/requirements-imagery.txt
-python scripts/download_hassan_imagery.py
-python scripts/validate_hassan_pairs.py
-python scripts/serve_hassan_imagery.py --port 8000
-```
+### Validation and limits
 
-Open `http://127.0.0.1:8000/`. The bounded downloader retrieves three NASA browse
-images and source metadata; the validator checks immutable originals and generates
-the viewer and exploratory maps. See the [source investigation](docs/research/hassan-gebril/imagery-source.md)
-for limits and the [pair report](docs/research/hassan-gebril/pair-validation.md) for interpretation.
-The loopback server uses caller-supplied demo identities and is intended for local use.
-Scientific validation and shared authentication remain pending.
+Use the repository data validators, model manifests, local frontend tests and fixture browser suites for their respective checks. Automated accessibility tests complement keyboard, contrast and reduced-motion review. They do not establish full WCAG conformance. Final hosted smoke tests, authenticated journeys and release test totals belong to the final documentation pass. Scientific priorities include wider independent model evaluation, completing shared Gold photometry and reviewing evidence selection across a broader research corpus. [Release verification](frontend/RELEASE_VERIFICATION.md) · [Testing](frontend/TESTING.md) · [Visual asset inventory](docs/assets/readme/README.md)
 
-Run `python -m unittest discover -s tests -v`, `node --test tests/test_imagery_client.cjs`
-and `python scripts/validate_docs.py` for the available checks. Five Edge checks require
-Microsoft Edge and the generated viewer; other environments report those checks as skipped.
+### Team and acknowledgments
 
-## Proposed delivery checkpoints
+| Academic details | |
+| --- | --- |
+| Project | NASA Visual Intelligence Platform (NVIP) |
+| Program | Digital Egypt Pioneers Initiative (DEPI) |
+| Track | Microsoft Data Engineering |
+| Round | 5 |
+| Group | ALX5_AIS5_S1 |
+| Instructor | Mohamed Hamed |
 
-| Checkpoint | Proposed deadline | Evidence |
-|---|---|---|
-| All members review proposal and 13 features | **16 Oct 2026** | Questions, understanding and agreed split |
-| Source and schema feasibility gate | **22 Oct 2026** | Tested sample + metadata + source investigation for every lane |
-| End-to-end controlled-data MVP | **3 Dec 2026** | Reproducible visual + candidate demos |
-| Demo, documentation, review and freeze | **24 Dec 2026** | Admin-accepted PRs, provenance, tests and presentation |
+**Team** · Zeina Emad · Fares Ahmed · Fares Hesham · Hassan Gebril · Shahd Usama
 
-Dates are **planning proposals** beginning 16 Oct 2026; the admin should confirm the team's availability, data access and Azure budget before freezing dates. The full week-by-week plan is in [roadmap.md](docs/roadmap.md).
-
-## Collaboration with Codex and Antigravity
-
-Assistants work within the human's authorized scope. Keep work on the assigned
-branch, serialize writes to a checkout, and record changes, evidence, tests and
-open decisions in a [handoff](docs/research/README.md). Repository documents describe
-project plans; they do not grant account permissions. See [github.md](docs/github.md).
-
-## Docs index
-
-- [pipeline.md](docs/pipeline.md) — ingestion, lakehouse, metadata, ML, QA, contracts, dependencies.
-- [roadmap.md](docs/roadmap.md) — phases, milestone dates, critical dependencies, release criteria.
-- [github.md](docs/github.md) — repo setup, five branches, security, PR and admin-only merge policy.
-- [research template](docs/templates/source-investigation.md) — mandatory dataset suitability report.
-- [source references](docs/references) — user-provided academic proposal and 13-feature specification.
-- [repository setup report](docs/setup/repository-readiness.md) — verified Git state, bootstrap scope and admin handoff.
-- [first research issue drafts](docs/issues/README.md) — five owner-scoped source-feasibility tasks, not yet published.
-- [branch synchronization and protection status](docs/setup/branch-sync.md) — automatic updates from main, conflict handling and verified protection limits.
-- [Hassan's starting point](docs/research/hassan-gebril/imagery-source.md) — HG-01 preparation, retrieval limits and evidence still needed.
-
-## Scientific integrity and project scope
-
-- Preserve observation date, coordinates/target, mission, instrument, licensing/access constraints, source URL, processing level and derived-data lineage wherever available.
-- Disclose missing metadata, class imbalance, model uncertainty, image registration limitations and simulator assumptions.
-- Do not present an ML score as a physical fact or claim NASA endorsement, real-time access or validated performance without evidence.
-- No credentials, raw multi-GB assets or proprietary/restricted datasets in Git; reference them by manifest and reproducible download instructions instead.
-
-**Source basis:** *NASA Visual Intelligence Platform Proposal*, especially pp. 2–11 (architecture, MVP, milestones and risks), and *Nasa Features.md* (features 1–13 and sample UX). This README is a delivery plan derived from those documents; branch names, weekly dates and agent roles are **implementation recommendations**.
+NVIP is an independent academic project and is not an official NASA product. We acknowledge the mission, archive, dataset and open-source teams whose work supports this project. Rights and credit are recorded per source and asset. [Dataset index](data/README.md) · [Frontend asset credits](frontend/ASSET_ATTRIBUTION.md) · [Research corpus rights](<data/last version chatbot/DOCUMENTATION/RIGHTS_AND_ATTRIBUTION.md>) · [Contribution workflow](CONTRIBUTING.md)

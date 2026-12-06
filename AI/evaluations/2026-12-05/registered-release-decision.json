@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "f1": true,
+    "recall": true,
+    "precision": true,
+    "shift_flag_rate": true,
+    "originals": true,
+    "cities": true,
+    "mixed": true,
+    "retained_edits": true
+  },
+  "vegetation_eligible": true,
+  "paired_location_delta": {
+    "precision": {
+      "delta": 0.016714328162219877,
+      "ci95": [
+        -0.0006007758994634474,
+        0.04562539834270418
+      ],
+      "defined": 2000
+    },
+    "recall": {
+      "delta": -0.016496313578904298,
+      "ci95": [
+        -0.031137381822797874,
+        -0.005901802333231109
+      ],
+      "defined": 2000
+    },
+    "f1": {
+      "delta": 0.006446716781822515,
+      "ci95": [
+        -0.006146527602880756,
+        0.024775970231652227
+      ],
+      "defined": 2000
+    },
+    "tolerant_precision": {
+      "delta": 0.01915157086940944,
+      "ci95": [
+        -0.001611468774573911,
+        0.05934392432692614
+      ],
+      "defined": 2000
+    },
+    "tolerant_recall": {
+      "delta": -0.02210118351103174,
+      "ci95": [
+        -0.046660003745623166,
+        -0.009810759992397068
+      ],
+      "defined": 2000
+    },
+    "coverage": {
+      "delta": -0.03499018351236982,
+      "ci95": [
+        -0.1017868041992187,
+        -0.0008122762044270315
+      ],
+      "defined": 2000
+    }
+  },
+  "water": "acquisition_incomplete"
+}

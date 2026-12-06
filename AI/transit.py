@@ -16,6 +16,8 @@ def numeric_features(mission, period_days, duration_hr, depth_ppm):
     if not all(math.isfinite(v) and v > 0 for v in values):
         raise ValueError("Period, duration and depth must be finite positive numbers.")
     period, duration, depth = values
+    if duration >= period * 24:
+        raise ValueError("Transit duration must be shorter than the orbital period.")
     if depth > 1_000_000 or period > 200_000 or duration > 10_000:
         raise ValueError("Values are outside the accepted physical/input range.")
     return np.array([np.log10(period), np.log10(duration), np.log10(depth),
@@ -71,7 +73,37 @@ def visual_features(image):
     if image.size != (WIDTH, HEIGHT):
         raise ValueError(f"Upload a {WIDTH}×{HEIGHT} standardized transit plot PNG.")
     gray = image.convert("L")
+    low, high = gray.getextrema()
+    if high - low < 13:
+        raise ValueError("Image has insufficient contrast to resolve a transit curve.")
+    # The training renderer uses black ink on white. Map the uploaded plot to that scale.
+    if (low, high) != (0, 255):
+        gray = gray.point(lambda value: round(255 * (value - low) / (high - low)))
     pixels = (255 - np.asarray(gray.resize((48, 32), Image.Resampling.BOX), dtype=float)) / 255
     if pixels.max() < .05 or pixels.mean() > .5:
         raise ValueError("Image is not a sparse dark transit curve on a white background.")
     return pixels.ravel()
+
+
+def screen_plot(model, image):
+    """Require a resolved central dip before reporting a positive visual screen."""
+    features = visual_features(image)
+    result = model.predict(features)
+    if result["classification"] != "planet-like transit":
+        return result
+    ink = features.reshape(32, 48)
+    mass = ink.sum(axis=0)
+    centers = (ink * np.arange(32)[:, None]).sum(axis=0) / np.maximum(mass, 1e-9)
+    left = centers[:16][mass[:16] > 0]
+    right = centers[32:][mass[32:] > 0]
+    middle = centers[21:27][mass[21:27] > 0]
+    resolved = len(left) >= 8 and len(right) >= 8 and len(middle) >= 4
+    if resolved:
+        baseline = np.concatenate((left, right))
+        noise = 1.4826 * np.median(np.abs(baseline - np.median(baseline)))
+        dip = np.median(middle) - max(np.median(left), np.median(right))
+        resolved = dip > max(1, 2 * noise)
+    if not resolved:
+        result["classification"] = "inconclusive"
+        result["review_reason"] = "The positive model score lacks a clearly resolved central dip relative to both sides of the plot."
+    return result

@@ -1,0 +1,13 @@
+card_id,question,source_document_id,evidence_passages,unmapped_evidence_ids,entry_term_coverage,numeric_claims,numeric_claims_supported,evidence_text_sha_match
+student_transit,What is a transit?,NASA_TRANSITS,2,0,1.0,0,0,True
+student_light_curve,What is a light curve?,NASA_EXOPLANET_METHODS,7,1,1.0,0,0,True
+student_kepler,What did Kepler study?,NASA_KEPLER,8,1,1.0,0,0,True
+student_tess,What does TESS study?,NASA_TESS,4,0,1.0,0,0,True
+student_habitable_zone,Does the habitable zone prove life exists?,NASA_HABITABLE_ZONE,5,0,1.0,0,0,True
+student_satellite_context,How should I read a satellite image?,NASA_SATELLITE_INTERPRETATION,12,1,1.0,0,0,True
+student_false_color,Why can plants look red in a satellite image?,NASA_FALSE_COLOR,16,0,1.0,0,0,True
+student_moon_environment,Why do astronauts need a protected habitat on the Moon?,NASA_MOON_FACTS,9,0,1.0,0,0,True
+student_water_recycling,Can I assume every Moon mission recycles 98% of its water?,NASA_WATER_RECOVERY_2023,3,1,1.0,0,0,True
+student_life_support,Is oxygen the only life-support need?,NASA_ECLSS,5,0,1.0,0,0,True
+student_keyboard,Why should the interface work with a keyboard?,W3C_KEYBOARD,10,0,1.0,0,0,True
+student_labels,Why do controls need labels?,W3C_FORMS_LABELS,8,0,1.0,0,0,True

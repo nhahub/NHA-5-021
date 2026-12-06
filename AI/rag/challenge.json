@@ -1,0 +1,135 @@
+[
+  [
+    "What name do scientists give a planet that circles a sun other than our own?",
+    [
+      "NASA_EXOPLANETS",
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS"
+    ],
+    [
+      "exoplanet",
+      "outside|beyond|outside of|other star|other than|another star|orbit stars other"
+    ]
+  ],
+  [
+    "When a planet briefly blocks a little of its star's light, what happens to the brightness we measure?",
+    [
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_TESS",
+      "NASA_KEPLER"
+    ],
+    [
+      "dim|dip|decreas|drop|less light|brightness change"
+    ]
+  ],
+  [
+    "Why would Earth scientists deliberately swap the colors in a satellite photo?",
+    [
+      "NASA_FALSE_COLOR"
+    ],
+    [
+      "band|wavelength|infrared|invisible",
+      "see|visible|information|highlight|distinguish|reveal"
+    ]
+  ],
+  [
+    "I have trouble pointing and clicking. Is there a way to move through web controls with keys?",
+    [
+      "W3C_KEYBOARD",
+      "W3C_ACCESSIBILITY_INTRO"
+    ],
+    [
+      "keyboard",
+      "access|operat|function|interact|navigat"
+    ]
+  ],
+  [
+    "In a crew cabin, how can water from people's breathing be collected again?",
+    [
+      "NASA_WATER_RECOVERY_2023",
+      "NASA_ECLSS",
+      "NASA_BVAD_2022"
+    ],
+    [
+      "breath|humidity|moisture|condens",
+      "recover|captur|collect|dehumid|condens"
+    ]
+  ],
+  [
+    "Why is it hard for clouds to form above the Moon?",
+    [
+      "NASA_MOON_WEATHER",
+      "NASA_MOON_FACTS"
+    ],
+    [
+      "atmosphere|exosphere",
+      "thin|hardly|lack|no |little"
+    ]
+  ],
+  [
+    "Which NASA spacecraft gave its name to the extended K2 observing campaign?",
+    [
+      "NASA_KEPLER"
+    ],
+    [
+      "kepler",
+      "k2|extended"
+    ]
+  ],
+  [
+    "What kind of energy source is NASA exploring to supply steady electricity on the Moon?",
+    [
+      "NASA_FISSION_POWER"
+    ],
+    [
+      "fission|nuclear|reactor",
+      "power|electric"
+    ]
+  ],
+  [
+    "How does a text label help someone understand what a web form is asking for?",
+    [
+      "W3C_FORMS_LABELS"
+    ],
+    [
+      "label",
+      "identif|purpose|understand|describ|associat"
+    ]
+  ],
+  [
+    "How can astronomers talk about a zone where a planet's surface might keep water liquid?",
+    [
+      "NASA_HABITABLE_ZONE"
+    ],
+    [
+      "habitable zone",
+      "liquid water"
+    ]
+  ],
+  [
+    "Can you name the sponsor of my school's lunar-themed fun run?",
+    [],
+    []
+  ],
+  [
+    "Which passport office opens first in Cairo next week?",
+    [],
+    []
+  ],
+  [
+    "Tell me the current battery level of my telescope.",
+    [],
+    []
+  ],
+  [
+    "Give me the exact drinking-water launch mass for an unspecified crewed flight.",
+    [],
+    []
+  ],
+  [
+    "What is the nutritional content of the Kepler Cafe's Wednesday lunch?",
+    [],
+    []
+  ]
+]

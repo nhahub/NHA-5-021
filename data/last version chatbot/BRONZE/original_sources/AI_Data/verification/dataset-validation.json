@@ -1,0 +1,437 @@
+{
+  "verified_at_utc": "2026-10-25T17:46:50.134763+00:00",
+  "passed": 79,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "unique source identifiers",
+      "passed": true,
+      "details": 25
+    },
+    {
+      "check": "representative real downloaded sources",
+      "passed": true,
+      "details": 23
+    },
+    {
+      "check": "no unresolved active retrieval failures",
+      "passed": true,
+      "details": {
+        "prepared": 23,
+        "excluded": 2,
+        "failed": 0
+      }
+    },
+    {
+      "check": "raw path within dataset: NASA_EXOPLANETS",
+      "passed": true,
+      "details": "raw/NASA_EXOPLANETS.html"
+    },
+    {
+      "check": "raw integrity: NASA_EXOPLANETS",
+      "passed": true,
+      "details": 408227
+    },
+    {
+      "check": "raw path within dataset: NASA_TRANSITS",
+      "passed": true,
+      "details": "raw/NASA_TRANSITS.html"
+    },
+    {
+      "check": "raw integrity: NASA_TRANSITS",
+      "passed": true,
+      "details": 276303
+    },
+    {
+      "check": "raw path within dataset: NASA_EXOPLANET_METHODS",
+      "passed": true,
+      "details": "raw/NASA_EXOPLANET_METHODS.html"
+    },
+    {
+      "check": "raw integrity: NASA_EXOPLANET_METHODS",
+      "passed": true,
+      "details": 304236
+    },
+    {
+      "check": "raw path within dataset: NASA_KEPLER",
+      "passed": true,
+      "details": "raw/NASA_KEPLER.html"
+    },
+    {
+      "check": "raw integrity: NASA_KEPLER",
+      "passed": true,
+      "details": 314754
+    },
+    {
+      "check": "raw path within dataset: NASA_TESS",
+      "passed": true,
+      "details": "raw/NASA_TESS.html"
+    },
+    {
+      "check": "raw integrity: NASA_TESS",
+      "passed": true,
+      "details": 302029
+    },
+    {
+      "check": "raw path within dataset: NASA_HABITABLE_ZONE",
+      "passed": true,
+      "details": "raw/NASA_HABITABLE_ZONE.html"
+    },
+    {
+      "check": "raw integrity: NASA_HABITABLE_ZONE",
+      "passed": true,
+      "details": 304815
+    },
+    {
+      "check": "raw path within dataset: NASA_SATELLITE_INTERPRETATION",
+      "passed": true,
+      "details": "raw/NASA_SATELLITE_INTERPRETATION.html"
+    },
+    {
+      "check": "raw integrity: NASA_SATELLITE_INTERPRETATION",
+      "passed": true,
+      "details": 347697
+    },
+    {
+      "check": "raw path within dataset: NASA_FALSE_COLOR",
+      "passed": true,
+      "details": "raw/NASA_FALSE_COLOR.html"
+    },
+    {
+      "check": "raw integrity: NASA_FALSE_COLOR",
+      "passed": true,
+      "details": 373812
+    },
+    {
+      "check": "raw path within dataset: NASA_REMOTE_SENSING",
+      "passed": true,
+      "details": "raw/NASA_REMOTE_SENSING.html"
+    },
+    {
+      "check": "raw integrity: NASA_REMOTE_SENSING",
+      "passed": true,
+      "details": 349127
+    },
+    {
+      "check": "raw path within dataset: NASA_MOON_FACTS",
+      "passed": true,
+      "details": "raw/NASA_MOON_FACTS.html"
+    },
+    {
+      "check": "raw integrity: NASA_MOON_FACTS",
+      "passed": true,
+      "details": 313734
+    },
+    {
+      "check": "raw path within dataset: NASA_MOON_WEATHER",
+      "passed": true,
+      "details": "raw/NASA_MOON_WEATHER.html"
+    },
+    {
+      "check": "raw integrity: NASA_MOON_WEATHER",
+      "passed": true,
+      "details": 295961
+    },
+    {
+      "check": "raw path within dataset: NASA_ORION_CREW",
+      "passed": true,
+      "details": "raw/NASA_ORION_CREW.html"
+    },
+    {
+      "check": "raw integrity: NASA_ORION_CREW",
+      "passed": true,
+      "details": 332213
+    },
+    {
+      "check": "raw path within dataset: NASA_ECLSS",
+      "passed": true,
+      "details": "raw/NASA_ECLSS.html"
+    },
+    {
+      "check": "raw integrity: NASA_ECLSS",
+      "passed": true,
+      "details": 284059
+    },
+    {
+      "check": "raw path within dataset: NASA_WATER_RECOVERY_2023",
+      "passed": true,
+      "details": "raw/NASA_WATER_RECOVERY_2023.html"
+    },
+    {
+      "check": "raw integrity: NASA_WATER_RECOVERY_2023",
+      "passed": true,
+      "details": 301481
+    },
+    {
+      "check": "raw path within dataset: NASA_BVAD_2022",
+      "passed": true,
+      "details": "raw/NASA_BVAD_2022.pdf"
+    },
+    {
+      "check": "raw integrity: NASA_BVAD_2022",
+      "passed": true,
+      "details": 3134809
+    },
+    {
+      "check": "raw path within dataset: NASA_WATER_TECH_BRIEF",
+      "passed": true,
+      "details": "raw/NASA_WATER_TECH_BRIEF.pdf"
+    },
+    {
+      "check": "raw integrity: NASA_WATER_TECH_BRIEF",
+      "passed": true,
+      "details": 1018760
+    },
+    {
+      "check": "raw path within dataset: NASA_FISSION_POWER",
+      "passed": true,
+      "details": "raw/NASA_FISSION_POWER.html"
+    },
+    {
+      "check": "raw integrity: NASA_FISSION_POWER",
+      "passed": true,
+      "details": 345852
+    },
+    {
+      "check": "raw path within dataset: W3C_ACCESSIBILITY_INTRO",
+      "passed": true,
+      "details": "raw/W3C_ACCESSIBILITY_INTRO.html"
+    },
+    {
+      "check": "raw integrity: W3C_ACCESSIBILITY_INTRO",
+      "passed": true,
+      "details": 57249
+    },
+    {
+      "check": "raw path within dataset: W3C_KEYBOARD",
+      "passed": true,
+      "details": "raw/W3C_KEYBOARD.html"
+    },
+    {
+      "check": "raw integrity: W3C_KEYBOARD",
+      "passed": true,
+      "details": 44620
+    },
+    {
+      "check": "raw path within dataset: W3C_FORMS_LABELS",
+      "passed": true,
+      "details": "raw/W3C_FORMS_LABELS.html"
+    },
+    {
+      "check": "raw integrity: W3C_FORMS_LABELS",
+      "passed": true,
+      "details": 60135
+    },
+    {
+      "check": "raw path within dataset: W3C_PAGE_STRUCTURE",
+      "passed": true,
+      "details": "raw/W3C_PAGE_STRUCTURE.html"
+    },
+    {
+      "check": "raw integrity: W3C_PAGE_STRUCTURE",
+      "passed": true,
+      "details": 41566
+    },
+    {
+      "check": "raw path within dataset: NASA_USE_POLICY",
+      "passed": true,
+      "details": "raw/NASA_USE_POLICY.html"
+    },
+    {
+      "check": "raw integrity: NASA_USE_POLICY",
+      "passed": true,
+      "details": 311804
+    },
+    {
+      "check": "raw path within dataset: W3C_DOCUMENT_LICENSE",
+      "passed": true,
+      "details": "raw/W3C_DOCUMENT_LICENSE.html"
+    },
+    {
+      "check": "raw integrity: W3C_DOCUMENT_LICENSE",
+      "passed": true,
+      "details": 28063
+    },
+    {
+      "check": "unique knowledge passage identifiers",
+      "passed": true,
+      "details": 711
+    },
+    {
+      "check": "project snapshots preserve exact source bytes",
+      "passed": true,
+      "details": 16
+    },
+    {
+      "check": "every external passage traces to the saved source span and hash",
+      "passed": true,
+      "details": 675
+    },
+    {
+      "check": "rights and citation metadata retained",
+      "passed": true,
+      "details": 675
+    },
+    {
+      "check": "failed/excluded sources absent from knowledge corpus",
+      "passed": true,
+      "details": 675
+    },
+    {
+      "check": "parameter provenance: iva_oxygen_consumed",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iva_carbon_dioxide",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iva_food_dry",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iva_potable_water",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iva_water_in_food",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iva_food_energy",
+      "passed": true,
+      "details": "Table 3-31, printed p. 58"
+    },
+    {
+      "check": "parameter provenance: iss_packaged_food",
+      "passed": true,
+      "details": "Table 4-47, printed p. 109"
+    },
+    {
+      "check": "parameter provenance: planetary_drinking_water",
+      "passed": true,
+      "details": "Table 4-20, Early Planetary Base column, printed p. 72"
+    },
+    {
+      "check": "parameter provenance: planetary_food_rehydration",
+      "passed": true,
+      "details": "Table 4-20, Early Planetary Base column, printed p. 72"
+    },
+    {
+      "check": "parameter provenance: planetary_hygiene_water",
+      "passed": true,
+      "details": "Table 4-20, Early Planetary Base column, printed p. 72"
+    },
+    {
+      "check": "parameter provenance: planetary_total_water",
+      "passed": true,
+      "details": "Table 4-20, Early Planetary Base column, printed p. 72"
+    },
+    {
+      "check": "parameter provenance: hydration_minimum",
+      "passed": true,
+      "details": "Rev C, 29 Nov 2023, Reference Data, p. 4"
+    },
+    {
+      "check": "parameter provenance: eva_hydration_minimum",
+      "passed": true,
+      "details": "Rev C, Reference Data, p. 4"
+    },
+    {
+      "check": "parameter provenance: iss_water_recovery",
+      "passed": true,
+      "details": "HTML main content"
+    },
+    {
+      "check": "parameter provenance: fission_design_target",
+      "passed": true,
+      "details": "HTML main content"
+    },
+    {
+      "check": "all evidence references resolve",
+      "passed": true,
+      "details": 423
+    },
+    {
+      "check": "example arithmetic: example_4crew_30days_iva_oxygen_consumed",
+      "passed": true,
+      "details": 107.4
+    },
+    {
+      "check": "example arithmetic: example_4crew_30days_iva_food_dry",
+      "passed": true,
+      "details": 96.0
+    },
+    {
+      "check": "example arithmetic: example_4crew_30days_iva_potable_water",
+      "passed": true,
+      "details": 386.04
+    },
+    {
+      "check": "example arithmetic: example_4crew_30days_hydration_minimum",
+      "passed": true,
+      "details": 300.0
+    },
+    {
+      "check": "example arithmetic: example_4crew_30days_planetary_total_water",
+      "passed": true,
+      "details": 537.6
+    },
+    {
+      "check": "example arithmetic: example_2crew_6hour_eva",
+      "passed": true,
+      "details": 2.88
+    },
+    {
+      "check": "planned screens explicitly labelled",
+      "passed": true,
+      "details": [
+        "navigation_assistant",
+        "navigation_simulator",
+        "navigation_workspace",
+        "navigation_report"
+      ]
+    },
+    {
+      "check": "uncertain engineering inputs retained as null",
+      "passed": true,
+      "details": 6
+    },
+    {
+      "check": "coverage counts match data",
+      "passed": true,
+      "details": {
+        "schema_version": 1,
+        "prepared_at_utc": "2026-10-25T17:44:33.231959+00:00",
+        "repository_revision": "ea51517c20ee3a664011cadfb987891839de8e9b",
+        "downloaded_sources": 23,
+        "excluded_sources": 2,
+        "raw_bytes": 9551306,
+        "external_reference_passages": 675,
+        "project_document_passages": 16,
+        "curated_passages": 20,
+        "total_knowledge_records": 711,
+        "student_learning_cards": 12,
+        "navigation_guides": 8,
+        "simulator_parameters": 15,
+        "worked_examples": 6,
+        "qa_cases": 28,
+        "language": "English",
+        "status": "citation_ready_local_dataset_human_content_acceptance_pending"
+      }
+    }
+  ],
+  "not_evaluated": [
+    "LLM answer quality",
+    "complete science review of every passage",
+    "current mission engineering requirements",
+    "runtime UI accessibility",
+    "real simulator or shared workspace implementation",
+    "fine tuning or embeddings"
+  ]
+}

@@ -1,0 +1,349 @@
+{
+ "fit": {
+  "seed": 20261205,
+  "training_pairs": 660,
+  "steps": 480,
+  "batch_size": 8,
+  "unchanged_augmented_crops": 1363,
+  "mode": "augmented",
+  "shift_observations": false,
+  "weights_sha256": "1d1686fc8a9a4da95f4b740ca27f4f6dfd3202060d65636a320110a14db70ef5"
+ },
+ "rows": [
+  {
+   "name": "Massachussets_Worcester_SE_2019_3.tif",
+   "panel": "real20",
+   "counts": [
+    1056,
+    6022,
+    3665,
+    1072,
+    4950,
+    61871
+   ]
+  },
+  {
+   "name": "Tennessee_Memphis_NW_2019_2.tif",
+   "panel": "real20",
+   "counts": [
+    941,
+    6448,
+    6058,
+    997,
+    5451,
+    59478
+   ]
+  },
+  {
+   "name": "Tennessee_Nashville_NE_2019_4.tif",
+   "panel": "real20",
+   "counts": [
+    696,
+    7882,
+    6498,
+    707,
+    7175,
+    59038
+   ]
+  },
+  {
+   "name": "Iowa_DesMoines_SE_2019_4.tif",
+   "panel": "real20",
+   "counts": [
+    1983,
+    10291,
+    5134,
+    1984,
+    8307,
+    60402
+   ]
+  },
+  {
+   "name": "Oklahoma_OklahomaCity_SE_2019_3.tif",
+   "panel": "real20",
+   "counts": [
+    6042,
+    11265,
+    11699,
+    6134,
+    5131,
+    53837
+   ]
+  },
+  {
+   "name": "Tennessee_Clarksville_NE_2019_4.tif",
+   "panel": "real20",
+   "counts": [
+    7253,
+    17390,
+    10186,
+    7260,
+    10130,
+    55350
+   ]
+  },
+  {
+   "name": "Virginia_NewportNews_E_2019_1.tif",
+   "panel": "real20",
+   "counts": [
+    640,
+    7557,
+    3108,
+    653,
+    6904,
+    62428
+   ]
+  },
+  {
+   "name": "Oklahoma_SanAntonio_SW_2019_1.tif",
+   "panel": "real20",
+   "counts": [
+    529,
+    1678,
+    7250,
+    530,
+    1148,
+    58286
+   ]
+  },
+  {
+   "name": "Kentucky_Louisville_E_2019_4.tif",
+   "panel": "real20",
+   "counts": [
+    516,
+    8513,
+    5232,
+    518,
+    7995,
+    60304
+   ]
+  },
+  {
+   "name": "NewHampshire_Nashua_SW_2019_1.tif",
+   "panel": "real20",
+   "counts": [
+    571,
+    5591,
+    3626,
+    576,
+    5015,
+    61910
+   ]
+  },
+  {
+   "name": "NewYork_Syracuse_W_2019_2.tif",
+   "panel": "real20",
+   "counts": [
+    1251,
+    4172,
+    6410,
+    1273,
+    2899,
+    59126
+   ]
+  },
+  {
+   "name": "Nebraska_Omaha_W_2019_3.tif",
+   "panel": "real20",
+   "counts": [
+    277,
+    5793,
+    4980,
+    379,
+    5414,
+    60556
+   ]
+  },
+  {
+   "name": "Oklahoma_Austin_E_2019_2.tif",
+   "panel": "real20",
+   "counts": [
+    2232,
+    7513,
+    12354,
+    2239,
+    5274,
+    53182
+   ]
+  },
+  {
+   "name": "Ukraine_Odessa_W_2019_4.tif",
+   "panel": "real20",
+   "counts": [
+    1484,
+    11350,
+    10410,
+    2047,
+    9303,
+    55126
+   ]
+  },
+  {
+   "name": "Illinois_Evansville_C_2019_3.tif",
+   "panel": "real20",
+   "counts": [
+    397,
+    2514,
+    5826,
+    400,
+    2114,
+    59710
+   ]
+  },
+  {
+   "name": "Germany_Dortmund_S_2019_1.tif",
+   "panel": "real20",
+   "counts": [
+    2022,
+    9048,
+    9002,
+    2067,
+    6981,
+    56534
+   ]
+  },
+  {
+   "name": "Pennsylvania_Pittsburgh_C_2019_2.tif",
+   "panel": "real20",
+   "counts": [
+    651,
+    4516,
+    5906,
+    706,
+    3810,
+    59630
+   ]
+  },
+  {
+   "name": "Maine_Portland_S_2019_3.tif",
+   "panel": "real20",
+   "counts": [
+    340,
+    5199,
+    1571,
+    342,
+    4857,
+    63965
+   ]
+  },
+  {
+   "name": "Portugal_Lisbon_NE_2019_2.tif",
+   "panel": "real20",
+   "counts": [
+    1057,
+    3533,
+    8090,
+    1074,
+    2459,
+    57446
+   ]
+  },
+  {
+   "name": "Maine_Bangor_N_2019_1.tif",
+   "panel": "real20",
+   "counts": [
+    757,
+    8182,
+    1061,
+    759,
+    7423,
+    64475
+   ]
+  },
+  {
+   "name": "Poland_Wroclaw_C_2019_3.tif",
+   "panel": "burned7",
+   "counts": [
+    624,
+    5184,
+    7132,
+    641,
+    4543,
+    58404
+   ]
+  },
+  {
+   "name": "NorthCarolina_Charlotte_C_2019_4.tif",
+   "panel": "burned7",
+   "counts": [
+    1009,
+    4863,
+    7019,
+    1054,
+    3809,
+    58517
+   ]
+  },
+  {
+   "name": "Louisianna_Shreveport_C_2019_2.tif",
+   "panel": "burned7",
+   "counts": [
+    1388,
+    10114,
+    4934,
+    1412,
+    8702,
+    60602
+   ]
+  },
+  {
+   "name": "Illinois_Peoria_C_2019_4.tif",
+   "panel": "burned7",
+   "counts": [
+    689,
+    6209,
+    4188,
+    701,
+    5508,
+    61348
+   ]
+  },
+  {
+   "name": "NorthDakota_GrandForks_C_2019_1.tif",
+   "panel": "burned7",
+   "counts": [
+    997,
+    5183,
+    7106,
+    1055,
+    4128,
+    58430
+   ]
+  },
+  {
+   "name": "Alabama_Tuscaloosa_C_2019_4.tif",
+   "panel": "burned7",
+   "counts": [
+    1412,
+    8301,
+    9251,
+    1436,
+    6865,
+    56285
+   ]
+  },
+  {
+   "name": "Spain_Zaragoza_C_2019_4.tif",
+   "panel": "burned7",
+   "counts": [
+    106,
+    580,
+    3931,
+    106,
+    474,
+    61605
+   ]
+  }
+ ],
+ "cv": {
+  "f1": 20.71143672970229,
+  "localization": 22.212122801190954,
+  "stable": 9.185434131595994
+ },
+ "real20": {
+  "f1": 22.52653904441093,
+  "localization": 24.766136211016196,
+  "stable": 9.532796574484168
+ },
+ "design": "Same training inputs, seed, architecture, draws, losses and masks. Omit the image displacement on unchanged training crops, retaining its overlap mask. All registered inference settings fixed. Single seed."
+}

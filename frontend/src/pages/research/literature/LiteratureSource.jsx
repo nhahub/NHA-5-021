@@ -57,6 +57,7 @@ export default function LiteratureSource({ record, researcher }) {
   return (
     <article className="literature-source">
       <h3>{source.title || 'Source title unavailable'}</h3>
+      {source.authors.length > 0 && <p className="literature-source-authors">{source.authors.join(', ')}</p>}
       {description && <p className="literature-source-meta">{description}</p>}
       <LiteratureSourceDetail key={bibliographicCitation(source)} source={source} researcher={researcher} />
     </article>

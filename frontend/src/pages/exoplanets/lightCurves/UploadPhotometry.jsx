@@ -1,10 +1,12 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, FormField, LoadingState } from '../../../components/common/primitives.jsx';
+import DataTable from '../../../components/common/DataTable.jsx';
 import { maxBytes, numberValue, suggestMapping, validateRows } from './csv.js';
 import { downloadCsv, photometryCsv } from './export.js';
 import { displayPoints, medianFlux, phaseError, transformPoints } from './photometry.js';
 
-const ScientificPlot = lazy(() => import('./ScientificPlot.jsx'));
+import SonifiablePlot from './SonifiablePlot.jsx';
+import Sonification from './Sonification.jsx';
 const initialMetadata = { timeUnit: '', timeSystem: '', offset: '', fluxUnit: '' };
 const columnRoles = { time: 'Time', flux: 'Flux', uncertainty: 'Flux uncertainty (optional)', quality: 'Quality flag (optional)' };
 const metadataOptions = [
@@ -27,7 +29,7 @@ function DataPreview({ parsed }) {
   );
 }
 
-function Analysis({ points, researcher, file }) {
+function Analysis({ points, researcher, file, active, excluded }) {
   const [metadata, setMetadata] = useState(initialMetadata);
   const [view, setView] = useState('original');
   const [periodText, setPeriod] = useState('');
@@ -49,6 +51,11 @@ function Analysis({ points, researcher, file }) {
   }, [points, view, median, period, epoch, basePhaseError, normalizationAllowed]);
   const invalidX = transformed?.some((point) => !Number.isFinite(point.x));
   const drawn = useMemo(() => transformed && !invalidX ? displayPoints(transformed) : null, [transformed, invalidX]);
+  const tableRows = useMemo(() => transformed?.map((point) => [
+    point.sourceRecord, point.x, point.y, point.error ?? 'Unavailable', point.quality ?? 'Unavailable',
+  ]), [transformed]);
+  const fluxRange = useMemo(() => transformed?.reduce(([min, max], { y }) =>
+    [Math.min(min, y), Math.max(max, y)], [Infinity, -Infinity]), [transformed]);
   const hasUncertainty = points.some((point) => point.uncertainty !== null);
   const suppliedFlags = points.filter((point) => point.quality !== null);
   const flagExamples = [...new Set(suppliedFlags.map((point) => point.quality))].slice(0, 5);
@@ -65,32 +72,6 @@ function Analysis({ points, researcher, file }) {
 
   return (
     <>
-      <dl className="lc-metadata">
-        <div><dt>Source</dt><dd>User-provided CSV</dd></div>
-        <div><dt>File</dt><dd>{file.name} · {file.size.toLocaleString()} bytes</dd></div>
-        <div><dt>Valid measurements</dt><dd>{points.length.toLocaleString()}</dd></div>
-        <div><dt>Original time range</dt><dd>{minTime} to {maxTime}</dd></div>
-        <div><dt>Uncertainty</dt><dd>{hasUncertainty ? 'Supplied for some or all rows' : 'Unavailable'}</dd></div>
-        <div><dt>Quality flags</dt><dd>{qualityCount} supplied. No quality filter applied.
-          {flagExamples.length > 0 && <> Examples: {flagExamples.map((flag) => flag.slice(0, 32)).join(', ')}.</>}</dd></div>
-      </dl>
-      <fieldset className="lc-fieldset">
-        <legend>Timestamp and flux metadata</legend>
-        <p>Declare the supplied metadata if known. These controls label the data and do not change its time scale or reference zero.</p>
-        <div className="lc-controls">
-          {metadataOptions.map(([key, label, choices]) => (
-            <label className="field" key={key}>{label}
-              <select value={metadata[key]} onChange={(event) => updateMetadata(key, event.target.value)}>
-                <option value="">Unspecified</option>
-                {choices.map((choice) => <option key={choice}>{choice}</option>)}
-              </select>
-            </label>
-          ))}
-          <FormField id="lc-offset" label="Time reference offset (days, optional)" inputMode="decimal"
-            value={metadata.offset} error={invalidOffset ? 'Enter a finite offset.' : undefined}
-            onChange={(event) => updateMetadata('offset', event.target.value)} />
-        </div>
-      </fieldset>
       <div className="lc-controls">
         <label className="field">Analytical view
           <select value={view} onChange={(event) => setView(event.target.value)}>
@@ -122,7 +103,55 @@ function Analysis({ points, researcher, file }) {
           {(basePhaseError || invalidX) && <p role="status">{basePhaseError || 'These inputs produce a nonfinite phase.'}</p>}
         </fieldset>
       )}
-      <div className="actions">
+      {drawn && (
+        <section className="lc-observation-view" aria-labelledby="lc-active-chart">
+          <h3 id="lc-active-chart">Light curve</h3>
+          <p>Flux range in this view: {fluxRange[0]} to {fluxRange[1]}. {view === 'normalized' && <>Median used: {median}. </>}
+            {view === 'phase' && <>Supplied period: {period} {metadata.timeUnit}. Reference epoch: {epoch} {metadata.timeUnit}. </>}
+            {view === 'original' && 'The original flux values are displayed. '}</p>
+          <SonifiablePlot points={drawn} xLabel={xLabel} yLabel={yLabel} uncertainties={uncertainties}
+            sourcePoints={active && metadata.fluxUnit !== 'magnitude' ? transformed : null} phase={view === 'phase'} excluded={excluded}
+            source={`Imported CSV · ${view === 'original' ? 'original flux' : view === 'normalized' ? 'median-normalized flux' : 'phase-folded flux'}`}
+            unavailable={metadata.fluxUnit === 'magnitude' ? 'Magnitude is an inverse brightness scale. Select flux measurements to sonify this curve.' : undefined}
+            description={`User-provided data. Displaying ${drawn.length.toLocaleString()} of ${points.length.toLocaleString()} valid observations. ${drawn.length < points.length ? 'The plot samples flux extrema across sorted buckets. CSV exports retain every valid observation. ' : ''}Markers show individual measurements without connecting gaps.`} />
+          <details className="lc-fieldset">
+            <summary>View valid measurements</summary>
+            <DataTable caption="Valid photometry measurements" headers={['Source record', xLabel, yLabel, 'Flux uncertainty', 'Quality flag']}
+              rows={tableRows} tableClass="exo-table lc-preview" regionClass="exo-table-scroll" />
+          </details>
+        </section>
+      )}
+      {!drawn && <Sonification unavailable="Complete the current transformation to sonify this representation." />}
+      <details className="lc-fieldset" open>
+        <summary>Data provenance and measurement metadata</summary>
+        <dl className="lc-metadata">
+          <div><dt>Source</dt><dd>User-provided CSV</dd></div>
+          <div><dt>File</dt><dd>{file.name} · {file.size.toLocaleString()} bytes</dd></div>
+          <div><dt>Valid measurements</dt><dd>{points.length.toLocaleString()}</dd></div>
+          <div><dt>Original time range</dt><dd>{minTime} to {maxTime}</dd></div>
+          <div><dt>Uncertainty</dt><dd>{hasUncertainty ? 'Supplied for some or all rows' : 'Unavailable'}</dd></div>
+          <div><dt>Quality flags</dt><dd>{qualityCount} supplied. No quality filter applied.
+            {flagExamples.length > 0 && <> Examples: {flagExamples.map((flag) => flag.slice(0, 32)).join(', ')}.</>}</dd></div>
+        </dl>
+        <fieldset className="lc-fieldset">
+          <legend>Timestamp and flux metadata</legend>
+          <p>Declare the supplied metadata if known. These controls label the data and do not change its time scale or reference zero.</p>
+          <div className="lc-controls">
+            {metadataOptions.map(([key, label, choices]) => (
+              <label className="field" key={key}>{label}
+                <select value={metadata[key]} onChange={(event) => updateMetadata(key, event.target.value)}>
+                  <option value="">Unspecified</option>
+                  {choices.map((choice) => <option key={choice}>{choice}</option>)}
+                </select>
+              </label>
+            ))}
+            <FormField id="lc-offset" label="Time reference offset (days, optional)" inputMode="decimal"
+              value={metadata.offset} error={invalidOffset ? 'Enter a finite offset.' : undefined}
+              onChange={(event) => updateMetadata('offset', event.target.value)} />
+          </div>
+        </fieldset>
+      </details>
+      <div className="actions" role="group" aria-label="Photometry CSV exports">
         <Button variant="secondary" disabled={invalidOffset} onClick={() => downloadCsv('nvip-original-photometry.csv',
           photometryCsv(points, { ...metadata, offset }, { view: 'original' }))}>Download original valid CSV</Button>
         {view !== 'original' && <Button variant="secondary" disabled={!drawn || invalidOffset} onClick={() =>
@@ -130,17 +159,11 @@ function Analysis({ points, researcher, file }) {
           Download transformed CSV
         </Button>}
       </div>
-      {drawn && (
-        <Suspense fallback={<LoadingState message="Loading plot tools…" />}>
-          <ScientificPlot points={drawn} xLabel={xLabel} yLabel={yLabel} uncertainties={uncertainties}
-            description={`User-provided data. Displaying ${drawn.length.toLocaleString()} of ${points.length.toLocaleString()} valid observations. ${drawn.length < points.length ? 'The plot samples flux extrema across sorted buckets. CSV exports retain every valid observation. ' : ''}Markers show individual measurements without connecting gaps.`} />
-        </Suspense>
-      )}
     </>
   );
 }
 
-export default function UploadPhotometry({ researcher }) {
+export default function UploadPhotometry({ researcher, active }) {
   const [upload, setUpload] = useState(null);
   const [mapping, setMapping] = useState({});
   const [validated, setValidated] = useState(null);
@@ -204,6 +227,8 @@ export default function UploadPhotometry({ researcher }) {
 
   const counts = validated?.counts;
   const excluded = counts ? counts.shape + counts.missing + counts.invalid : 0;
+  const importStatus = validated ? `${validated.points.length.toLocaleString()} valid measurements. ${excluded.toLocaleString()} excluded.` :
+    upload?.result && !validationError ? `${upload.result.rows.length.toLocaleString()} CSV records parsed. Map columns to continue.` : '';
   return (
     <section className="lc-panel" aria-labelledby="lc-upload-title">
       <h2 id="lc-upload-title">Upload Your Own Light Curve</h2>
@@ -223,6 +248,7 @@ export default function UploadPhotometry({ researcher }) {
         'time,flux,flux_err,quality\r\n0,1.00,0.01,0\r\n1,0.98,0.01,0\r\n2,1.00,0.01,0\r\n')}>Download synthetic CSV template</Button>
       {upload && <p className="exo-code">{upload.name} · {upload.size.toLocaleString()} bytes</p>}
       {upload?.loading && <LoadingState message="Parsing CSV locally…" />}
+      <p className="sr-only" role="status" aria-atomic="true">{importStatus}</p>
       {upload?.error && <p role="alert" className="lc-error">{upload.error}</p>}
       {upload?.result && (
         <>
@@ -250,13 +276,14 @@ export default function UploadPhotometry({ researcher }) {
       {validationError && <p role="alert" className="lc-error">{validationError}</p>}
       {validated && (
         <>
-          <p role="status">{validated.points.length.toLocaleString()} valid · {excluded.toLocaleString()} excluded.
+          <p>{validated.points.length.toLocaleString()} valid · {excluded.toLocaleString()} excluded.
             Malformed width: {counts.shape}. Missing time or flux: {counts.missing}. Invalid time or flux: {counts.invalid}.
             Invalid uncertainty ignored: {counts.uncertainty}. Duplicate timestamps retained: {counts.duplicates}.</p>
-          {validated.points.length ? <Analysis points={validated.points} file={upload} researcher={researcher} />
+          {validated.points.length ? <Analysis points={validated.points} file={upload} researcher={researcher} active={active} excluded={excluded} />
             : <p role="alert" className="lc-error">No valid observations remain. Check the mapping or choose another file.</p>}
         </>
       )}
+      {!validated?.points.length && <Sonification />}
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { revealClip, sameSize } from './uploads.js';
 
 export function ObservationImage({ image, label, className }) {
   const [failed, setFailed] = useState(null);
+  if (image?.serverPreview) return <div className="earth-no-image">{image.name} · Preview available under Service previews after analysis.</div>;
   if (!image || failed === image.src) return <div className="earth-no-image">{image ? 'Image unavailable' : 'No image selected'}</div>;
   return <img className={className} src={image.src} alt={label} onError={() => setFailed(image.src)} />;
 }
@@ -16,7 +17,7 @@ export default function ImageComparison({ before, after, title = 'Original obser
   const earlier = `Earlier observation${before?.date ? ` · ${before.date}` : ''}`;
   const later = `Later observation${after?.date ? ` · ${after.date}` : ''}`;
   return (
-    <section className="earth-stack">
+    <section className="earth-stack earth-comparison" aria-label={title}>
       <div className="earth-toolbar">
         <h3>{title}</h3>
         <div className="actions" aria-label="Comparison layout" role="group">

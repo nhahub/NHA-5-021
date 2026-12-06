@@ -1,0 +1,43 @@
+{
+  "layer": "gold",
+  "built_at_utc": "2026-11-29T22:05:42+00:00",
+  "version": "nvip-gold-v1.0",
+  "datasets": {
+    "research_assistant": {
+      "documents": 23,
+      "passages": 669,
+      "retrieval_bundle": 567
+    },
+    "ai_tutor": {
+      "cases": 28,
+      "dropped_evidence_links": 4,
+      "deduplicated_evidence_links": 2,
+      "calculations_checked": 6,
+      "calculations_ok": 6
+    },
+    "student_learning": {
+      "cards": 12,
+      "curated_passages": 20,
+      "navigation_guides": 8,
+      "glossary_terms": 57
+    },
+    "scientific_data": {
+      "tables": 5,
+      "numeric_claims": 151,
+      "verified_claims": 151
+    },
+    "simulator": {
+      "parameters": 15,
+      "examples": 6,
+      "profiles": 6,
+      "arithmetic_ok": true
+    },
+    "images": {
+      "verification_renders": 5,
+      "figure_captions": 15
+    },
+    "relationships": 142
+  },
+  "source_layer": "C:\\Users\\shahd\\Downloads\\NVIP_DATA_ENGINEERING\\SILVER",
+  "human_review_pending": true
+}

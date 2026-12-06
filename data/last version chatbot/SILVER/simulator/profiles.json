@@ -1,0 +1,145 @@
+{
+  "default_scenario": {
+    "crewmembers": 4,
+    "duration_days": 30,
+    "status": "project_educational_scenario",
+    "evidence_passage_ids": [
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c001",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c002",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c003",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c004",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c005"
+    ],
+    "evidence_passage_ids_original": [
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c001",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c002",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c003",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c004",
+      "NVIP_SHAHD_SCOPE:23bea29a8519:c005"
+    ]
+  },
+  "calculation_rules": [
+    {
+      "rule_id": "gross_consumption",
+      "expression": "crewmembers * duration_days * rate_per_crewmember_day",
+      "note": "Use one compatible rate/profile at a time; this is consumption or throughput, not total launch mass."
+    },
+    {
+      "rule_id": "eva_drinking",
+      "expression": "sum(EVA_crewmember_hours) * rate_L_per_crewmember_EVA_hour",
+      "note": "EVA drinking only, separate from suit cooling and other consumables."
+    },
+    {
+      "rule_id": "reserve",
+      "expression": "base_amount * (1 + explicitly_selected_reserve_fraction)",
+      "note": "A reserve fraction is an educational/user choice unless an applicable source is supplied; no NASA default margin is asserted."
+    },
+    {
+      "rule_id": "electrical_energy",
+      "expression": "sum(load_kW * operating_hours)",
+      "note": "Requires actual load schedule; kW is power, kWh is energy. No numeric habitat load is invented."
+    }
+  ],
+  "non_additive_profile_rules": [
+    "Do not sum the nominal IVA potable-water value with the water-brief minimum or early-planetary total; they represent different models.",
+    "Do not sum packaged food with dry food solids as if independent supplies.",
+    "Do not treat existing water in food as additional independently shipped drinking water without a complete mass balance."
+  ],
+  "profiles": [
+    {
+      "profile_id": "bvad_nominal_iva",
+      "parameter_count": 6,
+      "parameter_ids": [
+        "iva_oxygen_consumed",
+        "iva_carbon_dioxide",
+        "iva_food_dry",
+        "iva_potable_water",
+        "iva_water_in_food",
+        "iva_food_energy"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    },
+    {
+      "profile_id": "iss_packaged_food_reference",
+      "parameter_count": 1,
+      "parameter_ids": [
+        "iss_packaged_food"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    },
+    {
+      "profile_id": "early_planetary_water",
+      "parameter_count": 4,
+      "parameter_ids": [
+        "planetary_drinking_water",
+        "planetary_food_rehydration",
+        "planetary_hygiene_water",
+        "planetary_total_water"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    },
+    {
+      "profile_id": "water_brief_reference",
+      "parameter_count": 2,
+      "parameter_ids": [
+        "hydration_minimum",
+        "eva_hydration_minimum"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    },
+    {
+      "profile_id": "iss_demonstration",
+      "parameter_count": 1,
+      "parameter_ids": [
+        "iss_water_recovery"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    },
+    {
+      "profile_id": "technology_target",
+      "parameter_count": 1,
+      "parameter_ids": [
+        "fission_design_target"
+      ],
+      "additive": false,
+      "note": "Profiles are alternative reference models or components of one balance; do not add across profiles."
+    }
+  ],
+  "unresolved_inputs": [
+    {
+      "parameter": "habitat_power_load_kW",
+      "value": null,
+      "reason": "No habitat/equipment duty-cycle design has been selected."
+    },
+    {
+      "parameter": "lunar_water_recovery_fraction",
+      "value": null,
+      "reason": "No lunar recovery system specified; ISS demonstration is not transferable by default."
+    },
+    {
+      "parameter": "reserve_fraction",
+      "value": null,
+      "reason": "Scenario selection or applicable engineering source required."
+    },
+    {
+      "parameter": "total_payload_mass_kg",
+      "value": null,
+      "reason": "Tanks, packaging, structure, power system, suit cooling, losses and contingencies not specified."
+    },
+    {
+      "parameter": "mission_budget_currency",
+      "value": null,
+      "reason": "No sourced costs, launch contract or hardware design."
+    },
+    {
+      "parameter": "radiation_safe_stay_days",
+      "value": null,
+      "reason": "Site, shielding and radiation environment require dedicated analysis."
+    }
+  ]
+}

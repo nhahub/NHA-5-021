@@ -1,0 +1,53 @@
+{
+  "description": "Entry terms are source-grounded vocabulary actually present in the cited document. Terms the card introduces but the source never uses are separated into card_vocabulary_not_in_source so coverage is not overstated.",
+  "cards": {
+    "student_transit": {
+      "entry_terms": ["transit", "brightness", "star", "planet", "light", "orbit"],
+      "card_vocabulary_not_in_source": []
+    },
+    "student_light_curve": {
+      "entry_terms": ["light", "star", "planet", "transit", "spectroscopy", "telescope"],
+      "card_vocabulary_not_in_source": ["light curve", "axis", "pattern"]
+    },
+    "student_kepler": {
+      "entry_terms": ["Kepler", "planet", "star", "mission", "spacecraft", "data"],
+      "card_vocabulary_not_in_source": ["catalog"]
+    },
+    "student_tess": {
+      "entry_terms": ["TESS", "star", "brightness", "exoplanet", "planet", "sky"],
+      "card_vocabulary_not_in_source": []
+    },
+    "student_habitable_zone": {
+      "entry_terms": ["habitable zone", "liquid water", "atmosphere", "planet", "star", "life"],
+      "card_vocabulary_not_in_source": []
+    },
+    "student_satellite_context": {
+      "entry_terms": ["satellite", "image", "scale", "pattern", "color", "land"],
+      "card_vocabulary_not_in_source": ["date", "orientation", "context"]
+    },
+    "student_false_color": {
+      "entry_terms": ["false color", "infrared", "visible", "band", "wavelength", "plants"],
+      "card_vocabulary_not_in_source": ["legend"]
+    },
+    "student_moon_environment": {
+      "entry_terms": ["Moon", "surface", "atmosphere", "water", "lunar", "craters"],
+      "card_vocabulary_not_in_source": ["habitat", "life-support"]
+    },
+    "student_water_recycling": {
+      "entry_terms": ["water", "recovery", "ISS", "station", "urine", "system"],
+      "card_vocabulary_not_in_source": ["lunar"]
+    },
+    "student_life_support": {
+      "entry_terms": ["oxygen", "air", "water", "carbon dioxide", "pressure", "life support"],
+      "card_vocabulary_not_in_source": []
+    },
+    "student_keyboard": {
+      "entry_terms": ["keyboard", "interface", "control", "page", "accessib", "focus"],
+      "card_vocabulary_not_in_source": []
+    },
+    "student_labels": {
+      "entry_terms": ["label", "form", "control", "assistive", "user", "element"],
+      "card_vocabulary_not_in_source": ["programmatic"]
+    }
+  }
+}

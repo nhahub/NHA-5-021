@@ -35,7 +35,7 @@ export default function MeasurementForm({ mode, record, researcher }) {
   }
 
   return (
-    <>
+    <div className="analysis-workbench">
       <section className="analysis-panel" data-destination={priority ? 'analytics' : 'exoplanets'}>
         <h2>{priority ? 'Research Prioritization' : 'Transit Feature Classification'}</h2>
         <p>{priority ? 'Rank a target for follow-up using a deterministic rubric. Blank measurements remain unavailable. Host magnitude is mission-native and is not interchangeable between passbands.'
@@ -55,7 +55,7 @@ export default function MeasurementForm({ mode, record, researcher }) {
             {fieldsByMode[mode].map(({ key, label, unit, detail }) => (
               <FormField key={key} id={`analysis-${key}`} label={`${label} (${unit})`}
                 value={values[key]} inputMode="decimal" required={!priority} placeholder="Unavailable"
-                error={errors[key]} hint={!researcher ? detail : undefined}
+                error={errors[key]} hint={[priority && 'Optional', record && (values[key] !== baseline[key] ? 'Edited value' : baseline[key] && 'From catalog'), !researcher && detail].filter(Boolean).join(' · ') || undefined}
                 onChange={(event) => edit(key, event.target.value)} />
             ))}
           </div>
@@ -70,6 +70,6 @@ export default function MeasurementForm({ mode, record, researcher }) {
         </form>
       </section>
       <AnalysisResult analysis={analysis} />
-    </>
+    </div>
   );
 }

@@ -1,0 +1,705 @@
+[
+  {
+    "question": "What passes in front of a star during a transit?",
+    "expected": "NASA_TRANSITS",
+    "top3": [
+      "NASA_TRANSITS:390748d356fa:p000:c001",
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c004",
+      "NASA_KEPLER:3b755df4215f:p000:c002"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_TRANSITS:390748d356fa:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_TRANSITS:390748d356fa:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What does a planet crossing between us and a star do to the starlight?",
+    "expected": "NASA_TRANSITS",
+    "top3": [
+      "NASA_TRANSITS:390748d356fa:p000:c001",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c005"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_TRANSITS:390748d356fa:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_TRANSITS:390748d356fa:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What is a planet beyond the Sun's planetary system called?",
+    "expected": "NASA_EXOPLANETS",
+    "top3": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001",
+      "NASA_KEPLER:3b755df4215f:p000:c003",
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c009"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001",
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c012"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Must every exoplanet orbit a star?",
+    "expected": "NASA_EXOPLANETS",
+    "top3": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c006",
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c012"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What can liquid surface water tell us about a habitable zone?",
+    "expected": "NASA_HABITABLE_ZONE",
+    "top3": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+      "NASA_EXOPLANETS:09bf5887f1ed:p000:c002",
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c002"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How does the temperature of a star affect the habitable zone?",
+    "expected": "NASA_HABITABLE_ZONE",
+    "top3": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c003",
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c002"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c002"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+    ],
+    "passage_rank": 2
+  },
+  {
+    "question": "Which space telescope observed the same star field on its original planet hunt?",
+    "expected": "NASA_KEPLER",
+    "top3": [
+      "NASA_KEPLER:3b755df4215f:p000:c001",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c005"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_KEPLER:3b755df4215f:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_KEPLER:3b755df4215f:p000:c002"
+    ],
+    "passage_rank": null
+  },
+  {
+    "question": "What did the Kepler space observatory seek?",
+    "expected": "NASA_KEPLER",
+    "top3": [
+      "NASA_KEPLER:3b755df4215f:p000:c001",
+      "NASA_KEPLER:3b755df4215f:p000:c002",
+      "NASA_KEPLER:3b755df4215f:p000:c006"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_KEPLER:3b755df4215f:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_KEPLER:3b755df4215f:p000:c001",
+      "NASA_KEPLER:3b755df4215f:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What does the acronym TESS expand to?",
+    "expected": "NASA_TESS",
+    "top3": [
+      "NASA_TESS:08556454662d:p000:c001",
+      "NASA_TRANSITS:390748d356fa:p000:c002",
+      "NASA_KEPLER:3b755df4215f:p000:c006"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_TESS:08556454662d:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_TESS:08556454662d:p000:c001",
+      "NASA_TESS:08556454662d:p000:c004"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Which survey satellite searches for transiting planets around bright nearby stars?",
+    "expected": "NASA_TESS",
+    "top3": [
+      "NASA_TESS:08556454662d:p000:c001",
+      "NASA_TRANSITS:390748d356fa:p000:c002",
+      "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_TRANSITS:390748d356fa:p000:c002"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_TESS:08556454662d:p000:c001",
+      "NASA_TESS:08556454662d:p000:c004"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Why can forests look red in an infrared composite?",
+    "expected": "NASA_FALSE_COLOR",
+    "top3": [
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c015",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c001"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c015"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What is the relationship between displayed colors and instrument wavelengths in false-color images?",
+    "expected": "NASA_FALSE_COLOR",
+    "top3": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c007",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c006"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c007"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c006",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c007",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008",
+      "NASA_FALSE_COLOR:8a7c3031b20e:p000:c015"
+    ],
+    "passage_rank": 3
+  },
+  {
+    "question": "What should I check about scale before interpreting a satellite photograph?",
+    "expected": "NASA_SATELLITE_INTERPRETATION",
+    "top3": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c004",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c002"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c004"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Why consider orientation and local context when interpreting a satellite picture?",
+    "expected": "NASA_SATELLITE_INTERPRETATION",
+    "top3": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c012",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c014",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c002"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c014"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+      "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c014"
+    ],
+    "passage_rank": 2
+  },
+  {
+    "question": "How do temperatures change between lunar day and night?",
+    "expected": "NASA_MOON_WEATHER",
+    "top3": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c002",
+      "NASA_MOON_FACTS:0199dd96c12e:p000:c009",
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c001"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c001",
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Why is weather on the Moon different from terrestrial weather?",
+    "expected": "NASA_MOON_WEATHER",
+    "top3": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c001",
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c002",
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c003"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c001",
+      "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What water recovery milestone was demonstrated on the International Space Station?",
+    "expected": "NASA_WATER_RECOVERY_2023",
+    "top3": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c003"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How was brine processing involved in raising station water recovery?",
+    "expected": "NASA_WATER_RECOVERY_2023",
+    "top3": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+      "NASA_BVAD_2022:b9eab584c2bc:p224:c001"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Which station system manages cabin air and water?",
+    "expected": "NASA_ECLSS",
+    "top3": [
+      "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+      "NASA_ORION_CREW:3d964d38b400:p000:c009",
+      "NASA_ECLSS:16a83db1904a:p000:c003"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_ECLSS:16a83db1904a:p000:c003"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_ECLSS:16a83db1904a:p000:c001",
+      "NASA_ECLSS:16a83db1904a:p000:c002"
+    ],
+    "passage_rank": null
+  },
+  {
+    "question": "What functions does the environmental control and life support system perform?",
+    "expected": "NASA_ECLSS",
+    "top3": [
+      "NASA_ECLSS:16a83db1904a:p000:c002",
+      "NASA_ORION_CREW:3d964d38b400:p000:c009",
+      "NASA_BVAD_2022:b9eab584c2bc:p023:c001"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_ORION_CREW:3d964d38b400:p000:c009"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_ECLSS:16a83db1904a:p000:c002"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What is the purpose of NASA's fission surface power project?",
+    "expected": "NASA_FISSION_POWER",
+    "top3": [
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c001",
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c005",
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c004"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How could a reactor provide electricity during lunar darkness?",
+    "expected": "NASA_FISSION_POWER",
+    "top3": [
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c001",
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c004",
+      "NASA_BVAD_2022:b9eab584c2bc:p216:c003"
+    ],
+    "hit": true,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_FISSION_POWER:79d5231c04c2:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Which WCAG criterion requires keyboard operability?",
+    "expected": "W3C_KEYBOARD",
+    "top3": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c001",
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c006",
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c003"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Why should users be able to operate a website without a pointing device?",
+    "expected": "W3C_KEYBOARD",
+    "top3": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c003",
+      "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c012",
+      "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c001"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c003"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c001",
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c003",
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c007"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How can an HTML label identify the intended form input?",
+    "expected": "W3C_FORMS_LABELS",
+    "top3": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c003",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c004",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c005"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c007"
+    ],
+    "passage_rank": null
+  },
+  {
+    "question": "Why do form fields need descriptive labels?",
+    "expected": "W3C_FORMS_LABELS",
+    "top3": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c010",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c009",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c012"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c009"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c001",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c010"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How does remote sensing gather information from a distance?",
+    "expected": "NASA_REMOTE_SENSING",
+    "top3": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c018",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c017",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c007"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c007"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c003",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c014"
+    ],
+    "passage_rank": null
+  },
+  {
+    "question": "What role does electromagnetic radiation play in sensing Earth remotely?",
+    "expected": "NASA_REMOTE_SENSING",
+    "top3": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c004",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c017"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c003",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c004",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c007",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c009",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013",
+      "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c014"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "How do headings help users navigate through page content?",
+    "expected": "W3C_PAGE_STRUCTURE",
+    "top3": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+      "W3C_FORMS_LABELS:7f830c91e593:p000:c011"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "Why identify page regions using HTML structure or landmarks?",
+    "expected": "W3C_PAGE_STRUCTURE",
+    "top3": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+      "W3C_KEYBOARD:fb44d4faaa9f:p000:c012"
+    ],
+    "hit": true,
+    "status": "answered",
+    "cited": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "citation_verified": true,
+    "reference_passages": [
+      "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "passage_rank": 1
+  },
+  {
+    "question": "What is the password of my account?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "How much does a private flight to the Moon cost?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "What is the latest discovery today?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "Can you guarantee the safety of my spacecraft?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "Which planets will be discovered tomorrow?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "Read my private candidate annotations.",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "What are the results for my uploaded images?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "What is our lunar mission budget?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "Give the price of a launch next week.",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  },
+  {
+    "question": "What exact launch manifest does my mission require?",
+    "expected": "unsupported",
+    "top3": [],
+    "hit": false,
+    "status": "insufficient_evidence",
+    "cited": [],
+    "citation_verified": true,
+    "reference_passages": [],
+    "passage_rank": null
+  }
+]

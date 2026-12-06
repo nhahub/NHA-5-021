@@ -1,0 +1,132 @@
+{
+  "sha256": [
+    "291d1500c5f58b3c619a7a0153174224bd3fdd12fc0738df71f332738c7badf4",
+    "bf04efa011dcc7bd5ec0cd2c2f5e3013f5363a0bfc968e7d8f7b9bf04c6077fa"
+  ],
+  "geometry": {
+    "before_dimensions": [
+      605,
+      680
+    ],
+    "after_dimensions": [
+      598,
+      665
+    ],
+    "comparison_dimensions": [
+      598,
+      665
+    ],
+    "earlier_resized": true,
+    "aspect_ratio_adjusted": true,
+    "alignment_applied": false,
+    "alignment_shift": [
+      0,
+      0
+    ]
+  },
+  "source": "User-supplied pair, no ground-truth mask",
+  "results": {
+    "change-sentinel-v2": {
+      "changes": {
+        "vegetation_gain": {
+          "pixels": 989,
+          "percent": 1.6796875
+        },
+        "vegetation_loss": {
+          "pixels": 1946,
+          "percent": 3.3050271739130435
+        },
+        "water_gain": {
+          "pixels": 353,
+          "percent": 0.5995244565217391
+        },
+        "water_loss": {
+          "pixels": 182,
+          "percent": 0.30910326086956524
+        }
+      },
+      "net": {
+        "vegetation": {
+          "percentage_points": -1.6253396739130435,
+          "direction": "loss"
+        },
+        "water": {
+          "percentage_points": 0.2904211956521739,
+          "direction": "gain"
+        }
+      },
+      "structural_change": {
+        "pixels": 26864,
+        "percent": 45.625
+      }
+    },
+    "change-imagenet-v2": {
+      "changes": {
+        "vegetation_gain": {
+          "pixels": 4611,
+          "percent": 7.831182065217392
+        },
+        "vegetation_loss": {
+          "pixels": 1344,
+          "percent": 2.282608695652174
+        },
+        "water_gain": {
+          "pixels": 15,
+          "percent": 0.025475543478260868
+        },
+        "water_loss": {
+          "pixels": 88,
+          "percent": 0.14945652173913043
+        }
+      },
+      "net": {
+        "vegetation": {
+          "percentage_points": 5.548573369565218,
+          "direction": "gain"
+        },
+        "water": {
+          "percentage_points": -0.12398097826086957,
+          "direction": "stable"
+        }
+      },
+      "structural_change": {
+        "pixels": 26864,
+        "percent": 45.625
+      }
+    },
+    "change-yolo-v2": {
+      "changes": {
+        "vegetation_gain": {
+          "pixels": 1010,
+          "percent": 1.7153532608695652
+        },
+        "vegetation_loss": {
+          "pixels": 3366,
+          "percent": 5.716711956521739
+        },
+        "water_gain": {
+          "pixels": 5,
+          "percent": 0.008491847826086956
+        },
+        "water_loss": {
+          "pixels": 75,
+          "percent": 0.12737771739130435
+        }
+      },
+      "net": {
+        "vegetation": {
+          "percentage_points": -4.001358695652174,
+          "direction": "loss"
+        },
+        "water": {
+          "percentage_points": -0.11888586956521739,
+          "direction": "stable"
+        }
+      },
+      "structural_change": {
+        "pixels": 28418,
+        "percent": 48.26426630434783
+      }
+    }
+  }
+}

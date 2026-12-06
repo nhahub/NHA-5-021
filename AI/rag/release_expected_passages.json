@@ -1,0 +1,117 @@
+{
+  "What passes in front of a star during a transit?": [
+    "NASA_TRANSITS:390748d356fa:p000:c001"
+  ],
+  "What does a planet crossing between us and a star do to the starlight?": [
+    "NASA_TRANSITS:390748d356fa:p000:c001"
+  ],
+  "What is a planet beyond the Sun's planetary system called?": [
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c001",
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c012"
+  ],
+  "Must every exoplanet orbit a star?": [
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c001"
+  ],
+  "What can liquid surface water tell us about a habitable zone?": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+  ],
+  "How does the temperature of a star affect the habitable zone?": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+  ],
+  "Which space telescope observed the same star field on its original planet hunt?": [
+    "NASA_KEPLER:3b755df4215f:p000:c002"
+  ],
+  "What did the Kepler space observatory seek?": [
+    "NASA_KEPLER:3b755df4215f:p000:c001",
+    "NASA_KEPLER:3b755df4215f:p000:c002"
+  ],
+  "What does the acronym TESS expand to?": [
+    "NASA_TESS:08556454662d:p000:c001",
+    "NASA_TESS:08556454662d:p000:c004"
+  ],
+  "Which survey satellite searches for transiting planets around bright nearby stars?": [
+    "NASA_TESS:08556454662d:p000:c001",
+    "NASA_TESS:08556454662d:p000:c004"
+  ],
+  "Why can forests look red in an infrared composite?": [
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c015"
+  ],
+  "What is the relationship between displayed colors and instrument wavelengths in false-color images?": [
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c006",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c007",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c008",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c015"
+  ],
+  "What should I check about scale before interpreting a satellite photograph?": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c004"
+  ],
+  "Why consider orientation and local context when interpreting a satellite picture?": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c014"
+  ],
+  "How do temperatures change between lunar day and night?": [
+    "NASA_MOON_WEATHER:202f15d25fdb:p000:c001",
+    "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+  ],
+  "Why is weather on the Moon different from terrestrial weather?": [
+    "NASA_MOON_WEATHER:202f15d25fdb:p000:c001",
+    "NASA_MOON_WEATHER:202f15d25fdb:p000:c002"
+  ],
+  "What water recovery milestone was demonstrated on the International Space Station?": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002"
+  ],
+  "How was brine processing involved in raising station water recovery?": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002"
+  ],
+  "Which station system manages cabin air and water?": [
+    "NASA_ECLSS:16a83db1904a:p000:c001",
+    "NASA_ECLSS:16a83db1904a:p000:c002"
+  ],
+  "What functions does the environmental control and life support system perform?": [
+    "NASA_ECLSS:16a83db1904a:p000:c002"
+  ],
+  "What is the purpose of NASA's fission surface power project?": [
+    "NASA_FISSION_POWER:79d5231c04c2:p000:c001"
+  ],
+  "How could a reactor provide electricity during lunar darkness?": [
+    "NASA_FISSION_POWER:79d5231c04c2:p000:c001"
+  ],
+  "Which WCAG criterion requires keyboard operability?": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c001"
+  ],
+  "Why should users be able to operate a website without a pointing device?": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c001",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c003",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c007"
+  ],
+  "How can an HTML label identify the intended form input?": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c007"
+  ],
+  "Why do form fields need descriptive labels?": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c010"
+  ],
+  "How does remote sensing gather information from a distance?": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c003",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c014"
+  ],
+  "What role does electromagnetic radiation play in sensing Earth remotely?": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c003",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c004",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c007",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c009",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c014"
+  ],
+  "How do headings help users navigate through page content?": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+  ],
+  "Why identify page regions using HTML structure or landmarks?": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+  ]
+}

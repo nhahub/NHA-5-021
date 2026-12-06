@@ -58,7 +58,7 @@ export default function ImageForm() {
   }
 
   return (
-    <>
+    <div className="analysis-workbench">
       <section className="analysis-panel" data-destination="research">
         <h2>Light Curve Image Classification</h2>
         <p>Use a canonical phase-folded transit plot with a sparse dark trace on white. Upload an opaque 8-bit grayscale PNG, 96 × 64 pixels, up to 1,000,000 bytes. Photographs, simulator images and ordinary Plotly exports are unsupported.</p>
@@ -101,6 +101,6 @@ export default function ImageForm() {
         </form>
       </section>
       <AnalysisResult analysis={analysis} />
-    </>
+    </div>
   );
 }

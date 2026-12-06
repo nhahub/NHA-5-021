@@ -1,0 +1,10 @@
+{
+  "student/knowledge_cards.jsonl": "7064aa400068b80f89de2371a286b74809ec4856b10da57ab2481588c8b008cd",
+  "student/navigation_guides.jsonl": "0f10b6e5323fcdb47dcea2db5b454697a229ebc4a99ba70e6a232ee3b608655c",
+  "student/glossary.csv": "64b23b7b1b756ac8004a509cff8d9c1eb0b3020d795492ed3d5dddeea1355291",
+  "student/curated_passages.jsonl": "277aebb1b78183e0e4b7a19c61451869956c8ce25117d56788f9dde987fe0ed3",
+  "simulation/parameters.jsonl": "b01b04907a164827e7d4b1e337617cf0440f43ab4ff26a43491cf8ec8f46ae55",
+  "simulation/profiles.json": "a45a987a398a66c0a65b26110afa507deb3061babcc6a882836af7c50ce5c7e3",
+  "simulation/worked_examples.jsonl": "3921129e1709b3b90050591f6c7c5ddf205a35f33603efa430754f6099c632ac",
+  "student/evidence.jsonl": "92c22400557c8e8b8bf0cdcdfdc6d4105e7fcf2904e4bbf07491427c47748b83"
+}

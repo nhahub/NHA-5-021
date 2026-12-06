@@ -1,0 +1,19 @@
+{
+  "document_id": "NASA_TRANSITS",
+  "title": "What’s a transit? - NASA Science",
+  "source_url": "https://science.nasa.gov/exoplanets/whats-a-transit/",
+  "raw_path": "raw/NASA_TRANSITS.html",
+  "raw_sha256": "390748d356fadb85f2b1a296ec6fd810c78355ed21ad9d7bbe15ca4777934bca",
+  "extraction_method": "beautifulsoup_main_content",
+  "extraction_version": "nvip-extract-v1.0",
+  "extracted_at_utc": "2026-11-29T20:34:59+00:00",
+  "page_count": null,
+  "word_count": 406,
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "pdf_page_1based": null,
+      "text": "Explore This Section\n\nWhat’s a transit?\n\nMost known exoplanets have been discovered using the transit method. A transit occurs when a planet passes between a star and its observer. Transits within our solar system can be observed from Earth when Venus or Mercury travel between us and the Sun.\n\nTransits reveal an exoplanet not because we directly see it from many light-years away, but because the planet passing in front of its star ever so slightly dims its light. This dimming can be seen in light curves – graphs showing light received over a period of time. When the exoplanet passes in front of the star, the light curve will show a dip in brightness.\n\nThis data is part of why transits are so useful: Transits can help determine a variety of different exoplanet characteristics. The size of the exoplanet’s orbit can be calculated from how long it takes to orbit once (the period), and the size of the planet itself can be calculated based on how much the star’s brightness lowered.\n\nWe can also learn about an exoplanet’s atmosphere during a transit. As it transits, some light will go through its atmosphere and that light can be analyzed to determine what different atmospheric elements influenced its particular dispersion. Atmospheric composition is important to determining habitability. Habitability can be further shown through orbital size and star temperature. These help determine the temperature of the planet itself, thus telling us whether its surface is a comfortable temperature or unsuitable for life.\n\nThere are a few other methods of finding an exoplanet, which you can learn about\nhere\n!\n\nNASA has found thousands of exoplanets by observing planetary transits. The Kepler mission was designed to explore the diversity and structure of exoplanetary systems. Its nine-year mission resulted in thousands of confirmed exoplanets and, due to how much data was produced, thousands more in the process of confirmation. TESS, Kepler’s successor, is currently in space on a two-year mission to discover potentially ten thousand more transiting exoplanets in orbit around bright host stars in our solar neighborhood. During Kepler’s primary mission, it fixed its telescope on only one section of the sky. TESS covers an area 400 times larger, searching almost the entire sky.\n\nTo view this video please enable JavaScript, and consider upgrading to a web browser that\n\nsupports HTML5 video\n\nLinks:\n\nhttps://exoplanets.nasa.gov/5-ways-to-find-a-planet/\n\nhttps://www.nasa.gov/mission_pages/kepler/overview/index.html\n\nKeep Exploring\n\nDiscover More Topics From NASA\n\nSearch for Life\n\nStars\n\nUniverse\n\nBlack Holes"
+    }
+  ]
+}

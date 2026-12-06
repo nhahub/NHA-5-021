@@ -1,0 +1,74 @@
+{
+  "NASA_TRANSITS": [
+    "What passes in front of a star during a transit?",
+    "What does a planet crossing between us and a star do to the starlight?"
+  ],
+  "NASA_EXOPLANETS": [
+    "What is a planet beyond the Sun's planetary system called?",
+    "Must every exoplanet orbit a star?"
+  ],
+  "NASA_HABITABLE_ZONE": [
+    "What can liquid surface water tell us about a habitable zone?",
+    "How does the temperature of a star affect the habitable zone?"
+  ],
+  "NASA_KEPLER": [
+    "Which space telescope observed the same star field on its original planet hunt?",
+    "What did the Kepler space observatory seek?"
+  ],
+  "NASA_TESS": [
+    "What does the acronym TESS expand to?",
+    "Which survey satellite searches for transiting planets around bright nearby stars?"
+  ],
+  "NASA_FALSE_COLOR": [
+    "Why can forests look red in an infrared composite?",
+    "What is the relationship between displayed colors and instrument wavelengths in false-color images?"
+  ],
+  "NASA_SATELLITE_INTERPRETATION": [
+    "What should I check about scale before interpreting a satellite photograph?",
+    "Why consider orientation and local context when interpreting a satellite picture?"
+  ],
+  "NASA_MOON_WEATHER": [
+    "How do temperatures change between lunar day and night?",
+    "Why is weather on the Moon different from terrestrial weather?"
+  ],
+  "NASA_WATER_RECOVERY_2023": [
+    "What water recovery milestone was demonstrated on the International Space Station?",
+    "How was brine processing involved in raising station water recovery?"
+  ],
+  "NASA_ECLSS": [
+    "Which station system manages cabin air and water?",
+    "What functions does the environmental control and life support system perform?"
+  ],
+  "NASA_FISSION_POWER": [
+    "What is the purpose of NASA's fission surface power project?",
+    "How could a reactor provide electricity during lunar darkness?"
+  ],
+  "W3C_KEYBOARD": [
+    "Which WCAG criterion requires keyboard operability?",
+    "Why should users be able to operate a website without a pointing device?"
+  ],
+  "W3C_FORMS_LABELS": [
+    "How can an HTML label identify the intended form input?",
+    "Why do form fields need descriptive labels?"
+  ],
+  "NASA_REMOTE_SENSING": [
+    "How does remote sensing gather information from a distance?",
+    "What role does electromagnetic radiation play in sensing Earth remotely?"
+  ],
+  "W3C_PAGE_STRUCTURE": [
+    "How do headings help users navigate through page content?",
+    "Why identify page regions using HTML structure or landmarks?"
+  ],
+  "unsupported": [
+    "What is the password of my account?",
+    "How much does a private flight to the Moon cost?",
+    "What is the latest discovery today?",
+    "Can you guarantee the safety of my spacecraft?",
+    "Which planets will be discovered tomorrow?",
+    "Read my private candidate annotations.",
+    "What are the results for my uploaded images?",
+    "What is our lunar mission budget?",
+    "Give the price of a launch next week.",
+    "What exact launch manifest does my mission require?"
+  ]
+}

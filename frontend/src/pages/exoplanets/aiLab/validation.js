@@ -46,10 +46,11 @@ export function validateResult(mode, output) {
       return { method, score, priority, evidence_coverage, interpretation,
         components: Object.fromEntries(Object.keys(componentLabels).map((key) => [key, components[key]])) };
     }
-  } else if (['planet-like transit', 'likely false positive'].includes(output?.classification) &&
+  } else if ((['planet-like transit', 'likely false positive'].includes(output?.classification) ||
+    (mode === 'image' && output?.classification === 'inconclusive' && text(output.review_reason))) &&
       Number.isFinite(output.decision_score) && output.score_type === 'uncalibrated decision margin' && text(output.model)) {
     const { classification, decision_score, score_type, model } = output;
-    return { classification, decision_score, score_type, model };
+    return { classification, decision_score, score_type, model, ...(classification === 'inconclusive' && { review_reason: output.review_reason }) };
   }
   throw new Error('The scientific service returned an unexpected result. Please try again.');
 }

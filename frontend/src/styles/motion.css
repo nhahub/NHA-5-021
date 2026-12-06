@@ -1,0 +1,66 @@
+/* Entrances enhance the rendered state. Every element already has its final layout. */
+@keyframes nvip-enter {
+  from { opacity: var(--entrance-opacity, .92); transform: translateY(var(--entrance-offset, 7px)); }
+}
+
+.motion-enter, [data-reveal][data-revealed] {
+  animation: nvip-enter var(--entrance-duration, var(--section-motion)) var(--ease-enter) var(--entrance-delay, 0ms) both;
+}
+.motion-enter:focus-within, [data-reveal][data-revealed]:focus-within {
+  animation-duration: 1ms;
+  animation-delay: 0ms;
+}
+
+/* Native disclosure, menu and dialog semantics govern visibility and focus. */
+:where(.navbar nav, .workspace-sidebar nav).is-open,
+:where(.workspace-accessibility, .landing-footer details, .methods-disclosure)[open] > :not(summary),
+:where(dialog[open]), .workspace-main .state {
+  --entrance-offset: 0px;
+  animation: nvip-enter var(--page-motion) var(--ease-enter) both;
+}
+
+html .button:not([disabled], [aria-disabled="true"]):active { transform: translateY(1px); }
+html :is(.landing-portal, .landing-account, .hub-destination):has(a:focus-visible) { transform: translateY(-2px); }
+
+@media (hover: hover) {
+  html :is(.landing-portal, .landing-account, .hub-destination):hover { transform: translateY(-2px); }
+  html :is(.landing-portal-link, .hub-destination-link):hover img,
+  html .landing-account:hover .landing-account-image img { transform: scale(1.025); }
+  html :is(.landing-portal-link, .hub-destination-link):hover :is(.landing-portal-arrow, .hub-destination-action) svg {
+    transform: translate(2px, -2px);
+  }
+  html .hub-activity-list a:hover svg:last-child { transform: translateX(3px); }
+}
+
+body :is(button,a.button) { transition: transform var(--button-motion), box-shadow var(--interaction), background-color var(--interaction); }
+@media (hover:hover) { body :is(button:enabled,a.button):hover { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),0 0 16px color-mix(in srgb,var(--accent) 20%,transparent); } }
+body :is(button:enabled,a.button):active { transform:scale(.97); }
+body :is(button,a.button):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+::view-transition-new(root) { animation:theme-reveal .55s ease-out both; }
+::view-transition-old(root) { animation:none; }
+@keyframes theme-reveal { from { clip-path:circle(0 at var(--theme-x) var(--theme-y)); } to { clip-path:circle(150vmax at var(--theme-x) var(--theme-y)); } }
+.theme-sky { display: grid; position: relative; overflow: hidden; width: 30px; height: 24px; }
+.theme-sky > span { grid-area: 1/1; display: grid; place-items: center; position: relative; transition: opacity .4s, transform .48s ease-in-out; }
+.theme-night i, .theme-day i { position: absolute; left: 2px; top: 3px; width: 3px; height: 3px; background: currentColor; }
+.theme-night i { transform: rotate(45deg); }
+.theme-day i { border-radius: 50%; }
+.theme-sky i:last-child { left: auto; right: 2px; top: 16px; }
+[data-theme="light"] .theme-night { opacity: 0; transform: translate(-22px,-9px) rotate(-35deg); }
+[data-theme="dark"] .theme-day { opacity: 0; transform: translate(22px,9px) rotate(35deg); }
+html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, html[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reduced-motion="true"] .stardust-headline { visibility: hidden; }
+html[data-reduced-motion="true"] .static-headline { opacity: 1; }
+html[data-reduced-motion="true"] :is(.landing-account, .landing-portal, .hub-destination) { transform: none !important; }
+html[data-reduced-motion="true"] .auth-horizon { transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after { animation: none !important; transition: none !important; }
+  html .stardust-headline { visibility: hidden; }
+  html .static-headline { opacity: 1; }
+  html :is(.landing-account, .landing-portal, .hub-destination) { transform: none !important; }
+  html .auth-horizon { transform: none !important; }
+}

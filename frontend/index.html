@@ -3,8 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (() => {
+        let choice;
+        try { choice = localStorage.getItem('nvip.theme'); } catch {}
+        const theme = ['dark', 'light'].includes(choice) ? choice : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        if (location.pathname === '%BASE_URL%') {
+          const preload = document.createElement('link');
+          preload.rel = 'preload';
+          preload.as = 'image';
+          preload.fetchPriority = 'high';
+          const saturn = matchMedia('(max-width: 42rem)').matches ? 'cassini-saturn-jewel-mobile.webp' : 'cassini-saturn-jewel.webp';
+          preload.href = '%BASE_URL%imagery/' + (theme === 'dark' ? saturn : 'sdo-sun.webp');
+          document.head.append(preload);
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#070B14" />
     <meta name="description" content="Explore the scientific destinations of NVIP, an academic data engineering and AI project." />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>NVIP | NASA Visual Intelligence Platform</title>
   </head>

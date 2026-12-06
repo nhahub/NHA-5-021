@@ -1,0 +1,62 @@
+{
+  "student_transit": [
+    "What do astronomers call a planet moving across the face of its star?",
+    "Explain a transit to a beginner.",
+    "Does starlight dip when an orbiting world passes in front?"
+  ],
+  "student_light_curve": [
+    "How should I read a light curve graph?",
+    "What is a chart of brightness versus time called?",
+    "Why do both axes matter when plotting changes in starlight?"
+  ],
+  "student_kepler": [
+    "What was the purpose of NASA's Kepler telescope?",
+    "Did Kepler monitor stars for passing planets?",
+    "Which signal did the Kepler mission look for?"
+  ],
+  "student_tess": [
+    "What measurements are made by TESS?",
+    "Why does TESS watch the brightness of stars?",
+    "Can you explain the science goal of the TESS spacecraft?"
+  ],
+  "student_habitable_zone": [
+    "Does being in the habitable zone guarantee organisms?",
+    "Does potential liquid water prove the presence of life?",
+    "What does an orbit in the Goldilocks zone actually tell us?"
+  ],
+  "student_satellite_context": [
+    "When comparing Earth images what should I check first?",
+    "Why do dates and scale matter when interpreting orbital photographs?",
+    "How do I interpret an Earth observation scene?"
+  ],
+  "student_false_color": [
+    "What causes forests to appear red in false color imagery?",
+    "Why do leaves appear a strange color in infrared satellite views?",
+    "Do the colors in an orbital picture always match what humans see?"
+  ],
+  "student_moon_environment": [
+    "Could people breathe on the lunar surface outside a habitat?",
+    "Why would a Moon base need pressure protection?",
+    "What about the Moon's environment makes shelter essential?"
+  ],
+  "student_water_recycling": [
+    "Can a Moon base reuse water at the same rate as the ISS?",
+    "Are ISS water recovery figures guaranteed on the lunar surface?",
+    "Why might a lunar habitat recycle less water than the space station?"
+  ],
+  "student_life_support": [
+    "What does life support handle besides oxygen?",
+    "Which cabin conditions must be managed to keep astronauts alive?",
+    "Is supplying breathable air enough to support the crew?"
+  ],
+  "student_keyboard": [
+    "Can the page be navigated without a mouse?",
+    "Why offer keyboard navigation for learners?",
+    "Why must I be able to reach controls using keys?"
+  ],
+  "student_labels": [
+    "Why pair every input with a descriptive label?",
+    "How do screen readers identify the purpose of a button?",
+    "What makes a form control understandable to assistive technology?"
+  ]
+}

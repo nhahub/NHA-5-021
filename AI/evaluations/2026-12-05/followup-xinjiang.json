@@ -1,0 +1,2066 @@
+{
+ "split": "xinjiang",
+ "pooled": {
+  "v2": {
+   "precision": 0.44384463426015186,
+   "recall": 0.5550826431841214,
+   "f1": 0.4932700474023423,
+   "tolerant_precision": 0.6069836905650045,
+   "tolerant_recall": 0.7348883530768424,
+   "coverage": 1.0,
+   "tolerant_f1": 0.6648402085987226,
+   "abstention_rate": 0.0
+  },
+  "v3": {
+   "precision": 0.4725591239867187,
+   "recall": 0.454069259531048,
+   "f1": 0.4631297191624951,
+   "tolerant_precision": 0.6463761896622577,
+   "tolerant_recall": 0.607338295418807,
+   "coverage": 0.8399935899322691,
+   "tolerant_f1": 0.6262494657280693,
+   "abstention_rate": 0.1388888888888889
+  },
+  "register_then_predict": {
+   "precision": 0.4725591239867187,
+   "recall": 0.454069259531048,
+   "f1": 0.4631297191624951,
+   "tolerant_precision": 0.6463761896622577,
+   "tolerant_recall": 0.607338295418807,
+   "coverage": 0.8399935899322691,
+   "tolerant_f1": 0.6262494657280693,
+   "abstention_rate": 0.1388888888888889
+  }
+ },
+ "location_counts": {
+  "00": {
+   "v2": [
+    8753,
+    11119,
+    15323,
+    10437,
+    10912,
+    120411,
+    120411
+   ],
+   "v3": [
+    8647,
+    10808,
+    15323,
+    10243,
+    10798,
+    110372,
+    120411
+   ],
+   "register_then_predict": [
+    8647,
+    10808,
+    15323,
+    10243,
+    10798,
+    110372,
+    120411
+   ]
+  },
+  "01": {
+   "v2": [
+    64182,
+    148260,
+    121708,
+    95910,
+    85898,
+    545641,
+    545641
+   ],
+   "v3": [
+    62479,
+    141297,
+    121708,
+    92401,
+    84490,
+    545641,
+    545641
+   ],
+   "register_then_predict": [
+    62479,
+    141297,
+    121708,
+    92401,
+    84490,
+    545641,
+    545641
+   ]
+  },
+  "02": {
+   "v2": [
+    85913,
+    198512,
+    149139,
+    110887,
+    113493,
+    557024,
+    557024
+   ],
+   "v3": [
+    58815,
+    122868,
+    149139,
+    75092,
+    78514,
+    371363,
+    557024
+   ],
+   "register_then_predict": [
+    58815,
+    122868,
+    149139,
+    75092,
+    78514,
+    371363,
+    557024
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "pair": "From2008To2019_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.6389955584309064,
+    "residual": 0.3076,
+    "shift": [
+     0.0154,
+     -0.2364
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      489,
+      1156,
+      1054,
+      864,
+      750,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      452,
+      979,
+      1054,
+      763,
+      673,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      452,
+      979,
+      1054,
+      763,
+      673,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To2005_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.6387686332454905,
+    "residual": 0.2548,
+    "shift": [
+     -0.0704,
+     -0.0185
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      382,
+      459,
+      624,
+      434,
+      509,
+      10011,
+      10011
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      382,
+      459,
+      624,
+      434,
+      509,
+      10011,
+      10011
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      382,
+      459,
+      624,
+      434,
+      509,
+      10011,
+      10011
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1992To2006_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.680188597063534,
+    "residual": 0.1813,
+    "shift": [
+     -0.0933,
+     -0.0841
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      607,
+      701,
+      1082,
+      656,
+      909,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      603,
+      693,
+      1082,
+      652,
+      909,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      603,
+      693,
+      1082,
+      652,
+      909,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2004To2017_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.4329839159036055,
+    "residual": 0.4195,
+    "shift": [
+     0.1894,
+     -0.2687
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1864,
+      2432,
+      2135,
+      2355,
+      2083,
+      10038,
+      10038
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      1838,
+      2402,
+      2135,
+      2320,
+      2070,
+      10038,
+      10038
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      1838,
+      2402,
+      2135,
+      2320,
+      2070,
+      10038,
+      10038
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2002To2015_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.4819413705263287,
+    "residual": 0.4049,
+    "shift": [
+     0.0759,
+     -0.1627
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      2267,
+      2555,
+      2413,
+      2540,
+      2395,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      2267,
+      2555,
+      2413,
+      2540,
+      2395,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      2267,
+      2555,
+      2413,
+      2540,
+      2395,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1997To2009_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.7080254347529262,
+    "residual": 0.3122,
+    "shift": [
+     -0.0812,
+     -0.1457
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      316,
+      321,
+      1696,
+      317,
+      820,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      315,
+      320,
+      1696,
+      316,
+      820,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      315,
+      320,
+      1696,
+      316,
+      820,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1997To2005_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.6135481549426913,
+    "residual": 0.31,
+    "shift": [
+     0.0931,
+     -0.1693
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      304,
+      348,
+      606,
+      332,
+      442,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      304,
+      347,
+      606,
+      332,
+      442,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      304,
+      347,
+      606,
+      332,
+      442,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1993To1996_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.7776991752907634,
+    "residual": 0.3033,
+    "shift": [
+     0.067,
+     -0.0809
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      6,
+      6,
+      115,
+      6,
+      18,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      6,
+      6,
+      115,
+      6,
+      18,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      6,
+      6,
+      115,
+      6,
+      18,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To2020_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.5173719881568104,
+    "residual": 0.2975,
+    "shift": [
+     0.121,
+     -0.0569
+    ],
+    "method": "tracked_features",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      0,
+      0,
+      2215,
+      0,
+      0,
+      10011,
+      10011
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      2215,
+      0,
+      0,
+      10011,
+      10011
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      2215,
+      0,
+      0,
+      10011,
+      10011
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1993To1997_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.7553167556179687,
+    "residual": 1.9346,
+    "shift": [
+     0.4999,
+     0.5534
+    ],
+    "method": "tracked_features",
+    "reason": "unreliable_alignment",
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      6,
+      49,
+      179,
+      6,
+      23,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      179,
+      0,
+      0,
+      0,
+      10039
+     ],
+     "abstained": true
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      179,
+      0,
+      0,
+      0,
+      10039
+     ],
+     "abstained": true
+    }
+   }
+  },
+  {
+   "pair": "From1997To2016_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.5507947950391099,
+    "residual": 0.4338,
+    "shift": [
+     -0.0414,
+     -0.2352
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1818,
+      2225,
+      2129,
+      2134,
+      2013,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      1788,
+      2185,
+      2129,
+      2090,
+      2012,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      1788,
+      2185,
+      2129,
+      2090,
+      2012,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1994To2006_00",
+   "location": "00",
+   "alignment": {
+    "response": 0.7211870198370889,
+    "residual": 0.2638,
+    "shift": [
+     -0.0306,
+     0.0179
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      694,
+      867,
+      1075,
+      793,
+      950,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      692,
+      862,
+      1075,
+      790,
+      950,
+      10039,
+      10039
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      692,
+      862,
+      1075,
+      790,
+      950,
+      10039,
+      10039
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1996To2002_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.36152728251181543,
+    "residual": 0.3791,
+    "shift": [
+     0.0383,
+     0.0516
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      4250,
+      8978,
+      7296,
+      6913,
+      5932,
+      45685,
+      45685
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      4206,
+      8761,
+      7296,
+      6803,
+      5883,
+      45685,
+      45685
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      4206,
+      8761,
+      7296,
+      6803,
+      5883,
+      45685,
+      45685
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To1996_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.3797545726993121,
+    "residual": 0.3416,
+    "shift": [
+     -0.0872,
+     0.1662
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      4761,
+      13560,
+      7145,
+      7811,
+      5841,
+      44814,
+      44814
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      4726,
+      13405,
+      7145,
+      7739,
+      5828,
+      44814,
+      44814
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      4726,
+      13405,
+      7145,
+      7739,
+      5828,
+      44814,
+      44814
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1996To2019_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.18265312211588025,
+    "residual": 0.7157,
+    "shift": [
+     0.3135,
+     0.1249
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      8871,
+      14143,
+      14334,
+      11493,
+      11797,
+      45685,
+      45685
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      8515,
+      13447,
+      14334,
+      10947,
+      11712,
+      45685,
+      45685
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      8515,
+      13447,
+      14334,
+      10947,
+      11712,
+      45685,
+      45685
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To1997_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.3162584987003356,
+    "residual": 0.3044,
+    "shift": [
+     -0.0375,
+     -0.1062
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      6234,
+      14059,
+      9605,
+      9072,
+      8285,
+      44823,
+      44823
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      6150,
+      13811,
+      9605,
+      8920,
+      8265,
+      44823,
+      44823
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      6150,
+      13811,
+      9605,
+      8920,
+      8265,
+      44823,
+      44823
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1993To2011_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.24247064982773736,
+    "residual": 0.4257,
+    "shift": [
+     0.176,
+     -0.1045
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      8278,
+      12672,
+      12445,
+      10616,
+      10951,
+      45659,
+      45659
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      7966,
+      11299,
+      12445,
+      9882,
+      10922,
+      45659,
+      45659
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      7966,
+      11299,
+      12445,
+      9882,
+      10922,
+      45659,
+      45659
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2005To2020_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.19462703657336533,
+    "residual": 0.4995,
+    "shift": [
+     0.0906,
+     0.4542
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3870,
+      16210,
+      13804,
+      7158,
+      4372,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      3854,
+      16000,
+      13804,
+      7074,
+      4402,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      3854,
+      16000,
+      13804,
+      7074,
+      4402,
+      45694,
+      45694
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1997To2010_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.35669229202903807,
+    "residual": 0.4315,
+    "shift": [
+     -0.0542,
+     0.0924
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3859,
+      8063,
+      8637,
+      5779,
+      6489,
+      45689,
+      45689
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      3792,
+      7631,
+      8637,
+      5619,
+      6382,
+      45689,
+      45689
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      3792,
+      7631,
+      8637,
+      5619,
+      6382,
+      45689,
+      45689
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To1998_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.3687530313618481,
+    "residual": 0.2581,
+    "shift": [
+     0.0367,
+     -0.0069
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      5355,
+      15261,
+      8689,
+      8500,
+      6800,
+      44823,
+      44823
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      5339,
+      15118,
+      8689,
+      8439,
+      6772,
+      44823,
+      44823
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      5339,
+      15118,
+      8689,
+      8439,
+      6772,
+      44823,
+      44823
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1997To2007_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.6259806101443246,
+    "residual": 0.2384,
+    "shift": [
+     -0.0301,
+     -0.0167
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      2056,
+      5130,
+      6699,
+      3374,
+      4074,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      1843,
+      3972,
+      6699,
+      2926,
+      3802,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      1843,
+      3972,
+      6699,
+      2926,
+      3802,
+      45694,
+      45694
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2006To2020_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.13636795098136645,
+    "residual": 0.3908,
+    "shift": [
+     0.165,
+     -0.1458
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3073,
+      17245,
+      10716,
+      6402,
+      3830,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      3033,
+      16718,
+      10716,
+      6327,
+      3830,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      3033,
+      16718,
+      10716,
+      6327,
+      3830,
+      45694,
+      45694
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1998To2007_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.5151103705284186,
+    "residual": 0.26,
+    "shift": [
+     -0.0614,
+     -0.0783
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      2519,
+      5925,
+      7795,
+      3988,
+      4738,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      2061,
+      4527,
+      7795,
+      3150,
+      3956,
+      45694,
+      45694
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      2061,
+      4527,
+      7795,
+      3150,
+      3956,
+      45694,
+      45694
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2003To2017_01",
+   "location": "01",
+   "alignment": {
+    "response": 0.2155501866945997,
+    "residual": 0.4262,
+    "shift": [
+     -0.0068,
+     -0.0566
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      11056,
+      17014,
+      14543,
+      14804,
+      12789,
+      45687,
+      45687
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      10994,
+      16608,
+      14543,
+      14575,
+      12736,
+      45687,
+      45687
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      10994,
+      16608,
+      14543,
+      14575,
+      12736,
+      45687,
+      45687
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1996To2013_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.2645123467082158,
+    "residual": 0.456,
+    "shift": [
+     -0.1116,
+     -0.1111
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      7498,
+      13757,
+      12714,
+      8953,
+      10209,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      7447,
+      13277,
+      12714,
+      8862,
+      10187,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      7447,
+      13277,
+      12714,
+      8862,
+      10187,
+      46426,
+      46426
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To2011_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.04154333012411371,
+    "residual": 0.5494,
+    "shift": [
+     0.0979,
+     0.4062
+    ],
+    "method": "tracked_features",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      9802,
+      25184,
+      12501,
+      13288,
+      11506,
+      46387,
+      46387
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      9798,
+      23416,
+      12501,
+      13153,
+      11507,
+      46387,
+      46387
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      9798,
+      23416,
+      12501,
+      13153,
+      11507,
+      46387,
+      46387
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1993To2019_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.02740928449202329,
+    "residual": 9.862,
+    "shift": [
+     1.4824,
+     0.1016
+    ],
+    "method": "tracked_features",
+    "reason": "unreliable_alignment",
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      11000,
+      20706,
+      15311,
+      12743,
+      14131,
+      46422,
+      46422
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      15311,
+      0,
+      0,
+      0,
+      46422
+     ],
+     "abstained": true
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      15311,
+      0,
+      0,
+      0,
+      46422
+     ],
+     "abstained": true
+    }
+   }
+  },
+  {
+   "pair": "From1992To1998_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.2375380738521926,
+    "residual": 0.1744,
+    "shift": [
+     -0.0907,
+     -0.0201
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3554,
+      12918,
+      7678,
+      4933,
+      5574,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      3415,
+      11627,
+      7678,
+      4740,
+      5291,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      3415,
+      11627,
+      7678,
+      4740,
+      5291,
+      46426,
+      46426
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1993To1999_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.15374626079574227,
+    "residual": 0.6275,
+    "shift": [
+     -0.4427,
+     0.1175
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      6215,
+      13717,
+      16280,
+      7495,
+      10254,
+      46421,
+      46421
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      5783,
+      12964,
+      16280,
+      6942,
+      9541,
+      46421,
+      46421
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      5783,
+      12964,
+      16280,
+      6942,
+      9541,
+      46421,
+      46421
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1990To2004_02",
+   "location": "02",
+   "alignment": {
+    "response": -0.045754544669762254,
+    "residual": 18.7388,
+    "shift": [
+     0.1293,
+     0.1998
+    ],
+    "method": "tracked_features",
+    "reason": "unreliable_alignment",
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3609,
+      16242,
+      6621,
+      5860,
+      4653,
+      46387,
+      46387
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      6621,
+      0,
+      0,
+      0,
+      46387
+     ],
+     "abstained": true
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      6621,
+      0,
+      0,
+      0,
+      46387
+     ],
+     "abstained": true
+    }
+   }
+  },
+  {
+   "pair": "From1999To2017_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.13566070515662432,
+    "residual": 0.6875,
+    "shift": [
+     0.0446,
+     0.2185
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      11884,
+      19314,
+      17967,
+      15521,
+      14781,
+      46425,
+      46425
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      11787,
+      18782,
+      17967,
+      15328,
+      14637,
+      46425,
+      46425
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      11787,
+      18782,
+      17967,
+      15328,
+      14637,
+      46425,
+      46425
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2003To2016_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.11206454178318381,
+    "residual": 16.7812,
+    "shift": [
+     0.0583,
+     -0.3505
+    ],
+    "method": "tracked_features",
+    "reason": "unreliable_alignment",
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      10210,
+      17376,
+      14545,
+      12915,
+      12919,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      14545,
+      0,
+      0,
+      0,
+      46426
+     ],
+     "abstained": true
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      14545,
+      0,
+      0,
+      0,
+      46426
+     ],
+     "abstained": true
+    }
+   }
+  },
+  {
+   "pair": "From1997To2014_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.3265842659166083,
+    "residual": 0.3013,
+    "shift": [
+     -0.1622,
+     -0.0737
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      7166,
+      12759,
+      12358,
+      8854,
+      10273,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      6998,
+      11822,
+      12358,
+      8533,
+      10183,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      6998,
+      11822,
+      12358,
+      8533,
+      10183,
+      46426,
+      46426
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From2007To2020_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.06568313704337925,
+    "residual": 12.5837,
+    "shift": [
+     -1.4634,
+     -12.2909
+    ],
+    "method": "tracked_features",
+    "reason": "unreliable_alignment",
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1309,
+      14051,
+      11412,
+      2627,
+      1911,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      0,
+      0,
+      11412,
+      0,
+      0,
+      0,
+      46426
+     ],
+     "abstained": true
+    },
+    "register_then_predict": {
+     "counts": [
+      0,
+      0,
+      11412,
+      0,
+      0,
+      0,
+      46426
+     ],
+     "abstained": true
+    }
+   }
+  },
+  {
+   "pair": "From1992To2003_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.19502227019984275,
+    "residual": 0.8441,
+    "shift": [
+     -0.5686,
+     -0.3855
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      3156,
+      15063,
+      7728,
+      4607,
+      4860,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      3042,
+      14642,
+      7728,
+      4498,
+      4696,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      3042,
+      14642,
+      7728,
+      4498,
+      4696,
+      46426,
+      46426
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "From1997To2017_02",
+   "location": "02",
+   "alignment": {
+    "response": 0.2155806744704023,
+    "residual": 0.5152,
+    "shift": [
+     -0.3603,
+     0.2672
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      10510,
+      17425,
+      14024,
+      13091,
+      12422,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      10545,
+      16338,
+      14024,
+      13036,
+      12472,
+      46426,
+      46426
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      10545,
+      16338,
+      14024,
+      13036,
+      12472,
+      46426,
+      46426
+     ],
+     "abstained": false
+    }
+   }
+  }
+ ],
+ "diagnostic_water_counts": {
+  "v2": {
+   "gain_tp": 0,
+   "gain_fp": 577,
+   "gain_fn": 619,
+   "loss_tp": 0,
+   "loss_fp": 622,
+   "loss_fn": 1446,
+   "dry": 300762,
+   "dry_fp": 322
+  },
+  "v3": {
+   "gain_tp": 0,
+   "gain_fp": 431,
+   "gain_fn": 619,
+   "loss_tp": 0,
+   "loss_fp": 518,
+   "loss_fn": 1446,
+   "dry": 300762,
+   "dry_fp": 263
+  },
+  "register_then_predict": {
+   "gain_tp": 0,
+   "gain_fp": 431,
+   "gain_fn": 619,
+   "loss_tp": 0,
+   "loss_fp": 518,
+   "loss_fn": 1446,
+   "dry": 300762,
+   "dry_fp": 263
+  }
+ }
+}

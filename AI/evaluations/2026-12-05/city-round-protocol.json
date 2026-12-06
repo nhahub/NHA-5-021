@@ -1,0 +1,9 @@
+{
+  "parent": "8d31b7b12600ce920af5d88966d6e209d84817e1",
+  "folds": "Three city-disjoint folds from the previous real 20 plus the burned seven. Sort by SHA256 of city with prefix city-cv. Round-robin fold assignment. Same-fold evaluation for all arms. Frozen networks do not refit. Retrained vegetation heads use training-only cities plus the other folds. Exclude the entire scored city from its fit.",
+  "training": "Matched per-date vegetation forests, raw vs one-date photometric/shadow augmentation, same pixel positions, feature family, capacity and seeds. Binary p>=0.5 per date. Separate frozen E2 probe reads per-date class argmax directly from trained v3. No new water training.",
+  "phase0": "Before CV contrasts, measure max-minus-min across seeds 41,42,43 for a reference vegetation forest fit on the same separate 48 training cities and evaluated on separate validation cities. Compare percentage-point differences with that empirical metric-specific floor, plus 2000 paired bootstrap samples by city. Report seed sensitivity as an estimate for this learner, not universal.",
+  "gates": "Increase 20-pair union change recall vs v3.1 beyond noise, no increase in shadow-only or stable false flags vs v3.1, paired strict directional F1 versus v2 above noise and lower city CI >0 on both CV and separate holdout. Counts and FPR both reported. Always include abstentions as missed changes. No consolidation or serving changes without approval.",
+  "holdout": "Exclude prior cities and previously used imagery; independent per-date labels, explicit locality and source. If no verified new pairs, withhold final claims.",
+  "water": "First probe frozen per-date water predictions on the 36 Xinjiang pairs without fitting anything. Even positive recall is necessary only; date-matched hard negatives and precision must be audited."
+}

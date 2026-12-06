@@ -1,0 +1,427 @@
+{
+ "v2": {
+  "cv_f1": 19.835800670999905,
+  "city_delta_ci": [
+   0.0,
+   0.0
+  ],
+  "panel20": {
+   "f1": 21.19976446805362,
+   "localization": 27.356987803163992,
+   "stable": 13.061977552183478
+  },
+  "fold_f1": [
+   19.971432867238008,
+   14.634071174870757,
+   24.18185666287468
+  ],
+  "shadow_flags_by_seed": [
+   56363,
+   56363,
+   56363
+  ],
+  "shadow_fpr": 4.3001556396484375,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "localization_comparison": {
+   "delta_points": 5.21059453719176,
+   "interpretation": "higher"
+  },
+  "stable_comparison": {
+   "delta_points": 6.014354155991524,
+   "interpretation": "higher"
+  },
+  "shadow_comparison": {
+   "delta_points": 4.0493011474609375,
+   "interpretation": "higher"
+  },
+  "development_gates": false
+ },
+ "v3": {
+  "cv_f1": 20.964581042971176,
+  "city_delta_ci": [
+   -0.7023454160750489,
+   3.024850900645214
+  ],
+  "panel20": {
+   "f1": 22.89043569650133,
+   "localization": 22.146393265972232,
+   "stable": 7.0476233961919545
+  },
+  "fold_f1": [
+   24.410245816979963,
+   13.87710799782919,
+   24.127394823521403
+  ],
+  "shadow_flags_by_seed": [
+   48357,
+   48357,
+   48357
+  ],
+  "shadow_fpr": 3.6893463134765625,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 1.1287803719712706,
+   "interpretation": "no difference"
+  },
+  "localization_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "stable_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "shadow_comparison": {
+   "delta_points": 3.4384918212890625,
+   "interpretation": "higher"
+  },
+  "development_gates": false
+ },
+ "v3.1": {
+  "cv_f1": 20.964581042971176,
+  "city_delta_ci": [
+   -0.7023454160750489,
+   3.024850900645214
+  ],
+  "panel20": {
+   "f1": 22.89043569650133,
+   "localization": 22.146393265972232,
+   "stable": 7.0476233961919545
+  },
+  "fold_f1": [
+   24.410245816979963,
+   13.87710799782919,
+   24.127394823521403
+  ],
+  "shadow_flags_by_seed": [
+   3288,
+   3288,
+   3288
+  ],
+  "shadow_fpr": 0.2508544921875,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 1.1287803719712706,
+   "interpretation": "no difference"
+  },
+  "localization_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "stable_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "shadow_comparison": {
+   "delta_points": 0.0,
+   "interpretation": "no difference"
+  },
+  "development_gates": false
+ },
+ "E0a": {
+  "cv_f1": 19.490136199841203,
+  "city_delta_ci": [
+   -0.6199485252617822,
+   -0.13149578778150403
+  ],
+  "panel20": {
+   "f1": 20.924234453955652,
+   "localization": 26.719035497321695,
+   "stable": 12.800108907592582
+  },
+  "fold_f1": [
+   19.92160653731997,
+   14.14736382831187,
+   23.721283999811533
+  ],
+  "shadow_flags_by_seed": [
+   3717,
+   3717,
+   3717
+  ],
+  "shadow_fpr": 0.2835845947265625,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": -0.34566447115870247,
+   "interpretation": "no difference"
+  },
+  "localization_comparison": {
+   "delta_points": 4.572642231349462,
+   "interpretation": "higher"
+  },
+  "stable_comparison": {
+   "delta_points": 5.752485511400628,
+   "interpretation": "higher"
+  },
+  "shadow_comparison": {
+   "delta_points": 0.0327301025390625,
+   "interpretation": "no difference"
+  },
+  "development_gates": false
+ },
+ "E2-frozen": {
+  "cv_f1": 7.968764503157384,
+  "city_delta_ci": [
+   -16.612245234708524,
+   -8.273855713538081
+  ],
+  "panel20": {
+   "f1": 9.023674877791622,
+   "localization": 9.757468805147345,
+   "stable": 10.168908235206578
+  },
+  "fold_f1": [
+   13.612909359631457,
+   4.002452756563911,
+   5.925202899336623
+  ],
+  "shadow_flags_by_seed": [
+   7749,
+   7749,
+   7749
+  ],
+  "shadow_fpr": 0.5912017822265625,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": -11.867036167842521,
+   "interpretation": "lower"
+  },
+  "localization_comparison": {
+   "delta_points": -12.388924460824887,
+   "interpretation": "lower"
+  },
+  "stable_comparison": {
+   "delta_points": 3.1212848390146233,
+   "interpretation": "higher"
+  },
+  "shadow_comparison": {
+   "delta_points": 0.3403472900390625,
+   "interpretation": "higher"
+  },
+  "development_gates": false
+ },
+ "E0b-paired": {
+  "cv_f1": 27.022574665014215,
+  "city_delta_ci": [
+   2.2263005432840237,
+   12.74242364306756
+  ],
+  "panel20": {
+   "f1": 28.862538754324408,
+   "localization": 17.49514573214853,
+   "stable": 0.3889275026057213
+  },
+  "fold_f1": [
+   26.558529226526378,
+   20.83974385082629,
+   32.18237300566159
+  ],
+  "shadow_flags_by_seed": [
+   0,
+   2,
+   0
+  ],
+  "shadow_fpr": 5.0862630208333336e-05,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "shadow_flags_without_gate_by_seed": [
+   649,
+   291,
+   1875
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 7.18677399401431,
+   "interpretation": "higher"
+  },
+  "localization_comparison": {
+   "delta_points": -4.651247533823703,
+   "interpretation": "lower"
+  },
+  "stable_comparison": {
+   "delta_points": -6.658695893586233,
+   "interpretation": "lower"
+  },
+  "shadow_comparison": {
+   "delta_points": -0.2508036295572917,
+   "interpretation": "lower"
+  },
+  "development_gates": false
+ },
+ "E0b-paired-aug": {
+  "cv_f1": 21.746204632134706,
+  "city_delta_ci": [
+   -3.700794287553211,
+   7.798396684848755
+  ],
+  "panel20": {
+   "f1": 23.764655329244906,
+   "localization": 13.815272333536354,
+   "stable": 0.25470960511978424
+  },
+  "fold_f1": [
+   21.011063829577697,
+   17.187977079842142,
+   25.82499892047983
+  ],
+  "shadow_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "shadow_fpr": 0.0,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "shadow_flags_without_gate_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 1.9104039611348007,
+   "interpretation": "higher"
+  },
+  "localization_comparison": {
+   "delta_points": -8.331120932435878,
+   "interpretation": "lower"
+  },
+  "stable_comparison": {
+   "delta_points": -6.79291379107217,
+   "interpretation": "lower"
+  },
+  "shadow_comparison": {
+   "delta_points": -0.2508544921875,
+   "interpretation": "lower"
+  },
+  "development_gates": false
+ },
+ "E2": {
+  "cv_f1": 48.60935650717419,
+  "city_delta_ci": [
+   24.93759065750196,
+   32.94027916797576
+  ],
+  "panel20": {
+   "f1": 49.58398894412064,
+   "localization": 57.60909739249033,
+   "stable": 7.066986624997675
+  },
+  "fold_f1": [
+   51.302849003039405,
+   41.58496548068741,
+   52.57838694148389
+  ],
+  "shadow_flags_by_seed": [
+   2486,
+   2452,
+   2827
+  ],
+  "shadow_fpr": 0.19747416178385416,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "shadow_flags_without_gate_by_seed": [
+   94751,
+   94337,
+   89736
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 28.773555836174285,
+   "interpretation": "higher"
+  },
+  "localization_comparison": {
+   "delta_points": 35.46270412651809,
+   "interpretation": "higher"
+  },
+  "stable_comparison": {
+   "delta_points": 0.01936322880572039,
+   "interpretation": "no difference"
+  },
+  "shadow_comparison": {
+   "delta_points": -0.05338033040364584,
+   "interpretation": "no difference"
+  },
+  "development_gates": false
+ },
+ "E2-aug": {
+  "cv_f1": 45.46146822192972,
+  "city_delta_ci": [
+   22.092330811211458,
+   29.572402806334715
+  ],
+  "panel20": {
+   "f1": 46.75270710617755,
+   "localization": 52.636921587306546,
+   "stable": 6.887306008350709
+  },
+  "fold_f1": [
+   48.709590835301235,
+   36.975938185910955,
+   50.334182335379204
+  ],
+  "shadow_flags_by_seed": [
+   3123,
+   3333,
+   3192
+  ],
+  "shadow_fpr": 0.245361328125,
+  "identity_flags_by_seed": [
+   0,
+   0,
+   0
+  ],
+  "shadow_flags_without_gate_by_seed": [
+   94729,
+   95718,
+   91054
+  ],
+  "cv_f1_comparison": {
+   "delta_points": 25.625667550929816,
+   "interpretation": "higher"
+  },
+  "localization_comparison": {
+   "delta_points": 30.490528321334313,
+   "interpretation": "higher"
+  },
+  "stable_comparison": {
+   "delta_points": -0.16031738784124538,
+   "interpretation": "no difference"
+  },
+  "shadow_comparison": {
+   "delta_points": -0.0054931640625,
+   "interpretation": "no difference"
+  },
+  "development_gates": true
+ }
+}

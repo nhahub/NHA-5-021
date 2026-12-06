@@ -1,0 +1,43 @@
+{
+  "layer": "bronze",
+  "built_at_utc": "2026-11-29T20:28:45+00:00",
+  "source_root": "C:\\Users\\shahd\\Downloads\\AI_Data final final",
+  "preserved_copy": "C:\\Users\\shahd\\Downloads\\NVIP_DATA_ENGINEERING\\BRONZE\\original_sources\\AI_Data",
+  "preservation_mode": "byte_for_byte_copy_with_metadata",
+  "file_count": 72,
+  "total_bytes": 16107888,
+  "source_records_declared": 25,
+  "source_records_prepared": 23,
+  "source_records_excluded": 2,
+  "raw_files_present": 23,
+  "role_counts": {
+    "original_external_source": 23,
+    "preexisting_coverage_metrics": 1,
+    "preexisting_derived_dataset": 27,
+    "preexisting_educational_content": 2,
+    "preexisting_evaluation_data": 1,
+    "preexisting_project_documentation": 2,
+    "preexisting_project_documentation_snapshot": 3,
+    "preexisting_provenance_manifest": 1,
+    "preexisting_repository_config": 1,
+    "preexisting_rights_documentation": 1,
+    "preexisting_rights_reference": 1,
+    "preexisting_simulator_content": 2,
+    "preexisting_source_selection": 1,
+    "preexisting_verification_evidence": 6
+  },
+  "extension_counts": {
+    "(none)": 1,
+    ".html": 21,
+    ".json": 29,
+    ".jsonl": 7,
+    ".md": 3,
+    ".pdf": 2,
+    ".png": 5,
+    ".txt": 4
+  },
+  "verification": {
+    "copy_hashes_match_source": true,
+    "files_verified": 72
+  }
+}

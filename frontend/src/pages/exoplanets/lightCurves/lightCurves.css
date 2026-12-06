@@ -53,3 +53,19 @@
 .lc-plot { display: grid; gap: var(--space-2); }
 .lc-graph { min-width: 0; width: 100%; min-height: 400px; overflow: hidden; }
 .lc-geometry svg { display: block; max-width: 100%; width: 330px; height: auto; }
+.lc-sonification {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+  padding: var(--work-panel, var(--space-4));
+  border: 1px solid var(--orbital-border);
+
+  border-radius: var(--radius-card);
+  background: var(--midnight);
+}
+.lc-sonification input, .lc-sonification progress { width: 100%; accent-color: var(--accent); }
+.lc-sonification p { overflow-wrap: anywhere; }
+
+@media (max-width: 480px) {
+  .lc-page .lc-panel, .lc-sonification { padding-inline: 12px; }
+}

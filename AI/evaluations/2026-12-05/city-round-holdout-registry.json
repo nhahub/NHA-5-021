@@ -1,0 +1,332 @@
+{
+ "revision": "b4ff0fe0c32fe105ab453592c55b173b6b624ece",
+ "source": "https://huggingface.co/datasets/EPFL-ECEO/HRSCD_clean/resolve/b4ff0fe0c32fe105ab453592c55b173b6b624ece/HRSCD_Clean.zip",
+ "selection": "First 32 paired tiles per available HRSCD geographic test partition in fixed hash order; full unpruned release; no imagery or reference labels used to select.",
+ "rows": [
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "41967.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/41967.tif": "1cfd22e358033014880f6f6a36f0e809924c86848814af03bda7c52b51274c7b",
+    "HRSCD_D35/test/images2/41967.tif": "cf2bafd4035f1906cba6bf35e5c1480eba2a0a9ad9eb3015b43055264590cc0e",
+    "HRSCD_D35/test/landcovers1/41967.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/41967.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "19560.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/19560.tif": "948ad5518837f994212e1dee52688ad1c574633a4e0ca6e41c86e2c04ae7e331",
+    "HRSCD_D35/test/images2/19560.tif": "a0a1964020b05afd57de3a365d62afaccedcf540fb33f4f302e12c5080dd409c",
+    "HRSCD_D35/test/landcovers1/19560.tif": "ebdf73cd91c3e5ac84e2ce97914a531012faadd6bdff6fdbc53b6c045dd08a0e",
+    "HRSCD_D35/test/landcovers2/19560.tif": "ebdf73cd91c3e5ac84e2ce97914a531012faadd6bdff6fdbc53b6c045dd08a0e"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "1060.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/1060.tif": "bca43501967a4a342d993664f37501cddb90f7c45c92732d6a79491d66114b3f",
+    "HRSCD_D35/test/images2/1060.tif": "80153f5492109ace7df0b0fd459455afc4e83c10cdd94b5fc3bc730a3e3bd1d4",
+    "HRSCD_D35/test/landcovers1/1060.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/1060.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "51905.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/51905.tif": "62e47a75532e67b79332788630431d1aefe782a7e7c2ed1a4927a6a51b5b2d3b",
+    "HRSCD_D35/test/images2/51905.tif": "4a5cfa7907448c7a56df3bc462828d3cb591fc98cfadc02f1f8fda0707d5725a",
+    "HRSCD_D35/test/landcovers1/51905.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/51905.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "27475.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/27475.tif": "c56fabc322a2fe4c8ada63f228d724325fc0a4ff16ab7e65575a589e77d0ec82",
+    "HRSCD_D35/test/images2/27475.tif": "bb2b3cdac89ac89046c75a72d43a3e3698a6417335fd147c447eae3c4addbe0b",
+    "HRSCD_D35/test/landcovers1/27475.tif": "2eae6b92a6fab926ba3695a12c7364b25b99ef9b4438f1567f266cdb14ebb2c4",
+    "HRSCD_D35/test/landcovers2/27475.tif": "2eae6b92a6fab926ba3695a12c7364b25b99ef9b4438f1567f266cdb14ebb2c4"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "24245.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/24245.tif": "c786f5c2e9193630aa7f2149fba0883b52bccb45445945b76b3aa3bb711b35f0",
+    "HRSCD_D35/test/images2/24245.tif": "212ce8f4e264a4d24cd8dc4665b800ded42aca56d196ce82889b0c8c936b8a29",
+    "HRSCD_D35/test/landcovers1/24245.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/24245.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "14340.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/14340.tif": "ea790a467f43e5e2e7d5c42aed8b898f7b0fc0ff0983dcb767bf5b44fa0fc001",
+    "HRSCD_D35/test/images2/14340.tif": "b4f3f943c1e26edcf187d00ac47cd13ab5ec75c82f95bbf3f7466cbd7f4562e6",
+    "HRSCD_D35/test/landcovers1/14340.tif": "0f9286df72598bcb9dc895e5d6df362bebdf106b2b0b7f888e35160438f12437",
+    "HRSCD_D35/test/landcovers2/14340.tif": "0f9286df72598bcb9dc895e5d6df362bebdf106b2b0b7f888e35160438f12437"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "27803.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/27803.tif": "52c8d6f45593dc4a55b59da435770865cf2bce69d720ecb7aaa7cd15762c120a",
+    "HRSCD_D35/test/images2/27803.tif": "1911899439c74fb9e0e0869b93596086b495f670bc83d4eca94823a473f1dc70",
+    "HRSCD_D35/test/landcovers1/27803.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/27803.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "4998.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/4998.tif": "bb67525b646bc5deb897668eaaafce1af76e38471b100b987ec032c7caeef5a4",
+    "HRSCD_D35/test/images2/4998.tif": "f80b22277e64bce4caf30d5f1e7bafc78795adc7ce5f25a951909ecd3f3e543f",
+    "HRSCD_D35/test/landcovers1/4998.tif": "72b6215596f01566c71d3218c74b5c13e2742dc6758b7a68f06e028d742a91b1",
+    "HRSCD_D35/test/landcovers2/4998.tif": "72b6215596f01566c71d3218c74b5c13e2742dc6758b7a68f06e028d742a91b1"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "46835.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/46835.tif": "012fd2bf798c9b2427b4b27773fc12ddaf469b9ec6c6b6ec6dc93a97013bb1e3",
+    "HRSCD_D35/test/images2/46835.tif": "65345aaa288532eeca1d5c2b06284ef2c884fbd12f5e56c205fe8854d1b7c4d4",
+    "HRSCD_D35/test/landcovers1/46835.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/46835.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "25737.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/25737.tif": "0ed55a4943440113844d5adea0c2c676580c6ee1975372f44a3dbe5b96030f43",
+    "HRSCD_D35/test/images2/25737.tif": "2e8c8bfef2cadb824cc35607e2cbdf7fb22aae5236fc6217826ed39c289857cb",
+    "HRSCD_D35/test/landcovers1/25737.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/25737.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "9168.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/9168.tif": "4ee76f8946fc7b9d0ddea1c64b12f9d8a116f5d6ae3d6afe56fb28d56823c242",
+    "HRSCD_D35/test/images2/9168.tif": "c68c0393a61adf8dfe1998b6f73acf7b5500ac603524944cfab9a32056e7b06f",
+    "HRSCD_D35/test/landcovers1/9168.tif": "f26cf34b95951a32aa68bb347b2b366de760f8f1c98d2c6af1ce4b72b12c6635",
+    "HRSCD_D35/test/landcovers2/9168.tif": "f26cf34b95951a32aa68bb347b2b366de760f8f1c98d2c6af1ce4b72b12c6635"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "27432.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/27432.tif": "19478b346c74104e2e5fcaab14fdd68334390498de26a403c7c154a7c8131a1d",
+    "HRSCD_D35/test/images2/27432.tif": "44a2af4540e0a3dec1bb5acba19079d214e1557e5f09c2d761528efbefdd1390",
+    "HRSCD_D35/test/landcovers1/27432.tif": "d3454b9d330df1b009e4251eaad9723d855c8ab50ad6d9315bd17ff98af3c632",
+    "HRSCD_D35/test/landcovers2/27432.tif": "d3454b9d330df1b009e4251eaad9723d855c8ab50ad6d9315bd17ff98af3c632"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "18415.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/18415.tif": "95cbeb3825558ba85e00b7e72100b4d7db9cafa2e7ca442995b9cc2a787edf01",
+    "HRSCD_D35/test/images2/18415.tif": "466631f6ec3e261812b6c0899d00c1e68ec73a157aa478941b42715c86786eb1",
+    "HRSCD_D35/test/landcovers1/18415.tif": "b2ca62636c3e66e7dcc8d1815090d4f8381db72e8225ff56c4a4d22f0126493e",
+    "HRSCD_D35/test/landcovers2/18415.tif": "b2ca62636c3e66e7dcc8d1815090d4f8381db72e8225ff56c4a4d22f0126493e"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "41919.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/41919.tif": "866c1cd16fd41e7f706e0e0f19c9be867d5e79e88aa4fcba7a0647644e93b7d3",
+    "HRSCD_D35/test/images2/41919.tif": "057d420722a86d6514c424f4c6cf9e1dabe36c0740f4d122dad6019f34b03c14",
+    "HRSCD_D35/test/landcovers1/41919.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/41919.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "43002.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/43002.tif": "b179a924e9abdf8b2d9c29c01b4168e935ce9afdb35e4860f839fe1e2b444f5f",
+    "HRSCD_D35/test/images2/43002.tif": "370daea7f2ee115f55ea7448b5cb9090667d28ced83e76760153468c1d18007a",
+    "HRSCD_D35/test/landcovers1/43002.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/43002.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "53638.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/53638.tif": "9848cf4504159ee5c9952cfabdb554da580a660d1e6f0eaa1406ee42bcb9c5e7",
+    "HRSCD_D35/test/images2/53638.tif": "31a59534e6f66a345c7f3ff53a99ed5d6ce3e8dbf55e1da13c60d1f3de1bfe95",
+    "HRSCD_D35/test/landcovers1/53638.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/53638.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "24502.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/24502.tif": "ce6978ff6059f0631bc0d528451ab9855f86832a9ba85a01ca8474f13a46ce15",
+    "HRSCD_D35/test/images2/24502.tif": "29e9c05c951eb299f84c109af9132d07f24789caa3e594e68b1cc28e9220139c",
+    "HRSCD_D35/test/landcovers1/24502.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/24502.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "37794.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/37794.tif": "cbeb20efc334738572a2606808da7d6634a27d143c048a4cb522f7002c61e054",
+    "HRSCD_D35/test/images2/37794.tif": "a00381bca5ec49fa75589945e002aed9a91281356e90ada6e00d7abadae60d6b",
+    "HRSCD_D35/test/landcovers1/37794.tif": "f26cf34b95951a32aa68bb347b2b366de760f8f1c98d2c6af1ce4b72b12c6635",
+    "HRSCD_D35/test/landcovers2/37794.tif": "f26cf34b95951a32aa68bb347b2b366de760f8f1c98d2c6af1ce4b72b12c6635"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "36131.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/36131.tif": "242e1d5da52f6f4e45e47f4bdda50c82b5179d323e38edc255fb8cbd0f09086b",
+    "HRSCD_D35/test/images2/36131.tif": "06d9cd3a6bc54452931ccd6e746470afbf38f9a04a38583b01638d52ae40744e",
+    "HRSCD_D35/test/landcovers1/36131.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f",
+    "HRSCD_D35/test/landcovers2/36131.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "18870.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/18870.tif": "cf7c32ad676461b7422164341c44865bf179ca572392cdeb434a7d9470cb21da",
+    "HRSCD_D35/test/images2/18870.tif": "9139c982abaaa1caa2897e32679f7eff23568ea41e93780d84031ed5d8d32ef3",
+    "HRSCD_D35/test/landcovers1/18870.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f",
+    "HRSCD_D35/test/landcovers2/18870.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "15829.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/15829.tif": "ec2d002722f3badbd49f150c0bd69f23eb553f209407603d6e9040f5b21af401",
+    "HRSCD_D35/test/images2/15829.tif": "5aa6835d593a4fb7694fd01856840a8e28960dd0b80c215e6b1f110634c69f65",
+    "HRSCD_D35/test/landcovers1/15829.tif": "b25c9aa70fa5f83265adf09b534419fd98b04f626df87f4d7823e86a90086b8b",
+    "HRSCD_D35/test/landcovers2/15829.tif": "b25c9aa70fa5f83265adf09b534419fd98b04f626df87f4d7823e86a90086b8b"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "27979.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/27979.tif": "49683f4ce30cfe93cb7cad05d9a41722804e47edf13de734ce9c8a1ef1d1edf2",
+    "HRSCD_D35/test/images2/27979.tif": "738fd4c7381e102e7edbae35a8d46886b867321253f2ce4fb6946f3309a925ad",
+    "HRSCD_D35/test/landcovers1/27979.tif": "e797d2e3f1e0d3c3c20776531ca489df35efae2f19ef55d6c2f20b6c6ca3b90b",
+    "HRSCD_D35/test/landcovers2/27979.tif": "e797d2e3f1e0d3c3c20776531ca489df35efae2f19ef55d6c2f20b6c6ca3b90b"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "25417.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/25417.tif": "bd549c0fa111a4b3e5f4364492de56fe59db77a5f9e848cf18ad7991d9fdaf49",
+    "HRSCD_D35/test/images2/25417.tif": "70436187eef65d0a4a7a0a815ec0e99ca18dd7f0b6fc46d9a2b14f7735348c4c",
+    "HRSCD_D35/test/landcovers1/25417.tif": "0e6c7bebcb8f249ccd62609e48e555eeb62f7551fab4dd7e5e27316f0560bb0e",
+    "HRSCD_D35/test/landcovers2/25417.tif": "0e6c7bebcb8f249ccd62609e48e555eeb62f7551fab4dd7e5e27316f0560bb0e"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "52284.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/52284.tif": "71179c5a6fdf1a1ad4a75c72fb541ff1fcc1e583a883cb9b4af4a10fe73379bc",
+    "HRSCD_D35/test/images2/52284.tif": "efbb74fdc95ed8d7bf83b1e7699c963824172f622c1f86e7b0af530fe5b65070",
+    "HRSCD_D35/test/landcovers1/52284.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f",
+    "HRSCD_D35/test/landcovers2/52284.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "45643.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/45643.tif": "9d24c904c1ca531ca8d48695fd1eac53df47fde79b3ed4d178cbe4dfc228497c",
+    "HRSCD_D35/test/images2/45643.tif": "bc31f4bb0846484ebc83938d44f93b78f58354a5403cf98e0d2a32a8920bb291",
+    "HRSCD_D35/test/landcovers1/45643.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f",
+    "HRSCD_D35/test/landcovers2/45643.tif": "5c559e0c250151ac0a076ac17d450abcf6f95b6c5d8af72cd39ff1a46a4c266f"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "12030.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/12030.tif": "86c7176dd3506f0a08a8bec82599b5792e18860f6ed97500f65b72e09b0fe9d7",
+    "HRSCD_D35/test/images2/12030.tif": "53236fe5f4867d8dfecfb51080ac5d7ea81d1c18a74a9ce20997b00f88f0c300",
+    "HRSCD_D35/test/landcovers1/12030.tif": "eebb6ef491d3992847bd7d67b916164f8efecc77b9d221c3fecb7e15a07ffb5f",
+    "HRSCD_D35/test/landcovers2/12030.tif": "eebb6ef491d3992847bd7d67b916164f8efecc77b9d221c3fecb7e15a07ffb5f"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "1284.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/1284.tif": "5865217e77d67f1a109ba76ae9383cf016e6d897bd01b77073fc5d53d3c8090c",
+    "HRSCD_D35/test/images2/1284.tif": "b977127b8d95989d6592b3ae341a538e65efead7281f91a438b6e3f31b03e62d",
+    "HRSCD_D35/test/landcovers1/1284.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/1284.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "8270.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/8270.tif": "e8d36ad054912125d8bccf8c9bd6ab18cbfabb79110b3fe28314b7d686f4ade3",
+    "HRSCD_D35/test/images2/8270.tif": "bb8b6e2e4fdd2a393c12b3e127ed109c172adbaf0b5edb462f032948fa3b8dff",
+    "HRSCD_D35/test/landcovers1/8270.tif": "443ec47f1ce5726da5443375d78dff34e0b6c50ab071f74efd0bd112f2b0d819",
+    "HRSCD_D35/test/landcovers2/8270.tif": "443ec47f1ce5726da5443375d78dff34e0b6c50ab071f74efd0bd112f2b0d819"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "1418.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/1418.tif": "2f11eba9434ca4c7472e5c8887d31da7a0974471f12f8aa2eac448d7bbf1c0c6",
+    "HRSCD_D35/test/images2/1418.tif": "74a3961cdd91a1ac6346c0b29d1e0cef89a7fc9bd86c8e1d0f3269b79f8013b8",
+    "HRSCD_D35/test/landcovers1/1418.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/1418.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "42510.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/42510.tif": "fb831e0b85b1f707fb9c7fcfc0f707d41f3905e49341d3f2b5c23e9cfbc98b68",
+    "HRSCD_D35/test/images2/42510.tif": "eb7dca9eb3e3321e9c41e026fdca5abfc37ffcd8feb3177039094686bfee7569",
+    "HRSCD_D35/test/landcovers1/42510.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/42510.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  },
+  {
+   "root": "HRSCD_D35/test",
+   "tile": "44259.tif",
+   "hashes": {
+    "HRSCD_D35/test/images1/44259.tif": "4b365d2bd089b7da080c3996283326aa281801d3c4631c2d1f51d39d3236a37a",
+    "HRSCD_D35/test/images2/44259.tif": "037c17de15a9c3a2e3c2a5e15d460e97aca49d22e4903b9b542d26f46195427b",
+    "HRSCD_D35/test/landcovers1/44259.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9",
+    "HRSCD_D35/test/landcovers2/44259.tif": "160976a930dc4dc2bc1c0adee87a196ab9630f799d47882134c45d72e79ea7a9"
+   }
+  }
+ ],
+ "region": "Rennes (Ille-et-Vilaine, France), geographic HRSCD_D35/test; one independent region",
+ "land_cover": "Use original HRSCD per-date Urban Atlas categories: agricultural areas (2) and forests (3) vs artificial surfaces (1) and open water (5). Exclude unclassified, wetland and nodata for either date. This is a directional land-use proxy; within-class greenness is unobservable.",
+ "candidate": "E2-aug selected on development means; test all declared alternatives without tuning. 32 labels and city identities fixed before prediction.",
+ "source_card": "https://huggingface.co/datasets/EPFL-ECEO/HRSCD_clean/tree/b4ff0fe0c32fe105ab453592c55b173b6b624ece",
+ "source_legend": "https://rcdaudt.github.io/hrscd/"
+}

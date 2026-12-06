@@ -1,0 +1,18 @@
+row_number,Parameter,Units,Devon Island Mars Research Station Study,International Space Station,Transit Vehicle,Early Planetary Base,Mature Planetary Base
+1,Drinking Water,kg/CM-d,2.59,2.00 (2),2.00 (2),2.00 (2),2.00 (2)
+2,Food Rehydration Water,kg/CM-d,1.03,0.50 (2),0.50 (2),0.50 (2),0.50 (2)
+3,Total Human Consumption,kg/CM-d,3.62,2.50,2.50,2.50,2.50
+4,Urinal Flush,kg/CM-d,0,0.30 (1),0.30 (1),0.50 (2),0.50 (2)
+5,Personal Hygiene,kg/CM-d,0.46 (3),0.4 (2),0.4 (2),0.4 (2),0.4 (2)
+6,Hand Wash,kg/CM-d,0.64,n/a,n/a,TBD,TBD
+7,Shaving,kg/CM-d,0.05,n/a,n/a,n/a,TBD
+8,Cleaning Science & Engineering,kg/CM-d,0.08,n/a,n/a,n/a,TBD
+9,Shower,kg/CM-d,1.08,n/a,n/a,1.08 (4),1.08 (4)
+10,Laundry,kg/CM-d,1.95,n/a,n/a,n/a,1.1 (4)(7)
+11,Dish Wash,kg/CM-d,3.54,n/a,n/a,n/a,3.54 (4)(6)
+12,Total Hygiene,kg/CM-d,7.80,0.7,0.7,1.98,6.62
+13,Payload,kg/CM-d,,2.18 (5),TBD (5),TBD (5),TBD (5)
+14,Total Payload Consumption,kg/CM-d,,2.18,,,
+15,Total Water Consumption,kg/CM-d,11.42,5.38,3.2,4.48,9.12
+16,Biomass Production Water Consumption,kg/m2-d,0.10 (91),n/a,n/a,n/a,4.00
+17,Medical water,kg/CM-d,,0.5 (2) + 5 kg,0.5 (2) + 5 kg,0.5 (2) + 5 kg,0.5 (2) + 5 kg

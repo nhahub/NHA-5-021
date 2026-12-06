@@ -20,7 +20,7 @@ export const hubContent = {
       ['exoplanets', '/exoplanets/catalog', 'Investigate planetary candidates'],
       ['exoplanets', '/exoplanets/light-curves', 'Examine transit light curves'],
       ['research', '/research/literature', 'Explore scientific literature'],
-      ['analytics', '/analytics', 'Investigate population-level patterns'],
+      ['analytics', '/analytics/scientific', 'Investigate scientific snapshot cohorts'],
     ],
   },
 };
@@ -29,5 +29,5 @@ export const hubDestinationCopy = {
   exoplanets: 'Trace distant planetary systems through candidates, transit light curves, and model-assisted investigation.',
   earth: 'Use satellite observations to ask how landscapes and water systems change over time.',
   research: 'Follow scientific questions into the literature and explore how AI can support an investigation.',
-  analytics: 'Explore population-level patterns and learn how scientific data can be interpreted.',
+  analytics: 'Explore scientific catalog snapshots, data quality, and benchmark evidence.',
 };

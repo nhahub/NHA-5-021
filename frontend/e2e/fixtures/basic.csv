@@ -1,0 +1,6 @@
+observation_id,mission,orbital_period,planet_radius,confirmed,observation_date
+001,Kepler,10,2,true,2024-01-01
+002,TESS,20,3,false,2024-01-02
+003,Kepler,30,4,true,2024-01-03
+004,TESS,40,5,false,2024-01-04
+005,Kepler,50,6,true,2024-01-05

@@ -1,0 +1,80 @@
+{
+  "candidate": "augmented",
+  "threshold": 0.7,
+  "confirm": 0.15,
+  "validation_f1": 0.22433527940939368,
+  "validation_pass": true,
+  "weights_sha256": "e3b0970fc5d840ae5eeebfc9145e2422b95bf9255fcc293be6d60e685ecde54b",
+  "gates_sha256": "77bea50b9e34557c3fb8eb6484c4b5d214dcbdc7cb896069b85eb92534cb3860",
+  "baseline_sha256": "6a2b2107f2283acadf6e49f7d9db3489cdf8ef59bce23b872a238afbaaf1ebce",
+  "code_sha256": {
+    "src/nvip_imagery/registration.py": "ebb7048883c46f8603ee1e7ea189d86c3d23d401ea83e63d2afd1fd3f95e3785",
+    "src/nvip_imagery/lighting.py": "ad638d7eded1b9e7ad2092eba49049efb2474c49b6315472afec3bdf36274f04",
+    "src/nvip_imagery/relative_cover.py": "0f357721befebd248cab17f97c9927759fdbd360a496447170e787123fb3a5ee",
+    "src/nvip_imagery/robust_policy.py": "007c460b4c7b7b73477c47553cc71fe385c2e84dc2be5cae8c5a62c33d734173",
+    "scripts/evaluate_registered_change.py": "fc82a774383ef1e6c45d30beeae16d654167e61275013cb7386f9bb913ca8008",
+    "scripts/robustness_data.py": "7b10dc915cccf5aee0c3a2e6d8008f79b5327d95fa1ddc5dec6a9b669d75415a"
+  },
+  "model_id": "change-registered-v3",
+  "label": "Registered vegetation \u00b7 RGB v3",
+  "input_size": 512,
+  "output_size": 256,
+  "sha256": "e3b0970fc5d840ae5eeebfc9145e2422b95bf9255fcc293be6d60e685ecde54b",
+  "benchmark": {
+    "dataset": "DynamicEarthNet RGB",
+    "test_pairs": 120,
+    "test_locations": 10,
+    "vegetation": {
+      "precision": 0.2505518309921209,
+      "recall": 0.3480946604789338,
+      "f1": 0.29137648272943906,
+      "tolerant_precision": 0.3561538518023542,
+      "tolerant_recall": 0.5020459713594615,
+      "coverage": 0.9650098164876302
+    },
+    "vegetation_intervals": {
+      "precision": {
+        "bounds": [
+          0.09507814559619379,
+          0.3688529623550269
+        ],
+        "defined": 2000
+      },
+      "recall": {
+        "bounds": [
+          0.17562283630903308,
+          0.461062034319941
+        ],
+        "defined": 2000
+      },
+      "f1": {
+        "bounds": [
+          0.12232088620427684,
+          0.39789424938330986
+        ],
+        "defined": 2000
+      },
+      "tolerant_precision": {
+        "bounds": [
+          0.18439919156063803,
+          0.5028900137322134
+        ],
+        "defined": 2000
+      },
+      "tolerant_recall": {
+        "bounds": [
+          0.31755001376942676,
+          0.6251114582960381
+        ],
+        "defined": 2000
+      },
+      "coverage": {
+        "bounds": [
+          0.8982131958007813,
+          0.999187723795573
+        ],
+        "defined": 2000
+      }
+    }
+  }
+}

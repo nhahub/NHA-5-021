@@ -1,0 +1,2901 @@
+{
+  "schemaVersion": 2,
+  "generatedOn": "2026-12-05",
+  "conventions": {
+    "catalog": "Count one source row per unique mission-qualified signal ID. Hosts are distinct source host identifiers within each mission.",
+    "completeness": "Missing, invalid, passes screening and screening exclusions partition the disposition cohort. Present includes invalid values. Available values are finite numeric values.",
+    "flags": "Provisional field-level screening excludes nonpositive values, periods above 1,000 days and radii above 25 Earth radii. Threshold exclusions describe analytical coverage only.",
+    "limitations": "These selected catalogs differ in observations and vetting. Their distributions describe these snapshots. Underlying measurements may include fitted or estimated catalog values."
+  },
+  "catalogs": [
+    {
+      "mission": "Kepler",
+      "records": 9564,
+      "hosts": 8214,
+      "idField": "kepoi_name",
+      "hostField": "kepid",
+      "dispositionField": "koi_disposition",
+      "dispositions": {
+        "CONFIRMED": 2748,
+        "CANDIDATE": 1977,
+        "FALSE POSITIVE": 4839
+      },
+      "labels": {
+        "CONFIRMED": "Confirmed",
+        "CANDIDATE": "Candidate",
+        "FALSE POSITIVE": "False positive"
+      },
+      "measurements": [
+        {
+          "label": "Orbital period",
+          "unit": "days",
+          "field": "koi_period",
+          "edges": [
+            0,
+            1,
+            3,
+            10,
+            30,
+            100,
+            365,
+            1000
+          ],
+          "maximum": 1000,
+          "cohorts": {
+            "all": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 8,
+              "available": {
+                "count": 9564,
+                "min": 0.241842544,
+                "max": 129995.7784,
+                "bins": [
+                  0,
+                  994,
+                  1533,
+                  2304,
+                  1955,
+                  1224,
+                  1007,
+                  539,
+                  8
+                ]
+              },
+              "screened": {
+                "count": 9556,
+                "min": 0.241842544,
+                "max": 988.8811177,
+                "bins": [
+                  0,
+                  994,
+                  1533,
+                  2304,
+                  1955,
+                  1224,
+                  1007,
+                  539,
+                  0
+                ]
+              }
+            },
+            "CONFIRMED": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1,
+              "available": {
+                "count": 2748,
+                "min": 0.341842017,
+                "max": 1071.232624,
+                "bins": [
+                  0,
+                  62,
+                  251,
+                  946,
+                  872,
+                  461,
+                  143,
+                  12,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 2747,
+                "min": 0.341842017,
+                "max": 988.8811177,
+                "bins": [
+                  0,
+                  62,
+                  251,
+                  946,
+                  872,
+                  461,
+                  143,
+                  12,
+                  0
+                ]
+              }
+            },
+            "CANDIDATE": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 6,
+              "available": {
+                "count": 1977,
+                "min": 0.259819659,
+                "max": 129995.7784,
+                "bins": [
+                  0,
+                  82,
+                  155,
+                  465,
+                  411,
+                  325,
+                  341,
+                  192,
+                  6
+                ]
+              },
+              "screened": {
+                "count": 1971,
+                "min": 0.259819659,
+                "max": 934.09418462,
+                "bins": [
+                  0,
+                  82,
+                  155,
+                  465,
+                  411,
+                  325,
+                  341,
+                  192,
+                  0
+                ]
+              }
+            },
+            "FALSE POSITIVE": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1,
+              "available": {
+                "count": 4839,
+                "min": 0.241842544,
+                "max": 1064.2680956,
+                "bins": [
+                  0,
+                  850,
+                  1127,
+                  893,
+                  672,
+                  438,
+                  523,
+                  335,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 4838,
+                "min": 0.241842544,
+                "max": 681.9363102,
+                "bins": [
+                  0,
+                  850,
+                  1127,
+                  893,
+                  672,
+                  438,
+                  523,
+                  335,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Transit duration",
+          "unit": "hours",
+          "field": "koi_duration",
+          "edges": [
+            0,
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 9564,
+                "min": 0.052,
+                "max": 138.54,
+                "bins": [
+                  0,
+                  222,
+                  1363,
+                  3500,
+                  2832,
+                  1167,
+                  396,
+                  84
+                ]
+              },
+              "screened": {
+                "count": 9564,
+                "min": 0.052,
+                "max": 138.54,
+                "bins": [
+                  0,
+                  222,
+                  1363,
+                  3500,
+                  2832,
+                  1167,
+                  396,
+                  84
+                ]
+              }
+            },
+            "CONFIRMED": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2748,
+                "min": 0.4279,
+                "max": 24.708,
+                "bins": [
+                  0,
+                  33,
+                  390,
+                  1172,
+                  924,
+                  208,
+                  21,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2748,
+                "min": 0.4279,
+                "max": 24.708,
+                "bins": [
+                  0,
+                  33,
+                  390,
+                  1172,
+                  924,
+                  208,
+                  21,
+                  0
+                ]
+              }
+            },
+            "CANDIDATE": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1977,
+                "min": 0.052,
+                "max": 44.35,
+                "bins": [
+                  0,
+                  70,
+                  325,
+                  714,
+                  495,
+                  293,
+                  73,
+                  7
+                ]
+              },
+              "screened": {
+                "count": 1977,
+                "min": 0.052,
+                "max": 44.35,
+                "bins": [
+                  0,
+                  70,
+                  325,
+                  714,
+                  495,
+                  293,
+                  73,
+                  7
+                ]
+              }
+            },
+            "FALSE POSITIVE": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4839,
+                "min": 0.1046,
+                "max": 138.54,
+                "bins": [
+                  0,
+                  119,
+                  648,
+                  1614,
+                  1413,
+                  666,
+                  302,
+                  77
+                ]
+              },
+              "screened": {
+                "count": 4839,
+                "min": 0.1046,
+                "max": 138.54,
+                "bins": [
+                  0,
+                  119,
+                  648,
+                  1614,
+                  1413,
+                  666,
+                  302,
+                  77
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Transit depth",
+          "unit": "ppm",
+          "field": "koi_depth",
+          "edges": [
+            0,
+            100,
+            300,
+            1000,
+            3000,
+            10000,
+            100000
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 363,
+              "invalid": 0,
+              "nonpositive": 1,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 9201,
+                "min": 0,
+                "max": 1541400,
+                "bins": [
+                  1,
+                  1369,
+                  2429,
+                  2616,
+                  931,
+                  444,
+                  742,
+                  669
+                ]
+              },
+              "screened": {
+                "count": 9200,
+                "min": 0.8,
+                "max": 1541400,
+                "bins": [
+                  0,
+                  1369,
+                  2429,
+                  2616,
+                  931,
+                  444,
+                  742,
+                  669
+                ]
+              }
+            },
+            "CONFIRMED": {
+              "missing": 2,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2746,
+                "min": 12.2,
+                "max": 36911.9,
+                "bins": [
+                  0,
+                  226,
+                  754,
+                  1224,
+                  385,
+                  108,
+                  49,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2746,
+                "min": 12.2,
+                "max": 36911.9,
+                "bins": [
+                  0,
+                  226,
+                  754,
+                  1224,
+                  385,
+                  108,
+                  49,
+                  0
+                ]
+              }
+            },
+            "CANDIDATE": {
+              "missing": 104,
+              "invalid": 0,
+              "nonpositive": 1,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1873,
+                "min": 0,
+                "max": 348130,
+                "bins": [
+                  1,
+                  397,
+                  679,
+                  535,
+                  141,
+                  75,
+                  44,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 1872,
+                "min": 12.7,
+                "max": 348130,
+                "bins": [
+                  0,
+                  397,
+                  679,
+                  535,
+                  141,
+                  75,
+                  44,
+                  1
+                ]
+              }
+            },
+            "FALSE POSITIVE": {
+              "missing": 257,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4582,
+                "min": 0.8,
+                "max": 1541400,
+                "bins": [
+                  0,
+                  746,
+                  996,
+                  857,
+                  405,
+                  261,
+                  649,
+                  668
+                ]
+              },
+              "screened": {
+                "count": 4582,
+                "min": 0.8,
+                "max": 1541400,
+                "bins": [
+                  0,
+                  746,
+                  996,
+                  857,
+                  405,
+                  261,
+                  649,
+                  668
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Planetary radius",
+          "unit": "Earth radii",
+          "field": "koi_prad",
+          "edges": [
+            0,
+            1,
+            2,
+            4,
+            8,
+            16,
+            25
+          ],
+          "maximum": 25,
+          "cohorts": {
+            "all": {
+              "missing": 363,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1880,
+              "available": {
+                "count": 9201,
+                "min": 0.08,
+                "max": 200346,
+                "bins": [
+                  0,
+                  1094,
+                  2730,
+                  2166,
+                  532,
+                  423,
+                  376,
+                  1880
+                ]
+              },
+              "screened": {
+                "count": 7321,
+                "min": 0.08,
+                "max": 25,
+                "bins": [
+                  0,
+                  1094,
+                  2730,
+                  2166,
+                  532,
+                  423,
+                  376,
+                  0
+                ]
+              }
+            },
+            "CONFIRMED": {
+              "missing": 2,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 11,
+              "available": {
+                "count": 2746,
+                "min": 0.27,
+                "max": 77.76,
+                "bins": [
+                  0,
+                  188,
+                  1030,
+                  1205,
+                  191,
+                  109,
+                  12,
+                  11
+                ]
+              },
+              "screened": {
+                "count": 2735,
+                "min": 0.27,
+                "max": 23.51,
+                "bins": [
+                  0,
+                  188,
+                  1030,
+                  1205,
+                  191,
+                  109,
+                  12,
+                  0
+                ]
+              }
+            },
+            "CANDIDATE": {
+              "missing": 104,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 78,
+              "available": {
+                "count": 1873,
+                "min": 0.22,
+                "max": 109061,
+                "bins": [
+                  0,
+                  317,
+                  773,
+                  421,
+                  133,
+                  102,
+                  49,
+                  78
+                ]
+              },
+              "screened": {
+                "count": 1795,
+                "min": 0.22,
+                "max": 25,
+                "bins": [
+                  0,
+                  317,
+                  773,
+                  421,
+                  133,
+                  102,
+                  49,
+                  0
+                ]
+              }
+            },
+            "FALSE POSITIVE": {
+              "missing": 257,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1791,
+              "available": {
+                "count": 4582,
+                "min": 0.08,
+                "max": 200346,
+                "bins": [
+                  0,
+                  589,
+                  927,
+                  540,
+                  208,
+                  212,
+                  315,
+                  1791
+                ]
+              },
+              "screened": {
+                "count": 2791,
+                "min": 0.08,
+                "max": 24.93,
+                "bins": [
+                  0,
+                  589,
+                  927,
+                  540,
+                  208,
+                  212,
+                  315,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Insolation",
+          "unit": "Earth flux",
+          "field": "koi_insol",
+          "edges": [
+            0,
+            0.1,
+            1,
+            10,
+            100,
+            1000,
+            10000
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 321,
+              "invalid": 0,
+              "nonpositive": 1,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 9243,
+                "min": 0,
+                "max": 10947554.55,
+                "bins": [
+                  1,
+                  20,
+                  436,
+                  1253,
+                  2463,
+                  2903,
+                  1704,
+                  463
+                ]
+              },
+              "screened": {
+                "count": 9242,
+                "min": 0.02,
+                "max": 10947554.55,
+                "bins": [
+                  0,
+                  20,
+                  436,
+                  1253,
+                  2463,
+                  2903,
+                  1704,
+                  463
+                ]
+              }
+            },
+            "CONFIRMED": {
+              "missing": 1,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2747,
+                "min": 0.07,
+                "max": 37958.27,
+                "bins": [
+                  0,
+                  1,
+                  37,
+                  348,
+                  1096,
+                  1072,
+                  189,
+                  4
+                ]
+              },
+              "screened": {
+                "count": 2747,
+                "min": 0.07,
+                "max": 37958.27,
+                "bins": [
+                  0,
+                  1,
+                  37,
+                  348,
+                  1096,
+                  1072,
+                  189,
+                  4
+                ]
+              }
+            },
+            "CANDIDATE": {
+              "missing": 102,
+              "invalid": 0,
+              "nonpositive": 1,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1875,
+                "min": 0,
+                "max": 369989.68,
+                "bins": [
+                  1,
+                  8,
+                  164,
+                  369,
+                  562,
+                  566,
+                  179,
+                  26
+                ]
+              },
+              "screened": {
+                "count": 1874,
+                "min": 0.02,
+                "max": 369989.68,
+                "bins": [
+                  0,
+                  8,
+                  164,
+                  369,
+                  562,
+                  566,
+                  179,
+                  26
+                ]
+              }
+            },
+            "FALSE POSITIVE": {
+              "missing": 218,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4621,
+                "min": 0.02,
+                "max": 10947554.55,
+                "bins": [
+                  0,
+                  11,
+                  235,
+                  536,
+                  805,
+                  1265,
+                  1336,
+                  433
+                ]
+              },
+              "screened": {
+                "count": 4621,
+                "min": 0.02,
+                "max": 10947554.55,
+                "bins": [
+                  0,
+                  11,
+                  235,
+                  536,
+                  805,
+                  1265,
+                  1336,
+                  433
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "data/Exoplanet_Data/catalogs/Kepler.csv",
+        "sha256": "3becbfdd7797406cad7e4ebd33586ff8753412b4261d827877e7f1653bf68481",
+        "releaseDate": null
+      }
+    },
+    {
+      "mission": "TESS",
+      "records": 8148,
+      "hosts": 7826,
+      "idField": "toi",
+      "hostField": "tid",
+      "dispositionField": "tfopwg_disp",
+      "dispositions": {
+        "PC": 4824,
+        "FP": 1314,
+        "CP": 814,
+        "KP": 606,
+        "APC": 488,
+        "FA": 100,
+        "Unknown": 2
+      },
+      "labels": {
+        "PC": "Planetary candidate",
+        "FP": "False positive",
+        "CP": "Confirmed planet",
+        "KP": "Known planet",
+        "APC": "Ambiguous planetary candidate",
+        "FA": "False alarm",
+        "Unknown": "Missing source disposition"
+      },
+      "measurements": [
+        {
+          "label": "Orbital period",
+          "unit": "days",
+          "field": "pl_orbper",
+          "edges": [
+            0,
+            1,
+            3,
+            10,
+            30,
+            100,
+            365,
+            1000
+          ],
+          "maximum": 1000,
+          "cohorts": {
+            "all": {
+              "missing": 112,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 21,
+              "available": {
+                "count": 8036,
+                "min": 0.152076,
+                "max": 1837.8897313,
+                "bins": [
+                  0,
+                  499,
+                  2083,
+                  3846,
+                  1256,
+                  220,
+                  41,
+                  70,
+                  21
+                ]
+              },
+              "screened": {
+                "count": 8015,
+                "min": 0.152076,
+                "max": 949.7905952,
+                "bins": [
+                  0,
+                  499,
+                  2083,
+                  3846,
+                  1256,
+                  220,
+                  41,
+                  70,
+                  0
+                ]
+              }
+            },
+            "PC": {
+              "missing": 75,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 16,
+              "available": {
+                "count": 4749,
+                "min": 0.2097217,
+                "max": 1837.8897313,
+                "bins": [
+                  0,
+                  158,
+                  1111,
+                  2481,
+                  776,
+                  124,
+                  24,
+                  59,
+                  16
+                ]
+              },
+              "screened": {
+                "count": 4733,
+                "min": 0.2097217,
+                "max": 949.7905952,
+                "bins": [
+                  0,
+                  158,
+                  1111,
+                  2481,
+                  776,
+                  124,
+                  24,
+                  59,
+                  0
+                ]
+              }
+            },
+            "FP": {
+              "missing": 11,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1,
+              "available": {
+                "count": 1303,
+                "min": 0.1638211,
+                "max": 1825.048364,
+                "bins": [
+                  0,
+                  170,
+                  513,
+                  454,
+                  138,
+                  20,
+                  3,
+                  4,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 1302,
+                "min": 0.1638211,
+                "max": 736.5601487,
+                "bins": [
+                  0,
+                  170,
+                  513,
+                  454,
+                  138,
+                  20,
+                  3,
+                  4,
+                  0
+                ]
+              }
+            },
+            "CP": {
+              "missing": 7,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1,
+              "available": {
+                "count": 807,
+                "min": 0.224195,
+                "max": 1134.6723963,
+                "bins": [
+                  0,
+                  46,
+                  132,
+                  381,
+                  188,
+                  47,
+                  8,
+                  4,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 806,
+                "min": 0.224195,
+                "max": 928.0455814,
+                "bins": [
+                  0,
+                  46,
+                  132,
+                  381,
+                  188,
+                  47,
+                  8,
+                  4,
+                  0
+                ]
+              }
+            },
+            "KP": {
+              "missing": 11,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 1,
+              "available": {
+                "count": 595,
+                "min": 0.2359467,
+                "max": 1221.2709773,
+                "bins": [
+                  0,
+                  13,
+                  179,
+                  337,
+                  51,
+                  10,
+                  4,
+                  0,
+                  1
+                ]
+              },
+              "screened": {
+                "count": 594,
+                "min": 0.2359467,
+                "max": 348.5786062,
+                "bins": [
+                  0,
+                  13,
+                  179,
+                  337,
+                  51,
+                  10,
+                  4,
+                  0,
+                  0
+                ]
+              }
+            },
+            "APC": {
+              "missing": 4,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 2,
+              "available": {
+                "count": 484,
+                "min": 0.152076,
+                "max": 1132.0244686,
+                "bins": [
+                  0,
+                  100,
+                  127,
+                  162,
+                  79,
+                  11,
+                  1,
+                  2,
+                  2
+                ]
+              },
+              "screened": {
+                "count": 482,
+                "min": 0.152076,
+                "max": 705.5844658,
+                "bins": [
+                  0,
+                  100,
+                  127,
+                  162,
+                  79,
+                  11,
+                  1,
+                  2,
+                  0
+                ]
+              }
+            },
+            "FA": {
+              "missing": 4,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 96,
+                "min": 0.3969687,
+                "max": 726.1175225,
+                "bins": [
+                  0,
+                  12,
+                  21,
+                  29,
+                  24,
+                  8,
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 96,
+                "min": 0.3969687,
+                "max": 726.1175225,
+                "bins": [
+                  0,
+                  12,
+                  21,
+                  29,
+                  24,
+                  8,
+                  1,
+                  1,
+                  0
+                ]
+              }
+            },
+            "Unknown": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2,
+                "min": 3.2425265,
+                "max": 4.0764373,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2,
+                "min": 3.2425265,
+                "max": 4.0764373,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Transit duration",
+          "unit": "hours",
+          "field": "pl_trandurh",
+          "edges": [
+            0,
+            1,
+            2,
+            4,
+            8,
+            16,
+            32
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 4,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 8144,
+                "min": 0.101,
+                "max": 30.0156194,
+                "bins": [
+                  0,
+                  420,
+                  1936,
+                  3966,
+                  1667,
+                  141,
+                  14,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 8144,
+                "min": 0.101,
+                "max": 30.0156194,
+                "bins": [
+                  0,
+                  420,
+                  1936,
+                  3966,
+                  1667,
+                  141,
+                  14,
+                  0
+                ]
+              }
+            },
+            "PC": {
+              "missing": 4,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4820,
+                "min": 0.101,
+                "max": 30.0156194,
+                "bins": [
+                  0,
+                  192,
+                  1036,
+                  2423,
+                  1077,
+                  80,
+                  12,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 4820,
+                "min": 0.101,
+                "max": 30.0156194,
+                "bins": [
+                  0,
+                  192,
+                  1036,
+                  2423,
+                  1077,
+                  80,
+                  12,
+                  0
+                ]
+              }
+            },
+            "FP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1314,
+                "min": 0.2120684,
+                "max": 11.5424587,
+                "bins": [
+                  0,
+                  76,
+                  351,
+                  646,
+                  226,
+                  15,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 1314,
+                "min": 0.2120684,
+                "max": 11.5424587,
+                "bins": [
+                  0,
+                  76,
+                  351,
+                  646,
+                  226,
+                  15,
+                  0,
+                  0
+                ]
+              }
+            },
+            "CP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 814,
+                "min": 0.199,
+                "max": 24.0527095,
+                "bins": [
+                  0,
+                  59,
+                  224,
+                  331,
+                  175,
+                  24,
+                  1,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 814,
+                "min": 0.199,
+                "max": 24.0527095,
+                "bins": [
+                  0,
+                  59,
+                  224,
+                  331,
+                  175,
+                  24,
+                  1,
+                  0
+                ]
+              }
+            },
+            "KP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 606,
+                "min": 0.5,
+                "max": 20.5949466,
+                "bins": [
+                  0,
+                  12,
+                  87,
+                  375,
+                  119,
+                  12,
+                  1,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 606,
+                "min": 0.5,
+                "max": 20.5949466,
+                "bins": [
+                  0,
+                  12,
+                  87,
+                  375,
+                  119,
+                  12,
+                  1,
+                  0
+                ]
+              }
+            },
+            "APC": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 488,
+                "min": 0.309,
+                "max": 15.237374,
+                "bins": [
+                  0,
+                  78,
+                  211,
+                  145,
+                  47,
+                  7,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 488,
+                "min": 0.309,
+                "max": 15.237374,
+                "bins": [
+                  0,
+                  78,
+                  211,
+                  145,
+                  47,
+                  7,
+                  0,
+                  0
+                ]
+              }
+            },
+            "FA": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 100,
+                "min": 0.312,
+                "max": 8.2676424,
+                "bins": [
+                  0,
+                  3,
+                  27,
+                  44,
+                  23,
+                  3,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 100,
+                "min": 0.312,
+                "max": 8.2676424,
+                "bins": [
+                  0,
+                  3,
+                  27,
+                  44,
+                  23,
+                  3,
+                  0,
+                  0
+                ]
+              }
+            },
+            "Unknown": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2,
+                "min": 3.2746471,
+                "max": 3.980576,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2,
+                "min": 3.2746471,
+                "max": 3.980576,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Transit depth",
+          "unit": "ppm",
+          "field": "pl_trandep",
+          "edges": [
+            0,
+            100,
+            300,
+            1000,
+            3000,
+            10000,
+            100000
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 8148,
+                "min": 24.5834929,
+                "max": 767910.313098,
+                "bins": [
+                  0,
+                  20,
+                  238,
+                  1219,
+                  1646,
+                  2914,
+                  2079,
+                  32
+                ]
+              },
+              "screened": {
+                "count": 8148,
+                "min": 24.5834929,
+                "max": 767910.313098,
+                "bins": [
+                  0,
+                  20,
+                  238,
+                  1219,
+                  1646,
+                  2914,
+                  2079,
+                  32
+                ]
+              }
+            },
+            "PC": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4824,
+                "min": 24.5834929,
+                "max": 167613.5575389,
+                "bins": [
+                  0,
+                  15,
+                  118,
+                  627,
+                  872,
+                  1891,
+                  1292,
+                  9
+                ]
+              },
+              "screened": {
+                "count": 4824,
+                "min": 24.5834929,
+                "max": 167613.5575389,
+                "bins": [
+                  0,
+                  15,
+                  118,
+                  627,
+                  872,
+                  1891,
+                  1292,
+                  9
+                ]
+              }
+            },
+            "FP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1314,
+                "min": 104.3043949,
+                "max": 504062.379922,
+                "bins": [
+                  0,
+                  0,
+                  42,
+                  265,
+                  360,
+                  405,
+                  232,
+                  10
+                ]
+              },
+              "screened": {
+                "count": 1314,
+                "min": 104.3043949,
+                "max": 504062.379922,
+                "bins": [
+                  0,
+                  0,
+                  42,
+                  265,
+                  360,
+                  405,
+                  232,
+                  10
+                ]
+              }
+            },
+            "CP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 814,
+                "min": 82.7350431,
+                "max": 484643.7441389,
+                "bins": [
+                  0,
+                  1,
+                  50,
+                  220,
+                  227,
+                  194,
+                  116,
+                  6
+                ]
+              },
+              "screened": {
+                "count": 814,
+                "min": 82.7350431,
+                "max": 484643.7441389,
+                "bins": [
+                  0,
+                  1,
+                  50,
+                  220,
+                  227,
+                  194,
+                  116,
+                  6
+                ]
+              }
+            },
+            "KP": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 606,
+                "min": 87,
+                "max": 284760.9684006,
+                "bins": [
+                  0,
+                  1,
+                  12,
+                  39,
+                  60,
+                  189,
+                  303,
+                  2
+                ]
+              },
+              "screened": {
+                "count": 606,
+                "min": 87,
+                "max": 284760.9684006,
+                "bins": [
+                  0,
+                  1,
+                  12,
+                  39,
+                  60,
+                  189,
+                  303,
+                  2
+                ]
+              }
+            },
+            "APC": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 488,
+                "min": 300,
+                "max": 767910.313098,
+                "bins": [
+                  0,
+                  0,
+                  1,
+                  42,
+                  100,
+                  213,
+                  127,
+                  5
+                ]
+              },
+              "screened": {
+                "count": 488,
+                "min": 300,
+                "max": 767910.313098,
+                "bins": [
+                  0,
+                  0,
+                  1,
+                  42,
+                  100,
+                  213,
+                  127,
+                  5
+                ]
+              }
+            },
+            "FA": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 100,
+                "min": 30.1617977,
+                "max": 30400,
+                "bins": [
+                  0,
+                  3,
+                  15,
+                  26,
+                  27,
+                  21,
+                  8,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 100,
+                "min": 30.1617977,
+                "max": 30400,
+                "bins": [
+                  0,
+                  3,
+                  15,
+                  26,
+                  27,
+                  21,
+                  8,
+                  0
+                ]
+              }
+            },
+            "Unknown": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2,
+                "min": 8033.0220549,
+                "max": 13033.1861811,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2,
+                "min": 8033.0220549,
+                "max": 13033.1861811,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Planetary radius",
+          "unit": "Earth radii",
+          "field": "pl_rade",
+          "edges": [
+            0,
+            1,
+            2,
+            4,
+            8,
+            16,
+            25
+          ],
+          "maximum": 25,
+          "cohorts": {
+            "all": {
+              "missing": 520,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 107,
+              "available": {
+                "count": 7628,
+                "min": 0.5525072,
+                "max": 297.1117262,
+                "bins": [
+                  0,
+                  44,
+                  435,
+                  1241,
+                  1150,
+                  3625,
+                  1026,
+                  107
+                ]
+              },
+              "screened": {
+                "count": 7521,
+                "min": 0.5525072,
+                "max": 24.9943945,
+                "bins": [
+                  0,
+                  44,
+                  435,
+                  1241,
+                  1150,
+                  3625,
+                  1026,
+                  0
+                ]
+              }
+            },
+            "PC": {
+              "missing": 346,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 14,
+              "available": {
+                "count": 4478,
+                "min": 0.5531037,
+                "max": 140.194,
+                "bins": [
+                  0,
+                  20,
+                  212,
+                  681,
+                  634,
+                  2341,
+                  576,
+                  14
+                ]
+              },
+              "screened": {
+                "count": 4464,
+                "min": 0.5531037,
+                "max": 24.932622,
+                "bins": [
+                  0,
+                  20,
+                  212,
+                  681,
+                  634,
+                  2341,
+                  576,
+                  0
+                ]
+              }
+            },
+            "FP": {
+              "missing": 121,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 69,
+              "available": {
+                "count": 1193,
+                "min": 0.97952,
+                "max": 297.1117262,
+                "bins": [
+                  0,
+                  1,
+                  33,
+                  143,
+                  289,
+                  453,
+                  205,
+                  69
+                ]
+              },
+              "screened": {
+                "count": 1124,
+                "min": 0.97952,
+                "max": 24.9943945,
+                "bins": [
+                  0,
+                  1,
+                  33,
+                  143,
+                  289,
+                  453,
+                  205,
+                  0
+                ]
+              }
+            },
+            "CP": {
+              "missing": 2,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 812,
+                "min": 0.5628514,
+                "max": 24.9862,
+                "bins": [
+                  0,
+                  21,
+                  151,
+                  288,
+                  82,
+                  242,
+                  28,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 812,
+                "min": 0.5628514,
+                "max": 24.9862,
+                "bins": [
+                  0,
+                  21,
+                  151,
+                  288,
+                  82,
+                  242,
+                  28,
+                  0
+                ]
+              }
+            },
+            "KP": {
+              "missing": 8,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 598,
+                "min": 1.2038917,
+                "max": 22.6223,
+                "bins": [
+                  0,
+                  0,
+                  22,
+                  66,
+                  51,
+                  362,
+                  97,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 598,
+                "min": 1.2038917,
+                "max": 22.6223,
+                "bins": [
+                  0,
+                  0,
+                  22,
+                  66,
+                  51,
+                  362,
+                  97,
+                  0
+                ]
+              }
+            },
+            "APC": {
+              "missing": 33,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 24,
+              "available": {
+                "count": 455,
+                "min": 1.0365063,
+                "max": 34.5557,
+                "bins": [
+                  0,
+                  0,
+                  5,
+                  25,
+                  77,
+                  209,
+                  115,
+                  24
+                ]
+              },
+              "screened": {
+                "count": 431,
+                "min": 1.0365063,
+                "max": 24.8489,
+                "bins": [
+                  0,
+                  0,
+                  5,
+                  25,
+                  77,
+                  209,
+                  115,
+                  0
+                ]
+              }
+            },
+            "FA": {
+              "missing": 10,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 90,
+                "min": 0.5525072,
+                "max": 21.3235,
+                "bins": [
+                  0,
+                  2,
+                  12,
+                  38,
+                  17,
+                  16,
+                  5,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 90,
+                "min": 0.5525072,
+                "max": 21.3235,
+                "bins": [
+                  0,
+                  2,
+                  12,
+                  38,
+                  17,
+                  16,
+                  5,
+                  0
+                ]
+              }
+            },
+            "Unknown": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2,
+                "min": 12.0388513,
+                "max": 15.0649068,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2,
+                "min": 12.0388513,
+                "max": 15.0649068,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        {
+          "label": "Insolation",
+          "unit": "Earth flux",
+          "field": "pl_insol",
+          "edges": [
+            0,
+            0.1,
+            1,
+            10,
+            100,
+            1000,
+            10000
+          ],
+          "maximum": null,
+          "cohorts": {
+            "all": {
+              "missing": 184,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 7964,
+                "min": 0.0003419,
+                "max": 280833,
+                "bins": [
+                  0,
+                  28,
+                  82,
+                  390,
+                  1612,
+                  3517,
+                  2008,
+                  327
+                ]
+              },
+              "screened": {
+                "count": 7964,
+                "min": 0.0003419,
+                "max": 280833,
+                "bins": [
+                  0,
+                  28,
+                  82,
+                  390,
+                  1612,
+                  3517,
+                  2008,
+                  327
+                ]
+              }
+            },
+            "PC": {
+              "missing": 123,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 4701,
+                "min": 0.0003419,
+                "max": 238125.9359212,
+                "bins": [
+                  0,
+                  22,
+                  55,
+                  212,
+                  995,
+                  2245,
+                  1083,
+                  89
+                ]
+              },
+              "screened": {
+                "count": 4701,
+                "min": 0.0003419,
+                "max": 238125.9359212,
+                "bins": [
+                  0,
+                  22,
+                  55,
+                  212,
+                  995,
+                  2245,
+                  1083,
+                  89
+                ]
+              }
+            },
+            "FP": {
+              "missing": 45,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 1269,
+                "min": 0.0187275,
+                "max": 280833,
+                "bins": [
+                  0,
+                  3,
+                  4,
+                  35,
+                  128,
+                  426,
+                  481,
+                  192
+                ]
+              },
+              "screened": {
+                "count": 1269,
+                "min": 0.0187275,
+                "max": 280833,
+                "bins": [
+                  0,
+                  3,
+                  4,
+                  35,
+                  128,
+                  426,
+                  481,
+                  192
+                ]
+              }
+            },
+            "CP": {
+              "missing": 1,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 813,
+                "min": 0.05273,
+                "max": 17880.9882727,
+                "bins": [
+                  0,
+                  1,
+                  12,
+                  99,
+                  298,
+                  312,
+                  85,
+                  6
+                ]
+              },
+              "screened": {
+                "count": 813,
+                "min": 0.05273,
+                "max": 17880.9882727,
+                "bins": [
+                  0,
+                  1,
+                  12,
+                  99,
+                  298,
+                  312,
+                  85,
+                  6
+                ]
+              }
+            },
+            "KP": {
+              "missing": 3,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 603,
+                "min": 0.0279229,
+                "max": 38711.5,
+                "bins": [
+                  0,
+                  2,
+                  8,
+                  15,
+                  85,
+                  309,
+                  180,
+                  4
+                ]
+              },
+              "screened": {
+                "count": 603,
+                "min": 0.0279229,
+                "max": 38711.5,
+                "bins": [
+                  0,
+                  2,
+                  8,
+                  15,
+                  85,
+                  309,
+                  180,
+                  4
+                ]
+              }
+            },
+            "APC": {
+              "missing": 8,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 480,
+                "min": 1.30676,
+                "max": 149293,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  19,
+                  78,
+                  195,
+                  160,
+                  28
+                ]
+              },
+              "screened": {
+                "count": 480,
+                "min": 1.30676,
+                "max": 149293,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  19,
+                  78,
+                  195,
+                  160,
+                  28
+                ]
+              }
+            },
+            "FA": {
+              "missing": 4,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 96,
+                "min": 0.2638693,
+                "max": 58306.893695,
+                "bins": [
+                  0,
+                  0,
+                  3,
+                  10,
+                  28,
+                  28,
+                  19,
+                  8
+                ]
+              },
+              "screened": {
+                "count": 96,
+                "min": 0.2638693,
+                "max": 58306.893695,
+                "bins": [
+                  0,
+                  0,
+                  3,
+                  10,
+                  28,
+                  28,
+                  19,
+                  8
+                ]
+              }
+            },
+            "Unknown": {
+              "missing": 0,
+              "invalid": 0,
+              "nonpositive": 0,
+              "aboveMaximum": 0,
+              "available": {
+                "count": 2,
+                "min": 815.7012606,
+                "max": 923.3518847,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              },
+              "screened": {
+                "count": 2,
+                "min": 815.7012606,
+                "max": 923.3518847,
+                "bins": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "data/Exoplanet_Data/catalogs/Tess.csv",
+        "sha256": "d2e82a7ae7539f98d37662eec19033b61de2ddc9049c5bb087dfa65d81bf3051",
+        "releaseDate": "2026-10-01"
+      }
+    }
+  ],
+  "priority": {
+    "records": 11457,
+    "method": "priority-rubric-v1",
+    "weights": {
+      "small_radius": 0.3,
+      "moderate_irradiation": 0.35,
+      "transit_depth": 0.2,
+      "host_brightness": 0.15
+    },
+    "minimumCoverage": 0.85,
+    "highThreshold": 60,
+    "source": {
+      "path": "AI/models/priority_catalog.json",
+      "sha256": "2a225e7444954a1702a4ab38b4223b79740f408c762098163849f9563aa16f35",
+      "releaseDate": null
+    },
+    "policySource": {
+      "path": "AI/models/priority_policy.json",
+      "sha256": "7efe2f3b8743ae504e55d7c1356c0be02b9f60f7ecd04389abcd5ef1289bd969",
+      "releaseDate": null
+    },
+    "missions": [
+      {
+        "mission": "Kepler",
+        "eligibleDispositions": [
+          "CONFIRMED",
+          "CANDIDATE"
+        ],
+        "records": 4725,
+        "categories": {
+          "high priority": 69,
+          "low priority": 4548,
+          "insufficient evidence": 108
+        },
+        "coverage": {
+          "1": 4617,
+          "0.65": 1,
+          "0.15": 103,
+          "0.5": 3,
+          "0.8": 1
+        }
+      },
+      {
+        "mission": "TESS",
+        "eligibleDispositions": [
+          "KP",
+          "CP",
+          "PC",
+          "APC"
+        ],
+        "records": 6732,
+        "categories": {
+          "high priority": 42,
+          "low priority": 6292,
+          "insufficient evidence": 398
+        },
+        "coverage": {
+          "1": 6334,
+          "0.65": 9,
+          "0.7": 263,
+          "0.35": 126
+        }
+      }
+    ]
+  },
+  "lightCurves": [
+    {
+      "label": "Bronze target signals",
+      "entity": "Catalog signal identifier after target selection",
+      "artifactDate": "2026-11-26",
+      "count": 17594,
+      "fields": [
+        "star_id",
+        "signal_name",
+        "disposition_raw",
+        "period_days",
+        "period_err1",
+        "period_err2",
+        "epoch_catalog",
+        "epoch_err1",
+        "epoch_err2",
+        "duration_hr",
+        "depth_ppm",
+        "mission",
+        "label",
+        "signal_id",
+        "split_group",
+        "epoch_lk",
+        "time_system",
+        "duration_days",
+        "period_err_days",
+        "epoch_err_days",
+        "period_err_missing",
+        "epoch_err_missing"
+      ],
+      "source": {
+        "path": "data/lightcurves/bronze/targets.parquet",
+        "sha256": "a502ee0795b51e9a21abe858e115a236230d269ac414b1f46b556ce74bec1dcb",
+        "releaseDate": null
+      }
+    },
+    {
+      "label": "Planned stars",
+      "entity": "Mission and stellar target selected for download",
+      "artifactDate": null,
+      "count": 1000,
+      "fields": [
+        "split_group",
+        "mission",
+        "star_id",
+        "n_signals",
+        "has_planet",
+        "has_not_planet",
+        "has_to_score",
+        "is_conflicting",
+        "tier",
+        "sample_order",
+        "seed"
+      ],
+      "source": {
+        "path": "data/lightcurves/bronze/download_plan.parquet",
+        "sha256": "79d5fdf46e3976e9b46d47bb7f0588f80703529dffefa4620597f42dcd77edc2",
+        "releaseDate": null
+      }
+    },
+    {
+      "label": "Light-curve manifest rows",
+      "entity": "Acquired star entry, which can cover multiple observations",
+      "artifactDate": null,
+      "count": 1231,
+      "fields": [
+        "mission",
+        "star_id",
+        "n_points",
+        "n_good",
+        "good_frac",
+        "t_min",
+        "t_max",
+        "n_segments",
+        "time_increasing",
+        "file_mb",
+        "read_ok",
+        "read_error",
+        "tier",
+        "sample_order",
+        "seed",
+        "n_signals",
+        "time_on_clock",
+        "low_coverage",
+        "short_baseline"
+      ],
+      "source": {
+        "path": "data/lightcurves/bronze/lc_manifest.parquet",
+        "sha256": "6a52a09629c0d9e6180220a768fc3f144d91f7c292d2e05c2dc5cbbd91a01ef7",
+        "releaseDate": null
+      }
+    },
+    {
+      "label": "Silver signal metadata rows",
+      "entity": "Processed signal metadata entry",
+      "artifactDate": null,
+      "count": 1437,
+      "fields": [
+        "signal_id",
+        "signal_name",
+        "split_group",
+        "mission",
+        "star_id",
+        "label",
+        "n_points_clean",
+        "baseline_days",
+        "skip_flag",
+        "skip_reason",
+        "long_duration_flag",
+        "duration_days",
+        "eff_duration_days",
+        "period_days",
+        "epoch_lk",
+        "epoch_refined",
+        "shift_hours",
+        "epoch_search_half_window_hr",
+        "win_days",
+        "win_pts",
+        "masked_frac",
+        "depth_before",
+        "depth_after",
+        "depth_ratio",
+        "depth_shift_flag",
+        "skipped_existing",
+        "error_flag",
+        "error_msg",
+        "silver_lc_path",
+        "kepoi_name",
+        "toi"
+      ],
+      "source": {
+        "path": "data/lightcurves/silver/silver_signals.parquet",
+        "sha256": "41769abada0c3ca18e5033e89c6531ad46978d7b2f88dffbfe282ee093208f01",
+        "releaseDate": null
+      }
+    },
+    {
+      "label": "Historical failure records",
+      "entity": "Recorded failed download outcome, including later recoveries",
+      "artifactDate": null,
+      "count": 87,
+      "fields": [
+        "mission",
+        "star_id",
+        "tier",
+        "fail_reason",
+        "elapsed_sec"
+      ],
+      "source": {
+        "path": "data/lightcurves/bronze/download_failures.parquet",
+        "sha256": "7d7d7571d5feba818aa533f9cffd48969aa5c49b5973198c10ec98e8cb79e355",
+        "releaseDate": null
+      }
+    }
+  ],
+  "lightCurveNotes": {
+    "path": "data/lightcurves/bronze/download_notes.txt",
+    "sha256": "4a547463c93e50313ef1f81c85835aa3dd38cbfe3a362c162aee84f39b2b2b9f",
+    "releaseDate": null,
+    "checksumBasis": "LF-normalized text"
+  },
+  "exoplanetModels": {
+    "version": "nvip-exoplanet-demo-v1",
+    "source": {
+      "path": "AI/models/manifest.json",
+      "sha256": "5e634bbc7a0c860f1f0400f16b0768c86fcc52194b01716ae05399d35e48bdef",
+      "releaseDate": null,
+      "checksumBasis": "LF-normalized text"
+    },
+    "models": [
+      {
+        "id": "tabular",
+        "method": "rbf_svm",
+        "checksum": "cce7b6f3e859ab9d59ef5da68f760ea2d5d86a57f0588aa077bbdd37060b1466",
+        "evaluation": {
+          "n": 2018,
+          "stars": 1816,
+          "accuracy": 0.7983151635282458,
+          "balancedAccuracy": 0.8164692417681307
+        }
+      },
+      {
+        "id": "visual",
+        "method": "rbf_svm",
+        "checksum": "88761c9e81ac964baa7384efb203c30c49c4e54b0e933062b00cca4024042460",
+        "evaluation": {
+          "n": 40,
+          "stars": 34,
+          "accuracy": 0.775,
+          "balancedAccuracy": 0.7807017543859649
+        }
+      }
+    ]
+  },
+  "earth": {
+    "dynamicEarthNet": {
+      "pairs": 900,
+      "observations": 1800,
+      "splits": {
+        "test": 120,
+        "train": 660,
+        "val": 120
+      },
+      "locations": {
+        "train": 55,
+        "val": 10,
+        "test": 10
+      },
+      "version": "dynamic-earthnet-v1",
+      "generatedAt": "2026-11-19T17:15:20.565696+00:00",
+      "indexes": [
+        {
+          "path": "data/Imagery_Data/gold/catalogs/dynamic-earthnet-observations-v1.jsonl",
+          "sha256": "421fb75d55c02ceda61858216ef3be56e1a9d08e0a7a1f32e802e49d193c47ae",
+          "releaseDate": null
+        },
+        {
+          "path": "data/Imagery_Data/gold/catalogs/dynamic-earthnet-pairs-v1.jsonl",
+          "sha256": "d65d966f7be07edc8bf154a6607e42ab593637bc4e787517d9defde8860c29a5",
+          "releaseDate": null
+        }
+      ],
+      "source": {
+        "path": "data/Imagery_Data/gold/catalogs/dynamic-earthnet-quality-v1.json",
+        "sha256": "114813e7b8114e69e3bf3cacbf9ae53635c38cf3d10ccc84de1437f597147c0e",
+        "releaseDate": null
+      }
+    },
+    "landsat": {
+      "pairs": 2385,
+      "splits": {
+        "validation": 567,
+        "train": 606,
+        "excluded_overlap_buffer": 606,
+        "test": 606
+      },
+      "generatedAt": "2026-11-19T12:55:38.615288+00:00",
+      "indexes": [
+        {
+          "path": "data/Imagery_Data/gold/catalogs/landsat-scd-pairs-v2.jsonl",
+          "sha256": "a8c2e6292156ced3acdc59c92ba16dc676c1b312748f60611069ad34130bce7a",
+          "releaseDate": null
+        }
+      ],
+      "source": {
+        "path": "data/Imagery_Data/gold/catalogs/landsat-scd-quality-v2.json",
+        "sha256": "fc45e8696a681c44eb084d6703c3f6074663cb53e1acb16dba882aadad795f2a",
+        "releaseDate": null
+      }
+    },
+    "benchmark": {
+      "model": "paired-land-cover-v1",
+      "meanIou": 0.13812722267199876,
+      "pairs": 120,
+      "input": 512,
+      "locations": 10,
+      "grid": 256,
+      "vegetationCorrect": 60,
+      "waterCorrect": 76,
+      "source": {
+        "path": "docs/research/hassan-gebril/results/paired-model-benchmark.json",
+        "sha256": "268503d1193acd0a7c7c5ee7e8610161b8565a8e9fb8d545e5bc90596b5d0ebf",
+        "releaseDate": null,
+        "checksumBasis": "LF-normalized text"
+      },
+      "manifest": {
+        "path": "models/paired-land-cover-v1/manifest.json",
+        "sha256": "1df655557ce1ea9ba1c614bfd43e7dbfe1143f1abae0faa3b8500e3892c22146",
+        "releaseDate": null,
+        "checksumBasis": "LF-normalized text"
+      },
+      "report": {
+        "path": "docs/research/hassan-gebril/paired-model-comparison.md",
+        "sha256": "846d561a6da3b114e88e423a9590bea27acd79e470f3fd025a37809af68074f4",
+        "releaseDate": "2026-11-25",
+        "checksumBasis": "LF-normalized text"
+      }
+    },
+    "modelReleases": {
+      "default": "change-sentinel-v2",
+      "releases": [
+        {
+          "id": "change-sentinel-v2",
+          "label": "Sentinel-2 ResNet18",
+          "evaluation": {
+            "dataset": "DynamicEarthNet compressed RGB",
+            "pairs": 120,
+            "locations": 10,
+            "meanIou": 0.13081206184723168,
+            "waterPrecision": 0.21031012528239884,
+            "waterRecall": 0.18279186004998216,
+            "dryFalseAlarm": 0.01222423234791952,
+            "input": 512,
+            "grid": 256,
+            "waterThreshold": 0.7
+          },
+          "source": {
+            "path": "models/rgb-change-v2/change-sentinel-v2/manifest.json",
+            "sha256": "3f07a446ba8b5cee16a88fcfe451876c53fb9a3abebcb08838243aaeb1465980",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          },
+          "runtime": {
+            "path": "models/rgb-change-v2/change-sentinel-v2/onnx-manifest.json",
+            "sha256": "4952693bc7d0b689d923cc6222536b9e7c3a48f8bf253297c3482fb5b3b6f2f2",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          }
+        },
+        {
+          "id": "change-imagenet-v2",
+          "label": "ImageNet ResNet18",
+          "evaluation": {
+            "dataset": "DynamicEarthNet compressed RGB",
+            "pairs": 120,
+            "locations": 10,
+            "meanIou": 0.14169225720821665,
+            "waterPrecision": 0.2166793638253247,
+            "waterRecall": 0.2741639890515292,
+            "dryFalseAlarm": 0.018823730517438915,
+            "input": 512,
+            "grid": 256,
+            "waterThreshold": 0.55
+          },
+          "source": {
+            "path": "models/rgb-change-v2/change-imagenet-v2/manifest.json",
+            "sha256": "762fe9dfff6e8919652184d3c1b599734ce418eafd26d44ccd7bf7a99c2f6e18",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          },
+          "runtime": {
+            "path": "models/rgb-change-v2/change-imagenet-v2/onnx-manifest.json",
+            "sha256": "b3f7e4a56dfd56edfea9f6eb5af02b399f339ddf9d5721ebc9346f7403716d65",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          }
+        },
+        {
+          "id": "change-yolo-v2",
+          "label": "YOLO26n-sem",
+          "evaluation": {
+            "dataset": "DynamicEarthNet compressed RGB",
+            "pairs": 120,
+            "locations": 10,
+            "meanIou": 0.09720667495658751,
+            "waterPrecision": 0.10088707082777956,
+            "waterRecall": 0.05224324645959776,
+            "dryFalseAlarm": 0.004269861652121762,
+            "input": 768,
+            "grid": 256,
+            "waterThreshold": 0.85
+          },
+          "source": {
+            "path": "models/rgb-change-v2/change-yolo-v2/manifest.json",
+            "sha256": "88124a3db1f821189f08c26680b39d2dd2cd1d04ceecbc9425899b784d1a395b",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          },
+          "runtime": {
+            "path": "models/rgb-change-v2/change-yolo-v2/onnx-manifest.json",
+            "sha256": "4233fad65cf54b56a26011e2e31165b53cfb40c55adb720f3bab726751766219",
+            "releaseDate": null,
+            "checksumBasis": "LF-normalized text"
+          }
+        }
+      ],
+      "source": {
+        "path": "models/rgb-change-v2/catalog.json",
+        "sha256": "c0e061e8847d26e1c6068e62a51528491a222240f208cfa31199723e248d182b",
+        "releaseDate": null,
+        "checksumBasis": "LF-normalized text"
+      },
+      "evidence": {
+        "path": "docs/research/hassan-gebril/results/water-change-benchmark.json",
+        "sha256": "4d190e825d4412475a4139008fcea8fe24afc808036faed430d33039ea95b2da",
+        "releaseDate": null,
+        "checksumBasis": "LF-normalized text"
+      },
+      "report": {
+        "path": "docs/research/hassan-gebril/water-change-benchmark.md",
+        "sha256": "08fe7ee6d1be6ef6d27be88321b681ed8f3c0acfc9a1e2b4b68d6c9866dff8c0",
+        "releaseDate": "2026-11-28",
+        "checksumBasis": "LF-normalized text"
+      }
+    }
+  },
+  "references": [
+    {
+      "path": "data/catalog/column_dictionary.csv",
+      "sha256": "19dceb1d3bec7b197e359bdc89be8f8a524567d76ad8bd1eea6f72431087fd4a",
+      "releaseDate": null
+    },
+    {
+      "path": "docs/candidate-catalog.md",
+      "sha256": "06d6bec99838bf185064bd90af38236c1bfa06296008809816fa287f1aa43af6",
+      "releaseDate": null
+    },
+    {
+      "path": "AI/README.md",
+      "sha256": "b68134722c9c46672f89a3745091e4788ff4a6f1340ca0b2fad8e7c07a98f347",
+      "releaseDate": null,
+      "checksumBasis": "LF-normalized text"
+    },
+    {
+      "path": "data/lightcurves/README.md",
+      "sha256": "a6215edb75618d7a86cba52707e2370524e256d8e56ebc797ac87cedb14f7fdc",
+      "releaseDate": null,
+      "checksumBasis": "LF-normalized text"
+    }
+  ]
+}

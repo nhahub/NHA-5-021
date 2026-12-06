@@ -1,0 +1,31 @@
+{
+  "action": "stopped_at_data_check",
+  "checked_source": "isp-uv-es/WorldFloodsv2@1f3faa2989e69930ac31d5c0a79fd224461123f8",
+  "provider_train_directories": [
+    "PERMANENTWATERJRC",
+    "S2",
+    "floodmaps",
+    "gt",
+    "meta"
+  ],
+  "local_reference": {
+    "name": "water-train-label.tif",
+    "bands": 2,
+    "width": 2866,
+    "height": 3089,
+    "crs": "EPSG:32633",
+    "provider_semantics": [
+      "clear/cloud",
+      "land/water"
+    ]
+  },
+  "verified_date_matched_subclass_layers": [],
+  "required": [
+    "dry shadows",
+    "dark roofs",
+    "asphalt",
+    "burn scars"
+  ],
+  "result": "No verified paired, date-matched subclass package at the specified source or in the inspected project data. This says nothing about unrelated external collections. No new water training or metrics.",
+  "acquisition_spec": "water-acquisition.md"
+}

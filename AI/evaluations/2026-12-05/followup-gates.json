@@ -1,0 +1,21 @@
+{
+  "parent": "0ccefd64e715d1caaf0a328dea79d0c24d54b92b",
+  "seed": 20261205,
+  "scope": "Frozen weights; compare released v3, register earlier to later for demonstrably pure translation, and v2 raw inference; otherwise b retains released policy. Score on reference grid. Low evidence or spatial lighting is inconclusive.",
+  "validation": "Select residual/phase-response thresholds exclusively on validation + separate controls made from validation images. Maximize correctly answered pure shifts conditional on no new false flags, no additional false lighting answers and historical validation recall within 1 point of v3. Prefer stricter on ties.",
+  "shifts": [
+    0.5,
+    1,
+    2,
+    3
+  ],
+  "pure_shift": "For every magnitude accept zero vegetation flags after registration or abstention; any false flag on a pure shift disqualifies optional release. Report rate among all eligible interior cells, among answered cells, and pair abstention separately.",
+  "max_interior_fpr_through_2px": 0.01,
+  "min_test_recall_delta_vs_v3": -0.01,
+  "optional": "Additionally require actual correctly answered shift cases over v3, no new erroneous estimates on other controls, no measured loss in localization IoU against v3 on unchanged edit controls. If no gain or any gate fails, do not add candidate to serving.",
+  "default": "Requires all optional gates and lower 95% paired strict directional F1 delta vs v2 > 0 on independently verified fresh locations. Otherwise retain v2.",
+  "metrics": "Directional pooled change P/R/F1 strict and Euclidean 2px tolerant; abstention includes all withheld events as missed. Report known edit mask detection regardless of direction, outside-edit false flag rate, plus abstention. A copied image rectangle is an appearance edit, not a verified vegetation transition.",
+  "bootstrap": "2000 paired resamples by location; same location draws for each model; omit undefined denominators.",
+  "fresh": "Choose up to 20 locations, before any fresh inference, by deterministic hash of available new AOI IDs after name, coordinate/footprint and lineage checks. No fresh labels used to choose thresholds or choose between variants. A previously described dataset is acceptable only for independently verifiable unseen locations. If cannot verify geography/licensing, publish acquisition spec and do not score.",
+  "water": "Check the pinned WorldFloods product and available local verified subclass labels. Stop if absent."
+}

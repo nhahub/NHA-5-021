@@ -1,0 +1,18 @@
+{
+  "papers": 1,
+  "change-sentinel-v2": {
+    "n": 20,
+    "p50_ms": 227.6,
+    "p95_ms": 246.9
+  },
+  "change-imagenet-v2": {
+    "n": 20,
+    "p50_ms": 230.8,
+    "p95_ms": 261.2
+  },
+  "change-yolo-v2": {
+    "n": 20,
+    "p50_ms": 233.1,
+    "p95_ms": 247.7
+  }
+}

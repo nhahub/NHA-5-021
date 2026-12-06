@@ -1,0 +1,6 @@
+table_id,title,source_document_id,source_locator,pdf_page_1based,verification_render,row_count,transcription,csv_path
+BVAD_T3_31,Summary of Nominal Human Metabolic Interface Values,NASA_BVAD_2022,"Table 3-31, printed p. 58",72,verification/bvad-072.png,18,manual_visual_verification_from_page_render,SILVER/structured_data/tables/BVAD_T3_31.csv
+BVAD_T4_20,Typical Steady-State Water Usage Rates for Various Missions,NASA_BVAD_2022,"Table 4-20, printed p. 72",86,verification/bvad-086.png,17,manual_visual_verification_from_page_render,SILVER/structured_data/tables/BVAD_T4_20.csv
+BVAD_T4_47,Historical and Near-Term Food Subsystem Masses,NASA_BVAD_2022,"Table 4-47, printed p. 109",123,verification/bvad-123.png,7,manual_visual_verification_from_page_render,SILVER/structured_data/tables/BVAD_T4_47.csv
+BVAD_T4_48,A 10-Day Menu for Short-Term Missions,NASA_BVAD_2022,"Table 4-48, printed p. 109",123,verification/bvad-123.png,10,manual_visual_verification_from_page_render,SILVER/structured_data/tables/BVAD_T4_48.csv
+OCHMO_WATER_T4,"NASA-STD-3001 Volume 2, Rev C Table 4 - Water Quantities and Temperatures",NASA_WATER_TECH_BRIEF,"Reference Data, p. 4 (Rev C, 29 Nov 2023)",4,verification/water-04.png,9,manual_visual_verification_from_page_render,SILVER/structured_data/tables/OCHMO_WATER_T4.csv

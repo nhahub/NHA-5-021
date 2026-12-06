@@ -1,0 +1,8 @@
+row_number,Parameter,Mass [kg/CM-d],Volume [m3/CM-d],Comments,Water Content [%]
+1,"IVA Food, dry mass",0.67 (1),,A Reference Value,0 (1)
+2,STS Food (see also Table 4-48),0.66 (2),,"Food Dehydrated, 11.82 MJ/CM-d",0 (2)
+3,,1.147 (2),,"Food As-Shipped, No Packaging, 11.82 MJ/CM-d",42 (2)
+4,,0.26 (2),,Packaging Alone (clean),
+5,,0.35 (2),,Container Mass (ISS pantry-style storage) without secondary structure,
+6,,1.76 (2)(3),0.0048 (2),"Food As-Shipped, Packaged (ISS pantry-style storage, and within a Container)",42 (2)
+7,ISS,1.83 (4) - 2.39 (5),0.00472 (4) - 0.006304 (5),"Food As-Shipped, Packaged",48.7 (6)(107); 53 (7)(108)

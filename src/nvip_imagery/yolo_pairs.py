@@ -1,4 +1,5 @@
 """Prepare aligned RGB date pairs and directional change labels on one model grid."""
+from collections import deque
 import hashlib
 from pathlib import Path
 
@@ -18,6 +19,45 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def border_padding_mask(pixels):
+    """Identify exact-black nodata padding connected to the outer border without masking interior shadows."""
+    black = np.all(pixels == 0, axis=-1)
+    if not black.any():
+        return black
+    if black.all():
+        return black
+    h, w = black.shape
+    border_has_black = (
+        black[0, :].any() or black[-1, :].any() or black[:, 0].any() or black[:, -1].any()
+    )
+    if not border_has_black:
+        return np.zeros((h, w), dtype=bool)
+    # Traverse horizontal runs on the original raster. Downsampling can join an
+    # interior shadow to the border or erase a one-pixel nodata channel.
+    pad = np.zeros_like(black)
+    runs = []
+    queue = deque()
+    for r, row in enumerate(black):
+        edges = np.flatnonzero(np.diff(row, prepend=False, append=False))
+        starts, ends = edges[::2], edges[1::2]
+        runs.append((starts, ends))
+        for i in range(len(starts)):
+            if r in (0, h - 1) or starts[i] == 0 or ends[i] == w:
+                pad[r, starts[i]:ends[i]] = True
+                queue.append((r, starts[i], ends[i]))
+    while queue:
+        r, left, right = queue.popleft()
+        for nr in (r - 1, r + 1):
+            if 0 <= nr < h:
+                starts, ends = runs[nr]
+                for i in range(ends.searchsorted(left, side="right"), starts.searchsorted(right)):
+                    a, b = starts[i], ends[i]
+                    if not pad[nr, a]:
+                        pad[nr, a:b] = True
+                        queue.append((nr, a, b))
+    return pad
+
+
 def paired_grid(before, after, size):
     """Preserve aspect ratio with centered padding. Both dates must already be registered."""
     if before.size != after.size or before.mode != "RGB" or after.mode != "RGB":
@@ -31,9 +71,11 @@ def paired_grid(before, after, size):
     valid = np.zeros((size, size), dtype=bool)
     valid[y:y+rh, x:x+rw] = True
     for i, im in enumerate((before, after)):
-        pixels = np.array(im)
-        footprint = Image.fromarray(np.any(pixels != 0, axis=-1).astype(np.float32))
-        valid[y:y+rh, x:x+rw] &= np.asarray(footprint.resize((rw, rh), Image.Resampling.BOX)) >= 1
+        pixels = np.asarray(im)
+        usable = ~border_padding_mask(pixels)
+        if not usable.all():
+            footprint = Image.fromarray(usable.astype(np.float32))
+            valid[y:y+rh, x:x+rw] &= np.asarray(footprint.resize((rw, rh), Image.Resampling.BOX)) >= 1
         grid[i, :, y:y+rh, x:x+rw] = np.asarray(im.resize((rw, rh), Image.Resampling.BOX)).transpose(2, 0, 1)
     return grid, valid, box
 

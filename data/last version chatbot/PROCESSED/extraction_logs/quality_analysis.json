@@ -1,0 +1,818 @@
+{
+  "generated_at_utc": "2026-11-29T22:06:12+00:00",
+  "input_root": "C:\\Users\\shahd\\Downloads\\AI_Data final final",
+  "passages": {
+    "external_passages": 675,
+    "knowledge_records": 711,
+    "knowledge_equals_passages_plus_project_plus_curated": true,
+    "passages_with_quality_flags": 569,
+    "flag_counts": {
+      "ends_without_terminal_punctuation": 453,
+      "starts_mid_sentence": 264,
+      "contains_boilerplate": 20,
+      "short_chunk": 41
+    },
+    "flag_rate_vs_total": {
+      "ends_without_terminal_punctuation": 0.671,
+      "starts_mid_sentence": 0.391,
+      "contains_boilerplate": 0.03,
+      "short_chunk": 0.061
+    },
+    "exact_duplicate_text_groups": 0,
+    "cross_document_near_duplicate_pairs_ge_0_5": 6,
+    "cross_document_near_duplicate_pairs_ge_0_85": 5,
+    "chunk_words": {
+      "min": 1,
+      "max": 300,
+      "mean": 228.4
+    },
+    "passages_per_document": {
+      "NASA_BVAD_2022": 539,
+      "NASA_ECLSS": 2,
+      "NASA_EXOPLANETS": 7,
+      "NASA_EXOPLANET_METHODS": 5,
+      "NASA_FALSE_COLOR": 13,
+      "NASA_FISSION_POWER": 4,
+      "NASA_HABITABLE_ZONE": 4,
+      "NASA_KEPLER": 6,
+      "NASA_MOON_FACTS": 6,
+      "NASA_MOON_WEATHER": 2,
+      "NASA_ORION_CREW": 16,
+      "NASA_REMOTE_SENSING": 16,
+      "NASA_SATELLITE_INTERPRETATION": 10,
+      "NASA_TESS": 2,
+      "NASA_TRANSITS": 2,
+      "NASA_WATER_RECOVERY_2023": 4,
+      "NASA_WATER_TECH_BRIEF": 17,
+      "W3C_ACCESSIBILITY_INTRO": 6,
+      "W3C_FORMS_LABELS": 5,
+      "W3C_KEYBOARD": 7,
+      "W3C_PAGE_STRUCTURE": 2
+    },
+    "pdf_offset_check": {
+      "NASA_BVAD_2022": {
+        "max_word_end": 938,
+        "max_page": 235,
+        "looks_page_local": true
+      },
+      "NASA_WATER_TECH_BRIEF": {
+        "max_word_end": 574,
+        "max_page": 11,
+        "looks_page_local": true
+      }
+    },
+    "sample_flagged": [
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c001",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "Exoplanets An exoplanet is any planet beyond our solar system. Most of them orbit other stars, but some free-floating ex"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c002",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "of the exoplanet candidates it discovered have been confirmed. TESS stares at patches of the sky, watching for dips in s"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c003",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "Telescope, which allows the observatory to lock very steadily onto its targets during observations, passed a spate of te"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c004",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "About the Roman Telescope Launch about NASA Launches ‘Discovery Machine,’ the Nancy Grace Roman Space Telescope watch th"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c005",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "more candidate planets await confirmation, and each confirmed planet enables scientists to learn more about the conditio"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "decades since then, we’ve confirmed 6,000 more, out of billions that we believe exist. The search for and study of exopl"
+      },
+      {
+        "passage_id": "NASA_EXOPLANETS:09bf5887f1ed:p000:c007",
+        "document_id": "NASA_EXOPLANETS",
+        "pdf_page_1based": "",
+        "word_count": 124,
+        "flags": "ends_without_terminal_punctuation;contains_boilerplate",
+        "preview": "Questions about the Universe Exoplanet Watch NASA invites people of all ages and backgrounds to participate in authentic"
+      },
+      {
+        "passage_id": "NASA_TRANSITS:390748d356fa:p000:c001",
+        "document_id": "NASA_TRANSITS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "What’s a transit? Most known exoplanets have been discovered using the transit method. A transit occurs when a planet pa"
+      },
+      {
+        "passage_id": "NASA_TRANSITS:390748d356fa:p000:c002",
+        "document_id": "NASA_TRANSITS",
+        "pdf_page_1based": "",
+        "word_count": 142,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation;contains_boilerplate",
+        "preview": "learn about here! NASA has found thousands of exoplanets by observing planetary transits. The Kepler mission was designe"
+      },
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "How We Find and Classify Exoplanets Contents Radial Velocity: Reading the Wobble Transits: Planets Found in Dips in Ligh"
+      },
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "measures changes in a star’s “radial velocity.” The wavelengths of starlight are alternately squeezed and stretched as a"
+      },
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "reveal the composition of exoplanet atmospheres. Think of a prism: shine white light through it, and it splits the light"
+      },
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c004",
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "pdf_page_1based": "",
+        "word_count": 265,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation;contains_boilerplate",
+        "preview": "images\" of exoplanets have been mainly confined to giant planets still so hot from their fresh creation that they remain"
+      },
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c005",
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "pdf_page_1based": "",
+        "word_count": 5,
+        "flags": "ends_without_terminal_punctuation;short_chunk",
+        "preview": "Life Stars Universe Black Holes"
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c001",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "Kepler / K2 Occurred 8 years ago The Kepler space telescope was NASA’s first planet-hunting mission, assigned to search "
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c002",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "the largest mirrors beyond Earth orbit. Kepler was designed to monitor about 100,000 main-sequence stars over a period o"
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c003",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "future generations to explore our galaxy.\" In May 2013, the Kepler spacecraft lost the second of four gyroscope-like rea"
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c004",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "objects within our solar system, exploded stars, and distant supermassive black holes at the hearts of galaxies. Legacy "
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c005",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 285,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation;contains_boilerplate",
+        "preview": "planets that exist in our galaxy. Analysis of Kepler’s discoveries concludes that 20 to 50 percent of the stars visible "
+      },
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c006",
+        "document_id": "NASA_KEPLER",
+        "pdf_page_1based": "",
+        "word_count": 25,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation;short_chunk",
+        "preview": "fly through the corona… Juno NASA’s Juno spacecraft entered orbit around Jupiter in 2016, the first explorer to peer bel"
+      },
+      {
+        "passage_id": "NASA_TESS:08556454662d:p000:c001",
+        "document_id": "NASA_TESS",
+        "pdf_page_1based": "",
+        "word_count": 285,
+        "flags": "ends_without_terminal_punctuation;contains_boilerplate",
+        "preview": "TESS (Transiting Exoplanet Survey Satellite) Active Mission NASA’s TESS discovers exoplanets, worlds beyond our solar sy"
+      },
+      {
+        "passage_id": "NASA_TESS:08556454662d:p000:c002",
+        "document_id": "NASA_TESS",
+        "pdf_page_1based": "",
+        "word_count": 25,
+        "flags": "ends_without_terminal_punctuation;contains_boilerplate;short_chunk",
+        "preview": "NASA’s TESS Data Read MoreMIT: Astronomers Discover Planet That’s Rapidly Disintegrating Read More Keep Exploring Discov"
+      },
+      {
+        "passage_id": "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+        "document_id": "NASA_HABITABLE_ZONE",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "The Habitable Zone Contents Fast facts: What is the Habitable Zone? Where Are We Looking for Life, and Why? Fast facts: "
+      },
+      {
+        "passage_id": "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+        "document_id": "NASA_HABITABLE_ZONE",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "ends_without_terminal_punctuation",
+        "preview": "Are We Looking for Life, and Why? An old joke offers an answer: Asked why, on a dark night, he was looking for his missi"
+      },
+      {
+        "passage_id": "NASA_HABITABLE_ZONE:453feed657fd:p000:c003",
+        "document_id": "NASA_HABITABLE_ZONE",
+        "pdf_page_1based": "",
+        "word_count": 300,
+        "flags": "starts_mid_sentence;ends_without_terminal_punctuation",
+        "preview": "worlds. G-type yellow stars like our Sun, however, are shorter-lived and less common in our galaxy. Stars slightly coole"
+      }
+    ],
+    "near_duplicate_examples": [
+      {
+        "a": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c009",
+        "a_doc": "NASA_SATELLITE_INTERPRETATION",
+        "b": "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016",
+        "b_doc": "NASA_REMOTE_SENSING",
+        "containment_8gram": 1.0,
+        "a_preview": "at Earth for science, history, or something else, also consider the Earth Observatory as a"
+      },
+      {
+        "a": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c010",
+        "a_doc": "NASA_SATELLITE_INTERPRETATION",
+        "b": "NASA_FALSE_COLOR:8a7c3031b20e:p000:c013",
+        "b_doc": "NASA_FALSE_COLOR",
+        "containment_8gram": 1.0,
+        "a_preview": "at Work NASA Earth Science helps Americans respond to challenges and societal needs — such"
+      },
+      {
+        "a": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c010",
+        "a_doc": "NASA_SATELLITE_INTERPRETATION",
+        "b": "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016",
+        "b_doc": "NASA_REMOTE_SENSING",
+        "containment_8gram": 1.0,
+        "a_preview": "at Work NASA Earth Science helps Americans respond to challenges and societal needs — such"
+      },
+      {
+        "a": "NASA_FALSE_COLOR:8a7c3031b20e:p000:c013",
+        "a_doc": "NASA_FALSE_COLOR",
+        "b": "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c016",
+        "b_doc": "NASA_REMOTE_SENSING",
+        "containment_8gram": 1.0,
+        "a_preview": "Remote Sensing. Thanks to the following science reviewers and/or content providers: Michae"
+      },
+      {
+        "a": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c010",
+        "a_doc": "NASA_SATELLITE_INTERPRETATION",
+        "b": "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c015",
+        "b_doc": "NASA_REMOTE_SENSING",
+        "containment_8gram": 0.857,
+        "a_preview": "at Work NASA Earth Science helps Americans respond to challenges and societal needs — such"
+      },
+      {
+        "a": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c009",
+        "a_doc": "NASA_SATELLITE_INTERPRETATION",
+        "b": "NASA_FALSE_COLOR:8a7c3031b20e:p000:c013",
+        "b_doc": "NASA_FALSE_COLOR",
+        "containment_8gram": 0.631,
+        "a_preview": "at Earth for science, history, or something else, also consider the Earth Observatory as a"
+      }
+    ]
+  },
+  "documents": {
+    "documents": 23,
+    "documents_missing_publication_date": [
+      "NASA_ECLSS",
+      "NASA_FISSION_POWER",
+      "NASA_ORION_CREW",
+      "NASA_USE_POLICY",
+      "NASA_WATER_TECH_BRIEF",
+      "W3C_ACCESSIBILITY_INTRO",
+      "W3C_DOCUMENT_LICENSE",
+      "W3C_FORMS_LABELS",
+      "W3C_KEYBOARD",
+      "W3C_PAGE_STRUCTURE"
+    ],
+    "documents_missing_license_url": [],
+    "rows": [
+      {
+        "document_id": "NASA_BVAD_2022",
+        "word_count": 107443,
+        "page_count": 235,
+        "publication_date": "2022-02-01",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 235
+      },
+      {
+        "document_id": "NASA_ECLSS",
+        "word_count": 503,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_EXOPLANET_METHODS",
+        "word_count": 1045,
+        "page_count": null,
+        "publication_date": "2020-10-26T18:02:25-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_EXOPLANETS",
+        "word_count": 1684,
+        "page_count": null,
+        "publication_date": "2023-06-07T21:16:36-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_FALSE_COLOR",
+        "word_count": 3338,
+        "page_count": null,
+        "publication_date": "2014-03-14T16:04:00-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_FISSION_POWER",
+        "word_count": 784,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_HABITABLE_ZONE",
+        "word_count": 902,
+        "page_count": null,
+        "publication_date": "2020-10-26T17:16:00-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_KEPLER",
+        "word_count": 1325,
+        "page_count": null,
+        "publication_date": "2023-05-23T20:46:10-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_MOON_FACTS",
+        "word_count": 1527,
+        "page_count": null,
+        "publication_date": "2017-11-15T02:06:11-05:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_MOON_WEATHER",
+        "word_count": 508,
+        "page_count": null,
+        "publication_date": "2023-06-05T22:27:49-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_ORION_CREW",
+        "word_count": 4102,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_REMOTE_SENSING",
+        "word_count": 3942,
+        "page_count": null,
+        "publication_date": "1999-09-17T10:29:00-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_SATELLITE_INTERPRETATION",
+        "word_count": 2362,
+        "page_count": null,
+        "publication_date": "2013-11-18T10:45:00-05:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_TESS",
+        "word_count": 285,
+        "page_count": null,
+        "publication_date": "2025-04-22T15:26:30-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_TRANSITS",
+        "word_count": 402,
+        "page_count": null,
+        "publication_date": "2020-04-27T21:32:41-04:00",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_USE_POLICY",
+        "word_count": 1548,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_WATER_RECOVERY_2023",
+        "word_count": 796,
+        "page_count": null,
+        "publication_date": "2023-06-20",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "NASA_WATER_TECH_BRIEF",
+        "word_count": 3006,
+        "page_count": 11,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 11
+      },
+      {
+        "document_id": "W3C_ACCESSIBILITY_INTRO",
+        "word_count": 1402,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "W3C_DOCUMENT_LICENSE",
+        "word_count": 522,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "W3C_FORMS_LABELS",
+        "word_count": 1282,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "W3C_KEYBOARD",
+        "word_count": 1686,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      },
+      {
+        "document_id": "W3C_PAGE_STRUCTURE",
+        "word_count": 375,
+        "page_count": null,
+        "publication_date": "",
+        "has_license_url": true,
+        "has_copyright_notice": true,
+        "rights_tier_guess": "nasa",
+        "segments": 1
+      }
+    ]
+  },
+  "references": {
+    "record_counts": {
+      "processed/curated_passages.jsonl": 20,
+      "student/learning_cards.jsonl": 12,
+      "student/navigation_guides.jsonl": 8,
+      "evaluation/qa_cases.jsonl": 28
+    },
+    "unresolved_total": 0,
+    "unresolved": []
+  },
+  "simulator": {
+    "parameters": 15,
+    "worked_examples": 6,
+    "unresolved_inputs": 6,
+    "arithmetic_checks": [
+      {
+        "example_id": "example_4crew_30days_iva_oxygen_consumed",
+        "parameter_id": "iva_oxygen_consumed",
+        "calculation": "4 * 30 * 0.895",
+        "recorded_result": 107.4,
+        "recomputed_result": "107.400",
+        "arithmetic_ok": true,
+        "unit": "kg"
+      },
+      {
+        "example_id": "example_4crew_30days_iva_food_dry",
+        "parameter_id": "iva_food_dry",
+        "calculation": "4 * 30 * 0.8",
+        "recorded_result": 96.0,
+        "recomputed_result": "96.0",
+        "arithmetic_ok": true,
+        "unit": "kg"
+      },
+      {
+        "example_id": "example_4crew_30days_iva_potable_water",
+        "parameter_id": "iva_potable_water",
+        "calculation": "4 * 30 * 3.217",
+        "recorded_result": 386.04,
+        "recomputed_result": "386.040",
+        "arithmetic_ok": true,
+        "unit": "kg"
+      },
+      {
+        "example_id": "example_4crew_30days_hydration_minimum",
+        "parameter_id": "hydration_minimum",
+        "calculation": "4 * 30 * 2.5",
+        "recorded_result": 300.0,
+        "recomputed_result": "300.0",
+        "arithmetic_ok": true,
+        "unit": "L"
+      },
+      {
+        "example_id": "example_4crew_30days_planetary_total_water",
+        "parameter_id": "planetary_total_water",
+        "calculation": "4 * 30 * 4.48",
+        "recorded_result": 537.6,
+        "recomputed_result": "537.60",
+        "arithmetic_ok": true,
+        "unit": "kg"
+      },
+      {
+        "example_id": "example_2crew_6hour_eva",
+        "parameter_id": "eva_hydration_minimum",
+        "calculation": "2 * 6 * 0.240",
+        "recorded_result": 2.88,
+        "recomputed_result": "2.880",
+        "arithmetic_ok": true,
+        "unit": "L"
+      }
+    ],
+    "arithmetic_all_ok": true,
+    "parameter_checks": [
+      {
+        "parameter_id": "iva_oxygen_consumed",
+        "value": 0.895,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iva_carbon_dioxide",
+        "value": 1.085,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iva_food_dry",
+        "value": 0.8,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iva_potable_water",
+        "value": 3.217,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iva_water_in_food",
+        "value": 0.76,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iva_food_energy",
+        "value": 12.778,
+        "unit": "MJ/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 3-31, printed p. 58",
+        "pdf_page_1based": 72,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iss_packaged_food",
+        "value": {
+          "min": 1.83,
+          "max": 2.39
+        },
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 4-47, printed p. 109",
+        "pdf_page_1based": 123,
+        "literal_value_in_extracted_text": null
+      },
+      {
+        "parameter_id": "planetary_drinking_water",
+        "value": 2.0,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 4-20, Early Planetary Base column, printed p. 72",
+        "pdf_page_1based": 86,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "planetary_food_rehydration",
+        "value": 0.5,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 4-20, Early Planetary Base column, printed p. 72",
+        "pdf_page_1based": 86,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "planetary_hygiene_water",
+        "value": 1.98,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 4-20, Early Planetary Base column, printed p. 72",
+        "pdf_page_1based": 86,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "planetary_total_water",
+        "value": 4.48,
+        "unit": "kg/(crewmember*day)",
+        "source_document_id": "NASA_BVAD_2022",
+        "source_locator": "Table 4-20, Early Planetary Base column, printed p. 72",
+        "pdf_page_1based": 86,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "hydration_minimum",
+        "value": 2.5,
+        "unit": "L/(crewmember*day)",
+        "source_document_id": "NASA_WATER_TECH_BRIEF",
+        "source_locator": "Rev C, 29 Nov 2023, Reference Data, p. 4",
+        "pdf_page_1based": 4,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "eva_hydration_minimum",
+        "value": 0.24,
+        "unit": "L/(crewmember*EVA_hour)",
+        "source_document_id": "NASA_WATER_TECH_BRIEF",
+        "source_locator": "Rev C, Reference Data, p. 4",
+        "pdf_page_1based": 4,
+        "literal_value_in_extracted_text": true
+      },
+      {
+        "parameter_id": "iss_water_recovery",
+        "value": 0.98,
+        "unit": "dimensionless",
+        "source_document_id": "NASA_WATER_RECOVERY_2023",
+        "source_locator": "HTML main content",
+        "pdf_page_1based": null,
+        "literal_value_in_extracted_text": false
+      },
+      {
+        "parameter_id": "fission_design_target",
+        "value": 40,
+        "unit": "kW",
+        "source_document_id": "NASA_FISSION_POWER",
+        "source_locator": "HTML main content",
+        "pdf_page_1based": null,
+        "literal_value_in_extracted_text": true
+      }
+    ],
+    "verification_renders": {
+      "bvad-072.png": {
+        "exists": true,
+        "bytes": 227857
+      },
+      "bvad-073.png": {
+        "exists": true,
+        "bytes": 294159
+      },
+      "bvad-086.png": {
+        "exists": true,
+        "bytes": 217297
+      },
+      "bvad-123.png": {
+        "exists": true,
+        "bytes": 197128
+      },
+      "water-04.png": {
+        "exists": true,
+        "bytes": 243056
+      }
+    }
+  },
+  "counts": {
+    "schema_version": 1,
+    "prepared_at_utc": "2026-10-25T17:44:33.231959+00:00",
+    "repository_revision": "ea51517c20ee3a664011cadfb987891839de8e9b",
+    "downloaded_sources": 23,
+    "excluded_sources": 2,
+    "raw_bytes": 9551306,
+    "external_reference_passages": 675,
+    "project_document_passages": 16,
+    "curated_passages": 20,
+    "total_knowledge_records": 711,
+    "student_learning_cards": 12,
+    "navigation_guides": 8,
+    "simulator_parameters": 15,
+    "worked_examples": 6,
+    "qa_cases": 28,
+    "language": "English",
+    "status": "citation_ready_local_dataset_human_content_acceptance_pending"
+  }
+}

@@ -1,0 +1,10 @@
+row_number,Technical Requirement,Quantity,Temperature Hot,Temperature Nominal,Temperature Cold
+1,Potable Water for Hydration,Minimum 2.5 L (84.5 fl oz) per crewmember per day (allocation to include 600 mL per meal per crewmember to be available as Hot Water),between 68 C (155 F) and 79 C (175 F) **,between 18 C (64 F) and 27 C (80.6 F),maximum temperature of 16 C (60 F)
+2,Potable Water Quantity for Personal Hygiene,Mission dependent,between 29 C (85 F) and 46 C (115 F) (temperature cell spans the hot/nominal/cold columns on the page),,
+3,Potable Water Quantity for Eye Irrigation,Minimum 500 mL (16.9 fl oz) per crewmember,between 18 C (64.4 F) and 27 C (80.6 F) (temperature cell spans the hot/nominal/cold columns on the page),,
+4,Potable Water for Medical Use and Medical Contingency,Minimum of 5 L (169.1 fl oz) per event,between 18 C (64.4 F) and 27 C (80.6 F) (temperature cell spans the hot/nominal/cold columns on the page),,
+5,Potable Water for EVA Operations,Minimum 240 mL (8.1 fl oz) per EVA hour,,,
+6,Potable Water for Fluid Loading for Re-Entry from Microgravity to Earth Gravity,Minimum of 1 L (33.8 fl oz) per crewmember,between 68 C (155 F) and 79 C (175 F),between 18 C (64.9 F) and 27 C (81 F),maximum temperature of 16 C (60 F)
+7,Potable Water for Crew Recovery During Entire Recovery Period,Minimum of 1 L (33.8 fl oz) per crewmember for every 8-hour period,temperature cell spans the hot/nominal/cold columns on the page,,
+8,Sampling Water Quantity,Mission dependent ***,N/A,,
+9,Agriculture Water Quantity,Mission dependent ***,TBD,,

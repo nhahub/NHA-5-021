@@ -1,0 +1,12 @@
+.room-chooser, .research-room { display: grid; gap: 1rem; padding: clamp(1rem, 2vw, 2rem); margin-block: 1rem; border: 1px solid currentColor; border-radius: .75rem; }
+.room-heading, .room-invite { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.room-heading { justify-content: space-between; }
+.room-chooser form, .research-room form, .room-chooser label, .research-room label { display: grid; gap: .5rem; }
+.room-chooser form, .research-room form { justify-items: start; }
+.research-room form label { width: 100%; }
+.research-room textarea { min-height: 5rem; resize: vertical; }
+.room-invite input, .research-room textarea, .room-chooser select { font: inherit; max-width: 100%; }
+.room-history { overflow-y: auto; max-height: 28rem; }
+.room-history article { padding-block: .7rem; border-bottom: 1px solid var(--cosmic-dust); }
+.room-history time { font-size: .82em; color: var(--cosmic-dust); }
+.room-history p { white-space: pre-wrap; overflow-wrap: anywhere; }

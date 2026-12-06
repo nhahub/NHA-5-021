@@ -1,0 +1,100 @@
+{
+ "seed_scores": [
+  {
+   "seed": 41,
+   "f1": 48.02250889207411,
+   "localization": 54.53733005157056,
+   "stable": 7.701361257971331,
+   "shadow": 9.2987060546875
+  },
+  {
+   "seed": 42,
+   "f1": 47.22041252208021,
+   "localization": 52.91256446319738,
+   "stable": 7.582472611326103,
+   "shadow": 9.310150146484375
+  },
+  {
+   "seed": 43,
+   "f1": 48.846637207605305,
+   "localization": 54.26482653539615,
+   "stable": 7.2741797024036625,
+   "shadow": 9.4244384765625
+  }
+ ],
+ "noise_points": {
+  "f1": 1.626224685525095,
+  "localization": 1.6247655883731795,
+  "stable": 0.42718155556766835,
+  "shadow": 0.125732421875
+ },
+ "training_cities": [
+  "Alabama_Birmingham",
+  "Alabama_Cincinnati",
+  "Alabama_Cleveland",
+  "Alabama_Huntsville",
+  "Alabama_Mobile",
+  "Alabama_Montgomery",
+  "Alabama_Toledo",
+  "Arizona_Phoenix",
+  "Arizona_Tucson",
+  "Arkansas_FortSmith",
+  "Arkansas_Jonesboro",
+  "Austria_Vienna",
+  "Belarus_Minsk",
+  "Bosnia_Sarajevo",
+  "Bulgaria_Sofia",
+  "California_Fresno",
+  "California_LA",
+  "California_Sacramento",
+  "California_SanDiego",
+  "California_SanFrancisco",
+  "California_SanJose",
+  "Colorado_ColoradoSprings",
+  "Colorado_Denver",
+  "Colorado_FortCollins",
+  "Connecticut_Bridgeport",
+  "Connecticut_NewHaven",
+  "Connecticut_Stamford",
+  "Connecticut_Waterbury",
+  "Croatia_Zagreb",
+  "CzechRepublic_Prague",
+  "Delaware_ColumbiaD",
+  "Denmark_Copenhagen",
+  "FederalDistrict_WashingtonDC",
+  "Finland_Helsinki",
+  "France_Paris",
+  "Georgia_Atlanta",
+  "Germany_Berlin",
+  "Germany_Bremen",
+  "Germany_Cologne",
+  "Germany_Duisburg",
+  "Germany_Dusseldorf",
+  "Germany_Essen",
+  "Germany_Frankfurt",
+  "Germany_Hamburg",
+  "Germany_Hannover",
+  "Germany_Munich",
+  "Germany_Stuttgart",
+  "Greece_Salonika"
+ ],
+ "validation_cities": [
+  "Alabama_Dayton",
+  "Arkansas_LittleRock",
+  "Georgia_Augusta",
+  "Hungary_Budapest",
+  "Nevada_Reno",
+  "NewMexico_Albuquerque",
+  "NewMexico_SantaFe",
+  "NorthCarolina_Greensboro",
+  "Oklahoma_Tulsa",
+  "Ukraine_Donetsk"
+ ],
+ "counts": {
+  "train": 48,
+  "validation": 10,
+  "cv": 27,
+  "shadow": 20
+ },
+ "definition": "Phase 0 uses raw, unregistered validation observations. Floor is the observed range of this retrained reference, not a general seed guarantee."
+}

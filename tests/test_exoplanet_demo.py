@@ -27,6 +27,9 @@ class ExoplanetDemoTests(unittest.TestCase):
             (frontend / "index.html").write_bytes(index)
             (frontend / "assets").mkdir()
             (frontend / "assets" / "demo.js").write_text("export {};", encoding="utf-8")
+            music = frontend / "audio" / "music"
+            music.mkdir(parents=True)
+            (music / "track.ogg").write_bytes(b"OggS-test")
             thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
             with patch("AI.app.FRONTEND", frontend):
                 thread.start()
@@ -37,11 +40,14 @@ class ExoplanetDemoTests(unittest.TestCase):
                             self.assertEqual(response.read(), index)
                     with urlopen(origin + "/assets/demo.js", timeout=5) as response:
                         self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                    with urlopen(origin + "/audio/music/track.ogg", timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "audio/ogg")
+                        self.assertEqual(response.read(), b"OggS-test")
                     with urlopen(origin + "/api/catalog?mission=TESS", timeout=5) as response:
                         rows = json.load(response)["results"]
                         self.assertTrue(rows)
                         self.assertTrue(all(row["mission"] == "TESS" for row in rows))
-                    for route in ("/api/unknown", "/assets/missing.js"):
+                    for route in ("/api/unknown", "/assets/missing.js", "/audio/music/missing.ogg"):
                         with self.assertRaises(HTTPError) as error:
                             urlopen(origin + route, timeout=5)
                         error.exception.close()

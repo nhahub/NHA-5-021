@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <circle cx="24" cy="24" r="21" stroke="#F0F4FA" stroke-width="1.35"/>
-  <defs>
-    <path id="blade" d="M24 7.2a16.8 16.8 0 0 1 11.8 4.85l-6.95 8.22-5.58-3.22Z"
-      stroke="#8CB9F5" stroke-width="1.3" stroke-linejoin="round"/>
-  </defs>
-  <use href="#blade"/>
-  <use href="#blade" transform="rotate(60 24 24)"/>
-  <use href="#blade" transform="rotate(120 24 24)"/>
-  <use href="#blade" transform="rotate(180 24 24)"/>
-  <use href="#blade" transform="rotate(240 24 24)"/>
-  <use href="#blade" transform="rotate(300 24 24)"/>
-  <circle cx="24" cy="24" r="1.65" fill="#F0F4FA"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" rx="26" fill="#070B14"/>
+  <ellipse cx="80" cy="80" rx="67" ry="21" transform="rotate(-34 80 80)"
+    fill="none" stroke="#8CB9F5" stroke-width="7"/>
+  <path d="M45 118 V42 L114 118 V42" fill="none" stroke="#F0F4FA" stroke-width="12"
+    stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="44" r="8" fill="#8CB9F5"/>
 </svg>

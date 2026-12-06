@@ -1,0 +1,60 @@
+import { percent, number } from '../../analytics/analyticsData.js';
+import { snapshot } from './evidence.js';
+
+export function MethodologyMethods({ researcher }) {
+  const { exoplanetModels, priority, earth } = snapshot;
+  return <>
+    <div className="methods-card-grid">
+      <article className="methods-panel">
+        <h3>Exoplanet classifiers</h3>
+        <p>The transit-feature classifier accepts a mission, period in days, duration in hours and depth in ppm. It validates positive inputs, transforms the values and transit duty cycle, and uses a radial-basis SVM. The image classifier accepts a canonical 96 × 64 grayscale PNG of a normalized, phase-folded transit.</p>
+        <p>Both return a transit class and an uncalibrated decision score. Astronomical confirmation requires separate evidence. The visual TESS test contains two positive examples and zero negatives.</p>
+        <dl className="methods-values">
+          <div><dt>Artifact</dt><dd><code>{exoplanetModels.version}</code></dd></div>
+          {exoplanetModels.models.map(({ id, method, evaluation }) => <div key={id}>
+            <dt>{id === 'tabular' ? 'Transit feature test' : 'Transit image test'}</dt>
+            <dd>{evaluation ? <>{method} · {number(evaluation.n)} signals · {percent(evaluation.accuracy, 1)} accuracy</> : 'No verified evaluation available'}</dd>
+          </div>)}
+        </dl>
+        {researcher && <p>Canonical image features use normalized flux by segment and binned flux near transit. The held-out split groups mission and star. The release manifest records artifact hashes.</p>}
+      </article>
+      <article className="methods-panel">
+        <h3>Research follow-up rubric</h3>
+        <p><code>{priority.method}</code> applies fixed weights to small radius ({percent(priority.weights.small_radius, 1)}), moderate irradiation ({percent(priority.weights.moderate_irradiation, 1)}), transit depth ({percent(priority.weights.transit_depth, 1)}) and host brightness ({percent(priority.weights.host_brightness, 1)}).</p>
+        <p>The service returns a score, evidence coverage and a priority category. Radius and irradiation are required, with at least {percent(priority.minimumCoverage, 1)} of evidence weight. High priority starts at {priority.highThreshold} out of 100. The score is a triage rubric and carries no habitability probability.</p>
+        {researcher && <p>Inputs include Earth radii, Earth-relative flux, ppm and mission-native magnitude. Coverage is summed available weight. The weights have no prospective validation against follow-up outcomes.</p>}
+      </article>
+      <article className="methods-panel">
+        <h3>Research evidence and citations</h3>
+        <p>The corpus preserves source identity, rights notes, page or paragraph locators and checksums. Citation formatting requires attributable metadata. Evidence passages are separate from draft questions.</p>
+        <p>Ask NVIP submits each question independently and displays exact source excerpts when the local research model returns them. Scientific Literature has no live external paper search or standalone passage retrieval.</p>
+      </article>
+      <article className="methods-panel">
+        <h3>Deterministic analytics</h3>
+        <p>The browser worker profiles CSV data, applies measurement-specific filters, calculates descriptive statistics and pairwise Pearson correlation, then recommends charts using explicit rules. Descriptive results depend on the available pairs.</p>
+        <p>Scientific Analytics uses precomputed mission and disposition cohorts with field-level screening. The Builder analyzes only the user’s local input.</p>
+      </article>
+    </div>
+    <article className="methods-panel methods-satellite">
+      <h3>Satellite change detection</h3>
+      <p>The service accepts ordered RGB images of the same footprint with matching dimensions and an optional valid-pixel mask. Alignment is the submitter’s responsibility. The models return directional vegetation and water masks. Water thresholds were chosen on validation locations.</p>
+      <p>Low offline overlap limits interpretation to exploratory inspection. Predicted masks require human review and independent evidence for scientific confirmation.</p>
+      <div className="methods-table-wrap" tabIndex={0} role="region" aria-label="Scrollable satellite evaluation table">
+        <table className="methods-table">
+          <caption>Offline DynamicEarthNet test evidence by release</caption>
+          <thead><tr><th scope="col">Release</th><th scope="col">Test pairs</th><th scope="col">Mean change IoU</th><th scope="col">Water threshold</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">{earth.benchmark.model} · historical</th><td>{earth.benchmark.pairs}</td><td>{percent(earth.benchmark.meanIou, 1)}</td><td>Original rule</td></tr>
+            {earth.modelReleases.releases.map(({ id, evaluation }) => <tr key={id}>
+              <th scope="row">{id}{id === earth.modelReleases.default ? ' · repository default' : ''}</th>
+              {evaluation ? <><td>{evaluation.pairs}</td><td>{percent(evaluation.meanIou, 1)}</td><td>{evaluation.waterThreshold}</td></>
+                : <td colSpan={3}>No verified evaluation available for this release.</td>}
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p>Each displayed evaluation uses its own model release and a held-out pair cohort from ten locations. Mean IoU averages spatial overlap across four change directions. Offline results leave the performance of new uploads unverified.</p>
+      {researcher && <p>See the release manifests for ONNX artifact identity and the evaluation report for validation selection, resize grids and invalid-pixel handling.</p>}
+    </article>
+  </>;
+}

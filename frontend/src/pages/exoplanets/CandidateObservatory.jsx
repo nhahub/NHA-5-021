@@ -1,5 +1,6 @@
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { Button, EmptyState, LoadingState, ScientificNotice } from '../../components/common/primitives.jsx';
+import WorkspaceSections from '../../components/common/WorkspaceSections.jsx';
 import { useResearcherPresentation } from './useResearcherPresentation.js';
 import { candidatePath, catalogParams, lookupCandidate, missions, validIdentifier } from './catalogApi.js';
 import { CatalogError, ScientificValue } from './ScientificValues.jsx';
@@ -13,10 +14,10 @@ const rubricComponents = [
   ['host_brightness', 'Host brightness'],
 ];
 
-function Measurements({ title, fields, record, guide }) {
+function Measurements({ id, title, fields, record, guide }) {
   return (
-    <section className="exo-block">
-      <h2>{title}</h2>
+    <section className="exo-block" id={id} tabIndex={-1} aria-labelledby={id + '-title'}>
+      <h2 id={id + '-title'}>{title}</h2>
       <dl className="exo-measurements">
         {fields.map(({ key, label, unit, digits, detail }) => (
           <div key={key}>
@@ -33,8 +34,8 @@ function Priority({ record }) {
   const coverage = record.evidence_coverage;
   const percent = Number.isFinite(coverage) && coverage >= 0 && coverage <= 1 ? coverage * 100 : null;
   return (
-    <section className="exo-block">
-      <h2>Research priority</h2>
+    <section className="exo-block" id="candidate-priority" tabIndex={-1} aria-labelledby="candidate-priority-title">
+      <h2 id="candidate-priority-title">Research priority</h2>
       <p>The research priority score is a provisional follow-up rubric based on available scientific measurements. It does not estimate the probability of habitability, planetary confirmation, or scientific discovery.</p>
       <dl className="exo-measurements">
         <div><dt>Returned category</dt><dd>{record.priority ?? 'Unavailable'}</dd></div>
@@ -75,22 +76,26 @@ function CandidateProfile({ row }) {
   return (
     <>
       <dl className="exo-identity">
-        <div><dt>Mission</dt><dd>{row.mission}</dd></div>
-        <div><dt>Source disposition</dt><dd className="exo-code">{row.disposition ?? 'Unavailable'}</dd></div>
+        <div><dt>Mission</dt><dd><span className="exo-mission">{row.mission}</span></dd></div>
+        <div><dt>Source disposition</dt><dd><span className="exo-disposition">{row.disposition ?? 'Unavailable'}</span></dd></div>
       </dl>
+      <WorkspaceSections label="Candidate measurements" sections={[
+        ['candidate-transit', 'Transit measurements'], ['candidate-properties', 'Planet and host'],
+        ['candidate-priority', 'Research priority'], ['candidate-tools', 'Analysis tools'],
+      ]} />
       <ScientificNotice>
         {researcher ? 'Transit and host values are reported by the source release. Dispositions retain their mission-specific codes.'
           : 'A dip in starlight can have several causes. The source disposition shows how the mission catalog classified this record.'}
       </ScientificNotice>
       <div className="exo-measurement-grid">
-        <Measurements title="Transit measurements" fields={transitFields} record={row} guide />
-        <Measurements title="Planetary and stellar properties" fields={propertyFields} record={row} guide={!researcher} />
+        <Measurements id="candidate-transit" title="Transit measurements" fields={transitFields} record={row} guide />
+        <Measurements id="candidate-properties" title="Planetary and stellar properties" fields={propertyFields} record={row} guide={!researcher} />
       </div>
       <p className="exo-source">Host magnitude is mission-native. Values from different passbands cannot be compared directly.</p>
       <Priority record={row} />
       {row.confirmed_planet_context && <ConfirmedContext context={row.confirmed_planet_context} />}
-      <section className="exo-block">
-        <h2>Continue investigating</h2>
+      <section className="exo-block" id="candidate-tools" tabIndex={-1} aria-labelledby="candidate-tools-title">
+        <h2 id="candidate-tools-title">Continue investigating</h2>
         <p>The catalog does not yet link this record to a verified observation or light curve. Light Curve Lab supports independent CSV uploads and educational simulation. AI Analysis Lab can prefill available catalog measurements for your review.</p>
         <div className="actions">
           <Button to={`/exoplanets/light-curves?${context}`} variant="secondary">Light Curve Lab</Button>
@@ -136,10 +141,6 @@ export default function CandidateObservatory() {
   return (
     <div className="exo-page" data-destination="exoplanets">
       <header className="exo-heading">
-        <nav aria-label="Breadcrumb">
-          <Link to="/exoplanets">Exoplanet Explorer</Link><span aria-hidden="true"> / </span>
-          <Link to={catalog}>Exoplanet Catalog</Link>
-        </nav>
         <p className="exo-label">Candidate Observatory</p>
         <h1>{data?.row?.id ?? (invalid ? 'Candidate Observatory' : id)}</h1>
         <Button to={catalog} variant="secondary">Back to Catalog</Button>

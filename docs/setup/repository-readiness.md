@@ -88,9 +88,7 @@ and provenance were not validated. Their existing tracked state is preserved.
   admin placeholder retained until a real account is confirmed.
 - `scripts/validate_docs.py`: required files, owner branch names, local inline
   Markdown link targets and unresolved active CODEOWNERS placeholder checks.
-- `scripts/setup_branches.py` and shell wrapper: read-only default; human-admin
-  apply creates missing owner refs from verified remote main; no main update,
-  force push or deletion. See [limitations](../github.md).
+- The branch inventory helper checks the existing owner refs. See the [contribution rules](../../CONTRIBUTING.md).
 - Reconstructed [Hassan plan](../research/hassan-gebril/Hassan.md), original references with hashes,
   source template, owner research directories, five [issue drafts](../issues/README.md),
   and the original launch prompt documentation, now retired from the working

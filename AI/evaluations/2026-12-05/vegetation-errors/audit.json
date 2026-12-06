@@ -1,0 +1,299 @@
+{
+  "legend": {
+    "0": "stable_correct",
+    "1": "correct_gain",
+    "2": "correct_loss",
+    "3": "false_change_stable_vegetation",
+    "4": "false_change_stable_nonvegetation",
+    "5": "missed_gain",
+    "6": "missed_loss",
+    "7": "gain_called_loss",
+    "8": "loss_called_gain"
+  },
+  "cities": {
+    "Idaho_Sandpoint_NW_2019_3.tif": {
+      "stable_correct": 63820,
+      "correct_gain": 146,
+      "correct_loss": 1002,
+      "false_change_stable_vegetation": 361,
+      "false_change_stable_nonvegetation": 4,
+      "missed_gain": 147,
+      "missed_loss": 56,
+      "gain_called_loss": 0,
+      "loss_called_gain": 0
+    },
+    "Pennsylvania_Harrisburg_SW_2019_3.tif": {
+      "stable_correct": 60283,
+      "correct_gain": 652,
+      "correct_loss": 611,
+      "false_change_stable_vegetation": 754,
+      "false_change_stable_nonvegetation": 290,
+      "missed_gain": 1021,
+      "missed_loss": 1916,
+      "gain_called_loss": 0,
+      "loss_called_gain": 9
+    },
+    "Ohio_Columbus_W_2019_2.tif": {
+      "stable_correct": 45849,
+      "correct_gain": 1350,
+      "correct_loss": 8977,
+      "false_change_stable_vegetation": 2158,
+      "false_change_stable_nonvegetation": 2747,
+      "missed_gain": 1414,
+      "missed_loss": 2998,
+      "gain_called_loss": 39,
+      "loss_called_gain": 4
+    },
+    "NewYork_Albany_E_2019_3.tif": {
+      "stable_correct": 62353,
+      "correct_gain": 556,
+      "correct_loss": 600,
+      "false_change_stable_vegetation": 241,
+      "false_change_stable_nonvegetation": 325,
+      "missed_gain": 463,
+      "missed_loss": 996,
+      "gain_called_loss": 0,
+      "loss_called_gain": 2
+    },
+    "Mississippi_Gulfport_E_2019_2.tif": {
+      "stable_correct": 57672,
+      "correct_gain": 588,
+      "correct_loss": 2845,
+      "false_change_stable_vegetation": 1123,
+      "false_change_stable_nonvegetation": 456,
+      "missed_gain": 648,
+      "missed_loss": 2193,
+      "gain_called_loss": 5,
+      "loss_called_gain": 6
+    },
+    "Norway_Oslo_C_2019_2.tif": {
+      "stable_correct": 58032,
+      "correct_gain": 1284,
+      "correct_loss": 511,
+      "false_change_stable_vegetation": 195,
+      "false_change_stable_nonvegetation": 981,
+      "missed_gain": 3024,
+      "missed_loss": 1509,
+      "gain_called_loss": 0,
+      "loss_called_gain": 0
+    },
+    "Maryland_Gaithersburg_NW_2019_1.tif": {
+      "stable_correct": 61416,
+      "correct_gain": 842,
+      "correct_loss": 466,
+      "false_change_stable_vegetation": 707,
+      "false_change_stable_nonvegetation": 176,
+      "missed_gain": 1284,
+      "missed_loss": 644,
+      "gain_called_loss": 0,
+      "loss_called_gain": 1
+    },
+    "Massachussets_Boston_NW_2019_3.tif": {
+      "stable_correct": 56056,
+      "correct_gain": 290,
+      "correct_loss": 1223,
+      "false_change_stable_vegetation": 414,
+      "false_change_stable_nonvegetation": 893,
+      "missed_gain": 3315,
+      "missed_loss": 3335,
+      "gain_called_loss": 4,
+      "loss_called_gain": 6
+    },
+    "NorthDakota_Minot_N_2019_1.tif": {
+      "stable_correct": 44201,
+      "correct_gain": 1925,
+      "correct_loss": 6188,
+      "false_change_stable_vegetation": 9845,
+      "false_change_stable_nonvegetation": 985,
+      "missed_gain": 1709,
+      "missed_loss": 671,
+      "gain_called_loss": 12,
+      "loss_called_gain": 0
+    },
+    "Maine_Lewiston_W_2019_4.tif": {
+      "stable_correct": 61312,
+      "correct_gain": 264,
+      "correct_loss": 1112,
+      "false_change_stable_vegetation": 440,
+      "false_change_stable_nonvegetation": 430,
+      "missed_gain": 882,
+      "missed_loss": 1094,
+      "gain_called_loss": 1,
+      "loss_called_gain": 1
+    },
+    "Louisianna_LakeCharles_S_2019_4.tif": {
+      "stable_correct": 54921,
+      "correct_gain": 2414,
+      "correct_loss": 1539,
+      "false_change_stable_vegetation": 3582,
+      "false_change_stable_nonvegetation": 435,
+      "missed_gain": 1645,
+      "missed_loss": 996,
+      "gain_called_loss": 1,
+      "loss_called_gain": 3
+    },
+    "NorthCarolina_Durham_S_2019_4.tif": {
+      "stable_correct": 58156,
+      "correct_gain": 609,
+      "correct_loss": 2448,
+      "false_change_stable_vegetation": 611,
+      "false_change_stable_nonvegetation": 525,
+      "missed_gain": 2636,
+      "missed_loss": 549,
+      "gain_called_loss": 2,
+      "loss_called_gain": 0
+    },
+    "RhodeIsland_Cranston_NE_2019_3.tif": {
+      "stable_correct": 58559,
+      "correct_gain": 406,
+      "correct_loss": 1136,
+      "false_change_stable_vegetation": 291,
+      "false_change_stable_nonvegetation": 1294,
+      "missed_gain": 2406,
+      "missed_loss": 1443,
+      "gain_called_loss": 1,
+      "loss_called_gain": 0
+    },
+    "Nevada_LasVegas_N_2019_2.tif": {
+      "stable_correct": 62376,
+      "correct_gain": 23,
+      "correct_loss": 982,
+      "false_change_stable_vegetation": 409,
+      "false_change_stable_nonvegetation": 1064,
+      "missed_gain": 181,
+      "missed_loss": 501,
+      "gain_called_loss": 0,
+      "loss_called_gain": 0
+    },
+    "Maryland_Rockville_C_2019_2.tif": {
+      "stable_correct": 61324,
+      "correct_gain": 516,
+      "correct_loss": 649,
+      "false_change_stable_vegetation": 908,
+      "false_change_stable_nonvegetation": 169,
+      "missed_gain": 786,
+      "missed_loss": 1183,
+      "gain_called_loss": 0,
+      "loss_called_gain": 1
+    },
+    "Tennessee_Knoxville_SE_2019_1.tif": {
+      "stable_correct": 60573,
+      "correct_gain": 353,
+      "correct_loss": 1854,
+      "false_change_stable_vegetation": 603,
+      "false_change_stable_nonvegetation": 472,
+      "missed_gain": 1432,
+      "missed_loss": 247,
+      "gain_called_loss": 2,
+      "loss_called_gain": 0
+    },
+    "NewMexico_LasCruces_NW_2019_1.tif": {
+      "stable_correct": 48363,
+      "correct_gain": 3313,
+      "correct_loss": 8860,
+      "false_change_stable_vegetation": 2890,
+      "false_change_stable_nonvegetation": 460,
+      "missed_gain": 798,
+      "missed_loss": 852,
+      "gain_called_loss": 0,
+      "loss_called_gain": 0
+    },
+    "NewYork_Rochester_C_2019_2.tif": {
+      "stable_correct": 58899,
+      "correct_gain": 210,
+      "correct_loss": 848,
+      "false_change_stable_vegetation": 404,
+      "false_change_stable_nonvegetation": 289,
+      "missed_gain": 1842,
+      "missed_loss": 3043,
+      "gain_called_loss": 1,
+      "loss_called_gain": 0
+    },
+    "Utah_StGeorge_W_2019_4.tif": {
+      "stable_correct": 60090,
+      "correct_gain": 459,
+      "correct_loss": 1471,
+      "false_change_stable_vegetation": 1863,
+      "false_change_stable_nonvegetation": 127,
+      "missed_gain": 735,
+      "missed_loss": 788,
+      "gain_called_loss": 0,
+      "loss_called_gain": 3
+    },
+    "Vermont_Burlington_NE_2019_3.tif": {
+      "stable_correct": 62491,
+      "correct_gain": 430,
+      "correct_loss": 629,
+      "false_change_stable_vegetation": 436,
+      "false_change_stable_nonvegetation": 404,
+      "missed_gain": 536,
+      "missed_loss": 608,
+      "gain_called_loss": 2,
+      "loss_called_gain": 0
+    }
+  },
+  "strata": {
+    "boundary_2px": {
+      "stable_correct": 519990,
+      "correct_gain": 13948,
+      "correct_loss": 30258,
+      "false_change_stable_vegetation": 18592,
+      "false_change_stable_nonvegetation": 9918,
+      "missed_gain": 26562,
+      "missed_loss": 25283,
+      "gain_called_loss": 70,
+      "loss_called_gain": 36
+    },
+    "interior": {
+      "stable_correct": 636756,
+      "correct_gain": 2682,
+      "correct_loss": 13693,
+      "false_change_stable_vegetation": 9643,
+      "false_change_stable_nonvegetation": 2608,
+      "missed_gain": 342,
+      "missed_loss": 339,
+      "gain_called_loss": 0,
+      "loss_called_gain": 0
+    },
+    "brightness_difference_30plus": {
+      "stable_correct": 154282,
+      "correct_gain": 14763,
+      "correct_loss": 42803,
+      "false_change_stable_vegetation": 24873,
+      "false_change_stable_nonvegetation": 12182,
+      "missed_gain": 7523,
+      "missed_loss": 7360,
+      "gain_called_loss": 66,
+      "loss_called_gain": 35
+    },
+    "brightness_difference_under30": {
+      "stable_correct": 1002464,
+      "correct_gain": 1867,
+      "correct_loss": 1148,
+      "false_change_stable_vegetation": 3362,
+      "false_change_stable_nonvegetation": 344,
+      "missed_gain": 19381,
+      "missed_loss": 18262,
+      "gain_called_loss": 4,
+      "loss_called_gain": 1
+    }
+  },
+  "controlled_probes": {
+    "identity": {
+      "false_flags": 0,
+      "cells": 1152000
+    },
+    "dim_20pct": {
+      "false_flags": 23001,
+      "cells": 1152000
+    },
+    "channel_cast": {
+      "false_flags": 814,
+      "cells": 1152000
+    },
+    "shift_2px": {
+      "false_flags": 116983,
+      "cells": 1152000
+    }
+  }
+}

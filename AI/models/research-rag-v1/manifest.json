@@ -1,0 +1,20 @@
+{
+  "version": "research-rag-v1",
+  "documents": 23,
+  "passages": 567,
+  "windows": 1640,
+  "ranker_training_queries": 23,
+  "gold_bundle_sha256": "0a3280ad155ee59be7e055a607a9f253451ee2777c26bd3da1d05ba77b803b52",
+  "source_generated_questions": 567,
+  "weights": [
+    0.578972915834924,
+    0.20267240961991664,
+    0.0682230696077035,
+    0.15013160493745584
+  ],
+  "files": {
+    "index.json": "0dc8d86107a20f077a9a06a647997c58d43067a8d87b55f99c62c87572578aab",
+    "vectors.npy": "418822f8e1a6426646ad48ff845f972e8c8632c9cbfecfbeae35ac0cc3c1da28",
+    "questions.npy": "333b6b358313814d616cdfe5a4a3fce2fa961df46cd7719d1a2c3f1a1cd3b279"
+  }
+}

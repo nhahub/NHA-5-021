@@ -1,0 +1,766 @@
+{
+  "parent": "0ccefd64e715d1caaf0a328dea79d0c24d54b92b",
+  "source": "omkarsoak/TERRA-CD",
+  "revision": "594292967d250b2e8e7fa577f2ec4b730e40819f",
+  "license": "cc-by-4.0",
+  "docs_scanned": [
+    "AI/evaluations/2026-12-05/README.md",
+    "AI/evaluations/2026-12-05/api-latency.json",
+    "AI/evaluations/2026-12-05/change-error-cohorts.json",
+    "AI/evaluations/2026-12-05/dry-construction-candidate.json",
+    "AI/evaluations/2026-12-05/dry-site-replay.json",
+    "AI/evaluations/2026-12-05/explorer-source-check.json",
+    "AI/evaluations/2026-12-05/external-kepler-q6.json",
+    "AI/evaluations/2026-12-05/external-tess-s01.json",
+    "AI/evaluations/2026-12-05/gates.json",
+    "AI/evaluations/2026-12-05/infrared-matched.json",
+    "AI/evaluations/2026-12-05/infrared-paired.json",
+    "AI/evaluations/2026-12-05/lighting-augmented-fit.json",
+    "AI/evaluations/2026-12-05/lighting-normalized-fit.json",
+    "AI/evaluations/2026-12-05/numeric-threshold.json",
+    "AI/evaluations/2026-12-05/numeric-unseen.json",
+    "AI/evaluations/2026-12-05/registered-consensus-validation.json",
+    "AI/evaluations/2026-12-05/registered-controls.json",
+    "AI/evaluations/2026-12-05/registered-final.json",
+    "AI/evaluations/2026-12-05/registered-frozen.json",
+    "AI/evaluations/2026-12-05/registered-release-decision.json",
+    "AI/evaluations/2026-12-05/registration-fit.json",
+    "AI/evaluations/2026-12-05/registration-validation.json",
+    "AI/evaluations/2026-12-05/student-audited-questions.json",
+    "AI/evaluations/2026-12-05/targeted-error-tests.json",
+    "AI/evaluations/2026-12-05/terra-products.json",
+    "AI/evaluations/2026-12-05/terra-scores.json",
+    "AI/evaluations/2026-12-05/terra-serving-models.json",
+    "AI/evaluations/2026-12-05/unseen-change-cities.json",
+    "AI/evaluations/2026-12-05/urban-paired.json",
+    "AI/evaluations/2026-12-05/urban-recovery.json",
+    "AI/evaluations/2026-12-05/vegetation-errors/Idaho_Sandpoint_NW_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Louisianna_LakeCharles_S_2019_4.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Maine_Lewiston_W_2019_4.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Maryland_Gaithersburg_NW_2019_1.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Maryland_Rockville_C_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Massachussets_Boston_NW_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Mississippi_Gulfport_E_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Nevada_LasVegas_N_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/NewMexico_LasCruces_NW_2019_1.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/NewYork_Albany_E_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/NewYork_Rochester_C_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/NorthCarolina_Durham_S_2019_4.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/NorthDakota_Minot_N_2019_1.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Norway_Oslo_C_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Ohio_Columbus_W_2019_2.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Pennsylvania_Harrisburg_SW_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/RhodeIsland_Cranston_NE_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Tennessee_Knoxville_SE_2019_1.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Utah_StGeorge_W_2019_4.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/Vermont_Burlington_NE_2019_3.png",
+    "AI/evaluations/2026-12-05/vegetation-errors/audit.json",
+    "AI/evaluations/2026-12-05/vegetation-release-replay.json",
+    "AI/evaluations/2026-12-05/water-acquisition.md",
+    "docs/research/README.md",
+    "docs/research/fares-ahmed/FaresAhmed.md",
+    "docs/research/fares-hesham/Fareshesham.md",
+    "docs/research/hassan-gebril/Hassan.md",
+    "docs/research/hassan-gebril/calibrated-source.md",
+    "docs/research/hassan-gebril/dynamic-earthnet-preparation-2026-11-19.md",
+    "docs/research/hassan-gebril/imagery-data-readiness-2026-11-20.md",
+    "docs/research/hassan-gebril/imagery-dataset-shortlist-2026-11-19.md",
+    "docs/research/hassan-gebril/imagery-manifest.json",
+    "docs/research/hassan-gebril/imagery-source.md",
+    "docs/research/hassan-gebril/imagery-spatial-experiment-2026-11-19.md",
+    "docs/research/hassan-gebril/imagery-training-data-2026-11-19.md",
+    "docs/research/hassan-gebril/pair-validation.json",
+    "docs/research/hassan-gebril/pair-validation.md",
+    "docs/research/hassan-gebril/paired-model-comparison.md",
+    "docs/research/hassan-gebril/progress-2026-10-22.md",
+    "docs/research/hassan-gebril/progress-2026-10-23.md",
+    "docs/research/hassan-gebril/results/README.md",
+    "docs/research/hassan-gebril/results/dynamic-earthnet-baseline-v1.json",
+    "docs/research/hassan-gebril/results/dynamic-earthnet-learning-history-v1.json",
+    "docs/research/hassan-gebril/results/dynamic-earthnet-offline-validation-v1.json",
+    "docs/research/hassan-gebril/results/dynamic-earthnet-reference-examples.png",
+    "docs/research/hassan-gebril/results/landsat-context-control-v2.json",
+    "docs/research/hassan-gebril/results/landsat-pixel-forest-v1.json",
+    "docs/research/hassan-gebril/results/landsat-spatial-v2.json",
+    "docs/research/hassan-gebril/results/landsat-water-transfer.json",
+    "docs/research/hassan-gebril/results/paired-model-benchmark.json",
+    "docs/research/hassan-gebril/results/paired-model-example.png",
+    "docs/research/hassan-gebril/results/water-change-benchmark.json",
+    "docs/research/hassan-gebril/results/yolo-paired-dynamic-earthnet-v1.json",
+    "docs/research/hassan-gebril/water-change-benchmark.md",
+    "docs/research/hassan-gebril/yolo-paired-change.md",
+    "docs/research/shahd-usama/Shahd.md",
+    "docs/research/shahd-usama/knowledge-and-simulator-sources.md",
+    "docs/research/team-data-audit-2026-10-25.md",
+    "docs/research/team-integration-2026-11-20.md",
+    "docs/research/team-integration-assets-2026-11-20.json",
+    "docs/research/zeina-emad/Zeina.md",
+    "docs/research/zeina-emad/kepler-tess-lightcurves.md"
+  ],
+  "provider_city_ids": 232,
+  "removed": {
+    "Sweden_Stockholm": "previous city ID or text mention",
+    "NewHampshire_Nashua": "previous city ID or text mention",
+    "Oregon_Salem": "previous city ID or text mention",
+    "Maryland_Gaithersburg": "previous city ID or text mention",
+    "Massachussets_Lowell": "previous city ID or text mention",
+    "Oklahoma_Austin": "previous city ID or text mention",
+    "Montana_Bozeman": "previous city ID or text mention",
+    "Missouri_SaintLouis": "previous city ID or text mention",
+    "NewMexico_SantaFe": "previous city ID or text mention",
+    "Illinois_Chicago": "previous city ID or text mention",
+    "Massachussets_Springfield": "previous city ID or text mention",
+    "RhodeIsland_Pawtucket": "previous city ID or text mention",
+    "Italy_Turin": "previous city ID or text mention",
+    "Denmark_Copenhagen": "previous city ID or text mention",
+    "Tennessee_Memphis": "previous city ID or text mention",
+    "Illinois_FortWayne": "previous city ID or text mention",
+    "Iowa_Davenport": "previous city ID or text mention",
+    "Germany_Dusseldorf": "previous city ID or text mention",
+    "Utah_StGeorge": "previous city ID or text mention",
+    "Montana_Missoula": "previous city ID or text mention",
+    "Oregon_Eugene": "previous city ID or text mention",
+    "Georgia_Columbus": "previous city ID or text mention",
+    "Minnesota_Duluth": "previous city ID or text mention",
+    "Norway_Oslo": "previous city ID or text mention",
+    "Maine_Lewiston": "previous city ID or text mention",
+    "Ukraine_Kharkiv": "previous city ID or text mention",
+    "Delaware_ColumbiaD": "previous city ID or text mention",
+    "California_SanJose": "previous city ID or text mention",
+    "Missouri_KansasCityMi": "previous city ID or text mention",
+    "Kentucky_BowlingGreen": "previous city ID or text mention",
+    "NorthCarolina_Wilmington": "previous city ID or text mention",
+    "Connecticut_Stamford": "previous city ID or text mention",
+    "Germany_Cologne": "previous city ID or text mention",
+    "Moldova_Kishinev": "previous city ID or text mention",
+    "NorthCarolina_Greensboro": "previous city ID or text mention",
+    "Nebraska_Omaha": "previous city ID or text mention",
+    "Tennessee_Nashville": "previous city ID or text mention",
+    "Spain_Malaga": "previous city ID or text mention",
+    "Maryland_Baltimore": "previous city ID or text mention",
+    "Oklahoma_OklahomaCity": "previous city ID or text mention",
+    "Bulgaria_Sofia": "previous city ID or text mention",
+    "Latvia_Riga": "previous city ID or text mention",
+    "Indiana_Indianapolis": "previous city ID or text mention",
+    "Illinois_Evansville": "previous city ID or text mention",
+    "NorthCarolina_Raleigh": "previous city ID or text mention",
+    "Nebraska_GrandIsland": "previous city ID or text mention",
+    "Nevada_CarsonCity": "previous city ID or text mention",
+    "UK_London": "previous city ID or text mention",
+    "Connecticut_Hartford": "within 50 km exclusion or no city-center tile",
+    "CzechRepublic_Prague": "previous city ID or text mention",
+    "Ohio_Columbus": "previous city ID or text mention",
+    "Pennsylvania_Philadelphia": "previous city ID or text mention",
+    "SouthCarolina_Greenville": "previous city ID or text mention",
+    "Germany_Dortmund": "previous city ID or text mention",
+    "Tennessee_Chattanooga": "previous city ID or text mention",
+    "Wyoming_Cheyenne": "previous city ID or text mention",
+    "Georgia_Augusta": "previous city ID or text mention",
+    "Vermont_Burlington": "previous city ID or text mention",
+    "Netherlands_Rotterdam": "previous city ID or text mention",
+    "Mississippi_Southaven": "previous city ID or text mention",
+    "Pennsylvania_Coudersport": "previous city ID or text mention",
+    "Greece_Athens": "previous city ID or text mention",
+    "Oklahoma_Dallas": "previous city ID or text mention",
+    "Illinois_Greenbay": "ambiguous or inconsistent provider city",
+    "Connecticut_Waterbury": "previous city ID or text mention",
+    "Maine_Portland": "previous city ID or text mention",
+    "NorthDakota_Fargo": "previous city ID or text mention",
+    "Bosnia_Sarajevo": "previous city ID or text mention",
+    "Germany_Essen": "previous city ID or text mention",
+    "Louisianna_BatonRouge": "previous city ID or text mention",
+    "Utah_Provo": "previous city ID or text mention",
+    "Arizona_Chandler": "previous city ID or text mention",
+    "Ukraine_Dnipro": "previous city ID or text mention",
+    "Iowa_DesMoines": "previous city ID or text mention",
+    "NorthDakota_Minot": "previous city ID or text mention",
+    "Ukraine_Odessa": "previous city ID or text mention",
+    "Germany_Duisburg": "previous city ID or text mention",
+    "Ukraine_Lvov": "previous city ID or text mention",
+    "Arizona_Tucson": "previous city ID or text mention",
+    "Nevada_Reno": "previous city ID or text mention",
+    "Colorado_Denver": "previous city ID or text mention",
+    "Illinois_Rockford": "previous city ID or text mention",
+    "Montana_Flathead": "previous city ID or text mention",
+    "Pennsylvania_Clarion": "previous city ID or text mention",
+    "Oregon_Portland": "previous city ID or text mention",
+    "Arizona_Phoenix": "previous city ID or text mention",
+    "Virginia_Richmond": "previous city ID or text mention",
+    "Belarus_Minsk": "previous city ID or text mention",
+    "Wisconsin_Madison": "previous city ID or text mention",
+    "France_Marseille": "previous city ID or text mention",
+    "Kentucky_Louisville": "previous city ID or text mention",
+    "Pennsylvania_Harrisburg": "previous city ID or text mention",
+    "Kentucky_Owensboro": "previous city ID or text mention",
+    "Georgia_Atlanta": "previous city ID or text mention",
+    "California_SanDiego": "previous city ID or text mention",
+    "Idaho_SunValley": "previous city ID or text mention",
+    "Illinois_Joliet": "previous city ID or text mention",
+    "California_Sacramento": "previous city ID or text mention",
+    "Connecticut_Bridgeport": "previous city ID or text mention",
+    "Georgia_Macon": "previous city ID or text mention",
+    "Poland_Lodz": "previous city ID or text mention",
+    "Maryland_Rockville": "previous city ID or text mention",
+    "Oklahoma_SanAntonio": "previous city ID or text mention",
+    "Idaho_IdahoFalls": "previous city ID or text mention",
+    "Romania_Bucharest": "previous city ID or text mention",
+    "Italy_Genoa": "previous city ID or text mention",
+    "Nevada_LasVegas": "previous city ID or text mention",
+    "FederalDistrict_WashingtonDC": "previous city ID or text mention",
+    "Tennessee_Clarksville": "previous city ID or text mention",
+    "Iowa_CedarRapids": "previous city ID or text mention",
+    "Kansas_KansasCity": "previous city ID or text mention",
+    "NewYork_Rochester": "previous city ID or text mention",
+    "Kansas_Witchita": "previous city ID or text mention",
+    "Germany_Frankfurt": "previous city ID or text mention",
+    "Massachussets_Boston": "previous city ID or text mention",
+    "Alabama_Dayton": "previous city ID or text mention",
+    "Louisianna_Lafayette": "previous city ID or text mention",
+    "France_Paris": "previous city ID or text mention",
+    "Mississippi_Jackson": "previous city ID or text mention",
+    "NewHampshire_Manchester": "previous city ID or text mention",
+    "Arkansas_Jonesboro": "previous city ID or text mention",
+    "Alabama_Huntsville": "previous city ID or text mention",
+    "Italy_Naples": "previous city ID or text mention",
+    "Washington_Wenatchee": "previous city ID or text mention",
+    "Alabama_Cleveland": "previous city ID or text mention",
+    "Serbia_Belgrade": "previous city ID or text mention",
+    "Wyoming_Casper": "previous city ID or text mention",
+    "Germany_Hamburg": "previous city ID or text mention",
+    "Ukraine_Zaporozhye": "previous city ID or text mention",
+    "RhodeIsland_Cranston": "previous city ID or text mention",
+    "Spain_Valencia": "previous city ID or text mention",
+    "Montana_Glasgow": "previous city ID or text mention",
+    "Spain_Barcelona": "previous city ID or text mention",
+    "Louisianna_NewOrleans": "previous city ID or text mention",
+    "Iowa_SiouxCity": "previous city ID or text mention",
+    "Poland_Krakow": "previous city ID or text mention",
+    "Illinois_Springfield": "previous city ID or text mention",
+    "Netherlands_Amsterdam": "previous city ID or text mention",
+    "Michigan_Detroit": "previous city ID or text mention",
+    "Germany_Hannover": "previous city ID or text mention",
+    "Pennsylvania_Allentown": "previous city ID or text mention",
+    "SouthDakota_SiouxFalls": "previous city ID or text mention",
+    "Colorado_ColoradoSprings": "previous city ID or text mention",
+    "Greece_Salonika": "previous city ID or text mention",
+    "NewJersey_Trenton": "previous city ID or text mention",
+    "NorthDakota_DevilsLake": "previous city ID or text mention",
+    "Germany_Bremen": "previous city ID or text mention",
+    "NorthCarolina_Fayetteville": "previous city ID or text mention",
+    "Illinois_Aurora": "previous city ID or text mention",
+    "Maine_Bangor": "previous city ID or text mention",
+    "Washington_Seattle": "previous city ID or text mention",
+    "Alabama_Cincinnati": "previous city ID or text mention",
+    "Virginia_NewportNews": "previous city ID or text mention",
+    "Texas_Houston": "previous city ID or text mention",
+    "Colorado_FortCollins": "previous city ID or text mention",
+    "Oklahoma_Tulsa": "previous city ID or text mention",
+    "Minnesota_Minneapolis": "previous city ID or text mention",
+    "Alabama_Toledo": "previous city ID or text mention",
+    "Oregon_Gresham": "previous city ID or text mention",
+    "Alabama_Montgomery": "previous city ID or text mention",
+    "NorthDakota_Jamestown": "previous city ID or text mention",
+    "WestVirginia_Charleston": "previous city ID or text mention",
+    "Alabama_Birmingham": "previous city ID or text mention",
+    "Michigan_GrandRapids": "previous city ID or text mention",
+    "Lithuania_Vilnius": "previous city ID or text mention",
+    "Ukraine_Mykolaiv": "previous city ID or text mention",
+    "RhodeIsland_Warwick": "previous city ID or text mention",
+    "Washington_Yakima": "previous city ID or text mention",
+    "NewMexico_LasCruces": "previous city ID or text mention",
+    "Germany_Berlin": "previous city ID or text mention",
+    "Idaho_Sandpoint": "previous city ID or text mention",
+    "Finland_Helsinki": "previous city ID or text mention",
+    "Arkansas_FortSmith": "previous city ID or text mention",
+    "Poland_Poznan": "previous city ID or text mention",
+    "California_Bakersfield": "previous city ID or text mention",
+    "Montana_GreatFalls": "previous city ID or text mention",
+    "Wisconsin_Kenosha": "previous city ID or text mention",
+    "Illinois_Southbend": "previous city ID or text mention",
+    "Ukraine_Kiev": "previous city ID or text mention",
+    "Mississippi_Gulfport": "previous city ID or text mention",
+    "Arkansas_LittleRock": "previous city ID or text mention",
+    "Minnesota_Rochester": "previous city ID or text mention",
+    "Washington_Olympia": "previous city ID or text mention",
+    "Ukraine_KryvyiRih": "previous city ID or text mention",
+    "Alabama_Mobile": "previous city ID or text mention",
+    "Utah_SaltLakeCity": "within 50 km exclusion or no city-center tile",
+    "Poland_Warsaw": "previous city ID or text mention",
+    "Oregon_Hillsboro": "previous city ID or text mention",
+    "Ukraine_Donetsk": "previous city ID or text mention",
+    "Pennsylvania_Reading": "previous city ID or text mention",
+    "NewMexico_Albuquerque": "previous city ID or text mention",
+    "Germany_Munich": "previous city ID or text mention",
+    "Kentucky_Lexington": "previous city ID or text mention",
+    "Portugal_Lisbon": "previous city ID or text mention",
+    "RhodeIsland_Providence": "previous city ID or text mention",
+    "Austria_Vienna": "previous city ID or text mention",
+    "NorthCarolina_WinstonSalem": "previous city ID or text mention",
+    "NorthDakota_RapidCity": "previous city ID or text mention",
+    "Georgia_Athens": "previous city ID or text mention",
+    "California_LA": "previous city ID or text mention",
+    "California_SanFrancisco": "previous city ID or text mention",
+    "Italy_Rome": "previous city ID or text mention",
+    "NorthCarolina_Durham": "previous city ID or text mention",
+    "Massachussets_Worcester": "previous city ID or text mention",
+    "Missouri_Columbia": "previous city ID or text mention",
+    "Connecticut_NewHaven": "previous city ID or text mention",
+    "Tennessee_Knoxville": "previous city ID or text mention",
+    "Croatia_Zagreb": "previous city ID or text mention",
+    "NewYork_Syracuse": "previous city ID or text mention",
+    "Delaware_WilmingtonD": "previous city ID or text mention",
+    "Idaho_Boise": "previous city ID or text mention",
+    "Italy_Palermo": "previous city ID or text mention",
+    "Spain_Seville": "previous city ID or text mention",
+    "California_Fresno": "previous city ID or text mention",
+    "Hungary_Budapest": "previous city ID or text mention",
+    "Pennsylvania_Pittsburgh": "previous city ID or text mention",
+    "Wisconsin_Milwaukee": "previous city ID or text mention",
+    "Missouri_SpringfieldMi": "previous city ID or text mention",
+    "Michigan_AnnArbor": "previous city ID or text mention",
+    "Arkansas_Fayetteville": "previous city ID or text mention",
+    "NewYork_Albany": "previous city ID or text mention",
+    "Louisianna_LakeCharles": "previous city ID or text mention",
+    "Spain_Madrid": "previous city ID or text mention",
+    "Maryland_Fredrick": "previous city ID or text mention",
+    "Germany_Stuttgart": "previous city ID or text mention"
+  },
+  "geonames_snapshot_sha256": "2505a127ec8349c9db9b5a2649d47d7b5d55f56f5cea7a4b3aaf02c07446f41a",
+  "historical_dynamic_centers": {
+    "1286_2921_13": [
+      45.78284610010313,
+      -123.4643553691871
+    ],
+    "1311_3077_13": [
+      40.797175192282474,
+      -122.36571726714256
+    ],
+    "1330_3107_13": [
+      39.79166140463008,
+      -121.530739231821
+    ],
+    "1487_3335_13": [
+      31.672082822527447,
+      -114.63132531958436
+    ],
+    "1700_3100_13": [
+      40.027616020783725,
+      -105.27098040288658
+    ],
+    "1973_3709_13": [
+      16.741432740757485,
+      -93.2739180215686
+    ],
+    "2006_3280_13": [
+      33.70606211516643,
+      -91.82369943758242
+    ],
+    "2029_3764_13": [
+      14.413398412724696,
+      -90.81298644691626
+    ],
+    "2065_3647_13": [
+      19.331884251578877,
+      -89.23095125959865
+    ],
+    "2196_3885_13": [
+      9.210562813024175,
+      -83.4741061256242
+    ],
+    "2415_3082_13": [
+      40.63063134557864,
+      -73.85006119000988
+    ],
+    "2459_4406_13": [
+      -13.517841422200439,
+      -71.91650513321277
+    ],
+    "2470_5030_13": [
+      -37.94421219144319,
+      -71.4330803631692
+    ],
+    "2528_4620_13": [
+      -22.451643170397368,
+      -68.88428029016231
+    ],
+    "2569_4513_13": [
+      -18.041431202285324,
+      -67.0825136777906
+    ],
+    "2624_4314_13": [
+      -9.557414048336245,
+      -64.66551917205658
+    ],
+    "2697_3715_13": [
+      16.488758641350604,
+      -61.45751534458534
+    ],
+    "2789_4694_13": [
+      -25.42342877765484,
+      -57.41455648401132
+    ],
+    "2832_4366_13": [
+      -11.802849556095289,
+      -55.52490614545141
+    ],
+    "2850_4139_13": [
+      -1.9112846416830613,
+      -54.733876401565
+    ],
+    "3002_4273_13": [
+      -7.7763082500550835,
+      -48.054196638488804
+    ],
+    "3830_3914_13": [
+      7.950441533702371,
+      -11.667462789366564
+    ],
+    "3998_3016_13": [
+      42.795395963737434,
+      -4.2846541804192535
+    ],
+    "4062_3943_13": [
+      6.686441395066576,
+      -1.4721576056026717
+    ],
+    "4127_2991_13": [
+      43.59631737009949,
+      1.3842595401277802
+    ],
+    "4169_3944_13": [
+      6.642760734610968,
+      3.2299897566259634
+    ],
+    "4223_3246_13": [
+      34.9399642508552,
+      5.6030517127782495
+    ],
+    "4240_3972_13": [
+      5.41915014727473,
+      6.350103599565338
+    ],
+    "4254_2915_13": [
+      45.96643044118961,
+      6.9653156035050365
+    ],
+    "4397_4302_13": [
+      -9.036999277215171,
+      13.24951814459951
+    ],
+    "4421_3800_13": [
+      12.876056543953952,
+      14.304199538980498
+    ],
+    "4426_3835_13": [
+      11.37232369893866,
+      14.523924597840105
+    ],
+    "4523_4210_13": [
+      -5.02529277069736,
+      18.78663237413549
+    ],
+    "4553_3325_13": [
+      32.0453217351871,
+      20.104956962253663
+    ],
+    "4622_3159_13": [
+      38.01348240910342,
+      23.137231865142173
+    ],
+    "4666_2369_13": [
+      60.20705764318935,
+      25.07079019181766
+    ],
+    "4768_4131_13": [
+      -1.5598805681007657,
+      29.553220751380604
+    ],
+    "4780_3377_13": [
+      30.088163211042275,
+      30.083417171743356
+    ],
+    "4791_3920_13": [
+      7.689219003299535,
+      30.563951873896617
+    ],
+    "4806_3588_13": [
+      21.759506492794582,
+      31.223136390970275
+    ],
+    "4838_3506_13": [
+      25.06567868322852,
+      32.62939903236218
+    ],
+    "4856_4087_13": [
+      0.37353078760662095,
+      33.42041860674312
+    ],
+    "4881_3344_13": [
+      31.334862424016716,
+      34.51907282989629
+    ],
+    "5111_4560_13": [
+      -19.994005416707527,
+      44.62646410247792
+    ],
+    "5125_4049_13": [
+      2.043014781043358,
+      45.241711178435075
+    ],
+    "5195_3388_13": [
+      29.66895327553069,
+      48.31787726881761
+    ],
+    "5754_3601_13": [
+      21.22673006729327,
+      72.88331748577302
+    ],
+    "5830_3834_13": [
+      11.41541379310268,
+      76.22314157536503
+    ],
+    "5863_3800_13": [
+      12.876056165392468,
+      77.67336037014763
+    ],
+    "5912_3937_13": [
+      6.948239506623446,
+      79.82667077450431
+    ],
+    "5926_3715_13": [
+      16.48876576135273,
+      80.44189974910854
+    ],
+    "5989_3554_13": [
+      23.140363684788767,
+      83.21047969183003
+    ],
+    "6204_3495_13": [
+      25.502795918513915,
+      92.65869636100146
+    ],
+    "6353_3661_13": [
+      18.750298323202482,
+      99.2065677950838
+    ],
+    "6381_3681_13": [
+      17.9160098136322,
+      100.43700975209502
+    ],
+    "6466_3380_13": [
+      29.97397316205093,
+      104.17236710109115
+    ],
+    "6468_3360_13": [
+      30.732375143688987,
+      104.25887037647439
+    ],
+    "6475_3361_13": [
+      30.69460880448377,
+      104.57027493316335
+    ],
+    "6678_3579_13": [
+      22.12635225642219,
+      113.48878479265093
+    ],
+    "6688_3456_13": [
+      27.03956010225194,
+      113.92823635369274
+    ],
+    "6730_3430_13": [
+      28.052581739727195,
+      115.77394418863172
+    ],
+    "6752_3104_13": [
+      39.89287345330043,
+      116.74070974437261
+    ],
+    "6752_3115_13": [
+      39.520978590741564,
+      116.73797956148107
+    ],
+    "6761_3129_13": [
+      39.044769038910836,
+      117.13623624600649
+    ],
+    "6810_3478_13": [
+      26.175151288321857,
+      119.28956065962747
+    ],
+    "6813_3313_13": [
+      32.48805835081632,
+      119.42132842072182
+    ],
+    "6824_4117_13": [
+      -0.9448034590077394,
+      119.90480216615198
+    ],
+    "7026_3201_13": [
+      36.54494287751737,
+      128.7817237299875
+    ],
+    "7312_3008_13": [
+      43.05282575452311,
+      141.3500984299561
+    ],
+    "7367_5050_13": [
+      -38.63403816394933,
+      143.7670912034014
+    ],
+    "7513_4968_13": [
+      -35.76435074503823,
+      150.1831213130411
+    ],
+    "7517_4908_13": [
+      -33.596313979746505,
+      150.35888867089642
+    ],
+    "8077_5007_13": [
+      -37.14279469988915,
+      174.96826518578325
+    ],
+    "1417_3281_13": [
+      33.669496972795535,
+      -117.70751953125
+    ],
+    "2235_3403_13": [
+      29.094577077511808,
+      -81.76025390625
+    ]
+  },
+  "derived_missing_ids": [
+    "1417_3281_13",
+    "2235_3403_13"
+  ],
+  "maximum_center_crosscheck_km": 0.35274569755702595,
+  "taco_revision": "29ff5c1efe213b7b8de8cd22bab3901775d5117c",
+  "selected": [
+    {
+      "city": "Poland_Wroclaw",
+      "geonames_id": "3081368",
+      "city_center_lat_lon": [
+        51.10286,
+        17.03006
+      ],
+      "nearest_dynamic_km": 934.241245576536,
+      "nearest_resolved_prior_city_km": 145.16851904705638,
+      "partition": "train",
+      "tile": "Poland_Wroclaw_C_2019_3.tif",
+      "hashes": {
+        "Poland_Wroclaw_C_2019_3.tif": "e8ad879d64e5f497a44f989e6e2765a162a722f56eca89406ab89a2b530a8df5",
+        "m_Poland_Wroclaw_C_2019_3.tif": "3f46a563ab791e4294e81de6dc9b49cfbc0368784cf6ad460eed92b6355f937d",
+        "Poland_Wroclaw_C_2024_3.tif": "ed85330a4eb4b022a9a560e7e7959d4d0f6546b2b87ea97f908b5972b6eeb8e6",
+        "m_Poland_Wroclaw_C_2024_3.tif": "d6238e55e6230110d8efb3d765306334abd7f5e48b01a9141d7929142d4dbc8a"
+      }
+    },
+    {
+      "city": "NorthCarolina_Charlotte",
+      "geonames_id": "4460243",
+      "city_center_lat_lon": [
+        35.22709,
+        -80.84313
+      ],
+      "nearest_dynamic_km": 687.336182302592,
+      "nearest_resolved_prior_city_km": 85.17156390277184,
+      "partition": "test",
+      "tile": "NorthCarolina_Charlotte_C_2019_4.tif",
+      "hashes": {
+        "NorthCarolina_Charlotte_C_2019_4.tif": "98d30472683ff6668e2778976fb923c4d218cb233c63be506eae54b64ae2eb02",
+        "m_NorthCarolina_Charlotte_C_2019_4.tif": "7c4208795534425ba1759e477758c56ee31a7df59f0d11541a6b5c009ea2e5ec",
+        "NorthCarolina_Charlotte_C_2024_4.tif": "c9b3a73d2b1300f93962cdb6e2ddf51621e4243f7c07a4d91b8b07bc1d1d5c43",
+        "m_NorthCarolina_Charlotte_C_2024_4.tif": "cd5fcda7a954073b417775e4bb4c69608e4bea5369b938264fea87aa1487f7b2"
+      }
+    },
+    {
+      "city": "Louisianna_Shreveport",
+      "geonames_id": "4341513",
+      "city_center_lat_lon": [
+        32.52515,
+        -93.75018
+      ],
+      "nearest_dynamic_km": 222.33017220224363,
+      "nearest_resolved_prior_city_km": 210.3137627713028,
+      "partition": "train",
+      "tile": "Louisianna_Shreveport_C_2019_2.tif",
+      "hashes": {
+        "Louisianna_Shreveport_C_2019_2.tif": "bf9abc3c46435411d76e979573c76a13ba42e7ec5690c39298f5c19fdd4bc700",
+        "m_Louisianna_Shreveport_C_2019_2.tif": "dc417bc1fd55d49f07eecdbadbd66997407277acc644f477d691eebb262916f3",
+        "Louisianna_Shreveport_C_2024_2.tif": "a3192cd0c1cd96ae9d6e1404ecd405a2d2ce22e27ffc6467e5dfd2461b940e60",
+        "m_Louisianna_Shreveport_C_2024_2.tif": "3a87b03db11e5e469fb5fc329a55064e3e313c8f7d7ea4ae038f9c27e733d29e"
+      }
+    },
+    {
+      "city": "Illinois_Peoria",
+      "geonames_id": "4905687",
+      "city_center_lat_lon": [
+        40.69365,
+        -89.58899
+      ],
+      "nearest_dynamic_km": 801.7144290561265,
+      "nearest_resolved_prior_city_km": 99.28675707020052,
+      "partition": "train",
+      "tile": "Illinois_Peoria_C_2019_4.tif",
+      "hashes": {
+        "Illinois_Peoria_C_2019_4.tif": "ab020ab44ce8fca8155ad247a86a3ea3866b25d9f39a38e4796a829b3f39395c",
+        "m_Illinois_Peoria_C_2019_4.tif": "3dc147b835ef653c3bf702044d37d717a6c7e03010ae6e30982e262203cff3ed",
+        "Illinois_Peoria_C_2024_4.tif": "a2d351426b489ae140ceb562b0c634ac4af4e0b05fbd1cf80139795947a26e8c",
+        "m_Illinois_Peoria_C_2024_4.tif": "eba27ad1743004baf3061fc5f33c6f2f4420e4204c02dadfdd68fc5004d0edea"
+      }
+    },
+    {
+      "city": "NorthDakota_GrandForks",
+      "geonames_id": "5059429",
+      "city_center_lat_lon": [
+        47.92526,
+        -97.03285
+      ],
+      "nearest_dynamic_km": 1096.710127163025,
+      "nearest_resolved_prior_city_km": 117.96681768344625,
+      "partition": "test",
+      "tile": "NorthDakota_GrandForks_C_2019_1.tif",
+      "hashes": {
+        "NorthDakota_GrandForks_C_2019_1.tif": "e68456408384de36bbc5ee355c4cd357d878267748093a87e6d435e6b9145c6a",
+        "m_NorthDakota_GrandForks_C_2019_1.tif": "34f7309acbd2574e03b8b56624e5856be845b986f0d1cadc2727f0bd1ac0117b",
+        "NorthDakota_GrandForks_C_2024_1.tif": "c8702e6cf2ac40166f518e8165a52230aea963d0d403905e68a25b600374b723",
+        "m_NorthDakota_GrandForks_C_2024_1.tif": "d665fb4f3e2951d4dc4d4171d8a5cc1b9af7e62375082cc0e428cb5aed845295"
+      }
+    },
+    {
+      "city": "Alabama_Tuscaloosa",
+      "geonames_id": "4094455",
+      "city_center_lat_lon": [
+        33.20984,
+        -87.56917
+      ],
+      "nearest_dynamic_km": 398.4960750238374,
+      "nearest_resolved_prior_city_km": 79.14476386868829,
+      "partition": "train",
+      "tile": "Alabama_Tuscaloosa_C_2019_4.tif",
+      "hashes": {
+        "Alabama_Tuscaloosa_C_2019_4.tif": "521979b6bcd78794ba6ea684f0a88e330bfa6893b9fb7205210f62ff74fd79d9",
+        "m_Alabama_Tuscaloosa_C_2019_4.tif": "6f018fba987c4808576019177da40133f390e5e6a8686634fa38811f6175fca0",
+        "Alabama_Tuscaloosa_C_2024_4.tif": "b1c9134e929bc959b3501bb0f9bf145ff9fd4d3ac88b95bef05834775f1c22b0",
+        "m_Alabama_Tuscaloosa_C_2024_4.tif": "ecaba65628dc7b3dc14a7119edf565256c320892ae943d955943b3bfcd885021"
+      }
+    },
+    {
+      "city": "Spain_Zaragoza",
+      "geonames_id": "3104324",
+      "city_center_lat_lon": [
+        41.65606,
+        -0.87734
+      ],
+      "nearest_dynamic_km": 284.2021843052556,
+      "nearest_resolved_prior_city_km": 246.25751273104356,
+      "partition": "val",
+      "tile": "Spain_Zaragoza_C_2019_4.tif",
+      "hashes": {
+        "Spain_Zaragoza_C_2019_4.tif": "a20956e8ab4d613e88c5432ecb0da224dc8a04ceeed540af1ed1ecfb19affc1c",
+        "m_Spain_Zaragoza_C_2019_4.tif": "3587265ff0ad379b6b9d99cab16870b36fa1e841116f892c936208b306cb5135",
+        "Spain_Zaragoza_C_2024_4.tif": "23b4a08832909f1c0b2b4eaa3decb273b19b29178811dd8d249d5833bbe67f45",
+        "m_Spain_Zaragoza_C_2024_4.tif": "05832d9f3d1f813e31e275245edc2b535279e56baa843d1e4afa0bc367f4e184"
+      }
+    }
+  ],
+  "scope": "Publisher city IDs, normalized text and central tile group; city centroid is a spatial screen, not a raster footprint. Xinjiang, Nile Delta and WorldFloods are different named study areas; pretrained encoder corpora cannot be audited tile by tile."
+}

@@ -28,6 +28,7 @@ export function inputOrigin(values, baseline, record) {
 }
 
 export function referenceComparison(referenceLabel, classification) {
+  if (classification === 'inconclusive') return 'Insufficient evidence for a reference comparison';
   if (referenceLabel !== 'planet' && referenceLabel !== 'not_planet') return null;
   const agrees = (referenceLabel === 'planet' && classification === 'planet-like transit') ||
     (referenceLabel === 'not_planet' && classification === 'likely false positive');

@@ -1,0 +1,278 @@
+{
+  "generated_at_utc": "2026-11-29T21:44:08+00:00",
+  "silver_version": "nvip-silver-v1.0",
+  "documents": 23,
+  "external_passages_before": 675,
+  "external_passages_after": 691,
+  "active_retrieval_passages": 705,
+  "project_passages": 16,
+  "curated_passages": 20,
+  "passages_start_mid_sentence": 34,
+  "passages_end_without_terminal_punctuation": 89,
+  "passages_end_without_terminal_punctuation_prose_only": 62,
+  "passages_flagged_flattened_table_or_figure_text": 102,
+  "passages_continued_from_previous_page": 72,
+  "boilerplate_dropped": 1,
+  "too_short_dropped": 2,
+  "duplicate_clusters": 0,
+  "duplicate_passages_marked": 0,
+  "partial_overlap_pairs_kept_separate": 1,
+  "repeated_sentence_groups": 2,
+  "low_value_passages_excluded": 22,
+  "crosswalk_rows": 675,
+  "crosswalk_used_ids_unresolved": 4,
+  "crosswalk_used_ids_dropped_as_site_navigation": 4,
+  "crosswalk_rows_dropped_no_retained_equivalent": 23,
+  "crosswalk_used_ids_low_confidence": 1,
+  "w3c_passages": 48,
+  "w3c_passages_missing_notice": 0,
+  "w3c_passages_missing_url": 0,
+  "w3c_source_passages": 45,
+  "rights_reference_passages": 16,
+  "all_passage_ids_unique": true,
+  "all_text_sha_match": true,
+  "simulator": {
+    "parameters": 15,
+    "examples": 6,
+    "profiles": 6,
+    "arithmetic_all_ok": true,
+    "parameter_checks_ok": 15,
+    "parameter_checks": [
+      {
+        "parameter_id": "iva_oxygen_consumed",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "0.895 (1)(3)",
+        "expected": "0.895",
+        "ok": true
+      },
+      {
+        "parameter_id": "iva_carbon_dioxide",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "1.085 (1)(2)",
+        "expected": "1.085",
+        "ok": true
+      },
+      {
+        "parameter_id": "iva_food_dry",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "0.800 (1)",
+        "expected": "0.8",
+        "ok": true
+      },
+      {
+        "parameter_id": "iva_potable_water",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "3.217 (1)(2)",
+        "expected": "3.217",
+        "ok": true
+      },
+      {
+        "parameter_id": "iva_water_in_food",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "0.760 (1)(2)",
+        "expected": "0.76",
+        "ok": true
+      },
+      {
+        "parameter_id": "iva_food_energy",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T3_31",
+        "cell": "12.778 (1)(3)",
+        "expected": "12.778",
+        "ok": true
+      },
+      {
+        "parameter_id": "iss_packaged_food",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T4_47",
+        "cell": "1.83 (4) - 2.39 (5)",
+        "expected": "1.83-2.39",
+        "ok": true
+      },
+      {
+        "parameter_id": "planetary_drinking_water",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T4_20",
+        "cell": "2.00 (2)",
+        "expected": "2.0",
+        "ok": true
+      },
+      {
+        "parameter_id": "planetary_food_rehydration",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T4_20",
+        "cell": "0.50 (2)",
+        "expected": "0.5",
+        "ok": true
+      },
+      {
+        "parameter_id": "planetary_hygiene_water",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T4_20",
+        "cell": "1.98",
+        "expected": "1.98",
+        "ok": true
+      },
+      {
+        "parameter_id": "planetary_total_water",
+        "method": "verified_table_cell",
+        "table_id": "BVAD_T4_20",
+        "cell": "4.48",
+        "expected": "4.48",
+        "ok": true
+      },
+      {
+        "parameter_id": "hydration_minimum",
+        "method": "verified_table_cell",
+        "table_id": "OCHMO_WATER_T4",
+        "cell": "Minimum 2.5 L (84.5 fl oz) per crewmember per day (allocation to include 600 mL per meal per crewmember to be available as Hot Water)",
+        "expected": "2.5",
+        "ok": true
+      },
+      {
+        "parameter_id": "eva_hydration_minimum",
+        "method": "verified_table_cell",
+        "table_id": "OCHMO_WATER_T4",
+        "cell": "Minimum 240 mL (8.1 fl oz) per EVA hour",
+        "expected": "0.24",
+        "ok": true
+      },
+      {
+        "parameter_id": "iss_water_recovery",
+        "method": "literal_text_check",
+        "cell": "",
+        "expected": "0.98",
+        "ok": true
+      },
+      {
+        "parameter_id": "fission_design_target",
+        "method": "literal_text_check",
+        "cell": "",
+        "expected": "40",
+        "ok": true
+      }
+    ]
+  },
+  "document_stats": {
+    "NASA_BVAD_2022": {
+      "old_words": 107443,
+      "silver_words": 100915,
+      "boilerplate_removed_words": 0
+    },
+    "NASA_ECLSS": {
+      "old_words": 503,
+      "silver_words": 474,
+      "boilerplate_removed_words": 29
+    },
+    "NASA_EXOPLANET_METHODS": {
+      "old_words": 1045,
+      "silver_words": 1031,
+      "boilerplate_removed_words": 14
+    },
+    "NASA_EXOPLANETS": {
+      "old_words": 1684,
+      "silver_words": 1670,
+      "boilerplate_removed_words": 14
+    },
+    "NASA_FALSE_COLOR": {
+      "old_words": 3338,
+      "silver_words": 3153,
+      "boilerplate_removed_words": 185
+    },
+    "NASA_FISSION_POWER": {
+      "old_words": 784,
+      "silver_words": 761,
+      "boilerplate_removed_words": 23
+    },
+    "NASA_HABITABLE_ZONE": {
+      "old_words": 902,
+      "silver_words": 889,
+      "boilerplate_removed_words": 13
+    },
+    "NASA_KEPLER": {
+      "old_words": 1325,
+      "silver_words": 1228,
+      "boilerplate_removed_words": 97
+    },
+    "NASA_MOON_FACTS": {
+      "old_words": 1527,
+      "silver_words": 1470,
+      "boilerplate_removed_words": 57
+    },
+    "NASA_MOON_WEATHER": {
+      "old_words": 508,
+      "silver_words": 451,
+      "boilerplate_removed_words": 57
+    },
+    "NASA_ORION_CREW": {
+      "old_words": 4102,
+      "silver_words": 4102,
+      "boilerplate_removed_words": 0
+    },
+    "NASA_REMOTE_SENSING": {
+      "old_words": 3942,
+      "silver_words": 3754,
+      "boilerplate_removed_words": 188
+    },
+    "NASA_SATELLITE_INTERPRETATION": {
+      "old_words": 2362,
+      "silver_words": 2177,
+      "boilerplate_removed_words": 185
+    },
+    "NASA_TESS": {
+      "old_words": 285,
+      "silver_words": 273,
+      "boilerplate_removed_words": 12
+    },
+    "NASA_TRANSITS": {
+      "old_words": 402,
+      "silver_words": 388,
+      "boilerplate_removed_words": 14
+    },
+    "NASA_USE_POLICY": {
+      "old_words": 1548,
+      "silver_words": 1548,
+      "boilerplate_removed_words": 0
+    },
+    "NASA_WATER_RECOVERY_2023": {
+      "old_words": 796,
+      "silver_words": 741,
+      "boilerplate_removed_words": 55
+    },
+    "NASA_WATER_TECH_BRIEF": {
+      "old_words": 3006,
+      "silver_words": 2571,
+      "boilerplate_removed_words": 0
+    },
+    "W3C_ACCESSIBILITY_INTRO": {
+      "old_words": 1402,
+      "silver_words": 1375,
+      "boilerplate_removed_words": 27
+    },
+    "W3C_DOCUMENT_LICENSE": {
+      "old_words": 522,
+      "silver_words": 522,
+      "boilerplate_removed_words": 0
+    },
+    "W3C_FORMS_LABELS": {
+      "old_words": 1282,
+      "silver_words": 1255,
+      "boilerplate_removed_words": 27
+    },
+    "W3C_KEYBOARD": {
+      "old_words": 1686,
+      "silver_words": 1683,
+      "boilerplate_removed_words": 3
+    },
+    "W3C_PAGE_STRUCTURE": {
+      "old_words": 375,
+      "silver_words": 348,
+      "boilerplate_removed_words": 27
+    }
+  }
+}

@@ -1,0 +1,3 @@
+document_id,status,institution,rights_tier,reason
+NASA_JPL_KEPLER_LESSON,excluded,NASA,not_applicable_access_failed,Actual download returned HTTP 403; no access workaround attempted. Use NASA transit references and project-authored student explanations instead.
+NASA_WATER_FILTRATION_LESSON,excluded,NASA,not_applicable_access_failed,Actual legacy PDF download returned HTTP 404. Excluded rather than treating a search-engine result as a saved document.

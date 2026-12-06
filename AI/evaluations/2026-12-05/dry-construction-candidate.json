@@ -1,0 +1,369 @@
+{
+  "sha256": "7a9d4a88fc0a26255fa5823800b2095517284edcda4c84c2498e8858958d03fb",
+  "dynamic_earthnet": {
+    "pairs": 120,
+    "water_recall": 0.11536951088896823,
+    "water_precision": 0.20978544301743074,
+    "dry_fpr": 0.005618483827726381,
+    "vegetation_direction": 46
+  },
+  "terra_cd": {
+    "water_precision": 0.007995217813644175,
+    "water_recall": 0.06984334203655353,
+    "dry_fpr": 0.016898856590974533,
+    "counts_tp_fp_fn": [
+      [
+        6469,
+        45144,
+        27065
+      ],
+      [
+        17303,
+        54874,
+        31376
+      ],
+      [
+        0,
+        5402,
+        1008
+      ],
+      [
+        107,
+        7874,
+        417
+      ]
+    ]
+  },
+  "recipe": {
+    "source_fingerprint": "e8c5e402b19f36896cdc7c9bd8b6f025c2fb2a2e98135ecc45849989374b18a0",
+    "epochs": 6,
+    "batch": 8,
+    "lr": 0.0006
+  },
+  "terra_regions": {
+    "Italy_Palermo_NW_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.1280364990234375,
+      "counts_tp_fp_fn": [
+        [
+          2,
+          318,
+          389
+        ],
+        [
+          4917,
+          1762,
+          10449
+        ],
+        [
+          0,
+          2281,
+          0
+        ],
+        [
+          0,
+          6110,
+          0
+        ]
+      ]
+    },
+    "Arizona_Chandler_E_2019_3.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.00140380859375,
+      "counts_tp_fp_fn": [
+        [
+          35,
+          506,
+          1217
+        ],
+        [
+          152,
+          220,
+          2339
+        ],
+        [
+          0,
+          87,
+          0
+        ],
+        [
+          0,
+          5,
+          0
+        ]
+      ]
+    },
+    "Netherlands_Rotterdam_N_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.001236433576040665,
+      "counts_tp_fp_fn": [
+        [
+          1424,
+          5364,
+          4341
+        ],
+        [
+          4332,
+          5610,
+          2399
+        ],
+        [
+          0,
+          90,
+          13
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "Massachussets_Springfield_NE_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.0025046097111247694,
+      "counts_tp_fp_fn": [
+        [
+          411,
+          2894,
+          1783
+        ],
+        [
+          885,
+          4828,
+          1958
+        ],
+        [
+          0,
+          22,
+          456
+        ],
+        [
+          0,
+          142,
+          0
+        ]
+      ]
+    },
+    "NorthCarolina_WinstonSalem_SW_2019_2.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.007431483855215772,
+      "counts_tp_fp_fn": [
+        [
+          475,
+          5882,
+          2476
+        ],
+        [
+          532,
+          4175,
+          362
+        ],
+        [
+          0,
+          469,
+          1
+        ],
+        [
+          0,
+          18,
+          3
+        ]
+      ]
+    },
+    "Kentucky_Lexington_W_2019_4.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.0011749267578125,
+      "counts_tp_fp_fn": [
+        [
+          2294,
+          6201,
+          6097
+        ],
+        [
+          484,
+          1858,
+          2025
+        ],
+        [
+          0,
+          51,
+          0
+        ],
+        [
+          0,
+          26,
+          0
+        ]
+      ]
+    },
+    "Spain_Barcelona_S_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.0007542058520217334,
+      "counts_tp_fp_fn": [
+        [
+          70,
+          454,
+          1575
+        ],
+        [
+          395,
+          1031,
+          2921
+        ],
+        [
+          0,
+          35,
+          511
+        ],
+        [
+          0,
+          14,
+          16
+        ]
+      ]
+    },
+    "France_Marseille_NW_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.0076752880140383,
+      "counts_tp_fp_fn": [
+        [
+          27,
+          287,
+          4790
+        ],
+        [
+          179,
+          556,
+          3042
+        ],
+        [
+          0,
+          194,
+          0
+        ],
+        [
+          0,
+          309,
+          1
+        ]
+      ]
+    },
+    "Illinois_Aurora_SE_2019_1.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.0003204639096596978,
+      "counts_tp_fp_fn": [
+        [
+          248,
+          4347,
+          1089
+        ],
+        [
+          3371,
+          15085,
+          2790
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          20,
+          5
+        ]
+      ]
+    },
+    "Virginia_Richmond_W_2019_2.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 0.013184800854570427,
+      "counts_tp_fp_fn": [
+        [
+          101,
+          6132,
+          198
+        ],
+        [
+          880,
+          4733,
+          1659
+        ],
+        [
+          0,
+          427,
+          6
+        ],
+        [
+          0,
+          437,
+          0
+        ]
+      ]
+    },
+    "Kentucky_BowlingGreen_NW_2019_2.tif": {
+      "water_precision": 0.040484298146046156,
+      "water_recall": 0.21104536489151873,
+      "dry_fpr": 0.03895784309201926,
+      "counts_tp_fp_fn": [
+        [
+          1003,
+          8104,
+          855
+        ],
+        [
+          264,
+          7450,
+          251
+        ],
+        [
+          0,
+          1745,
+          20
+        ],
+        [
+          107,
+          791,
+          380
+        ]
+      ]
+    },
+    "NorthCarolina_Raleigh_N_2019_4.tif": {
+      "water_precision": 0.0,
+      "water_recall": 0.0,
+      "dry_fpr": 3.051944088384301e-05,
+      "counts_tp_fp_fn": [
+        [
+          379,
+          4655,
+          2255
+        ],
+        [
+          912,
+          7566,
+          1181
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ]
+      ]
+    }
+  }
+}

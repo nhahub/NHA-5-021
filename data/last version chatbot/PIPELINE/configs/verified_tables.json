@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "note": "Tables transcribed by reading the rendered PDF pages in BRONZE/original_sources/AI_Data/verification/*.png at full resolution. Cell text is copied as printed; superscript footnote markers are kept in parentheses. Decimals are transcribed from the visible render, not from automatic table extraction, because pypdf/PyMuPDF cell extraction dropped decimal points on these pages.",
+  "tables": [
+    {
+      "table_id": "BVAD_T3_31",
+      "title": "Summary of Nominal Human Metabolic Interface Values",
+      "source_document_id": "NASA_BVAD_2022",
+      "source_locator": "Table 3-31, printed p. 58",
+      "pdf_page_1based": 72,
+      "verification_render": "verification/bvad-072.png",
+      "columns": ["Balance", "Interface", "Units", "Nominal Value"],
+      "rows": [
+        ["", "Overall Body Mass", "kg/CM", "82 (1)-(3)"],
+        ["", "Respiratory Quotient", "", "0.860 (3)(4)"],
+        ["-m", "Carbon Dioxide Load", "kg/CM-d", "1.085 (1)(2)"],
+        ["+m", "Oxygen Consumed", "kg/CM-d", "0.895 (1)(3)"],
+        ["+m", "Food Solids; Mass (without packaging)", "kg/CM-d", "0.800 (1)"],
+        ["+E", "Food Consumed; Energy Content", "MJ/CM-d", "12.778 (1)(3)"],
+        ["+m", "Potable Water Content", "kg/CM-d", "3.217 (1)(2)"],
+        ["+m", "Water in Food Prior to Rehydration", "kg/CM-d", "0.760 (1)(2)"],
+        ["", "Metabolic Water", "kg/CM-d", "0.490"],
+        ["-E", "Total Metabolic Heat Load", "MJ/CM-d", "12.426 (1)(3)"],
+        ["", "Sensible Metabolic Heat Load", "MJ/CM-d", "6.308 (1)(3)"],
+        ["", "Latent Metabolic Heat Load", "MJ/CM-d", "6.118 (1)(3)"],
+        ["-m", "Fecal Solid Waste (dry basis)", "kg/CM-d", "0.032 (5)"],
+        ["-m", "Perspiration & misc. Solid Waste (dry basis)", "kg/CM-d", "0.027 (1)"],
+        ["-m", "Urine Solid Waste (dry basis)", "kg/CM-d", "0.061 (5)"],
+        ["-m", "Fecal Water", "kg/CM-d", "0.101 (5)"],
+        ["-m", "Respiration and Perspiration Water", "kg/CM-d", "2.946 (3)"],
+        ["-m", "Urine Water", "kg/CM-d", "1.420 (5)"]
+      ],
+      "used_by_parameters": {
+        "iva_oxygen_consumed": ["Oxygen Consumed", "Nominal Value"],
+        "iva_carbon_dioxide": ["Carbon Dioxide Load", "Nominal Value"],
+        "iva_food_dry": ["Food Solids; Mass (without packaging)", "Nominal Value"],
+        "iva_potable_water": ["Potable Water Content", "Nominal Value"],
+        "iva_water_in_food": ["Water in Food Prior to Rehydration", "Nominal Value"],
+        "iva_food_energy": ["Food Consumed; Energy Content", "Nominal Value"]
+      },
+      "notes": [
+        "Reference crewmember is 82 kg with respiratory quotient 0.86, intravehicular activity, including 30 min aerobic and 60 min resistance exercise per day.",
+        "The printed table gives 0.800 for food solids; Table 4-47 on printed p. 109 separately gives 0.67 kg/CM-d for IVA food dry mass. They are different tables with different scopes and must not be silently substituted."
+      ]
+    },
+    {
+      "table_id": "BVAD_T4_20",
+      "title": "Typical Steady-State Water Usage Rates for Various Missions",
+      "source_document_id": "NASA_BVAD_2022",
+      "source_locator": "Table 4-20, printed p. 72",
+      "pdf_page_1based": 86,
+      "verification_render": "verification/bvad-086.png",
+      "columns": ["Parameter", "Units", "Devon Island Mars Research Station Study", "International Space Station", "Transit Vehicle", "Early Planetary Base", "Mature Planetary Base"],
+      "rows": [
+        ["Drinking Water", "kg/CM-d", "2.59", "2.00 (2)", "2.00 (2)", "2.00 (2)", "2.00 (2)"],
+        ["Food Rehydration Water", "kg/CM-d", "1.03", "0.50 (2)", "0.50 (2)", "0.50 (2)", "0.50 (2)"],
+        ["Total Human Consumption", "kg/CM-d", "3.62", "2.50", "2.50", "2.50", "2.50"],
+        ["Urinal Flush", "kg/CM-d", "0", "0.30 (1)", "0.30 (1)", "0.50 (2)", "0.50 (2)"],
+        ["Personal Hygiene", "kg/CM-d", "0.46 (3)", "0.4 (2)", "0.4 (2)", "0.4 (2)", "0.4 (2)"],
+        ["Hand Wash", "kg/CM-d", "0.64", "n/a", "n/a", "TBD", "TBD"],
+        ["Shaving", "kg/CM-d", "0.05", "n/a", "n/a", "n/a", "TBD"],
+        ["Cleaning Science & Engineering", "kg/CM-d", "0.08", "n/a", "n/a", "n/a", "TBD"],
+        ["Shower", "kg/CM-d", "1.08", "n/a", "n/a", "1.08 (4)", "1.08 (4)"],
+        ["Laundry", "kg/CM-d", "1.95", "n/a", "n/a", "n/a", "1.1 (4)(7)"],
+        ["Dish Wash", "kg/CM-d", "3.54", "n/a", "n/a", "n/a", "3.54 (4)(6)"],
+        ["Total Hygiene", "kg/CM-d", "7.80", "0.7", "0.7", "1.98", "6.62"],
+        ["Payload", "kg/CM-d", "", "2.18 (5)", "TBD (5)", "TBD (5)", "TBD (5)"],
+        ["Total Payload Consumption", "kg/CM-d", "", "2.18", "", "", ""],
+        ["Total Water Consumption", "kg/CM-d", "11.42", "5.38", "3.2", "4.48", "9.12"],
+        ["Biomass Production Water Consumption", "kg/m2-d", "0.10 (91)", "n/a", "n/a", "n/a", "4.00"],
+        ["Medical water", "kg/CM-d", "", "0.5 (2) + 5 kg", "0.5 (2) + 5 kg", "0.5 (2) + 5 kg", "0.5 (2) + 5 kg"]
+      ],
+      "used_by_parameters": {
+        "planetary_drinking_water": ["Drinking Water", "Early Planetary Base"],
+        "planetary_food_rehydration": ["Food Rehydration Water", "Early Planetary Base"],
+        "planetary_hygiene_water": ["Total Hygiene", "Early Planetary Base"],
+        "planetary_total_water": ["Total Water Consumption", "Early Planetary Base"]
+      },
+      "notes": [
+        "The Early Planetary Base and Mature Planetary Base columns are alternative mission profiles, not supplies to be added together.",
+        "Footnotes on the page state that additional water may enter through moist food and metabolically generated water and that actual usage has been substantially less."
+      ]
+    },
+    {
+      "table_id": "BVAD_T4_47",
+      "title": "Historical and Near-Term Food Subsystem Masses",
+      "source_document_id": "NASA_BVAD_2022",
+      "source_locator": "Table 4-47, printed p. 109",
+      "pdf_page_1based": 123,
+      "verification_render": "verification/bvad-123.png",
+      "columns": ["Parameter", "Mass [kg/CM-d]", "Volume [m3/CM-d]", "Comments", "Water Content [%]"],
+      "rows": [
+        ["IVA Food, dry mass", "0.67 (1)", "", "A Reference Value", "0 (1)"],
+        ["STS Food (see also Table 4-48)", "0.66 (2)", "", "Food Dehydrated, 11.82 MJ/CM-d", "0 (2)"],
+        ["", "1.147 (2)", "", "Food As-Shipped, No Packaging, 11.82 MJ/CM-d", "42 (2)"],
+        ["", "0.26 (2)", "", "Packaging Alone (clean)", ""],
+        ["", "0.35 (2)", "", "Container Mass (ISS pantry-style storage) without secondary structure", ""],
+        ["", "1.76 (2)(3)", "0.0048 (2)", "Food As-Shipped, Packaged (ISS pantry-style storage, and within a Container)", "42 (2)"],
+        ["ISS", "1.83 (4) - 2.39 (5)", "0.00472 (4) - 0.006304 (5)", "Food As-Shipped, Packaged", "48.7 (6)(107); 53 (7)(108)"]
+      ],
+      "used_by_parameters": {
+        "iss_packaged_food": ["ISS", "Mass [kg/CM-d]"]
+      },
+      "notes": [
+        "0.67 kg/CM-d is the IVA dry-food reference in this food-subsystem table. It is not the 0.800 kg/CM-d metabolic-balance value in Table 3-31.",
+        "ISS packaged food is given as the historical range 1.83-2.39 kg/CM-d."
+      ]
+    },
+    {
+      "table_id": "BVAD_T4_48",
+      "title": "A 10-Day Menu for Short-Term Missions",
+      "source_document_id": "NASA_BVAD_2022",
+      "source_locator": "Table 4-48, printed p. 109",
+      "pdf_page_1based": 123,
+      "verification_render": "verification/bvad-123.png",
+      "columns": ["Mission Day", "Mass [kg]", "Energy [MJ]", "Rehydration Water [L]"],
+      "rows": [
+        ["1", "1.60", "12.41", "2.99"],
+        ["2", "1.68", "13.01", "2.67"],
+        ["3", "1.45", "12.41", "2.45"],
+        ["4", "1.26", "12.33", "2.67"],
+        ["5", "2.04", "13.27", "2.31"],
+        ["6", "1.38", "12.37", "2.81"],
+        ["7", "1.82", "13.21", "2.16"],
+        ["8", "1.16", "11.97", "2.70"],
+        ["9", "1.23", "12.36", "2.52"],
+        ["10", "1.68", "12.53", "2.72"]
+      ],
+      "used_by_parameters": {},
+      "notes": ["Menu-level reference only; not a crew-specific nutrition plan."]
+    },
+    {
+      "table_id": "OCHMO_WATER_T4",
+      "title": "NASA-STD-3001 Volume 2, Rev C Table 4 - Water Quantities and Temperatures",
+      "source_document_id": "NASA_WATER_TECH_BRIEF",
+      "source_locator": "Reference Data, p. 4 (Rev C, 29 Nov 2023)",
+      "pdf_page_1based": 4,
+      "verification_render": "verification/water-04.png",
+      "columns": ["Technical Requirement", "Quantity", "Temperature Hot", "Temperature Nominal", "Temperature Cold"],
+      "rows": [
+        ["Potable Water for Hydration", "Minimum 2.5 L (84.5 fl oz) per crewmember per day (allocation to include 600 mL per meal per crewmember to be available as Hot Water)", "between 68 C (155 F) and 79 C (175 F) **", "between 18 C (64 F) and 27 C (80.6 F)", "maximum temperature of 16 C (60 F)"],
+        ["Potable Water Quantity for Personal Hygiene", "Mission dependent", "between 29 C (85 F) and 46 C (115 F) (temperature cell spans the hot/nominal/cold columns on the page)", "", ""],
+        ["Potable Water Quantity for Eye Irrigation", "Minimum 500 mL (16.9 fl oz) per crewmember", "between 18 C (64.4 F) and 27 C (80.6 F) (temperature cell spans the hot/nominal/cold columns on the page)", "", ""],
+        ["Potable Water for Medical Use and Medical Contingency", "Minimum of 5 L (169.1 fl oz) per event", "between 18 C (64.4 F) and 27 C (80.6 F) (temperature cell spans the hot/nominal/cold columns on the page)", "", ""],
+        ["Potable Water for EVA Operations", "Minimum 240 mL (8.1 fl oz) per EVA hour", "", "", ""],
+        ["Potable Water for Fluid Loading for Re-Entry from Microgravity to Earth Gravity", "Minimum of 1 L (33.8 fl oz) per crewmember", "between 68 C (155 F) and 79 C (175 F)", "between 18 C (64.9 F) and 27 C (81 F)", "maximum temperature of 16 C (60 F)"],
+        ["Potable Water for Crew Recovery During Entire Recovery Period", "Minimum of 1 L (33.8 fl oz) per crewmember for every 8-hour period", "temperature cell spans the hot/nominal/cold columns on the page", "", ""],
+        ["Sampling Water Quantity", "Mission dependent ***", "N/A", "", ""],
+        ["Agriculture Water Quantity", "Mission dependent ***", "TBD", "", ""]
+      ],
+      "used_by_parameters": {
+        "hydration_minimum": ["Potable Water for Hydration", "Quantity"],
+        "eva_hydration_minimum": ["Potable Water for EVA Operations", "Quantity"]
+      },
+      "notes": [
+        "The 2.5 L per crewmember per day allocation includes 600 mL per meal intended to be available as hot water. It is a NASA-STD-3001-derived reference quantity, not a lunar mission packing recommendation.",
+        "240 mL per EVA hour is transcribed as 0.24 L per EVA hour in the simulator register.",
+        "Degree symbols are represented as 'C'/'F' in this CSV-safe transcription; the render is authoritative."
+      ]
+    }
+  ]
+}

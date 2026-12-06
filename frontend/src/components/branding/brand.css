@@ -1,0 +1,31 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-inline-size: 100%;
+  color: var(--starlight);
+  vertical-align: middle;
+}
+
+.brand-text { display: grid; min-inline-size: 0; line-height: 1.25; }
+.brand strong { font: 700 1.375rem/1.1 var(--font-display); letter-spacing: .11em; }
+.brand small { font-size: .8125rem; color: var(--cosmic-dust); }
+.brand--primary { gap: var(--space-3); }
+.brand--primary strong { font-size: 1.5rem; }
+.brand-mark { display: block; flex: none; overflow: visible; }
+.brand-monogram, .brand-orbit-back, .brand-orbit-front {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.brand-monogram { stroke: currentColor; stroke-width: 9.5; }
+.brand-orbit-back, .brand-orbit-front { stroke: var(--brand-orbit, var(--celestial-blue)); }
+.brand-orbit-back { stroke-width: 4.5; opacity: .62; }
+.brand-orbit-front { stroke-width: 5; }
+.brand-body { fill: var(--brand-orbit, var(--celestial-blue)); }
+.brand--monochrome { --brand-orbit: currentColor; }
+[data-high-contrast="true"] .brand { --brand-orbit: currentColor; }
+[data-high-contrast="true"] .brand-orbit-back { opacity: 1; }
+@media (forced-colors: active) {
+  .brand { --brand-orbit: CanvasText; color: CanvasText; }
+}

@@ -1,0 +1,40 @@
+{
+  "document_id": "NASA_ECLSS",
+  "title": "Environmental Control and Life Support Systems",
+  "url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+  "topics": [
+    "life_support",
+    "water_recovery",
+    "oxygen",
+    "systems"
+  ],
+  "features": [
+    9,
+    10
+  ],
+  "audience": "intermediate",
+  "extracted_title": "Environmental Control and Life Support Systems (ECLSS)",
+  "retrieved_at_utc": "2026-10-25T17:25:26.978170+00:00",
+  "raw_sha256": "16a83db1904a6cfb2b50ff602fc834d6893c77124638e596ccfbeb8a92ce6c70",
+  "source_url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+  "extraction_version": "shahd-source-text-v1.1",
+  "word_count": 503,
+  "page_count": null,
+  "provider_date_metadata": {},
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "text": "Environmental Control and Life Support Systems (ECLSS)\nMarshall Space Flight Center is pioneering ECLSS for a new era in human space exploration with expertise in all aspects of air, water and waste systems, supported and enhanced by ECLSS flight hardware development, manufacturing and testing expertise.\nEncyclopedia\nUpdated Apr 4, 2025\nContents\nOverview\nDo Business with Us\nOverview\nEnvironmental Control and Life Support System\nECLSS is a life support system that provides or controls atmospheric pressure, fire detection and suppression, oxygen levels, proper ventilation, waste management and water supply. ECLSS includes three key components — the Water Recovery System, the Air Revitalization System and the Oxygen Generation System. These systems were jointly designed and tested by NASA’s Marshall Space Flight Center and industry partners.\nThe Water Recovery System\nThe Water Recovery System provides clean water by reclaiming wastewater (including water from crew members’ urine), cabin humidity condensate, and water from the hydration system inside crew members’ Extra Vehicular Activity suits. The recovered water must meet stringent purity standards before it can be used to support crew, extravehicular and payload activities.\nWater produced by the urine processor is combined with all other waste waters and delivered to the water processor for treatment. The water processor sends the water through a series of multi-filtration beds and a catalytic oxidizer for purification. The water purity is checked by electrical conductivity sensors in the systems. Unacceptable water is reprocessed, and clean water is sent to a storage tank, ready for the crew to use. Currently, the Water Recovery System can recover and recycle about 90 percent of the\nwater on station.\nThe Air Revitalization System\nThe Air Revitalization System is dedicated to cleaning the circulating cabin air. This involves removing trace contaminants produced by electronics, plastics and human off-gassing, including carbon dioxide exhaled by the crew during normal respiration. Trace contaminants are removed by flowing cabin air through three separate units including an activated charcoal bed, a catalytic oxidizer and a lithium hydroxide bed. Carbon dioxide is removed using molecular sieves, materials that separate and capture gases based on their size.\nThe Oxygen Generation System\nThe Oxygen Generation System produces oxygen for the crew to breathe. The system consists of the oxygen generation assembly and the carbon dioxide reduction assembly. The oxygen generation assembly is composed of the cell stack, which electrolyzes, or breaks apart, water provided by the Water Recovery System, yielding oxygen and hydrogen as byproducts. The oxygen is delivered to the cabin atmosphere while the hydrogen is either vented into space or fed to the carbon dioxide reduction assembly. The assembly uses that hydrogen along with carbon dioxide exhaled by the crew in a Sabatier reactor. The byproducts of that process are methane (which is released into space) and water for\nuse by the crew.\nDo Business with Us\nMSFC Partnerships Office\nNick Case\nnicholas.l.case@nasa.gov\n256.544.8789\nDownload\nEnvironmental Control and Life Support Systems (ECLSS)  PDF\nApr 4, 2025\nPDF (5.20 MB)\nLearn More\nInternational Space Station Overview\nDo Business with Marshall\nMarshall Space Flight Center"
+    }
+  ],
+  "rights": "NASA-authored editorial text: educational reference use under NASA media guidance; third-party content, branding and images excluded from extracted corpus.",
+  "permitted_use": "Local educational reference retrieval; training/redistribution approval not asserted.",
+  "review_status": "machine_extracted_requires_topic_review",
+  "language": "en",
+  "corpus_role": "reference_knowledge",
+  "institution": "NASA",
+  "publication_date": null,
+  "source_version": "retrieved snapshot 16a83db1904a",
+  "copyright_notice": "NASA attribution retained. Third-party materials retain their own rights; no endorsement is implied.",
+  "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+}

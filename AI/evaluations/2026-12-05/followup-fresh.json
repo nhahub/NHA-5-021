@@ -1,0 +1,636 @@
+{
+ "split": "fresh",
+ "pooled": {
+  "v2": {
+   "precision": 0.13993077228621686,
+   "recall": 0.16983081196483094,
+   "f1": 0.15343772684849113,
+   "tolerant_precision": 0.501011935160491,
+   "tolerant_recall": 0.42051376231032345,
+   "coverage": 1.0,
+   "tolerant_f1": 0.45724696423538724,
+   "abstention_rate": 0.0
+  },
+  "v3": {
+   "precision": 0.1788889982609837,
+   "recall": 0.12515782465967265,
+   "f1": 0.147275723277236,
+   "tolerant_precision": 0.5928733143025888,
+   "tolerant_recall": 0.3372512109455706,
+   "coverage": 0.9966583251953125,
+   "tolerant_f1": 0.4299365036794736,
+   "abstention_rate": 0.0
+  },
+  "register_then_predict": {
+   "precision": 0.1788889982609837,
+   "recall": 0.12515782465967265,
+   "f1": 0.147275723277236,
+   "tolerant_precision": 0.5928733143025888,
+   "tolerant_recall": 0.3372512109455706,
+   "coverage": 0.9966583251953125,
+   "tolerant_f1": 0.4299365036794736,
+   "abstention_rate": 0.0
+  }
+ },
+ "location_counts": {
+  "Poland_Wroclaw": {
+   "v2": [
+    746,
+    6049,
+    7132,
+    3649,
+    2390,
+    65536,
+    65536
+   ],
+   "v3": [
+    547,
+    4064,
+    7132,
+    2752,
+    2095,
+    65536,
+    65536
+   ],
+   "register_then_predict": [
+    547,
+    4064,
+    7132,
+    2752,
+    2095,
+    65536,
+    65536
+   ]
+  },
+  "NorthCarolina_Charlotte": {
+   "v2": [
+    1169,
+    5805,
+    7019,
+    3797,
+    2855,
+    65536,
+    65536
+   ],
+   "v3": [
+    893,
+    4122,
+    7019,
+    3006,
+    2544,
+    65025,
+    65536
+   ],
+   "register_then_predict": [
+    893,
+    4122,
+    7019,
+    3006,
+    2544,
+    65025,
+    65536
+   ]
+  },
+  "Louisianna_Shreveport": {
+   "v2": [
+    1561,
+    15147,
+    4934,
+    4774,
+    3060,
+    65536,
+    65536
+   ],
+   "v3": [
+    1051,
+    6285,
+    4934,
+    2440,
+    2084,
+    65025,
+    65536
+   ],
+   "register_then_predict": [
+    1051,
+    6285,
+    4934,
+    2440,
+    2084,
+    65025,
+    65536
+   ]
+  },
+  "Illinois_Peoria": {
+   "v2": [
+    777,
+    7755,
+    4188,
+    2987,
+    1782,
+    65536,
+    65536
+   ],
+   "v3": [
+    587,
+    3737,
+    4188,
+    1846,
+    1343,
+    65536,
+    65536
+   ],
+   "register_then_predict": [
+    587,
+    3737,
+    4188,
+    1846,
+    1343,
+    65536,
+    65536
+   ]
+  },
+  "NorthDakota_GrandForks": {
+   "v2": [
+    1371,
+    7625,
+    7106,
+    4072,
+    2988,
+    65536,
+    65536
+   ],
+   "v3": [
+    836,
+    3584,
+    7106,
+    1753,
+    1716,
+    65025,
+    65536
+   ],
+   "register_then_predict": [
+    836,
+    3584,
+    7106,
+    1753,
+    1716,
+    65025,
+    65536
+   ]
+  },
+  "Alabama_Tuscaloosa": {
+   "v2": [
+    1662,
+    9850,
+    9251,
+    6800,
+    4850,
+    65536,
+    65536
+   ],
+   "v3": [
+    1439,
+    8206,
+    9251,
+    5934,
+    4558,
+    65536,
+    65536
+   ],
+   "register_then_predict": [
+    1439,
+    8206,
+    9251,
+    5934,
+    4558,
+    65536,
+    65536
+   ]
+  },
+  "Spain_Zaragoza": {
+   "v2": [
+    112,
+    638,
+    3931,
+    409,
+    393,
+    65536,
+    65536
+   ],
+   "v3": [
+    99,
+    479,
+    3931,
+    338,
+    351,
+    65536,
+    65536
+   ],
+   "register_then_predict": [
+    99,
+    479,
+    3931,
+    338,
+    351,
+    65536,
+    65536
+   ]
+  }
+ },
+ "pairs": [
+  {
+   "pair": "Poland_Wroclaw_C_2019_3.tif",
+   "location": "Poland_Wroclaw",
+   "alignment": {
+    "response": 0.7631152630783617,
+    "residual": 0.1649,
+    "shift": [
+     0.0375,
+     -0.1022
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      746,
+      6049,
+      7132,
+      3649,
+      2390,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      547,
+      4064,
+      7132,
+      2752,
+      2095,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      547,
+      4064,
+      7132,
+      2752,
+      2095,
+      65536,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "NorthCarolina_Charlotte_C_2019_4.tif",
+   "location": "NorthCarolina_Charlotte",
+   "alignment": {
+    "response": 0.8002843061694875,
+    "residual": 0.2257,
+    "shift": [
+     -0.223,
+     -0.0786
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1169,
+      5805,
+      7019,
+      3797,
+      2855,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      893,
+      4122,
+      7019,
+      3006,
+      2544,
+      65025,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      893,
+      4122,
+      7019,
+      3006,
+      2544,
+      65025,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "Louisianna_Shreveport_C_2019_2.tif",
+   "location": "Louisianna_Shreveport",
+   "alignment": {
+    "response": 0.47063904511742294,
+    "residual": 0.4615,
+    "shift": [
+     0.1253,
+     0.4637
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1561,
+      15147,
+      4934,
+      4774,
+      3060,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      1051,
+      6285,
+      4934,
+      2440,
+      2084,
+      65025,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      1051,
+      6285,
+      4934,
+      2440,
+      2084,
+      65025,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "Illinois_Peoria_C_2019_4.tif",
+   "location": "Illinois_Peoria",
+   "alignment": {
+    "response": 0.7615488869487308,
+    "residual": 0.1999,
+    "shift": [
+     -0.0302,
+     -0.1418
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      777,
+      7755,
+      4188,
+      2987,
+      1782,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      587,
+      3737,
+      4188,
+      1846,
+      1343,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      587,
+      3737,
+      4188,
+      1846,
+      1343,
+      65536,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "NorthDakota_GrandForks_C_2019_1.tif",
+   "location": "NorthDakota_GrandForks",
+   "alignment": {
+    "response": 0.7804798182332888,
+    "residual": 0.1984,
+    "shift": [
+     0.1399,
+     -0.8305
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1371,
+      7625,
+      7106,
+      4072,
+      2988,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      836,
+      3584,
+      7106,
+      1753,
+      1716,
+      65025,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      836,
+      3584,
+      7106,
+      1753,
+      1716,
+      65025,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "Alabama_Tuscaloosa_C_2019_4.tif",
+   "location": "Alabama_Tuscaloosa",
+   "alignment": {
+    "response": 0.7178507729549892,
+    "residual": 0.2673,
+    "shift": [
+     -0.134,
+     0.106
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      1662,
+      9850,
+      9251,
+      6800,
+      4850,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      1439,
+      8206,
+      9251,
+      5934,
+      4558,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      1439,
+      8206,
+      9251,
+      5934,
+      4558,
+      65536,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  },
+  {
+   "pair": "Spain_Zaragoza_C_2019_4.tif",
+   "location": "Spain_Zaragoza",
+   "alignment": {
+    "response": 0.8318675737828016,
+    "residual": 0.2209,
+    "shift": [
+     0.03,
+     -0.126
+    ],
+    "method": "phase_correlation",
+    "reason": null,
+    "smooth_exposure": false
+   },
+   "models": {
+    "v2": {
+     "counts": [
+      112,
+      638,
+      3931,
+      409,
+      393,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "v3": {
+     "counts": [
+      99,
+      479,
+      3931,
+      338,
+      351,
+      65536,
+      65536
+     ],
+     "abstained": false
+    },
+    "register_then_predict": {
+     "counts": [
+      99,
+      479,
+      3931,
+      338,
+      351,
+      65536,
+      65536
+     ],
+     "abstained": false
+    }
+   }
+  }
+ ],
+ "paired_location_ci": {
+  "v3 minus v2": {
+   "interval": [
+    -0.020905532802667243,
+    0.011046238249955948
+   ],
+   "defined": 2000
+  },
+  "register_then_predict minus v2": {
+   "interval": [
+    -0.020905532802667243,
+    0.011046238249955948
+   ],
+   "defined": 2000
+  },
+  "register_then_predict minus v3": {
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "defined": 2000
+  }
+ }
+}

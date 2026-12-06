@@ -1,0 +1,88 @@
+{
+  "checked_at_utc": "2026-11-29T22:14:41+00:00",
+  "checks_total": 16,
+  "checks_passed": 16,
+  "checks_failed": 0,
+  "results": [
+    {
+      "check": "bronze_checksums_match_preserved_and_input",
+      "ok": true,
+      "detail": "72 files, mismatches=[]"
+    },
+    {
+      "check": "silver_passage_ids_unique",
+      "ok": true,
+      "detail": "727 passages"
+    },
+    {
+      "check": "silver_text_hashes_match",
+      "ok": true,
+      "detail": "mismatches=0"
+    },
+    {
+      "check": "silver_active_documents_have_rights",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "check": "w3c_notice_and_url_present",
+      "ok": true,
+      "detail": "48 W3C passages, missing_notice=0, missing_url=0"
+    },
+    {
+      "check": "crosswalk_targets_exist",
+      "ok": true,
+      "detail": "675 rows, broken=[]"
+    },
+    {
+      "check": "crosswalk_unresolved_documented",
+      "ok": true,
+      "detail": "23 unresolved (4 referenced)"
+    },
+    {
+      "check": "cards_evidence_resolved",
+      "ok": true,
+      "detail": "12 cards, bad=[]"
+    },
+    {
+      "check": "qa_evidence_resolved",
+      "ok": true,
+      "detail": "28 cases, bad=[]"
+    },
+    {
+      "check": "research_passages_resolved",
+      "ok": true,
+      "detail": "669 passages, bad=[]"
+    },
+    {
+      "check": "retrieval_bundle_excludes_flagged_tables",
+      "ok": true,
+      "detail": "567 bundle passages, overlap=0"
+    },
+    {
+      "check": "retrieval_bundle_excludes_internal_renders",
+      "ok": true,
+      "detail": "overlap=0"
+    },
+    {
+      "check": "table_claims_match_published_tables",
+      "ok": true,
+      "detail": "151 claims, mismatches=[]"
+    },
+    {
+      "check": "simulator_parameter_cells_verified",
+      "ok": true,
+      "detail": "15 checks"
+    },
+    {
+      "check": "simulator_example_arithmetic",
+      "ok": true,
+      "detail": "6 examples, bad=[]"
+    },
+    {
+      "check": "verification_renders_internal",
+      "ok": true,
+      "detail": "5 renders"
+    }
+  ]
+}

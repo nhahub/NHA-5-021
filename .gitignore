@@ -38,6 +38,11 @@ htmlcov/
 Thumbs.db
 node_modules/
 /frontend/dist/
+/frontend/playwright-report/
+/frontend/test-results/
+/frontend/test-results-live/
+/frontend/playwright-report-live/
+/frontend/playwright/.cache/
 dist/
 build/
 tmp/
@@ -106,3 +111,15 @@ output/
 !/models/rgb-change-v2/change-*-v2/manifest.json
 !/models/rgb-change-v2/change-*-v2/onnx-manifest.json
 !/models/rgb-change-v2/change-*-v2/model.onnx
+/frontend/debug.log
+
+!/AI/models/rgb-change-v2/change-*-v2/model.onnx
+!/AI/models/urban-vegetation-v3.onnx
+!/models/rgb-change-v3/
+!/models/rgb-change-v3/manifest.json
+!/models/rgb-change-v3/model.onnx
+/scripts/.yolo_cfg/
+
+!/models/rgb-change-v3.1/
+/models/rgb-change-v3.1/*
+!/models/rgb-change-v3.1/manifest.json

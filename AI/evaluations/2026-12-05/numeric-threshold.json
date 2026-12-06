@@ -1,0 +1,59 @@
+{
+  "validation_threshold": 0.0023345949831081736,
+  "validation_baseline": [
+    817,
+    389,
+    72,
+    759
+  ],
+  "validation_candidate": [
+    818,
+    388,
+    72,
+    759
+  ],
+  "test": {
+    "all": {
+      "baseline": [
+        829,
+        365,
+        77,
+        753
+      ],
+      "candidate": [
+        830,
+        364,
+        77,
+        753
+      ]
+    },
+    "Kepler": {
+      "baseline": [
+        712,
+        201,
+        59,
+        491
+      ],
+      "candidate": [
+        713,
+        200,
+        59,
+        491
+      ]
+    },
+    "TESS": {
+      "baseline": [
+        117,
+        164,
+        18,
+        262
+      ],
+      "candidate": [
+        117,
+        164,
+        18,
+        262
+      ]
+    }
+  }
+}

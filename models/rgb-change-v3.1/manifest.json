@@ -1,0 +1,29 @@
+{
+  "weights_sha256": "e3b0970fc5d840ae5eeebfc9145e2422b95bf9255fcc293be6d60e685ecde54b",
+  "sha256": "e3b0970fc5d840ae5eeebfc9145e2422b95bf9255fcc293be6d60e685ecde54b",
+  "baseline_sha256": "6a2b2107f2283acadf6e49f7d9db3489cdf8ef59bce23b872a238afbaaf1ebce",
+  "threshold": 0.7,
+  "confirm": 0.15,
+  "input_size": 512,
+  "output_size": 256,
+  "model_id": "change-registered-v3-1",
+  "label": "Registered vegetation \u00b7 RGB v3.1",
+  "parent": "rgb-change-v3",
+  "max_residual_px": 0.65,
+  "min_phase_response": 0.8,
+  "benchmark": {
+    "dataset": "DynamicEarthNet RGB",
+    "test_pairs": 120,
+    "test_locations": 10,
+    "vegetation": {
+      "precision": 0.2505518309921209,
+      "recall": 0.3480946604789338,
+      "f1": 0.29137648272943906,
+      "tolerant_precision": 0.3561538518023542,
+      "tolerant_recall": 0.5020459713594615,
+      "coverage": 0.9650098164876302,
+      "tolerant_f1": 0.41669923869889297,
+      "abstention_rate": 0.03333333333333333
+    }
+  }
+}

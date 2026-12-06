@@ -1,6 +1,6 @@
 import { maxFiles, maxSide } from './changeApi.js';
 
-export const sameSize = (a, b) => Boolean(a && b && a.width === b.width && a.height === b.height);
+export const sameSize = (a, b) => Boolean(a?.width && b?.width && a.width === b.width && a.height === b.height);
 export const swapInputs = (input) => ({ ...input, before: input.after, after: input.before });
 
 export function fileFormat(bytes) {
@@ -27,7 +27,17 @@ export function fileFormat(bytes) {
 export async function inspectFile(blob, role, name = blob.name) {
   if (!blob.size || blob.size > maxFiles) throw new Error('The file is empty or exceeds the upload budget.');
   const bytes = new Uint8Array(await blob.arrayBuffer());
-  const format = fileFormat(bytes);
+  let format;
+  try {
+    format = fileFormat(bytes);
+  } catch (error) {
+    const extension = name?.split('.').pop()?.toLowerCase();
+    // The service sniffs and validates these raster formats. Keep their original bytes.
+    const serviceFormats = ['tif','tiff','gif','bmp','avif','heic','heif','jp2','j2k','ico','ppm','pgm','pbm','tga','pcx'];
+    if (role === 'valid_mask' || !serviceFormats.includes(extension) ||
+        error.message !== 'Choose a supported JPEG, PNG or WebP file.') throw error;
+    return { blob, format: extension, name, size: blob.size, date: '', serverPreview: true };
+  }
   const mask = role === 'valid_mask';
   if (mask && (format !== 'png' || bytes[25] !== 0 || bytes[24] > 8)) throw new Error('The joint quality mask must be a grayscale black-and-white PNG.');
   const image = await createImageBitmap(blob).catch(() => { throw new Error('This image could not be decoded.'); });
@@ -59,7 +69,7 @@ export function inputError(input, aligned, example) {
   if ((input.before.date && !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(input.before.date)) ||
       (input.after.date && !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(input.after.date))) return 'Enter valid dates.';
   if (input.before.date && input.after.date && input.before.date > input.after.date) return 'The earlier observation date must precede the later date. Correct the order or edit the dates.';
-  if (input.valid_mask && !sameSize(input.valid_mask, input.before) && !sameSize(input.valid_mask, input.after)) {
+  if (input.valid_mask && !input.before.serverPreview && !input.after.serverPreview && !sameSize(input.valid_mask, input.before) && !sameSize(input.valid_mask, input.after)) {
     return 'The mask dimensions must match either original image.';
   }
   if (Object.values(input).reduce((size, file) => size + (file?.size ?? 0), 0) > maxFiles) {

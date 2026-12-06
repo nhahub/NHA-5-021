@@ -1,0 +1,9 @@
+# The owner authorized publishing this bounded reference dataset.
+# Keep future credentials, user-specific data and model/index artifacts local.
+.env
+.env.*
+!.env.example
+/private/
+/indexes/
+/embeddings/
+__pycache__/

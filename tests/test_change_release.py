@@ -38,7 +38,7 @@ def multipart(parts):
 
 class ContractTests(unittest.TestCase):
     def test_water_catalog_ships_the_three_validation_finalists(self):
-        releases = ROOT / "models/rgb-change-v2"
+        releases = ROOT / "AI/models/rgb-change-v2"
         catalog = json.loads((releases / "catalog.json").read_text())
         report = json.loads((ROOT / "docs/research/hassan-gebril/results/water-change-benchmark.json").read_text())
         selected = report["ranking"][:3]

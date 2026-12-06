@@ -1,47 +1,36 @@
-import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Button } from '../components/common/primitives.jsx';
+import { Outlet, useLocation } from 'react-router-dom';
 import Footer from '../components/navigation/Footer.jsx';
 import PublicNavbar from '../components/navigation/PublicNavbar.jsx';
-import WorkspaceSidebar from '../components/navigation/WorkspaceSidebar.jsx';
-import { roles } from '../context/auth.js';
+import WorkspaceNavigation, { WorkspaceBreadcrumbs } from '../components/navigation/WorkspaceNavigation.jsx';
+import { workspaceForPath } from '../components/navigation/workspaceRoutes.js';
+import WorkspaceAccessibility from '../features/accessibility/WorkspaceAccessibility.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 
 function SkipLink() {
   return <a className="skip-link" href="#main-content">Skip to content</a>;
 }
 
-function PreviewBanner() {
-  const { preview, endPreview } = useAuth();
-  const navigate = useNavigate();
-  if (!preview) return null;
-  return (
-    <aside className="preview-banner" aria-label="Preview mode">
-      <span>Preview · {roles[preview.role].label}</span>
-      <Button variant="secondary" onClick={() => { endPreview(); navigate('/login'); }}>Exit preview</Button>
-    </aside>
-  );
+export function PublicLayout() {
+  return <PublicFrame><Outlet /></PublicFrame>;
 }
 
-export function PublicLayout() {
+function PublicFrame({ children }) {
   const landing = useLocation().pathname === '/';
   return (
     <div className={landing ? 'site-layout landing-layout' : 'site-layout'}>
       <SkipLink />
       <PublicNavbar landing={landing} />
-      <main id="main-content" tabIndex={-1}><Outlet /></main>
+      <main id="main-content" tabIndex={-1}>{children}</main>
       <Footer landing={landing} />
     </div>
   );
 }
 
 export function ExplorationLayout() {
-  const hub = useLocation().pathname.replace(/\/+$/, '') === '/hub';
-  const { session } = useAuth();
   return (
     <div className="site-layout">
       <SkipLink />
-      <PublicNavbar exploration hub={hub} roleLabel={hub ? roles[session?.role]?.label : undefined} />
-      <PreviewBanner />
+      <PublicNavbar />
       <main id="main-content" tabIndex={-1}><Outlet /></main>
       <Footer />
     </div>
@@ -49,15 +38,25 @@ export function ExplorationLayout() {
 }
 
 export function WorkspaceLayout() {
+  return <WorkspaceFrame><Outlet /></WorkspaceFrame>;
+}
+
+export function MethodologyLayout() {
+  const { session } = useAuth();
+  const Frame = session ? WorkspaceFrame : PublicFrame;
+  return <Frame><Outlet /></Frame>;
+}
+
+function WorkspaceFrame({ children }) {
+  const { pathname } = useLocation();
+  const workspace = workspaceForPath(pathname);
   return (
-    <div className="workspace-layout">
-      <SkipLink />
-      <WorkspaceSidebar />
+    <><SkipLink /><PublicNavbar /><div className={`workspace-full${workspace ? ' workspace-layout' : ''}`}>
+      {workspace && <WorkspaceNavigation workspace={workspace} />}
       <div className="workspace-content">
-        <div className="workspace-bar"><Link to="/hub">Exploration Hub</Link></div>
-        <PreviewBanner />
-        <main id="main-content" tabIndex={-1} className="workspace-main"><Outlet /></main>
+        {pathname.replace(/\/$/, '') !== '/account' && <div className="workspace-bar"><WorkspaceAccessibility key={pathname} /></div>}
+        <main id="main-content" tabIndex={-1} className="workspace-main"><WorkspaceBreadcrumbs />{children}</main>
       </div>
-    </div>
+    </div></>
   );
 }

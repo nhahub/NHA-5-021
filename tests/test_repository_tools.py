@@ -140,18 +140,17 @@ class BranchHelperTests(unittest.TestCase):
         self.assertFalse(any("push" in call or call[0] == "fetch" for call in calls))
         self.assertEqual(len(state), 2)
 
-    def test_apply_skips_existing_heads_and_never_pushes_main(self):
-        run, calls, state = self.fake_git()
-        with patch.object(branches, "git", side_effect=run):
-            branches.setup(ROOT, apply=True)
-            branches.setup(ROOT, apply=True)
-        pushes = [call for call in calls if "push" in call]
-        self.assertEqual(len(pushes), 1)
-        self.assertIn("--atomic", pushes[0])
-        self.assertFalse(any("--force" in arg or arg.endswith(":refs/heads/main") for arg in pushes[0]))
-        self.assertEqual(state["hassan-gebril"], EXISTING)
-        self.assertEqual(state["main"], BASE)
-        self.assertEqual(set(state), {"main", *branches.BRANCHES})
+    def test_apply_refuses_creation_and_accepts_complete_inventory(self):
+        for complete in (False, True):
+            heads = {"main": BASE, **{b: EXISTING for b in branches.BRANCHES}} if complete else None
+            run, calls, _ = self.fake_git(heads=heads)
+            with patch.object(branches, "git", side_effect=run):
+                if complete:
+                    branches.setup(ROOT, apply=True)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "creation is disabled"):
+                        branches.setup(ROOT, apply=True)
+            self.assertFalse(any("push" in call or "fetch" in call for call in calls))
 
     def test_wrong_repository_rejected(self):
         run, calls, _ = self.fake_git(remote="https://github.com/other/repo.git")
@@ -178,22 +177,6 @@ class BranchHelperTests(unittest.TestCase):
                 run, _, _ = self.fake_git(heads=heads)
                 with patch.object(branches, "git", side_effect=run), self.assertRaises(RuntimeError):
                     branches.setup(ROOT, apply=True)
-
-    def test_dirty_checkout_and_remote_race_block_push(self):
-        for options in ({"dirty": True}, {"changed": True}):
-            with self.subTest(options=options):
-                run, calls, _ = self.fake_git(**options)
-                with patch.object(branches, "git", side_effect=run), self.assertRaises(RuntimeError):
-                    branches.setup(ROOT, apply=True)
-                self.assertFalse(any("push" in call for call in calls))
-
-    def test_server_refusal_propagates_without_retry_or_rollback(self):
-        run, calls, state = self.fake_git(push_fails=True)
-        with patch.object(branches, "git", side_effect=run), self.assertRaises(RuntimeError):
-            branches.setup(ROOT, apply=True)
-        self.assertEqual(sum("push" in call for call in calls), 1)
-        self.assertEqual(len(state), 2)
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,2245 @@
+{
+  "source": "https://huggingface.co/datasets/omkarsoak/TERRA-CD/tree/594292967d250b2e8e7fa577f2ec4b730e40819f",
+  "city_model": {
+    "validation": {
+      "counts": [
+        4658,
+        3621,
+        23069,
+        14310,
+        6283,
+        26219,
+        0,
+        2,
+        69,
+        43,
+        107,
+        1875,
+        102,
+        651825
+      ],
+      "dry_fpr": 0.00015648371878955241,
+      "vegetation": {
+        "precision": 0.656968689387642,
+        "recall": 0.27789498359118614
+      },
+      "water": {
+        "precision": 0.28289473684210525,
+        "recall": 0.021640664318067437
+      }
+    },
+    "test": {
+      "counts": [
+        13245,
+        7965,
+        36995,
+        28936,
+        11952,
+        46164,
+        35,
+        61,
+        3906,
+        25,
+        160,
+        4014,
+        66,
+        1288538
+      ],
+      "dry_fpr": 5.1220840984123094e-05,
+      "vegetation": {
+        "precision": 0.6792650326902637,
+        "recall": 0.33653263124301896
+      },
+      "water": {
+        "precision": 0.21352313167259787,
+        "recall": 0.007518796992481203
+      }
+    },
+    "cohorts": {
+      "train": [
+        "Germany_Hamburg_SW_2019_4.tif",
+        "Germany_Hannover_N_2019_3.tif",
+        "Austria_Vienna_SE_2019_4.tif",
+        "France_Paris_S_2019_4.tif",
+        "California_SanFrancisco_S_2019_2.tif",
+        "Greece_Salonika_C_2019_2.tif",
+        "Colorado_ColoradoSprings_N_2019_1.tif",
+        "Connecticut_Stamford_W_2019_4.tif",
+        "California_Fresno_SE_2019_4.tif",
+        "Alabama_Birmingham_S_2019_4.tif",
+        "Bosnia_Sarajevo_W_2019_1.tif",
+        "Alabama_Montgomery_E_2019_1.tif",
+        "Germany_Essen_S_2019_3.tif",
+        "FederalDistrict_WashingtonDC_N_2019_2.tif",
+        "Germany_Munich_NE_2019_1.tif",
+        "Denmark_Copenhagen_E_2019_4.tif",
+        "Delaware_ColumbiaD_NE_2019_3.tif",
+        "Alabama_Huntsville_N_2019_4.tif",
+        "Arizona_Phoenix_NE_2019_1.tif",
+        "California_LA_E_2019_2.tif",
+        "Germany_Bremen_NE_2019_2.tif",
+        "Alabama_Mobile_S_2019_2.tif",
+        "California_Sacramento_SE_2019_4.tif",
+        "Alabama_Cleveland_NW_2019_4.tif",
+        "Germany_Cologne_S_2019_4.tif",
+        "California_SanJose_E_2019_2.tif",
+        "Connecticut_Bridgeport_N_2019_3.tif",
+        "Georgia_Atlanta_W_2019_3.tif",
+        "Germany_Berlin_N_2019_3.tif",
+        "Arkansas_FortSmith_SE_2019_4.tif",
+        "Connecticut_Waterbury_SE_2019_3.tif",
+        "California_SanDiego_W_2019_2.tif",
+        "Belarus_Minsk_W_2019_4.tif",
+        "Alabama_Toledo_NE_2019_4.tif",
+        "Germany_Frankfurt_SW_2019_3.tif",
+        "Arizona_Tucson_SE_2019_3.tif",
+        "Germany_Dusseldorf_NE_2019_4.tif",
+        "Arkansas_Jonesboro_C_2019_1.tif",
+        "Alabama_Cincinnati_S_2019_3.tif",
+        "Bulgaria_Sofia_E_2019_2.tif",
+        "Connecticut_NewHaven_C_2019_3.tif",
+        "Colorado_FortCollins_SE_2019_2.tif",
+        "Croatia_Zagreb_NE_2019_4.tif",
+        "Germany_Stuttgart_N_2019_4.tif",
+        "Finland_Helsinki_NE_2019_3.tif",
+        "Germany_Duisburg_N_2019_3.tif",
+        "Colorado_Denver_S_2019_1.tif",
+        "CzechRepublic_Prague_SE_2019_3.tif"
+      ],
+      "validation": [
+        "NewMexico_Albuquerque_S_2019_3.tif",
+        "Ukraine_Donetsk_E_2019_1.tif",
+        "Arkansas_LittleRock_C_2019_1.tif",
+        "Alabama_Dayton_W_2019_1.tif",
+        "NorthCarolina_Greensboro_S_2019_2.tif",
+        "Nevada_Reno_SW_2019_1.tif",
+        "NewMexico_SantaFe_SE_2019_1.tif",
+        "Oklahoma_Tulsa_S_2019_3.tif",
+        "Hungary_Budapest_NE_2019_4.tif",
+        "Georgia_Augusta_N_2019_4.tif"
+      ],
+      "test": [
+        "Serbia_Belgrade_SE_2019_3.tif",
+        "Arkansas_Fayetteville_NE_2019_2.tif",
+        "Pennsylvania_Coudersport_N_2019_1.tif",
+        "Indiana_Indianapolis_SW_2019_2.tif",
+        "Mississippi_Southaven_S_2019_3.tif",
+        "Illinois_Joliet_C_2019_3.tif",
+        "Idaho_Boise_S_2019_2.tif",
+        "Georgia_Columbus_NW_2019_1.tif",
+        "NorthCarolina_Fayetteville_S_2019_1.tif",
+        "Missouri_KansasCityMi_NE_2019_2.tif",
+        "Ukraine_Mykolaiv_SW_2019_3.tif",
+        "WestVirginia_Charleston_N_2019_4.tif",
+        "Romania_Bucharest_S_2019_1.tif",
+        "Georgia_Athens_N_2019_1.tif",
+        "Kentucky_Owensboro_W_2019_2.tif",
+        "Missouri_SpringfieldMi_C_2019_4.tif",
+        "Wyoming_Cheyenne_SW_2019_2.tif",
+        "Illinois_Southbend_NE_2019_3.tif",
+        "Minnesota_Duluth_E_2019_3.tif",
+        "Washington_Seattle_C_2019_4.tif"
+      ]
+    },
+    "thresholds": [
+      [
+        0.65,
+        0.4
+      ],
+      [
+        0.45,
+        0.3
+      ]
+    ],
+    "sha256": "0a653aa10e5bc1a299ea5273d952d234babd0bd8fb4863b10af72ad0db61b6df"
+  },
+  "direct_water_candidate": {
+    "threshold": 0.05,
+    "validation": {
+      "precision": 0.004257950530035336,
+      "recall": 0.12128837443381983,
+      "dry_fpr": 0.08505350362443907,
+      "f05": 0.005276132179152054,
+      "counts": [
+        0,
+        0,
+        27727,
+        0,
+        0,
+        40529,
+        16,
+        28029,
+        53,
+        225,
+        28330,
+        1693,
+        55440,
+        651825
+      ]
+    },
+    "test": {
+      "precision": 0.026117225994655945,
+      "recall": 0.5357537966408529,
+      "dry_fpr": 0.13298572857703655,
+      "f05": 0.03225345512186321,
+      "counts": [
+        0,
+        0,
+        50298,
+        0,
+        0,
+        86710,
+        4644,
+        70348,
+        3275,
+        683,
+        128290,
+        1341,
+        168028,
+        1263504
+      ]
+    },
+    "new_cities": [
+      "Illinois_Rockford_S_2019_1.tif",
+      "Wisconsin_Kenosha_N_2019_1.tif",
+      "Moldova_Kishinev_C_2019_4.tif",
+      "Iowa_Davenport_SW_2019_1.tif",
+      "Utah_Provo_SW_2019_4.tif",
+      "RhodeIsland_Warwick_NW_2019_1.tif",
+      "Oregon_Hillsboro_E_2019_2.tif",
+      "SouthDakota_SiouxFalls_E_2019_1.tif",
+      "Mississippi_Jackson_SW_2019_4.tif",
+      "Missouri_Columbia_SW_2019_4.tif",
+      "Iowa_CedarRapids_N_2019_2.tif",
+      "RhodeIsland_Pawtucket_NW_2019_4.tif",
+      "Spain_Seville_SE_2019_4.tif",
+      "Ukraine_Kiev_NW_2019_4.tif",
+      "Poland_Krakow_NE_2019_2.tif",
+      "Louisianna_NewOrleans_NE_2019_4.tif",
+      "Pennsylvania_Allentown_C_2019_3.tif",
+      "Maryland_Fredrick_S_2019_1.tif",
+      "Illinois_FortWayne_N_2019_1.tif",
+      "NorthCarolina_Wilmington_C_2019_1.tif"
+    ]
+  },
+  "numeric": {
+    "validation": {
+      "incumbent": {
+        "tp": 768,
+        "tn": 833,
+        "fp": 369,
+        "fn": 69
+      },
+      "candidate": {
+        "tp": 689,
+        "tn": 892,
+        "fp": 310,
+        "fn": 148
+      }
+    },
+    "test": {
+      "incumbent": {
+        "tp": 745,
+        "tn": 866,
+        "fp": 335,
+        "fn": 72
+      },
+      "candidate": {
+        "tp": 659,
+        "tn": 924,
+        "fp": 277,
+        "fn": 158
+      }
+    },
+    "outside": {
+      "incumbent": {
+        "tp": 6,
+        "tn": 5,
+        "fp": 3,
+        "fn": 1
+      },
+      "candidate": {
+        "tp": 5,
+        "tn": 6,
+        "fp": 2,
+        "fn": 2
+      }
+    }
+  },
+  "tile_hashes": {
+    "train": {
+      "Germany_Hamburg_SW_2019_4.tif": {
+        "Germany_Hamburg_SW_2019_4.tif": "a8f71793487d001dca7395e2065e07f35651c1614983a463046aa520f6677759",
+        "m_Germany_Hamburg_SW_2019_4.tif": "168fa2eefbf91545653d7ca7e8e57403aac2b9b59ec5b04648a716724309ad59",
+        "Germany_Hamburg_SW_2024_4.tif": "cc75ed228aac29e40f5fa52ba4473c09a757edd403aafbc852452a5f112dedda",
+        "m_Germany_Hamburg_SW_2024_4.tif": "f6720880fe45f4eb17970f48313ebf8848c2e0b4a70ca1f76dbcf4ad44976ce8"
+      },
+      "Germany_Hannover_N_2019_3.tif": {
+        "Germany_Hannover_N_2019_3.tif": "d24e6f98c5a28b13785d94bcba567a287e2e4e5c4166e21b36a8de176eb9e49c",
+        "m_Germany_Hannover_N_2019_3.tif": "b033e1c733f57c56c608d5cf40d3c146c2888c4f7e91f20d21eab89cf5c66d29",
+        "Germany_Hannover_N_2024_3.tif": "ff7ed9f560237d48374d1adb2d7d397cb3301ba883400695e5591446b6d6d6e4",
+        "m_Germany_Hannover_N_2024_3.tif": "c82c1e868bd695ddeef6d992e0f6b96313953262899de36eb767c0756a17a18d"
+      },
+      "Austria_Vienna_SE_2019_4.tif": {
+        "Austria_Vienna_SE_2019_4.tif": "410f846e4d9a5ad5a7557772ded089ebd9b51a7045086b301fc6703f8f8a290d",
+        "m_Austria_Vienna_SE_2019_4.tif": "2896e64357058f4e89af229ff019e523a0d5fdcbbe9043c1c48021aa17f32d02",
+        "Austria_Vienna_SE_2024_4.tif": "92df19579e8d36724ce54fa84c0123c08a90f4ce2795568f546dc23d059871bf",
+        "m_Austria_Vienna_SE_2024_4.tif": "7dcb9ea715a694786c5ae1722ca18cc8f399993e2c5cc98824cb12e3504d4f75"
+      },
+      "France_Paris_S_2019_4.tif": {
+        "France_Paris_S_2019_4.tif": "9507bc41bb084460869056f70536d76cb08cf6010c98d65b09494eb8218759d5",
+        "m_France_Paris_S_2019_4.tif": "14f154af5d7bc2bad7fadbe8e4c8b512034988eccbe3349b953585f3d1c23680",
+        "France_Paris_S_2024_4.tif": "8163d686c5b54f5afd919710a076a933a4365c7005fb0a504110b67652e28d0e",
+        "m_France_Paris_S_2024_4.tif": "1c9e393bad2dc64f79cad33285935635021934f35050431b9bbd17ad950a5ce2"
+      },
+      "California_SanFrancisco_S_2019_2.tif": {
+        "California_SanFrancisco_S_2019_2.tif": "d0371e90ecd2cc5d6811f2c58bd57cb4bb2d94c1763ae527f154095afd3d7ba6",
+        "m_California_SanFrancisco_S_2019_2.tif": "b1ac8b43ede3d6bc71290b5b240d91f9f357ad327479b7ff695a8c84ced372f9",
+        "California_SanFrancisco_S_2024_2.tif": "eed9d1f283fb3a9ad1d9da86ea75210a6ba410d20a10f2c04f6fbdad61ccbed6",
+        "m_California_SanFrancisco_S_2024_2.tif": "c10d8c22a222e5b86269aab373936ccff95594009e487de214f9d0cbb25df500"
+      },
+      "Greece_Salonika_C_2019_2.tif": {
+        "Greece_Salonika_C_2019_2.tif": "51f85603880a96f9a3fcfb614e19f20018563791b216fba1e5e17cdc4cdb0f06",
+        "m_Greece_Salonika_C_2019_2.tif": "32752169b7e3966f723ecc850e1ec31472a23b955c1799af77196c9a05906cc3",
+        "Greece_Salonika_C_2024_2.tif": "0097010997a51bd31170305412f2068c5eec72a6e335e40a9f45f0bf3ecbd65b",
+        "m_Greece_Salonika_C_2024_2.tif": "622d0d6b18a0b937331da1be5d23faac2ebefbe2e197583a074706dce6e868db"
+      },
+      "Colorado_ColoradoSprings_N_2019_1.tif": {
+        "Colorado_ColoradoSprings_N_2019_1.tif": "77501c7616425ab5a3892834f8b7bb0dcc11f43e6d48db454e43c4980f36e12c",
+        "m_Colorado_ColoradoSprings_N_2019_1.tif": "36a336b1c8780aa0d532137a1a353847032933f3c63453c606d7ca01b1d71940",
+        "Colorado_ColoradoSprings_N_2024_1.tif": "723578885cbffd6bcb5bbc5a6d8db0ae955bc9ff5f5d2633f2afad06fd92e754",
+        "m_Colorado_ColoradoSprings_N_2024_1.tif": "44bc5d84c54789e69c4c23e01761c795c0820062a2c5982f96214202fced134b"
+      },
+      "Connecticut_Stamford_W_2019_4.tif": {
+        "Connecticut_Stamford_W_2019_4.tif": "05c248fdc17cf5647f9633a6cef21938ebf24d91ad1470b95f7dffd694904543",
+        "m_Connecticut_Stamford_W_2019_4.tif": "3dc904b6b306ce7be3719f4d259621d0fd3b3274008f5fcc1d52b6e64f5b279e",
+        "Connecticut_Stamford_W_2024_4.tif": "d48c1c28f4c992c8741c5f8d3d5e4c105bfce7e15fb28f1ef848a9cf4960ca87",
+        "m_Connecticut_Stamford_W_2024_4.tif": "a01cff1ae3709123b4534a9cf7477c6a5fd0f6d3c0ae2ff40c90f5f1370032ad"
+      },
+      "California_Fresno_SE_2019_4.tif": {
+        "California_Fresno_SE_2019_4.tif": "65117d44d3b594ea457063e7aa4d87ab604a1f7b44733f4f9efd6bc2f4cc0f2b",
+        "m_California_Fresno_SE_2019_4.tif": "3ec2da303cb77c83251fd70f1ab8cbaba83c6f5ecffb1ff4ddb9bbd946455132",
+        "California_Fresno_SE_2024_4.tif": "9f3d3aacb21446be8c8a257f9b620179efa94507504aed520133c24d50b6f774",
+        "m_California_Fresno_SE_2024_4.tif": "58c8f59ebc1d2b01b6a57520a2e3061796c5b81efa70c248ec87072c2571bdbe"
+      },
+      "Alabama_Birmingham_S_2019_4.tif": {
+        "Alabama_Birmingham_S_2019_4.tif": "6d34fa7e886341d99f693df7341a4adf3a5976ab1483c579f37b2b74ea415b27",
+        "m_Alabama_Birmingham_S_2019_4.tif": "626b0931ac8b8efa4d0e0d291d3cfaa9e35040e470e95f65e340876afcaa445b",
+        "Alabama_Birmingham_S_2024_4.tif": "8b56e9153d5a4a459036517de83eecaa10c5d65ac9bfa4f76524c940d1b7653b",
+        "m_Alabama_Birmingham_S_2024_4.tif": "16bb95695dcd01f70250849cdbdf8dc79e5875e757eb50ba644bcee5ddf15a95"
+      },
+      "Bosnia_Sarajevo_W_2019_1.tif": {
+        "Bosnia_Sarajevo_W_2019_1.tif": "9ae8d760b0f9b9854d48a88db87470bad51e1f468bb71ca489e2fcebfdd02ea3",
+        "m_Bosnia_Sarajevo_W_2019_1.tif": "eea5d6d6198ccd6dace034b0b2b6f695c45228a5c759835ba44093aaaaf55f17",
+        "Bosnia_Sarajevo_W_2024_1.tif": "9f9c04f4c6447f11914dcca4f2db39ed9106af6292d52b2477f0be2190373cd4",
+        "m_Bosnia_Sarajevo_W_2024_1.tif": "74b1a69f99a16fe470c6b4157dc0c6129712b875de7c08c8a1859305817263ce"
+      },
+      "Alabama_Montgomery_E_2019_1.tif": {
+        "Alabama_Montgomery_E_2019_1.tif": "f9341b3884fac31d46875cbd2482eaf17e80a6a6c57cf50dd656211c8a312495",
+        "m_Alabama_Montgomery_E_2019_1.tif": "1df3d6ddfeb5ed62185c0d48b1728f43a366fa992fcf71f5101e7fecae29160f",
+        "Alabama_Montgomery_E_2024_1.tif": "90d819bb10eb307988be32c4f87ea07003a2f98ee1d907c952f32aa22255d0de",
+        "m_Alabama_Montgomery_E_2024_1.tif": "6cc89c5c472ba8d4d164b995133ee878e824570c91c65abd594802e0a73822f3"
+      },
+      "Germany_Essen_S_2019_3.tif": {
+        "Germany_Essen_S_2019_3.tif": "92cc1ad388227a840a25d382bfcc874d901a796b23c5fcde58d1975184dddd5c",
+        "m_Germany_Essen_S_2019_3.tif": "fc33bb883fb1132550e89d0a5a251d05ff9135530f6da5e49e16e8aa1890d774",
+        "Germany_Essen_S_2024_3.tif": "87c9b8a617102b642be9d4aa6a9cb4795e10ee87ed03cec46c112bfaa6eb9095",
+        "m_Germany_Essen_S_2024_3.tif": "e13a09653ef40962e694da64fdcdb5566a92c7f26ae0fbee581f8b98e3838f2c"
+      },
+      "FederalDistrict_WashingtonDC_N_2019_2.tif": {
+        "FederalDistrict_WashingtonDC_N_2019_2.tif": "a6ec05048df08f3b3528d8c3960c6374d27b0ebcff3bc20b801636bc35359bd6",
+        "m_FederalDistrict_WashingtonDC_N_2019_2.tif": "323f7828cd96213296ed9a5bc4292d4589efbe8ede10cab101967fdce0dcfd38",
+        "FederalDistrict_WashingtonDC_N_2024_2.tif": "68c517e1b03e8fa2a5b2f80de93869e389fac7c1a256f0108e86721ec52b459c",
+        "m_FederalDistrict_WashingtonDC_N_2024_2.tif": "e3ec62d6da6fa74eb3b10ff67dc545123f9ef6b7cca09a90c43c24df07271c87"
+      },
+      "Germany_Munich_NE_2019_1.tif": {
+        "Germany_Munich_NE_2019_1.tif": "dac6fb1bc409e33409f752a00334392c9882dd09a2b0765bddfb24bbed28133e",
+        "m_Germany_Munich_NE_2019_1.tif": "2d6599b300395f0c89be143ee3818ab41ef8697e525dc605a463e2303b0c6b14",
+        "Germany_Munich_NE_2024_1.tif": "8ee648eced8530ca8b7e6c47547ba4e197910335138faa0afcb50bb3105e54bb",
+        "m_Germany_Munich_NE_2024_1.tif": "eeede957c24cb3f77be323a69f7a225e86efafd2241c66f6c8abd98cc8d1826a"
+      },
+      "Denmark_Copenhagen_E_2019_4.tif": {
+        "Denmark_Copenhagen_E_2019_4.tif": "114b7301edd1595fe8818ccdc41da4d15b08fadb05c5c388f80fdc2fede7d4af",
+        "m_Denmark_Copenhagen_E_2019_4.tif": "40048db2487a8f39ce9fce294a4c02f15f4a50803b62018afe9390f2134a780d",
+        "Denmark_Copenhagen_E_2024_4.tif": "d10d4d926a527c29b343c3ab30dd9d25d616384925704f9be5133a75a52fe365",
+        "m_Denmark_Copenhagen_E_2024_4.tif": "027ac4b84014456a5f63edbf6bc80dc83cec4c159d81b407414aece8888b16aa"
+      },
+      "Delaware_ColumbiaD_NE_2019_3.tif": {
+        "Delaware_ColumbiaD_NE_2019_3.tif": "c918888689adf0a022fc8d022ab1f7e31b41aad803da8d5e9d524a658ad54548",
+        "m_Delaware_ColumbiaD_NE_2019_3.tif": "06d987dfe49756b44dc1851c844ff512412d59adcb626cec2506d179f0594f3f",
+        "Delaware_ColumbiaD_NE_2024_3.tif": "32b67e9693ff0d47e83a48595c9ca1b0bed083fc73335a467be5b4f42099d882",
+        "m_Delaware_ColumbiaD_NE_2024_3.tif": "3de23d19964b3103a34fc29d59f6215d5466e80b98a8ece123aefe9350111c48"
+      },
+      "Alabama_Huntsville_N_2019_4.tif": {
+        "Alabama_Huntsville_N_2019_4.tif": "f3a0cf3c6eae06c53b49cbb57d32827cf0c51b3753af9ea0d62065cbe8afa164",
+        "m_Alabama_Huntsville_N_2019_4.tif": "31534d60d8fdc00695b7b6b27e5a3ff900271f5727895f06ef71105167042a97",
+        "Alabama_Huntsville_N_2024_4.tif": "4d082aed1f936ed1384bf66ba07ebdece049716155ba370d88bed00501e8f908",
+        "m_Alabama_Huntsville_N_2024_4.tif": "2848d9ba3f7ccd45bb799cc9e403aece9c9ae13fb6861da20ab2466567a4b2c9"
+      },
+      "Arizona_Phoenix_NE_2019_1.tif": {
+        "Arizona_Phoenix_NE_2019_1.tif": "b8d3a07d803f3e56514907c0a0d6a1399f6d3b6632a5f949f4657d1e7e647ed0",
+        "m_Arizona_Phoenix_NE_2019_1.tif": "f02fe6050208d697837cbd4a0195a8bbd74396ef3277bec0fffa701340d68188",
+        "Arizona_Phoenix_NE_2024_1.tif": "19aadf33308ac901303116639ab4eae998709f63b51137fde2cd39a1f3fcd216",
+        "m_Arizona_Phoenix_NE_2024_1.tif": "6685a4650a605aa60113916043bcffe6ae088b8c1741e8d6779d337375910f01"
+      },
+      "California_LA_E_2019_2.tif": {
+        "California_LA_E_2019_2.tif": "ef9a3b89c74df300ac423597288c6d57a0e5033fcef2f1a1ee33570b828482b9",
+        "m_California_LA_E_2019_2.tif": "f0f472a47d92a3b9da8b962cf05c8ef1fec9498df8761456f8c521394d715092",
+        "California_LA_E_2024_2.tif": "392bd94def99f7556ff82837e03c6bd7f073f6d4b3bf5f5e1761c88f5795c879",
+        "m_California_LA_E_2024_2.tif": "9b81691c8701b7ded77aacdd87777d0ebd12bd138d1c4fcb6c9da27c990ff8c6"
+      },
+      "Germany_Bremen_NE_2019_2.tif": {
+        "Germany_Bremen_NE_2019_2.tif": "65ae218f354fa8eb6d6fd00c0b8a5464564bac6ac6778013e099073a8ed08c87",
+        "m_Germany_Bremen_NE_2019_2.tif": "90526808edce60fb27f25ba168f5a56740404a1866171c10de3a46205c5edf7b",
+        "Germany_Bremen_NE_2024_2.tif": "50e7e244cf685b6bfab5e9d1f37e7b2a35292f286bba779fb35eab55029934f0",
+        "m_Germany_Bremen_NE_2024_2.tif": "239ba22234b63b3318642568228f2e2aa4bc948b2fdbb89b9af471d1be1b8224"
+      },
+      "Alabama_Mobile_S_2019_2.tif": {
+        "Alabama_Mobile_S_2019_2.tif": "a4967b822b3ca2a542081432405e12bb7fde11935393d53121bdbff19f320cc0",
+        "m_Alabama_Mobile_S_2019_2.tif": "cbf774da4d77fd86157da94e98e15191a1b57a66094aa57a5b35a6242c77a14b",
+        "Alabama_Mobile_S_2024_2.tif": "3248b2868be661850207edd3a620c2fb02e36334d3dbf53244ee3d5c014c1ae3",
+        "m_Alabama_Mobile_S_2024_2.tif": "2b3b05d79a3d682c62f2ea71aaecc2c75e3334eeb807b0d328f4ea4a6bb86c4a"
+      },
+      "California_Sacramento_SE_2019_4.tif": {
+        "California_Sacramento_SE_2019_4.tif": "0c2daab157247d72856c79d20f91e66cc2ca5476850bd87f655bc777c1821801",
+        "m_California_Sacramento_SE_2019_4.tif": "53ffba89938244aa94fa5d835f7aa247c04efdb082bc48474225b443b987122d",
+        "California_Sacramento_SE_2024_4.tif": "4d323931dafe0bc708dc124b65e2463ccfc523d58e2adb53fa686010a170b424",
+        "m_California_Sacramento_SE_2024_4.tif": "8292d0a91cd012d3e83e511545f06ce15ebd28b5dc28d4723dc32b1db90f9595"
+      },
+      "Alabama_Cleveland_NW_2019_4.tif": {
+        "Alabama_Cleveland_NW_2019_4.tif": "2abab87e5c90f582ef3aaf816e3035b190f1a85a7f508d0e4c43be61795163ed",
+        "m_Alabama_Cleveland_NW_2019_4.tif": "5fc6c41a229aa43a7f0960099d3dc9c2bf5bd0ca72cdc60cef71cabeb1594746",
+        "Alabama_Cleveland_NW_2024_4.tif": "2136d6ad8f329d71981cb83ab9f8f103a726545e013a760f5ecbba559a082fb6",
+        "m_Alabama_Cleveland_NW_2024_4.tif": "ac312b5e94837825f28b1a364f4c4a3967c6e124ef511353cae351b987fc18dd"
+      },
+      "Germany_Cologne_S_2019_4.tif": {
+        "Germany_Cologne_S_2019_4.tif": "494ac66307716ba302885644397cbc72b6c54c340f7d89e7a068ecda48750215",
+        "m_Germany_Cologne_S_2019_4.tif": "976d4799704660e828d2764cf9dd31b1cc0c73b90abdfa5103cc02296a48a113",
+        "Germany_Cologne_S_2024_4.tif": "a42e7d47035ff6b3e68eedc016a24b87ed079aea0eb5dc185d0da28355bfd698",
+        "m_Germany_Cologne_S_2024_4.tif": "8bb71a004e9919a384524e4a40399bb49bfedb3d85817c706d81ed5376947df5"
+      },
+      "California_SanJose_E_2019_2.tif": {
+        "California_SanJose_E_2019_2.tif": "1995d2358d33dbb69b73261cd993e132a746d8965e1842c36025ae58d846f284",
+        "m_California_SanJose_E_2019_2.tif": "34889b77287345a2e06c221ea50db26c58ced95bc8f00da72fafd8f48b39885d",
+        "California_SanJose_E_2024_2.tif": "face5efeb09a2db1c4d6f38d438a3006b377eb3424cefd2fa974cce9c2310f21",
+        "m_California_SanJose_E_2024_2.tif": "29b6176390a5d8ed7ebd10666ea5286b8fa07c4831e7e7d56116bf40426c083f"
+      },
+      "Connecticut_Bridgeport_N_2019_3.tif": {
+        "Connecticut_Bridgeport_N_2019_3.tif": "162a01c6d0e94cfaf8bfa815fd819efb081898151ae400c06e1e904d43b0a5ac",
+        "m_Connecticut_Bridgeport_N_2019_3.tif": "a4a1b47df834b26f61688a195c90dc4b44b7c1f25008915ac8f576147373231c",
+        "Connecticut_Bridgeport_N_2024_3.tif": "86fd2b2ddec081688fd253df1fd09188257fc3970653e69624c87003872b3411",
+        "m_Connecticut_Bridgeport_N_2024_3.tif": "e560b03278ba3800ff2749ff7e5f27caf5e505ec8cec1439c44bb4b4d784596b"
+      },
+      "Georgia_Atlanta_W_2019_3.tif": {
+        "Georgia_Atlanta_W_2019_3.tif": "ae37d6c694a9c9396f9f46e32a76615f7b1eaadfc19ece48020509fb772ff568",
+        "m_Georgia_Atlanta_W_2019_3.tif": "380a726a799e124deedbaf13750533e6efd60970b0d4947b48c45eae0b0a8e88",
+        "Georgia_Atlanta_W_2024_3.tif": "982a5aefb907d7b66518189f7a5a11c22e982d51cdd86229b9d4064c25faf959",
+        "m_Georgia_Atlanta_W_2024_3.tif": "37b5cb8a1f10effa6df5cbaf85801b310c899fba92baced873cabb29feb8ccb4"
+      },
+      "Germany_Berlin_N_2019_3.tif": {
+        "Germany_Berlin_N_2019_3.tif": "24ad6ecdbedce21a20b111439176b96ff7cecd0366ff298b52c5916907a5e221",
+        "m_Germany_Berlin_N_2019_3.tif": "b6fb772f91855d872e73c4359c7ede59282fbf8ccb7d067aebd9d0aa94a05acb",
+        "Germany_Berlin_N_2024_3.tif": "674d919813dd167afb6ac6733f71d85e7c8476849deac06ea9b6fcbd715fd23a",
+        "m_Germany_Berlin_N_2024_3.tif": "c7e3f4713a973444a2f883c6d9c127d575bfe16d2276dbfe65224230822c3f88"
+      },
+      "Arkansas_FortSmith_SE_2019_4.tif": {
+        "Arkansas_FortSmith_SE_2019_4.tif": "08d7dfecf190f74eb862392d30c447b4a36ef4dda22f78b0bf18f79f4b27c1f7",
+        "m_Arkansas_FortSmith_SE_2019_4.tif": "d3ca960f5059d6b33e81d607ea2feffd0759003450aac7c2c50c794e8811b920",
+        "Arkansas_FortSmith_SE_2024_4.tif": "d88ac8e7c957f71b3e133ac8a62bbb04834a9cf8c7361ee1823ee6c0412007eb",
+        "m_Arkansas_FortSmith_SE_2024_4.tif": "5e649794a1e9867838a7e7469471ac63d996e906b93c0fcef01467977f86951a"
+      },
+      "Connecticut_Waterbury_SE_2019_3.tif": {
+        "Connecticut_Waterbury_SE_2019_3.tif": "ed911d807354ad718c27224b7f961ebad6b3a8a27d7bea187117ed16e73d5b2e",
+        "m_Connecticut_Waterbury_SE_2019_3.tif": "c8c3d14eb82a60725024fa9761525f97c2e31ac46fee2ef2da3f282c12eee5cb",
+        "Connecticut_Waterbury_SE_2024_3.tif": "09dc9063b50adcc93e6a02c0f2626c8431e7bb45948c721eb9b8fe6f6b2c936d",
+        "m_Connecticut_Waterbury_SE_2024_3.tif": "7ad349f5de424795847296cfeb13cfafe528d954be894daedc93dc9b67cbaeda"
+      },
+      "California_SanDiego_W_2019_2.tif": {
+        "California_SanDiego_W_2019_2.tif": "27641207b88fd7223372dc8dfd6acb1b613db2a349077a008335dc283455b433",
+        "m_California_SanDiego_W_2019_2.tif": "85a18a0467c7dc89875ad531e32594698bf32de673a328ae81915bdc792a22bf",
+        "California_SanDiego_W_2024_2.tif": "d22986f9abc0ba94c053ba9df23a298c718cd80e969ed9dd2f32c5d000def0f6",
+        "m_California_SanDiego_W_2024_2.tif": "43355f4cb9ee83fc9859ae0704db71d40d7b58c85da128135e17a2b21643e90a"
+      },
+      "Belarus_Minsk_W_2019_4.tif": {
+        "Belarus_Minsk_W_2019_4.tif": "c26da3d8a08887980309ccd063efc770cf27d4b2f891102f3b62bae5434d3993",
+        "m_Belarus_Minsk_W_2019_4.tif": "29cd54bd7d91adf1da70b8f50cb61315c72fb2ca25d623d410349d31adb665c5",
+        "Belarus_Minsk_W_2024_4.tif": "54ecaf99fd7add9ac808a8592c91bd09b91cdd1f794dc6832b3908ee29807d28",
+        "m_Belarus_Minsk_W_2024_4.tif": "47dbf9e8d51d7f48859bac978f8cd2d7f93a913a6f3e4311efb7a3bec8beff2a"
+      },
+      "Alabama_Toledo_NE_2019_4.tif": {
+        "Alabama_Toledo_NE_2019_4.tif": "783fa17e5863663c4cfca6f697db65d7a1a29da10eddf640dcde82de4997837d",
+        "m_Alabama_Toledo_NE_2019_4.tif": "94f73da421f7b022e3e227678ccf032e9491c1cb3a08d1b06f75a8c65593004a",
+        "Alabama_Toledo_NE_2024_4.tif": "39c0aff08c3d465328c3c7a38725a318b23f27f87c40b37517569b24745ba325",
+        "m_Alabama_Toledo_NE_2024_4.tif": "61bb8cd703061d0afd1d6dbba9e365e8db454b9ca9d0707dff5bb0caff033aed"
+      },
+      "Germany_Frankfurt_SW_2019_3.tif": {
+        "Germany_Frankfurt_SW_2019_3.tif": "6dfcd8ec06cc5181382ee87389f3c2ff99cd8e6b34067b0a8a222e06410ee82f",
+        "m_Germany_Frankfurt_SW_2019_3.tif": "0e5553326d566de8d3d3a9a20115f391fe05794dfc76a6b8e927c81659c29989",
+        "Germany_Frankfurt_SW_2024_3.tif": "c6b2ce473c11d9063d7e9093a9910934143fa6d3e93419594aeb5991608e5a21",
+        "m_Germany_Frankfurt_SW_2024_3.tif": "78d6a016a4d250672ebb5ce3dea000eea5d70f397653cd57cf20e86902791130"
+      },
+      "Arizona_Tucson_SE_2019_3.tif": {
+        "Arizona_Tucson_SE_2019_3.tif": "b707ceda26c3a551509499b5eff3dc573cdd0e16827c9287caffc65d6872a129",
+        "m_Arizona_Tucson_SE_2019_3.tif": "feca4dd72401b892ddbf413d5f23340c306e83be2c6cc96507326d1ae8e94e81",
+        "Arizona_Tucson_SE_2024_3.tif": "7b37b5a150441f8fcece1601e95f4f9817b49a21c88b76e7053617c92cd2a309",
+        "m_Arizona_Tucson_SE_2024_3.tif": "ad19760d0e2162ba04f826bb8b175427234fb9c4a437401072e482d7f51dbaf6"
+      },
+      "Germany_Dusseldorf_NE_2019_4.tif": {
+        "Germany_Dusseldorf_NE_2019_4.tif": "2954add87f75de14b8a76115b25ccf8c5cfe5da18ff1503c156d9f66d143c1b8",
+        "m_Germany_Dusseldorf_NE_2019_4.tif": "2d8347510d35b216cd3aa43f3fce49a46d09efdcb4563710c3b9abd772da8e15",
+        "Germany_Dusseldorf_NE_2024_4.tif": "2e30d80085cdafce790aec498406c20b572d67d8eab1c9778c589a166309685f",
+        "m_Germany_Dusseldorf_NE_2024_4.tif": "78240824e2b715a64bd0e4355a7293e717ebe5e14c99506f43e407eaca3f9176"
+      },
+      "Arkansas_Jonesboro_C_2019_1.tif": {
+        "Arkansas_Jonesboro_C_2019_1.tif": "a9fe124c33b8a82c8d05c6f8b779a763293115cade06a37640b5c5924745b8a2",
+        "m_Arkansas_Jonesboro_C_2019_1.tif": "1ea01b444da518703674361f2a06a5de24464bf456bf1dc826f4d6b6cd8a2eae",
+        "Arkansas_Jonesboro_C_2024_1.tif": "78e30f18a0c136517eec52c8f8f8c220c834c17112d9298d49b2942868e8dde7",
+        "m_Arkansas_Jonesboro_C_2024_1.tif": "17e9bf1eefea68a676966686f4d85dae4032b251e424801d9e9bfe7815221219"
+      },
+      "Alabama_Cincinnati_S_2019_3.tif": {
+        "Alabama_Cincinnati_S_2019_3.tif": "5452d48f7e90e3e6385bcfce385b794834b344b62156966c6c947f55ecf1a801",
+        "m_Alabama_Cincinnati_S_2019_3.tif": "53bc765e7cdbf27a5599c7c9f5bc7eaa9fe9b703fb553145cfad6099bdece15c",
+        "Alabama_Cincinnati_S_2024_3.tif": "88316f6a13cb4e534acddbb4a2ca5cf87c9beef829596ded58b37d5f6cfe459a",
+        "m_Alabama_Cincinnati_S_2024_3.tif": "ca45a95f002b3196e2e6c4c7eeb71196a4749a40d0e93998390fecb0e2a87e1c"
+      },
+      "Bulgaria_Sofia_E_2019_2.tif": {
+        "Bulgaria_Sofia_E_2019_2.tif": "fcb8111e39b07b88b5dae0c3f681b2febc4608d1b6b20b8994c21449c795586b",
+        "m_Bulgaria_Sofia_E_2019_2.tif": "068e84057274570bd995363ccb938aefc8e4c96d3182c1cd542c100b372c674b",
+        "Bulgaria_Sofia_E_2024_2.tif": "59e195ff482a570b4f0b50aeafb114b6264c8131152a9ae09dca5fbb7bad48dd",
+        "m_Bulgaria_Sofia_E_2024_2.tif": "1020103935660361164152f94d8b33055e2ccf96eed7fd54f3c33297632c264b"
+      },
+      "Connecticut_NewHaven_C_2019_3.tif": {
+        "Connecticut_NewHaven_C_2019_3.tif": "a3b566e914d13845d61cfe1c4049d8bdbf1305a6f29c34865d0d97cb69ee07e7",
+        "m_Connecticut_NewHaven_C_2019_3.tif": "e61da7fcfad83ba9aed46519034171d3586fd44ad7dd46f43197d63ae168a0cd",
+        "Connecticut_NewHaven_C_2024_3.tif": "dedf42f05f58f0cd4b8377570f11e51e9a0b7e6662b6e811310a56613da479bb",
+        "m_Connecticut_NewHaven_C_2024_3.tif": "e72f25f183fd0d23fa47ff18fdf74c3e4d07201a63d665580186b4e5706dcf87"
+      },
+      "Colorado_FortCollins_SE_2019_2.tif": {
+        "Colorado_FortCollins_SE_2019_2.tif": "a949385bb3c9ea1407f82162c3fc7def7cd13a0da11dc4916e8badd7e8a402cb",
+        "m_Colorado_FortCollins_SE_2019_2.tif": "8f9e05ae61e5f20198ddc45d3f380621084c43d6da48ae988f5e050e83fe7e6c",
+        "Colorado_FortCollins_SE_2024_2.tif": "d09c891fee61b6d9566fdead239037865a17425810035ac9e914715ea3fdf7d0",
+        "m_Colorado_FortCollins_SE_2024_2.tif": "d52df1c37552e79e9ec5bb3c27cc4c3d71d3864f18690aaa916746621637bf49"
+      },
+      "Croatia_Zagreb_NE_2019_4.tif": {
+        "Croatia_Zagreb_NE_2019_4.tif": "f1c6fac4eeddf94001afe0e4279dd217d214950bc8d229c31f21f609049b5061",
+        "m_Croatia_Zagreb_NE_2019_4.tif": "fe2d623bdc2522b64606d4d16ed053d69297c0cf742982b4d015757d58851ad2",
+        "Croatia_Zagreb_NE_2024_4.tif": "6c9244743404e721f4253aa8e028f60b17e1e119d2776c24ddfb4f98e453e8cd",
+        "m_Croatia_Zagreb_NE_2024_4.tif": "1ae8a88d282464186e44ec4b3f59a9652b74879732d9006ef86e572471d81d42"
+      },
+      "Germany_Stuttgart_N_2019_4.tif": {
+        "Germany_Stuttgart_N_2019_4.tif": "5d0e65e5a628e4558131ad94fcc5594ae24adedc28743d2f8e533c142c2a3505",
+        "m_Germany_Stuttgart_N_2019_4.tif": "4b533bf9bc65d9b8d394cc803a54a250e1f0ab1e76d004196c764c3be21c193c",
+        "Germany_Stuttgart_N_2024_4.tif": "50e164c70e608211ed260db9920210beb21395ad0178f01bb47bf7ffd91a7f77",
+        "m_Germany_Stuttgart_N_2024_4.tif": "131e5077f5b0017ccf9fbf6948d1d6bcb856aa91ffb65b4c52b1d05ef98f7957"
+      },
+      "Finland_Helsinki_NE_2019_3.tif": {
+        "Finland_Helsinki_NE_2019_3.tif": "7134af157047aed9b7ebd3d9c70f2e5f0d8414de4c513630efbcfd9c9d4c1bdc",
+        "m_Finland_Helsinki_NE_2019_3.tif": "153383d5de09b64e8e3abe5953f1502f736b6baf2a40abf2438ec7d1505b4adf",
+        "Finland_Helsinki_NE_2024_3.tif": "77b933d1b834becbe44b6edb9fa955b2b8ec2f34d268fe53258229c9ccc8eba3",
+        "m_Finland_Helsinki_NE_2024_3.tif": "1c6f88753a47364add0686e80718bdf1a9975bd19377764ef044f48dbc895122"
+      },
+      "Germany_Duisburg_N_2019_3.tif": {
+        "Germany_Duisburg_N_2019_3.tif": "db1c3d68376110839136872566b0b707ca9b1c3e3d2ed08f01d663ba607f5b05",
+        "m_Germany_Duisburg_N_2019_3.tif": "f90b8268cc8ab3bb9473e9eb271f4325a969b8c082ff84b708d1248a457d2234",
+        "Germany_Duisburg_N_2024_3.tif": "02fbcc7c25452943afb87224a2ce94cddb8e750466f7783f40e20221b53cd4ad",
+        "m_Germany_Duisburg_N_2024_3.tif": "18fdde282dad7f2f2c25dbd469ac54a5760f6dd1cd8fe6fa7fb5288cd7587b17"
+      },
+      "Colorado_Denver_S_2019_1.tif": {
+        "Colorado_Denver_S_2019_1.tif": "486082a3d6ed3204fc66aa0f858fb2364521edcfcf964c4bf30f3d76fa94fffd",
+        "m_Colorado_Denver_S_2019_1.tif": "98093609fcb417b05568c864cec85df8903677210ae762b6a953f936f5601777",
+        "Colorado_Denver_S_2024_1.tif": "eb289fc65d682b38443afaf242e59b9e3f32f5a1c3f17b1e993e9b29d436b46a",
+        "m_Colorado_Denver_S_2024_1.tif": "db739343b3c1d6eb3127c5f9ba5c7a9b0fe9359fc529403c068f57566652fd15"
+      },
+      "CzechRepublic_Prague_SE_2019_3.tif": {
+        "CzechRepublic_Prague_SE_2019_3.tif": "f0dae0de7831bafb13e6ecc38f173609d03a7ad0bfad31c164758b71319f5895",
+        "m_CzechRepublic_Prague_SE_2019_3.tif": "dc05a2922800d90c5ce3606de0572af010044cc68af2c7ead14a95df48e067d9",
+        "CzechRepublic_Prague_SE_2024_3.tif": "bf17ab264cdbf099053f6b2fe80c42c7077f1c2cdf2193b2bbfb4cbe2a9036e6",
+        "m_CzechRepublic_Prague_SE_2024_3.tif": "cf02e6e1d06d3fe8fb0b45e5acd7a33ec1f9b35b31b3d9b66b92b25664850275"
+      }
+    },
+    "validation": {
+      "NewMexico_Albuquerque_S_2019_3.tif": {
+        "NewMexico_Albuquerque_S_2019_3.tif": "ba23f04432049280c50f7928cc0b23e2bed430d2ec43c5eb85b11eef0a99cd60",
+        "m_NewMexico_Albuquerque_S_2019_3.tif": "76b36503d742d1b3f2dafc78367292495b35807e8e7e022b093e76767461341f",
+        "NewMexico_Albuquerque_S_2024_3.tif": "ca612764ddf7472c7bccbedff822ca7cdfe65c35d94d1196d895b441b6db3851",
+        "m_NewMexico_Albuquerque_S_2024_3.tif": "684e180d733009f48c1629ebd9cd78566baf4d036a437ca896662f7beec4650c"
+      },
+      "Ukraine_Donetsk_E_2019_1.tif": {
+        "Ukraine_Donetsk_E_2019_1.tif": "811a67208aef010f42b69124bdabd02f1359c9cab70a9e4d709d2bafd5cc81d3",
+        "m_Ukraine_Donetsk_E_2019_1.tif": "1b17ccb8965cc5759dfb5866f53cbc82d515c0db91ed06a6deeb3e10e2db65ad",
+        "Ukraine_Donetsk_E_2024_1.tif": "f8cb931e1a1c4cfa09bf7fd6da1a75ac988d6a8e54cfa821be6de7c2ffe11d55",
+        "m_Ukraine_Donetsk_E_2024_1.tif": "9f411715e59c7d333cbb9cd1594110c8171882956ae88ec93fc483de50431e8c"
+      },
+      "Arkansas_LittleRock_C_2019_1.tif": {
+        "Arkansas_LittleRock_C_2019_1.tif": "a7b46f68eb354649364892ecb58f6bb374bd6a9179c3b4b91e38ad10457e5e10",
+        "m_Arkansas_LittleRock_C_2019_1.tif": "b82ddba7141d66d720391ceb2460b0561e3a7ff0389af12b0c6fc5c83b420773",
+        "Arkansas_LittleRock_C_2024_1.tif": "612bfa725117e68201b805b55bf2849f175395e0669631e5cefa37aeecbf2443",
+        "m_Arkansas_LittleRock_C_2024_1.tif": "4262ceb25a95dbf65a8bebf93f5118fccd7a6c51c8193307d4484f695fcb63e4"
+      },
+      "Alabama_Dayton_W_2019_1.tif": {
+        "Alabama_Dayton_W_2019_1.tif": "11938c2269da52e29a946dcff512053577a99d429ef1cabc3cad79ddccbd6f9b",
+        "m_Alabama_Dayton_W_2019_1.tif": "92409c32eacb220d0e0c3474b7b78feb686ec284e015cbd4f02c54e20a82f2a7",
+        "Alabama_Dayton_W_2024_1.tif": "e37e11e54f6f20f569fe9379b5578dba130dd19ea300b7169506cfffbecdd8eb",
+        "m_Alabama_Dayton_W_2024_1.tif": "05e365debd94441cc32c3d06e1541f50be50976b44a3be5313c3c9ccf5897c92"
+      },
+      "NorthCarolina_Greensboro_S_2019_2.tif": {
+        "NorthCarolina_Greensboro_S_2019_2.tif": "469d96c68a00333427e565c64560684828841b5d950bb963f43c986e90d0f931",
+        "m_NorthCarolina_Greensboro_S_2019_2.tif": "c72c0f1c72e4602b724105db28410977c5ecb2b8c9f3fd5ea62e717306a9275c",
+        "NorthCarolina_Greensboro_S_2024_2.tif": "78045b7e3b31cbb3c52c63daf6e88f4552733e12374858eb14e2ea0474035901",
+        "m_NorthCarolina_Greensboro_S_2024_2.tif": "acb1b90d721dc4ee5d2da4341c27c8f763cc7899d973ced17586a484b79b21b7"
+      },
+      "Nevada_Reno_SW_2019_1.tif": {
+        "Nevada_Reno_SW_2019_1.tif": "1313eff06ee7d6f252d61cf9a09c4ae0f98b6f8c62efe7c890921a14695bd1e1",
+        "m_Nevada_Reno_SW_2019_1.tif": "f893f5142784dcd7b73d4e4d61f31e0900c8b0c1e997624b96e2b0faad72d0ff",
+        "Nevada_Reno_SW_2024_1.tif": "8305dcf4cb74520ad47816bc97d95b89a79560ccb2bbb0403680f5fea6327a76",
+        "m_Nevada_Reno_SW_2024_1.tif": "debca96ead85600029738aa80a8d66b616782a7588373eeb9cc0ce9b567eaacc"
+      },
+      "NewMexico_SantaFe_SE_2019_1.tif": {
+        "NewMexico_SantaFe_SE_2019_1.tif": "81a519cc8eceec899ae1d40f33ecc04d5d71094359e1d6619f57692ea67909cf",
+        "m_NewMexico_SantaFe_SE_2019_1.tif": "eb43bad2377d49049e85cc31a9ba5b3779ae421476140da668ac5ee519a8ff1d",
+        "NewMexico_SantaFe_SE_2024_1.tif": "2d1f5f7b9b0044c9f95383dddd0d7bfbcc3e94fb40772b08f337c91b4de77e24",
+        "m_NewMexico_SantaFe_SE_2024_1.tif": "ab8490cdd0edae17ab41e8a0baf88062b6f97b9400318ff74c6c7e41faccfe33"
+      },
+      "Oklahoma_Tulsa_S_2019_3.tif": {
+        "Oklahoma_Tulsa_S_2019_3.tif": "a8a629d20a7f872c9ef8dccc46f4dd45189ace00b3746c9aff10e4b6789b94cc",
+        "m_Oklahoma_Tulsa_S_2019_3.tif": "0bf30c803f55e1c9fb2982be139bcd633f7de7d66834095ea3f786ccd323b7c4",
+        "Oklahoma_Tulsa_S_2024_3.tif": "e116a450b7eec617c5530d45daa19f04a85e34e528529a6cd77756c9e468c11d",
+        "m_Oklahoma_Tulsa_S_2024_3.tif": "fe797d585125a541d340fc4e1645be4c48c8ff52f5df02c9b98079a542361fb7"
+      },
+      "Hungary_Budapest_NE_2019_4.tif": {
+        "Hungary_Budapest_NE_2019_4.tif": "2ee0bddd5a923eadd8d5bac9aa898b503d09a6f4495e59cd52d41a3534c7d97a",
+        "m_Hungary_Budapest_NE_2019_4.tif": "786bcd28e1dfbbf13a1e7b119581dd8076624c7c2396292910483193f3875f30",
+        "Hungary_Budapest_NE_2024_4.tif": "93acc62ca81464be8b17546b4cfaf73910e4349327927c8c4fae69b03178fb63",
+        "m_Hungary_Budapest_NE_2024_4.tif": "1b1e3743731000b06c6fd8172ddb5509c339f65e66a4344e67bb532c5f771d9b"
+      },
+      "Georgia_Augusta_N_2019_4.tif": {
+        "Georgia_Augusta_N_2019_4.tif": "3a734b896a1f67e61c7e2c179431b7c013dc3944eea7088fd54ef8336c5e61bc",
+        "m_Georgia_Augusta_N_2019_4.tif": "272da39c002aeb24aaacdf29fcb8745751f3bd255dedc09a25fe3a89fec7a17a",
+        "Georgia_Augusta_N_2024_4.tif": "0c367166f1a0ada61031fceb8ad4fc8b48aec2595556556266a99f4feb784dc8",
+        "m_Georgia_Augusta_N_2024_4.tif": "aa2096f75deedaec9f4e6b57cbbb8c3527e9414417e0483ae2a046bc23bc62de"
+      }
+    },
+    "test": {
+      "Serbia_Belgrade_SE_2019_3.tif": {
+        "Serbia_Belgrade_SE_2019_3.tif": "0c4759e8bf0dd7236e2b162b2cfa8375a908f600c0620629ede3bfb320aabda1",
+        "m_Serbia_Belgrade_SE_2019_3.tif": "1e4842441496c98906e951dfe6df3c0ac812dbed6c77e0659fa948210627a23e",
+        "Serbia_Belgrade_SE_2024_3.tif": "910d3aaa1224213ea8d974522649b31e044404bb20dcbdaec26c5a81eb1727b0",
+        "m_Serbia_Belgrade_SE_2024_3.tif": "c9e9acd49456d9c9dc806b5c3b6c33736a2363130e0f44e4b417f88bb6e05c48"
+      },
+      "Arkansas_Fayetteville_NE_2019_2.tif": {
+        "Arkansas_Fayetteville_NE_2019_2.tif": "fe526a96d657e8d0380956772f544f7125bb918fabdd90b9e81444d56d475b03",
+        "m_Arkansas_Fayetteville_NE_2019_2.tif": "30cfb0afc571dd6cb6fc4510473925626aff1243a560ba0bff366a991f820a64",
+        "Arkansas_Fayetteville_NE_2024_2.tif": "c332ed72f137d32f48ee04d660d21448d3cae30207a0d63018fee55163abe146",
+        "m_Arkansas_Fayetteville_NE_2024_2.tif": "2ebe4ffbfa4620a4a12db5a4de82618591d4140a5ea8f8b993719b5ba7453707"
+      },
+      "Pennsylvania_Coudersport_N_2019_1.tif": {
+        "Pennsylvania_Coudersport_N_2019_1.tif": "a27521f6088f704ceb0e50c9a68dbfc1a46cdb522aeb1ba6e0fdbb578983c672",
+        "m_Pennsylvania_Coudersport_N_2019_1.tif": "b980652bfad97e25990c6b49452d88e5a8fd9ce31f4bb59134d681206c58700b",
+        "Pennsylvania_Coudersport_N_2024_1.tif": "b60bfbe984ac33706f8a1d25b785645daf8ebeec1aa383127aee26062ffb1080",
+        "m_Pennsylvania_Coudersport_N_2024_1.tif": "b2934fad497d3fd30070e19dbc86b2f12831e891b24c192e388d5ea5d6689535"
+      },
+      "Indiana_Indianapolis_SW_2019_2.tif": {
+        "Indiana_Indianapolis_SW_2019_2.tif": "f894a44fed2785e0b00a2e02593ea4a217af00aadf3ec483db66d0228183a8e2",
+        "m_Indiana_Indianapolis_SW_2019_2.tif": "07288c11d65e9023e640da825adb92d55ca0e92d19fd5a74c16cedc0089fe673",
+        "Indiana_Indianapolis_SW_2024_2.tif": "6a918ab25fdd634703edae806b1666e6f64697cdb4fed1ef1ca5368118dbda7f",
+        "m_Indiana_Indianapolis_SW_2024_2.tif": "98d5e2eb8220575dad5d7dfa631ab5e36297d1de25385cb4f81810241200872c"
+      },
+      "Mississippi_Southaven_S_2019_3.tif": {
+        "Mississippi_Southaven_S_2019_3.tif": "f053ecb7f64be0fe21f87a740323076c67ee5e931b7ab5555013767f3f311a57",
+        "m_Mississippi_Southaven_S_2019_3.tif": "fb59259da3a1145a52841c844648130f0cd02c86835da4eceec050a311deabde",
+        "Mississippi_Southaven_S_2024_3.tif": "da374c3cf67afb6d61a1a997e0c1bd487374a98aedbd6ffb7396bb5b43268e82",
+        "m_Mississippi_Southaven_S_2024_3.tif": "82a2feabae39dda610e41f6d0ff941ccf1a246d24fe54ad2bb9fea825e9220af"
+      },
+      "Illinois_Joliet_C_2019_3.tif": {
+        "Illinois_Joliet_C_2019_3.tif": "71df5b146bd8adb1761b0d11b363702ee3d814a6dbedf7dab77a04b5932fb7c2",
+        "m_Illinois_Joliet_C_2019_3.tif": "45fd3296ab11762d24b83c46298e61eb964627c27c1b0fd0cdb150e6f9d8ce3a",
+        "Illinois_Joliet_C_2024_3.tif": "0d1fba68fcc7526a5c834d5086143fc453fbed84615424750ea29a6047ea1e53",
+        "m_Illinois_Joliet_C_2024_3.tif": "486b77c0cd07ff82cc40bb421f57802f76f8c38118e031be30084a466d61df22"
+      },
+      "Idaho_Boise_S_2019_2.tif": {
+        "Idaho_Boise_S_2019_2.tif": "970d9ce10852089efdde1b5c393a9d339d8f41f59b66eef7d101300278838445",
+        "m_Idaho_Boise_S_2019_2.tif": "2096fbf7841819b57ea74338eaa8d0a69e2b3ba1811907ff6ce7bd39560b0e7c",
+        "Idaho_Boise_S_2024_2.tif": "c2acaa06bead7dd6610668732fca334b4ae5bce33c4146a5a6cbe6798f1fb1e7",
+        "m_Idaho_Boise_S_2024_2.tif": "41cbe1a4a89f8e1929991874f78cb74b978162caa0fec2c3a2388b4d56b42a20"
+      },
+      "Georgia_Columbus_NW_2019_1.tif": {
+        "Georgia_Columbus_NW_2019_1.tif": "dd05d139f6d5d91feb866e0367acd4a4e7352bc6540bf6d3288545155ad19c70",
+        "m_Georgia_Columbus_NW_2019_1.tif": "8e53cbca8cd42143eb537b69c21ecc0e6e36754b41fd8fdb1b551fb26e76cf76",
+        "Georgia_Columbus_NW_2024_1.tif": "21f3da21978c4b3b57190f11250b4a51fd89e3f3cf27cab26cb0a9e86a24eb74",
+        "m_Georgia_Columbus_NW_2024_1.tif": "1ec350ff9da038de8b9fff9514d9860c81d1c2e03e192046de4160009ef359f5"
+      },
+      "NorthCarolina_Fayetteville_S_2019_1.tif": {
+        "NorthCarolina_Fayetteville_S_2019_1.tif": "cbd88821b298ebae29c580f144a63f10bce28c6dcccc49de26287f690b64702c",
+        "m_NorthCarolina_Fayetteville_S_2019_1.tif": "7c31f6fbda943fe7cc72639eba79ff7920213c14dbafc1060003a1a97ae6f9f4",
+        "NorthCarolina_Fayetteville_S_2024_1.tif": "b94ba2ce0523e9c4a1edba98a7de8164bea525606adb3f659e0aff583dec82ce",
+        "m_NorthCarolina_Fayetteville_S_2024_1.tif": "9ed94e43f4f0548de4d98963de8b6e3d1e1097265fec4b0f781bdbba769a8737"
+      },
+      "Missouri_KansasCityMi_NE_2019_2.tif": {
+        "Missouri_KansasCityMi_NE_2019_2.tif": "9a76dd7674a65091199474acd1543b3622cb7131b97682365667f19eec8ad25d",
+        "m_Missouri_KansasCityMi_NE_2019_2.tif": "2b0d75381d9fef2d93a264fe1b4fe2c1c240a577f6d678395958a4aec4edd0d5",
+        "Missouri_KansasCityMi_NE_2024_2.tif": "f616577befc0f97a1c3834d18f069fa9dc549718efe2282c73798b0d870c63e4",
+        "m_Missouri_KansasCityMi_NE_2024_2.tif": "a66d4590613b9dbcafd308a75e31c2dd97dba4de11f32d312917a8d09c8c2065"
+      },
+      "Ukraine_Mykolaiv_SW_2019_3.tif": {
+        "Ukraine_Mykolaiv_SW_2019_3.tif": "3e5d22389cd4080fa65dd4e7c57e771a471ca89b6a3ea6f7474cd890cb2f1d81",
+        "m_Ukraine_Mykolaiv_SW_2019_3.tif": "d0e10aa5d7cbdf499bd350a07e125602cdd97486b6838cbd0d63e74c30765591",
+        "Ukraine_Mykolaiv_SW_2024_3.tif": "28bb2ed2c73619a555a65d6673479aa5e7e2b3dcca8584e4986626d600faf4fa",
+        "m_Ukraine_Mykolaiv_SW_2024_3.tif": "981492f61c801aae419821a4e2acf09341f3208aafc66f21031e966a2b708639"
+      },
+      "WestVirginia_Charleston_N_2019_4.tif": {
+        "WestVirginia_Charleston_N_2019_4.tif": "9fc29002d55e416729e5243a5af075d13b75902bf77dce23e42a59b04882ad9d",
+        "m_WestVirginia_Charleston_N_2019_4.tif": "50ef7257b25c9ed310f9f6595889a5c6deb56738a2dd3073c9818ee6b027e034",
+        "WestVirginia_Charleston_N_2024_4.tif": "92321ef20820adadc93cc8111f76d933425bcd5a58f78c38e3875a326f3fa7b5",
+        "m_WestVirginia_Charleston_N_2024_4.tif": "a8329ac91d801582cac61b3a9096dcf5e1e0798979b94becd05594c5e88c6073"
+      },
+      "Romania_Bucharest_S_2019_1.tif": {
+        "Romania_Bucharest_S_2019_1.tif": "dd4339d9c40f911564f3cadeb908c03729ced6f931d750e8d209c4b274a30edc",
+        "m_Romania_Bucharest_S_2019_1.tif": "14759dfcadfa24fd2c792df2a0d9a4b3f74c7e8caae669ede9b186570a974b11",
+        "Romania_Bucharest_S_2024_1.tif": "778aa4ee6133641c669ea9d5ace5637bca16fcba18e8c3ac2b604babb4afd7d2",
+        "m_Romania_Bucharest_S_2024_1.tif": "c2fdecd6647bcdc006477d57ea60ff888cf4f113f52d37b1fec71c266bbaf062"
+      },
+      "Georgia_Athens_N_2019_1.tif": {
+        "Georgia_Athens_N_2019_1.tif": "002666b2510405dbd5805fa8055040e999dbdb039ad016922a79d9cc3c4d73a3",
+        "m_Georgia_Athens_N_2019_1.tif": "2a2778fc8eb4231cb0bd6c823ed60d38fedf0f222b22f100f8ab8e883a0973fb",
+        "Georgia_Athens_N_2024_1.tif": "ff3de6645d6ad974bb4e0c56ec1ab2d21bd25a375d04a8a515564c5bf42e1764",
+        "m_Georgia_Athens_N_2024_1.tif": "586364627ac83f2533249702aaeee3e2f05cf5812821f577a5ff0dc5d1019aa4"
+      },
+      "Kentucky_Owensboro_W_2019_2.tif": {
+        "Kentucky_Owensboro_W_2019_2.tif": "084ebd2b363f744effa51b9a71e16171835c2dc1c2ae41a5ac9617fdd30d1228",
+        "m_Kentucky_Owensboro_W_2019_2.tif": "b42c744dbc8c50260003b7f2f3260f0803d59c1a67d6582f39f38a3ced3de162",
+        "Kentucky_Owensboro_W_2024_2.tif": "fe999a416d5053a05d6ce790a7beed84125f6961c6990c4b32c3857b6a6785f7",
+        "m_Kentucky_Owensboro_W_2024_2.tif": "68f122df1f26a16a24bfa83ed2cb1b9f2d248d22583335c306a81173354067ab"
+      },
+      "Missouri_SpringfieldMi_C_2019_4.tif": {
+        "Missouri_SpringfieldMi_C_2019_4.tif": "db40cbd241ec577ac84c596e9de0d3685c8a5c27cc64af9710b496219b32f77a",
+        "m_Missouri_SpringfieldMi_C_2019_4.tif": "e7c780635de45dd00ee7f6497cd7c0b84e679c1dba564bdcdbce9fe8bfed65b8",
+        "Missouri_SpringfieldMi_C_2024_4.tif": "8671c8a9b0dcca5fed7b8be0e18f34c58d7f0581e8137d510056627060594cc7",
+        "m_Missouri_SpringfieldMi_C_2024_4.tif": "2122739d7c5f74e0fc17c72c1897f7b8611fcd3b0c67b2e50964321041336108"
+      },
+      "Wyoming_Cheyenne_SW_2019_2.tif": {
+        "Wyoming_Cheyenne_SW_2019_2.tif": "fac5517f559c34486500dbf652ae152a58f06d12a988b276c8f72aae0bfe7ecb",
+        "m_Wyoming_Cheyenne_SW_2019_2.tif": "862055b7428784c78787b62646b291e6a0c74811ee0844c1e21e73198c182961",
+        "Wyoming_Cheyenne_SW_2024_2.tif": "b80168d872c927700c18ba8a421a068e004527940d84b25a0453c28dee3f69ad",
+        "m_Wyoming_Cheyenne_SW_2024_2.tif": "d48a1e05084c57040aa91f24165a544c147cabaa4a57f73fb4dd2b413f20a130"
+      },
+      "Illinois_Southbend_NE_2019_3.tif": {
+        "Illinois_Southbend_NE_2019_3.tif": "ee5e87727e4979cb2c38f6fa4f6564e08d76b6602ede5e09fbb6ba7058842269",
+        "m_Illinois_Southbend_NE_2019_3.tif": "372ec5673de52877c5f576837ad29360b4b4538c49fbd935470b5fe68548e992",
+        "Illinois_Southbend_NE_2024_3.tif": "ae476d9554ba97c11891fb1142afb3cd9efa4eb38e0454aa2c75250e41d4bfd8",
+        "m_Illinois_Southbend_NE_2024_3.tif": "d7a71f3e677831c107241a3b10ab007a7d629d005c9c73e0b821db0c915c44bd"
+      },
+      "Minnesota_Duluth_E_2019_3.tif": {
+        "Minnesota_Duluth_E_2019_3.tif": "b34714694f3075e8cec1090ea3d43179ed2f58102145bef65a130224b6501bf9",
+        "m_Minnesota_Duluth_E_2019_3.tif": "fe7ac8d5bdeb855f59ed11d9b7d17a7e9b464ebbeb82d232cebda6dc5d9454c9",
+        "Minnesota_Duluth_E_2024_3.tif": "ae5cb83013937f2ab7f612d7194c8bf7f9955a47276383923d8a3156a29db4d2",
+        "m_Minnesota_Duluth_E_2024_3.tif": "ad4bcd91929e3b54a6324e402f102cbf49b2524971ac56208edc12b8bc52f72b"
+      },
+      "Washington_Seattle_C_2019_4.tif": {
+        "Washington_Seattle_C_2019_4.tif": "321c370999178b35241e8c30762852e43dcd271cc807ad6626c62f9877b9a2a9",
+        "m_Washington_Seattle_C_2019_4.tif": "cdfa8150f38d1e610558f102825bc238852ffe8aca303ff7471d9a8cbc61a23a",
+        "Washington_Seattle_C_2024_4.tif": "13b90f55c2b24ce044fd152c86532cd3ab0d5719172087d58375acbb80b64a79",
+        "m_Washington_Seattle_C_2024_4.tif": "af32153b7d6e63fae54125acdbb9575d7187f4b3828c20ab5441309498639cee"
+      }
+    },
+    "water_test": {
+      "Illinois_Rockford_S_2019_1.tif": {
+        "Illinois_Rockford_S_2019_1.tif": "09d7ca7491c5623a0aff7f9d73f649baee6299bf50e739697b2bd4ece2e9308b",
+        "m_Illinois_Rockford_S_2019_1.tif": "5d9bfd01d554ed79de5a8be959d6f950e2b9aa3a9fca5456cdde82aefff4c3bb",
+        "Illinois_Rockford_S_2024_1.tif": "48b220e30852ac0b79443af2b6c060dcbf35d2ef72a637ab66bf9aee375c79c7",
+        "m_Illinois_Rockford_S_2024_1.tif": "1679ef6588a082cebf875af3a804e052f247a8c6baa1e612446af875469fbad7"
+      },
+      "Wisconsin_Kenosha_N_2019_1.tif": {
+        "Wisconsin_Kenosha_N_2019_1.tif": "8c391f4f9715b0530af3ea2a8e999e8c078130e77541368c07ce9d321e1253bc",
+        "m_Wisconsin_Kenosha_N_2019_1.tif": "7e9683428795eab4a190c943a4c7a0b3b2e7c6f7e0c81c952a08f28c09b2ecda",
+        "Wisconsin_Kenosha_N_2024_1.tif": "cfc68c51fee1d55bf1d65b3306408b7623ff812727ff9140551ac71f0fcc3fbc",
+        "m_Wisconsin_Kenosha_N_2024_1.tif": "2d00b56be2c54ad4e8b597307660c2f3119e6b5070a014c019343dd9f66537b6"
+      },
+      "Moldova_Kishinev_C_2019_4.tif": {
+        "Moldova_Kishinev_C_2019_4.tif": "f92531e286710fc090b1a1dd52d976f894712b61aabfc254761da77bc4d81fed",
+        "m_Moldova_Kishinev_C_2019_4.tif": "3b01a1db9bfcd16948d602a4a94d6b8eba8d5ac0526822ac9e68848577819415",
+        "Moldova_Kishinev_C_2024_4.tif": "12b5d7aa75c6d8e1f22fa11044a055104353418c723a36f1d271ee2950f09920",
+        "m_Moldova_Kishinev_C_2024_4.tif": "f4d6eba17e678e426dd5f6883e5da295c1d7f91491282f41d1eddccbe18add7c"
+      },
+      "Iowa_Davenport_SW_2019_1.tif": {
+        "Iowa_Davenport_SW_2019_1.tif": "a91eea705c48e33f3500bd75e9828ffdab41bd5303cbd5e1c71ae9540940287c",
+        "m_Iowa_Davenport_SW_2019_1.tif": "ec21fe2596e15fd21e2a88c45869cf41199139764296833f3fc12464a4895988",
+        "Iowa_Davenport_SW_2024_1.tif": "1609ff365390348b9c123394aa066030f95f769c49cc2d0a64460db97c979d66",
+        "m_Iowa_Davenport_SW_2024_1.tif": "c2f759ac98ece666e1ef9c4d842c42ed5b1c0e7e07525ab8db82c233af547b5b"
+      },
+      "Utah_Provo_SW_2019_4.tif": {
+        "Utah_Provo_SW_2019_4.tif": "8f29a5f24a517158cd4a36d7a2457b63fa99b8baec007a20b999117859c2e171",
+        "m_Utah_Provo_SW_2019_4.tif": "8617bc4306477db03d67768086a0180bef699316d2e04d690c41eb5acecf3d04",
+        "Utah_Provo_SW_2024_4.tif": "b4e6bd89f6f2347c0a9733ecb9ea68fd6224c411ff378bba3e37f6fd4d836903",
+        "m_Utah_Provo_SW_2024_4.tif": "30c0c6c400305cfadaef342dd8780c70b623f5e54680c59a3d295b47330ba8f2"
+      },
+      "RhodeIsland_Warwick_NW_2019_1.tif": {
+        "RhodeIsland_Warwick_NW_2019_1.tif": "499c0724812cac2dd6dd818b090e561b2e3948cf2c99bbef72db5a723f262e52",
+        "m_RhodeIsland_Warwick_NW_2019_1.tif": "3d8ec80ad7c203c0cfe2de2855281c862db10027c98c4a09f81ec036ff68319f",
+        "RhodeIsland_Warwick_NW_2024_1.tif": "6bd12a2e6c02d2f996157eeadb94749d788328a76a8a4a9c8e56dd3139fa36ca",
+        "m_RhodeIsland_Warwick_NW_2024_1.tif": "b322567c58450de207c8b5db403191ebf3cc0e748bb926522f7c40c2d2b52e85"
+      },
+      "Oregon_Hillsboro_E_2019_2.tif": {
+        "Oregon_Hillsboro_E_2019_2.tif": "8c97f5f046dae50c285727f5f643df61ca0bcbf00ffbb0cc228cea33565851f2",
+        "m_Oregon_Hillsboro_E_2019_2.tif": "c911e507ce4a046d338ad2c052d4a60606ae559fff85dca56bcf7d45cd617055",
+        "Oregon_Hillsboro_E_2024_2.tif": "248bc3c83d75286030f3a67f0aa1c126411746a699ef435e0d3f34dc60714031",
+        "m_Oregon_Hillsboro_E_2024_2.tif": "935252bb5bb680de1f199022e429d6b46988c9678f814003a7867792dfcf5950"
+      },
+      "SouthDakota_SiouxFalls_E_2019_1.tif": {
+        "SouthDakota_SiouxFalls_E_2019_1.tif": "e80333a5bbe9cb326667920c370321cc4edcf11270308031183318febcc0c08d",
+        "m_SouthDakota_SiouxFalls_E_2019_1.tif": "47cef1a34e480ec5fc274cd0e0630983b13355c23ce7adbdec6614352a4e7148",
+        "SouthDakota_SiouxFalls_E_2024_1.tif": "cb78edf444aee66b9374bd53b752243a72be4fc8c03abcb84c55ac5c50cc7fe0",
+        "m_SouthDakota_SiouxFalls_E_2024_1.tif": "09398c614486c40c29c52fde36670f1fea6edb630b3045f14a0a734937bf7401"
+      },
+      "Mississippi_Jackson_SW_2019_4.tif": {
+        "Mississippi_Jackson_SW_2019_4.tif": "fdfeeca6bb19dd6a355ca10861eff7c8031ea308312ea456856f7f3be86bbf87",
+        "m_Mississippi_Jackson_SW_2019_4.tif": "db0a7c6662df34b835c60fae2c4ca0b74fb1dd218a703bcafc043fb682d1a6a4",
+        "Mississippi_Jackson_SW_2024_4.tif": "9f2974c654b26f72cb0e40fc86569c9af61ca05f3f6e43e078e83acdc6e549e9",
+        "m_Mississippi_Jackson_SW_2024_4.tif": "cae2b11e2c04b0e1f8aec5dff3d01dc4549068aab67b6f6dea420a0a48f00780"
+      },
+      "Missouri_Columbia_SW_2019_4.tif": {
+        "Missouri_Columbia_SW_2019_4.tif": "8c5a9b41a5463c911dc245e435c2916d5c6be3d594bcb47b14b793b8bf191d8c",
+        "m_Missouri_Columbia_SW_2019_4.tif": "246321908da1e5a4dbc28cb206e2c7196f4ac76c14772066885064ebb1e47019",
+        "Missouri_Columbia_SW_2024_4.tif": "eafd4f1ec29ec684d055533aaa6e5e1a055c659e3245cb2ef3f1a25dd42cb07e",
+        "m_Missouri_Columbia_SW_2024_4.tif": "99b561904a71d92cb2bd8fc20211a30cd6388c460bab9f172db97cf8ae5a4875"
+      },
+      "Iowa_CedarRapids_N_2019_2.tif": {
+        "Iowa_CedarRapids_N_2019_2.tif": "2f53ee602f3d03065f18edef17202815f1e5d3e250ce2a168dceb23c0ddcd882",
+        "m_Iowa_CedarRapids_N_2019_2.tif": "82fbdf686ded2ee7fba838f6c84debc4b8201fd7282784c69536fb2355a7ce6f",
+        "Iowa_CedarRapids_N_2024_2.tif": "69148347c3d77d296f183ce89b00c335690f27e9f67c3a2e70ce400bc2db1dee",
+        "m_Iowa_CedarRapids_N_2024_2.tif": "e3a0e7ac2bda647276953bba77d3f0482d87eacc50fdd98476a9b17a16ce6863"
+      },
+      "RhodeIsland_Pawtucket_NW_2019_4.tif": {
+        "RhodeIsland_Pawtucket_NW_2019_4.tif": "aaaa7a246eed845d49480b6156d674aa7b075680a4e2518368ed4ad25ae941a6",
+        "m_RhodeIsland_Pawtucket_NW_2019_4.tif": "69a126499e72b26e2be6c7d3ac92332068a7eb417b9192b81f367d6c4559e598",
+        "RhodeIsland_Pawtucket_NW_2024_4.tif": "ff82db75e573236aec77abec45ff8f5b983d5bd56cba981f9e0e155c42e40d91",
+        "m_RhodeIsland_Pawtucket_NW_2024_4.tif": "ed108d1d6c909943886024b6c90ef84de4bf061cb71b403d5a6ec9da39eb5e6f"
+      },
+      "Spain_Seville_SE_2019_4.tif": {
+        "Spain_Seville_SE_2019_4.tif": "a14ac4547a93bfabf4c40c4b250f5958d8d552fc89eecbf756a149a268713294",
+        "m_Spain_Seville_SE_2019_4.tif": "06d8b20cdf17af8c3981fe760dad25e16c18f73874228e24bf4ce36941aef234",
+        "Spain_Seville_SE_2024_4.tif": "55c005c7d54194ecc4adeb85302b3be61a3068f970c9ec3a2ac4ba1d20a60e8a",
+        "m_Spain_Seville_SE_2024_4.tif": "17bfc9ae0771a0703492faac43d080fde256be9c2b7e1d013b0f208ff6fac749"
+      },
+      "Ukraine_Kiev_NW_2019_4.tif": {
+        "Ukraine_Kiev_NW_2019_4.tif": "31edcf5f298a0cb3110d3788778e2e2c652f429af29b048d1e07bbfdeac00c66",
+        "m_Ukraine_Kiev_NW_2019_4.tif": "af25db7dad0ee7ea7e11317f4661d9c1543c71652845380ecd11b4923ebe21cc",
+        "Ukraine_Kiev_NW_2024_4.tif": "890b4eeebdbdd6234880af42150bf6ea8df3265616623831fc207f451ebf3b92",
+        "m_Ukraine_Kiev_NW_2024_4.tif": "8a9bef3bc64304909d9fe52a64016f05bad0c6f550e5a785c7e29ada8d8126d1"
+      },
+      "Poland_Krakow_NE_2019_2.tif": {
+        "Poland_Krakow_NE_2019_2.tif": "322327660e67707dcbc42d71661fc19f06d3bf1b583f1ba71e3c24c79f485c96",
+        "m_Poland_Krakow_NE_2019_2.tif": "eca4c487ee9e72cdde2f45a08160925e2ec5d949d2e194621f8e755b0d15b03d",
+        "Poland_Krakow_NE_2024_2.tif": "4a9d3eb7fb36acc1c97d79f3294af77fb4d95d2e2173eccd1e14463c026058d3",
+        "m_Poland_Krakow_NE_2024_2.tif": "e2ec71a8885192f2546df21f77b69363d61f3212a255b17c4494154e616edde0"
+      },
+      "Louisianna_NewOrleans_NE_2019_4.tif": {
+        "Louisianna_NewOrleans_NE_2019_4.tif": "681d4e24709e0da98bfdff521a3032e959d603a774d9381a8e9cfb5bc3c1f979",
+        "m_Louisianna_NewOrleans_NE_2019_4.tif": "f896ac37b78b96c9c83048968b483e04ef8e618f1c7b0f1d51999302315f9c19",
+        "Louisianna_NewOrleans_NE_2024_4.tif": "145a076957466e77e2f41dcb1ac9397b8fd297c4182cb758c32adc004f9a425b",
+        "m_Louisianna_NewOrleans_NE_2024_4.tif": "25425f254ad6e307dbae6eea2735748078d2f9ea0c2ee1aa7fcc55c2e0e10650"
+      },
+      "Pennsylvania_Allentown_C_2019_3.tif": {
+        "Pennsylvania_Allentown_C_2019_3.tif": "15c07829c3a6104aaaf41b8b15f36f36fddba3a85adf00ad19c936e7359dd30c",
+        "m_Pennsylvania_Allentown_C_2019_3.tif": "56552612548af95623a966a4e8dc708256cc28c1bcf5e8440646564ab9d9b90c",
+        "Pennsylvania_Allentown_C_2024_3.tif": "672b078f877c1293a423bad91d3e43afb1bbe95e192ada3f881811edccf5adb0",
+        "m_Pennsylvania_Allentown_C_2024_3.tif": "4bc2e3f2264dcdb94fed58e8e4c7f04b136edd96aa2e96001129984aab16c815"
+      },
+      "Maryland_Fredrick_S_2019_1.tif": {
+        "Maryland_Fredrick_S_2019_1.tif": "dffc5ba5baae4046cd7a511ee05e087a974756f273639a87724f52ba5e055f20",
+        "m_Maryland_Fredrick_S_2019_1.tif": "d0d381a344964ac26ef9901015ca5e286f32e9075354533a8a62b0457a1b44fe",
+        "Maryland_Fredrick_S_2024_1.tif": "f8c445830fa8815108a3a2acc71712178c35207f74a9c3d4c17cd7651fd40a03",
+        "m_Maryland_Fredrick_S_2024_1.tif": "4206ba1622588b1434509dddee2951cd191e66352cdf3c3c2d517f6b402831ea"
+      },
+      "Illinois_FortWayne_N_2019_1.tif": {
+        "Illinois_FortWayne_N_2019_1.tif": "c60603c0d735a69e42b356c9f38088abe48e28fdd756a44466ed9e379a07f732",
+        "m_Illinois_FortWayne_N_2019_1.tif": "92f9754c80a946fc3fa2a79d761d77af50ca1431d1e5bd983ba978622d65e5f6",
+        "Illinois_FortWayne_N_2024_1.tif": "84ade75403a49f07f2e92a8d47633bc58cdf9200288c88233b037aced611fef8",
+        "m_Illinois_FortWayne_N_2024_1.tif": "e797867d86084e0929a6d2c8b26dae649cb38761edbe223109084b8069490df7"
+      },
+      "NorthCarolina_Wilmington_C_2019_1.tif": {
+        "NorthCarolina_Wilmington_C_2019_1.tif": "36197e8e941ae8e18caa1d0ffa3e600669d1f8908f30b151c33458024fb34072",
+        "m_NorthCarolina_Wilmington_C_2019_1.tif": "74466ca1a19a57faefcbe8c3ab092b7152beec5150222368ed8f4282feaf3af2",
+        "NorthCarolina_Wilmington_C_2024_1.tif": "4c94aef0666386c86df9282443daeb4aed842f6befd1f4cb212162d3040bb2dc",
+        "m_NorthCarolina_Wilmington_C_2024_1.tif": "3e57356fca417181a5199273b5714a290b14b841c8551a4f355422aa369e64e7"
+      }
+    }
+  },
+  "test_baselines": {
+    "change-imagenet-v2": [
+      11941,
+      62146,
+      38299,
+      26711,
+      83870,
+      48389,
+      221,
+      5167,
+      3720,
+      16,
+      5602,
+      4023,
+      10485,
+      1288538
+    ],
+    "change-sentinel-v2": [
+      10745,
+      70714,
+      39495,
+      24878,
+      89115,
+      50222,
+      437,
+      3332,
+      3504,
+      41,
+      3842,
+      3998,
+      6943,
+      1288538
+    ],
+    "change-yolo-v2": [
+      10548,
+      57073,
+      39692,
+      25793,
+      81818,
+      49307,
+      205,
+      1202,
+      3736,
+      54,
+      338,
+      3985,
+      317,
+      1288538
+    ]
+  },
+  "first_filter": {
+    "corroboration-dynamic-test": {
+      "original": {
+        "dry_fpr": 0.01222423234791952,
+        "counts": [
+          100308,
+          572973,
+          336602,
+          257071,
+          597970,
+          286238,
+          24220,
+          59530,
+          89982,
+          6500,
+          55820,
+          47358,
+          84098,
+          6879614
+        ],
+        "vegetation": {
+          "precision": 0.23383750282990104,
+          "recall": 0.3645909740578381
+        },
+        "water": {
+          "precision": 0.21031012528239884,
+          "recall": 0.18279186004998216
+        }
+      },
+      "corroborated": {
+        "dry_fpr": 0.0,
+        "counts": [
+          66899,
+          359258,
+          370011,
+          215388,
+          401547,
+          327921,
+          0,
+          1,
+          114202,
+          0,
+          0,
+          53858,
+          0,
+          6879614
+        ],
+        "vegetation": {
+          "precision": 0.27062521810156726,
+          "recall": 0.28798360366407916
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "corroboration-fresh-change-imagenet-v2": {
+      "original": {
+        "dry_fpr": 0.007516213820637723,
+        "counts": [
+          7326,
+          40521,
+          26424,
+          9353,
+          46478,
+          23967,
+          2,
+          3020,
+          725,
+          47,
+          2868,
+          511,
+          5885,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.16087308782962634,
+          "recall": 0.24868048307738183
+        },
+        "water": {
+          "precision": 0.008253326595923868,
+          "recall": 0.03813229571984436
+        }
+      },
+      "corroborated": {
+        "dry_fpr": 0.00013665843310250403,
+        "counts": [
+          5191,
+          26213,
+          28559,
+          7252,
+          33042,
+          26068,
+          0,
+          0,
+          727,
+          0,
+          107,
+          558,
+          107,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.1735473792853357,
+          "recall": 0.18552258834053972
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "corroboration-fresh-change-sentinel-v2": {
+      "original": {
+        "dry_fpr": 0.005438239328508993,
+        "counts": [
+          6239,
+          49845,
+          27511,
+          9053,
+          57934,
+          24267,
+          4,
+          2050,
+          723,
+          4,
+          2211,
+          554,
+          4258,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.1242534796987105,
+          "recall": 0.22800059639182943
+        },
+        "water": {
+          "precision": 0.0018739751698289998,
+          "recall": 0.0062256809338521405
+        }
+      },
+      "corroborated": {
+        "dry_fpr": 0.0001417671595736257,
+        "counts": [
+          4674,
+          36904,
+          29076,
+          7031,
+          43199,
+          26289,
+          0,
+          62,
+          727,
+          0,
+          49,
+          558,
+          111,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.12749433600557686,
+          "recall": 0.1745191590875205
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    },
+    "corroboration-fresh-change-yolo-v2": {
+      "original": {
+        "dry_fpr": 2.298926912004741e-05,
+        "counts": [
+          5276,
+          36570,
+          28474,
+          8075,
+          56087,
+          25245,
+          0,
+          7,
+          727,
+          0,
+          11,
+          558,
+          18,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.12594332503207306,
+          "recall": 0.1990606828686447
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      },
+      "corroborated": {
+        "dry_fpr": 0.0,
+        "counts": [
+          4143,
+          26297,
+          29607,
+          6674,
+          44958,
+          26646,
+          0,
+          0,
+          727,
+          0,
+          0,
+          558,
+          0,
+          782974
+        ],
+        "vegetation": {
+          "precision": 0.1317989082756604,
+          "recall": 0.1612792604741315
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "transit": {
+    "external-tess-s01": [
+      {
+        "tic": 266980320,
+        "label": "planet",
+        "period": 6.0344634,
+        "epoch": 3899.8838419998065,
+        "duration": 2.052901,
+        "file": "tess2018206045859-s0001-0000000266980320-0120-s_lc.fits",
+        "sha256": "2dd23d6ff1b40bd7b5f24f1eab7d882046885739689af06f2c5a0824a750d165",
+        "screen": "planet-like transit",
+        "margin": 0.7048947416813915
+      },
+      {
+        "tic": 271596418,
+        "label": "not_planet",
+        "period": 0.556109,
+        "epoch": 1325.7487710001878,
+        "duration": 1.096708,
+        "file": "tess2018206045859-s0001-0000000271596418-0120-s_lc.fits",
+        "sha256": "fad517970792dd1b2baff3f94a59af046dedc83caa358dd0862ce77fe17722d6",
+        "screen": "inconclusive",
+        "margin": 0.2040970433424501
+      },
+      {
+        "tic": 238176110,
+        "label": "planet",
+        "period": 2.7985802,
+        "epoch": 1326.688916000072,
+        "duration": 2.3801043,
+        "file": "tess2018206045859-s0001-0000000238176110-0120-s_lc.fits",
+        "sha256": "51399ff4fdae37760c8d3679980dac1966b12bf825b8ae860d8ffc16de6879ba",
+        "screen": "planet-like transit",
+        "margin": 0.20312938250972484
+      },
+      {
+        "tic": 55650590,
+        "label": "planet",
+        "period": 0.7363132,
+        "epoch": 1325.5425359997898,
+        "duration": 0.6736853,
+        "file": "tess2018206045859-s0001-0000000055650590-0120-s_lc.fits",
+        "sha256": "dd088595d3f5af118c60bfaae1acb07ed994f7b02c99103e92e7b4f506f258e0",
+        "screen": "inconclusive",
+        "margin": 0.2580680720309105
+      },
+      {
+        "tic": 441420236,
+        "label": "planet",
+        "period": 8.4536777,
+        "epoch": 2041.2817460000515,
+        "duration": 3.5738006,
+        "file": "tess2018206045859-s0001-0000000441420236-0120-s_lc.fits",
+        "sha256": "fe601f0f82b7d89c4d303e3c3acaa43efb61e38976b47482efce577e0029c9c3",
+        "screen": "inconclusive",
+        "margin": 0.18975537810046425
+      },
+      {
+        "tic": 183979262,
+        "label": "not_planet",
+        "period": 3.4308072,
+        "epoch": 3878.6245300001465,
+        "duration": 3.1293905,
+        "file": "tess2018206045859-s0001-0000000183979262-0120-s_lc.fits",
+        "sha256": "ab83af5e686a9cf63a3ec970e09a913ccf6845f27fef2df3368237635f1ec185",
+        "screen": "likely false positive",
+        "margin": -0.722479925005701
+      },
+      {
+        "tic": 278866211,
+        "label": "not_planet",
+        "period": 2.1940618,
+        "epoch": 3903.1866930001415,
+        "duration": 1.8405144,
+        "file": "tess2018206045859-s0001-0000000278866211-0120-s_lc.fits",
+        "sha256": "32b311f59f4ebb4f68e88d86e88765ddc37e2b7733f05017b97d834179a53802",
+        "screen": "likely false positive",
+        "margin": -0.866865017734737
+      },
+      {
+        "tic": 231702397,
+        "label": "planet",
+        "period": 5.0780325,
+        "epoch": 1329.1189879998565,
+        "duration": 1.2100353,
+        "file": "tess2018206045859-s0001-0000000231702397-0120-s_lc.fits",
+        "sha256": "a4a132233fedced7fb23e4578d044ac784927f7c174eeebdbe6d15a26755b5f1",
+        "screen": "planet-like transit",
+        "margin": 0.4900651433723453
+      },
+      {
+        "tic": 394357918,
+        "label": "planet",
+        "period": 4.9019938,
+        "epoch": 1326.7896909997799,
+        "duration": 1.3243804,
+        "file": "tess2018206045859-s0001-0000000394357918-0120-s_lc.fits",
+        "sha256": "7dd68ae015dd732fd1e09a2650ed116738c1c763258f072f2ab7f5d17e623a85",
+        "screen": "planet-like transit",
+        "margin": 0.5058738598499835
+      },
+      {
+        "tic": 410214986,
+        "label": "planet",
+        "period": 8.138223,
+        "epoch": 3903.986924999859,
+        "duration": 3.2264685,
+        "file": "tess2018206045859-s0001-0000000410214986-0120-s_lc.fits",
+        "sha256": "11307cadfffe5af8840f96f279dd035d15e1f667b4f43a2c309ce6868739e655",
+        "screen": "inconclusive",
+        "margin": 0.13161787069062014
+      },
+      {
+        "tic": 290131778,
+        "label": "planet",
+        "period": 3.3088922,
+        "epoch": 3175.0350279998966,
+        "duration": 6.114,
+        "file": "tess2018206045859-s0001-0000000290131778-0120-s_lc.fits",
+        "sha256": "9d8d33edcfc7a69d35e2324b1ff2305ceb7541791be8c1fb861ff5614e4dd648",
+        "screen": "likely false positive",
+        "margin": -0.21711484853535595
+      },
+      {
+        "tic": 29344935,
+        "label": "planet",
+        "period": 2.76676,
+        "epoch": 1326.127479000017,
+        "duration": 2.6872178,
+        "file": "tess2018206045859-s0001-0000000029344935-0120-s_lc.fits",
+        "sha256": "582183e2a61cb10d07aa1655ee5cf674b54c047ea553fa862960926e5bd44fea",
+        "screen": "planet-like transit",
+        "margin": 0.16356129873743036
+      },
+      {
+        "tic": 280830734,
+        "label": "not_planet",
+        "period": 1.1619448,
+        "epoch": 3930.858938000165,
+        "duration": 0.6293027,
+        "file": "tess2018206045859-s0001-0000000280830734-0120-s_lc.fits",
+        "sha256": "f384c709df542d3c789408fd50b7ace7003d2d545c48cf532c97ed611ab6ce0a",
+        "screen": "planet-like transit",
+        "margin": 0.2737806014101058
+      },
+      {
+        "tic": 89020549,
+        "label": "planet",
+        "period": 2.1096805,
+        "epoch": 1326.904918000102,
+        "duration": 2.1344043,
+        "file": "tess2018206045859-s0001-0000000089020549-0120-s_lc.fits",
+        "sha256": "8341d2e2eb76f2d1cb4f4e991023e801d887576c837b08b07114246c8abd2b9f",
+        "screen": "planet-like transit",
+        "margin": 0.34881375239653534
+      },
+      {
+        "tic": 388104525,
+        "label": "planet",
+        "period": 2.4997996,
+        "epoch": 3069.7736459998414,
+        "duration": 2.865171,
+        "file": "tess2018206045859-s0001-0000000388104525-0120-s_lc.fits",
+        "sha256": "ae0873d039e4f584df561d0f25b88951dfdc25394f2ef05dd1aca7e2ae620fae",
+        "screen": "planet-like transit",
+        "margin": 0.6398116709720882
+      },
+      {
+        "tic": 391903064,
+        "label": "planet",
+        "period": 4.6658022,
+        "epoch": 3846.026601999998,
+        "duration": 2.92252,
+        "file": "tess2018206045859-s0001-0000000391903064-0120-s_lc.fits",
+        "sha256": "c592a2cab2611f481605ffc326ec93c2951f2d288f7f1d65acea7156b0b2d17a",
+        "screen": "inconclusive",
+        "margin": 0.18667362621641434
+      },
+      {
+        "tic": 300871545,
+        "label": "not_planet",
+        "period": 4.8170687,
+        "epoch": 3880.4229399999604,
+        "duration": 3.2029804,
+        "file": "tess2018206045859-s0001-0000000300871545-0120-s_lc.fits",
+        "sha256": "4d689cae933f65dcc367361790e1ce836fbfa9f85e1858044df06068b6575946",
+        "screen": "likely false positive",
+        "margin": -1.2527577085436414
+      },
+      {
+        "tic": 350445771,
+        "label": "not_planet",
+        "period": 3.1901569,
+        "epoch": 1326.8042709999718,
+        "duration": 1.8262867,
+        "file": "tess2018206045859-s0001-0000000350445771-0120-s_lc.fits",
+        "sha256": "e062e9f26aaccb893f66db968dc1b3fdf7427d3f6bc28d9b1c212f073639c054",
+        "screen": "planet-like transit",
+        "margin": 0.16657099189089083
+      },
+      {
+        "tic": 260304296,
+        "label": "not_planet",
+        "period": 1.0251822,
+        "epoch": 4045.0747389998287,
+        "duration": 1.6880109,
+        "file": "tess2018206045859-s0001-0000000260304296-0120-s_lc.fits",
+        "sha256": "36d4451280c239c1fbce367d695f90a6dcce5695cedd333432d1d3f4775b8200",
+        "screen": "likely false positive",
+        "margin": -1.2990285364965863
+      },
+      {
+        "tic": 300011941,
+        "label": "not_planet",
+        "period": 1.8141215,
+        "epoch": 1327.104400999844,
+        "duration": 4.6006154,
+        "file": "tess2018206045859-s0001-0000000300011941-0120-s_lc.fits",
+        "sha256": "2f2877a988b2b87da4031dbdfd2aa7aba9031446d6a8b9182e9b461fd684993b",
+        "screen": "inconclusive",
+        "margin": 0.1899708678407418
+      },
+      {
+        "tic": 167754523,
+        "label": "not_planet",
+        "period": 6.7992776,
+        "epoch": 2193.2237100000493,
+        "duration": 1.58,
+        "file": "tess2018206045859-s0001-0000000167754523-0120-s_lc.fits",
+        "sha256": "f5828f7826026c691a3d1a8d3ea0af6541d91c7cce40ae24f44c8df637ce6bbb",
+        "screen": "inconclusive",
+        "margin": 0.19499390147702594
+      },
+      {
+        "tic": 50309953,
+        "label": "not_planet",
+        "period": 7.04083,
+        "epoch": 2083.351679999847,
+        "duration": 2.979,
+        "file": "tess2018206045859-s0001-0000000050309953-0120-s_lc.fits",
+        "sha256": "a969717476e890b527b4aded93fe182cc68b0414a5ff9e808e325de25345ff31",
+        "screen": "likely false positive",
+        "margin": -0.15811573254461903
+      },
+      {
+        "tic": 391821647,
+        "label": "not_planet",
+        "period": 1.995837,
+        "epoch": 1327.6298890002072,
+        "duration": 6.5277544,
+        "file": "tess2018206045859-s0001-0000000391821647-0120-s_lc.fits",
+        "sha256": "3b44b9384842e2b8538877624559deb954d35e3a5bf88b3bd210f00f3cd33702",
+        "screen": "planet-like transit",
+        "margin": 0.32254285751377215
+      },
+      {
+        "tic": 308919449,
+        "label": "not_planet",
+        "period": 1.6563738,
+        "epoch": 3012.027739999816,
+        "duration": 1.741,
+        "file": "tess2018206045859-s0001-0000000308919449-0120-s_lc.fits",
+        "sha256": "fbe20c33a9f527cbb5b2b82bdf7b7944e9603354fafc044815d4c7eda7de6755",
+        "screen": "inconclusive",
+        "margin": 0.18930321124050273
+      }
+    ],
+    "external-tess-s01-holdout2": [
+      {
+        "tic": 299799658,
+        "label": "planet",
+        "period": 4.1150527,
+        "epoch": 3901.4479519999586,
+        "duration": 1.0584261,
+        "file": "tess2018206045859-s0001-0000000299799658-0120-s_lc.fits",
+        "sha256": "54e99261723e63934bf93e5eaf331b6cd1d521246fb8277c616a4bf6690ae0d7",
+        "screen": "planet-like transit",
+        "margin": 0.4263636863953246
+      },
+      {
+        "tic": 144193715,
+        "label": "planet",
+        "period": 9.1512776,
+        "epoch": 3163.6748680002056,
+        "duration": 2.616,
+        "file": "tess2018206045859-s0001-0000000144193715-0120-s_lc.fits",
+        "sha256": "299d161b45860ed74db29b0433a7ef4846700fd9d9b5afe6fc48fa8b19001083",
+        "screen": "planet-like transit",
+        "margin": 0.28699313673635884
+      },
+      {
+        "tic": 92352620,
+        "label": "planet",
+        "period": 3.9502008,
+        "epoch": 3176.993333999999,
+        "duration": 4.444,
+        "file": "tess2018206045859-s0001-0000000092352620-0120-s_lc.fits",
+        "sha256": "32cd51c56f4d6449df0ee6699bdb23ace33f9ee1b3f134faaa778e574958f623",
+        "screen": "planet-like transit",
+        "margin": 0.7300272894510909
+      },
+      {
+        "tic": 231663901,
+        "label": "planet",
+        "period": 1.4303699,
+        "epoch": 1326.009116999805,
+        "duration": 1.6165994,
+        "file": "tess2018206045859-s0001-0000000231663901-0120-s_lc.fits",
+        "sha256": "9c59e545b60333877c5528012726adecbabf95e3e3aba1bfce91f297eabc5060",
+        "screen": "likely false positive",
+        "margin": -0.6300289662708065
+      },
+      {
+        "tic": 271596225,
+        "label": "planet",
+        "period": 1.8007935,
+        "epoch": 1326.820677000098,
+        "duration": 1.1863073,
+        "file": "tess2018206045859-s0001-0000000271596225-0120-s_lc.fits",
+        "sha256": "45d3e2be58c847737558c5bdc9e09a7dd22c172d89c75331c2e68deef219b993",
+        "screen": "inconclusive",
+        "margin": 0.20208058720476824
+      },
+      {
+        "tic": 391949880,
+        "label": "planet",
+        "period": 4.9404801,
+        "epoch": 3847.7740930002183,
+        "duration": 2.1221497,
+        "file": "tess2018206045859-s0001-0000000391949880-0120-s_lc.fits",
+        "sha256": "3570686e2cf4eebedbf2ff992b355678e2b1b3211f30f608ebc3ceda39351329",
+        "screen": "planet-like transit",
+        "margin": 0.7818151065151893
+      },
+      {
+        "tic": 52204645,
+        "label": "planet",
+        "period": 4.3794298,
+        "epoch": 1325.8848390001804,
+        "duration": 1.6639354,
+        "file": "tess2018206045859-s0001-0000000052204645-0120-s_lc.fits",
+        "sha256": "3df40059b48f225c4d31de0f1804103fd395ce6b2638fecd214905337ec0237b",
+        "screen": "planet-like transit",
+        "margin": 0.6521697653233864
+      },
+      {
+        "tic": 234523599,
+        "label": "planet",
+        "period": 3.7955178,
+        "epoch": 1325.6506030000746,
+        "duration": 2.0198135,
+        "file": "tess2018206045859-s0001-0000000234523599-0120-s_lc.fits",
+        "sha256": "ad60fcbf491735d9cf168541b3d554d1cde2c9e8368b819ded0207de773e92b9",
+        "screen": "likely false positive",
+        "margin": -0.31296695695732285
+      },
+      {
+        "tic": 281541555,
+        "label": "planet",
+        "period": 4.7423709,
+        "epoch": 1329.903154999949,
+        "duration": 2.4988145,
+        "file": "tess2018206045859-s0001-0000000281541555-0120-s_lc.fits",
+        "sha256": "6284589f206f6fa67d5423b0b609bdf9ef565381d82a18f2b5970b2145f7f81b",
+        "screen": "planet-like transit",
+        "margin": 0.2518205517373326
+      },
+      {
+        "tic": 25155310,
+        "label": "planet",
+        "period": 3.2887898,
+        "epoch": 1327.5199580001645,
+        "duration": 3.4367717,
+        "file": "tess2018206045859-s0001-0000000025155310-0120-s_lc.fits",
+        "sha256": "12ddd623b04bdd354f27b5c89287b3a25a800d65cdf2733a1d0d04ab98e2d790",
+        "screen": "planet-like transit",
+        "margin": 0.7278369656081167
+      },
+      {
+        "tic": 201248411,
+        "label": "planet",
+        "period": 0.980972,
+        "epoch": 3205.646862000227,
+        "duration": 0.5405036,
+        "file": "tess2018206045859-s0001-0000000201248411-0120-s_lc.fits",
+        "sha256": "8a92e9ed9824e37c7d950e2f47c400b98632737263f582db4af76656fa26012d",
+        "screen": "planet-like transit",
+        "margin": 0.10843444064382696
+      },
+      {
+        "tic": 279741379,
+        "label": "planet",
+        "period": 7.7897886,
+        "epoch": 3980.8065740000457,
+        "duration": 2.3434341,
+        "file": "tess2018206045859-s0001-0000000279741379-0120-s_lc.fits",
+        "sha256": "5ee950aa2c6babcd4cc617ce488b9789f12d6c69d8427121e68795c4deeb8454",
+        "screen": "inconclusive",
+        "margin": 0.19119232746720077
+      },
+      {
+        "tic": 149539158,
+        "label": "not_planet",
+        "period": 2.2338786,
+        "epoch": 2256.9707860001363,
+        "duration": 3.0400001,
+        "file": "tess2018206045859-s0001-0000000149539158-0120-s_lc.fits",
+        "sha256": "602a56dfa3c0c6b8177a10e985a0466334628332f0bd189122936da6c5e194ad",
+        "screen": "inconclusive",
+        "margin": 0.18967118326015114
+      },
+      {
+        "tic": 30312676,
+        "label": "not_planet",
+        "period": 1.10223,
+        "epoch": 2126.7691999999806,
+        "duration": 2.598,
+        "file": "tess2018206045859-s0001-0000000030312676-0120-s_lc.fits",
+        "sha256": "b8e4e8bdcf320f12196e75ad8840f0b38df140bebd9997c8bb66537a5e72e004",
+        "screen": "planet-like transit",
+        "margin": 0.23719168037162394
+      },
+      {
+        "tic": 167009792,
+        "label": "not_planet",
+        "period": 1.133052,
+        "epoch": 3932.5310439998284,
+        "duration": 1.3601919,
+        "file": "tess2018206045859-s0001-0000000167009792-0120-s_lc.fits",
+        "sha256": "d488ee950500cd8c0ac8ded425f24689f4ae5c844b6ac5b0a1d137aaea007075",
+        "screen": "inconclusive",
+        "margin": 0.19766952492783385
+      },
+      {
+        "tic": 349790953,
+        "label": "not_planet",
+        "period": 1.5521101,
+        "epoch": 2387.57957299985,
+        "duration": 2.699,
+        "file": "tess2018206045859-s0001-0000000349790953-0120-s_lc.fits",
+        "sha256": "3edb6df1a652cd89b13f18cfeebdf23b3f1deb95fe60163aa445180fab0701db",
+        "screen": "likely false positive",
+        "margin": -0.6521629473452533
+      },
+      {
+        "tic": 277103955,
+        "label": "not_planet",
+        "period": 1.3090665,
+        "epoch": 3206.2390129999258,
+        "duration": 2.844,
+        "file": "tess2018206045859-s0001-0000000277103955-0120-s_lc.fits",
+        "sha256": "86d86dc4ccab4e9d9f4fdf704f0bc6e542e24a1f3a0156bc044137fdc633b21f",
+        "screen": "planet-like transit",
+        "margin": 0.3687454187259167
+      },
+      {
+        "tic": 316937670,
+        "label": "not_planet",
+        "period": 0.62425,
+        "epoch": 1325.3429660000838,
+        "duration": 0.774288,
+        "file": "tess2018206045859-s0001-0000000316937670-0120-s_lc.fits",
+        "sha256": "ecedae97073dba246aed804cdbc0d1265cd280690a523261600cb3f023a02b38",
+        "screen": "planet-like transit",
+        "margin": 0.4837994046409222
+      },
+      {
+        "tic": 260271203,
+        "label": "not_planet",
+        "period": 5.6492853,
+        "epoch": 1330.0970069998875,
+        "duration": 4.0424046,
+        "file": "tess2018206045859-s0001-0000000260271203-0120-s_lc.fits",
+        "sha256": "5ce0dc760f3b16436cbf4838f7bcbb2f12f6bf42230864277f77ee9408fc8f6b",
+        "screen": "likely false positive",
+        "margin": -0.4845749894084392
+      },
+      {
+        "tic": 260043723,
+        "label": "not_planet",
+        "period": 3.1385856,
+        "epoch": 3982.3154620002024,
+        "duration": 3.4594079,
+        "file": "tess2018206045859-s0001-0000000260043723-0120-s_lc.fits",
+        "sha256": "0f83e5aaca85c22eb40b70857f3e9d6fd2659f22fed8bace78e738591ce780e4",
+        "screen": "planet-like transit",
+        "margin": 0.2273414573561422
+      },
+      {
+        "tic": 219338557,
+        "label": "not_planet",
+        "period": 8.1996639,
+        "epoch": 3901.97212400008,
+        "duration": 1.928811,
+        "file": "tess2018206045859-s0001-0000000219338557-0120-s_lc.fits",
+        "sha256": "43108a91b2b10e98646949d4935dcc579707cb3520521196e0908465b47d762a",
+        "screen": "likely false positive",
+        "margin": -0.0010292508618573726
+      },
+      {
+        "tic": 279740441,
+        "label": "not_planet",
+        "period": 0.7418594,
+        "epoch": 1386.0950870001689,
+        "duration": 1.5026958,
+        "file": "tess2018206045859-s0001-0000000279740441-0120-s_lc.fits",
+        "sha256": "ce5ad93b9f27df0c0e6d1bf1797bdd05e2d8f6bcedaa6a9d9055628859ac3741",
+        "screen": "planet-like transit",
+        "margin": 0.3367800699800155
+      },
+      {
+        "tic": 277099925,
+        "label": "not_planet",
+        "period": 0.8086308,
+        "epoch": 1325.9668910000473,
+        "duration": 3.0190282,
+        "file": "tess2018206045859-s0001-0000000277099925-0120-s_lc.fits",
+        "sha256": "aa3212ea490026ee06556f243c382b176337d59669e6595d5844a92ef11cc3cc",
+        "screen": "inconclusive",
+        "margin": 0.27928838769024233
+      },
+      {
+        "tic": 176957796,
+        "label": "not_planet",
+        "period": 4.8173797,
+        "epoch": 2199.4403149997815,
+        "duration": 1.323,
+        "file": "tess2018206045859-s0001-0000000176957796-0120-s_lc.fits",
+        "sha256": "e05374a9ce28459ed0ac44a22acbdaa117c2ec544f61ac273f9ef337343d1e30",
+        "screen": "inconclusive",
+        "margin": 0.19050749027061992
+      }
+    ],
+    "external-kepler-q6": [
+      {
+        "kic": 3526331,
+        "label": "not_planet",
+        "period": 2.23755641,
+        "epoch": 133.0574,
+        "duration": 2.089,
+        "file": "kplr003526331-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0035/003526331/kplr003526331-2010265121752_llc.fits",
+        "sha256": "fa0ff2fbed422b437ddade3d9adf562527992a4ca1bdaa51e074f704a081bf85",
+        "screen": "inconclusive",
+        "margin": 0.1846519341409418
+      },
+      {
+        "kic": 6066379,
+        "label": "not_planet",
+        "period": 1.303858554,
+        "epoch": 131.606872,
+        "duration": 4.36797,
+        "file": "kplr006066379-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0060/006066379/kplr006066379-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 9895709,
+        "label": "not_planet",
+        "period": 1.818939148,
+        "epoch": 133.12299,
+        "duration": 1.644,
+        "file": "kplr009895709-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0098/009895709/kplr009895709-2010265121752_llc.fits",
+        "sha256": "cc6901790a9158e757b2b868e7477c5e4800bc4703a5d053572be8a2be610340",
+        "screen": "planet-like transit",
+        "margin": 0.26284759284921577
+      },
+      {
+        "kic": 11568224,
+        "label": "not_planet",
+        "period": 0.882131829,
+        "epoch": 131.900716,
+        "duration": 6.8106,
+        "file": "kplr011568224-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0115/011568224/kplr011568224-2010265121752_llc.fits",
+        "sha256": "b8000aa4219a697482c256877c664f37d47d3b794f3c8712dc86b2053499196a",
+        "screen": "likely false positive",
+        "margin": -0.38328681725673036
+      },
+      {
+        "kic": 11819135,
+        "label": "not_planet",
+        "period": 1.901655058,
+        "epoch": 132.83364,
+        "duration": 4.6545,
+        "file": "kplr011819135-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0118/011819135/kplr011819135-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 7838655,
+        "label": "not_planet",
+        "period": 2.113202658,
+        "epoch": 356.32832,
+        "duration": 3.5234,
+        "file": "kplr007838655-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0078/007838655/kplr007838655-2010265121752_llc.fits",
+        "sha256": "ab4d0bc368b9c5b7cfcc9ed6a88877f51e6973545e295d13cf4382e735ec3a02",
+        "screen": "planet-like transit",
+        "margin": 0.1397675432143374
+      },
+      {
+        "kic": 6063220,
+        "label": "planet",
+        "period": 4.603575293,
+        "epoch": 171.840124,
+        "duration": 2.3499,
+        "file": "kplr006063220-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0060/006063220/kplr006063220-2010265121752_llc.fits",
+        "sha256": "cb02f17a964b92dcf92ae05fd5e316caf38a567635f2c5f26b1c7889de566333",
+        "screen": "planet-like transit",
+        "margin": 0.2276864423793853
+      },
+      {
+        "kic": 3459199,
+        "label": "not_planet",
+        "period": 1.570518376,
+        "epoch": 132.340523,
+        "duration": 3.2035,
+        "file": "kplr003459199-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003459199/kplr003459199-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 10346522,
+        "label": "not_planet",
+        "period": 3.989144446,
+        "epoch": 132.572437,
+        "duration": 20.7947,
+        "file": "kplr010346522-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0103/010346522/kplr010346522-2010265121752_llc.fits",
+        "sha256": "1fcecce8d474401bb6d914f5dd472f06b73ab14c4cc2f5285a456327c57aeba6",
+        "screen": "likely false positive",
+        "margin": -0.7768779696049615
+      },
+      {
+        "kic": 6060580,
+        "label": "not_planet",
+        "period": 2.313367981,
+        "epoch": 133.1999763,
+        "duration": 2.42645,
+        "file": "kplr006060580-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0060/006060580/kplr006060580-2010265121752_llc.fits",
+        "sha256": "73d5c874f88e87e842bd285229309ac02d2267e0c185cabfa1445aa068a4a828",
+        "screen": "likely false positive",
+        "margin": -1.3206021650730688
+      },
+      {
+        "kic": 5306383,
+        "label": "not_planet",
+        "period": 0.842336445,
+        "epoch": 131.73901,
+        "duration": 1.519,
+        "file": "kplr005306383-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0053/005306383/kplr005306383-2010265121752_llc.fits",
+        "sha256": "3bd46925d340cab0f699e6b3bb85de15f336fe439977ceafc501d3b8e19ea9ae",
+        "screen": "inconclusive",
+        "margin": 0.1930855588482066
+      },
+      {
+        "kic": 10034146,
+        "label": "not_planet",
+        "period": 0.93198504,
+        "epoch": 131.62897,
+        "duration": 2.0472,
+        "file": "kplr010034146-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0100/010034146/kplr010034146-2010265121752_llc.fits",
+        "sha256": "14864c8fbd5e9fa0409b0770bc0478daa98b3abede9f3bf330e67b6cd010a83d",
+        "screen": "inconclusive",
+        "margin": 0.18712572504290548
+      },
+      {
+        "kic": 9784222,
+        "label": "not_planet",
+        "period": 0.798200403,
+        "epoch": 133.962079,
+        "duration": 1.8261,
+        "file": "kplr009784222-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0097/009784222/kplr009784222-2010265121752_llc.fits",
+        "sha256": "8c523d748a8dce3e23a582d567167bebd133549e26bcc71159918eb9f92ff560",
+        "screen": "planet-like transit",
+        "margin": 0.25698989460766114
+      },
+      {
+        "kic": 10468885,
+        "label": "planet",
+        "period": 0.664074145,
+        "epoch": 133.40285,
+        "duration": 1.0925,
+        "file": "kplr010468885-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0104/010468885/kplr010468885-2010265121752_llc.fits",
+        "sha256": "f8676b923d0ac75311a453589b01eef5e50e5f199c0fa63fec75a0b5bf2563a6",
+        "screen": "inconclusive",
+        "margin": 0.18000155862344114
+      },
+      {
+        "kic": 8346392,
+        "label": "planet",
+        "period": 5.72812616,
+        "epoch": 135.18066,
+        "duration": 2.0295,
+        "file": "kplr008346392-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0083/008346392/kplr008346392-2010265121752_llc.fits",
+        "sha256": "2ca9d08879f5bfab2f21d3ee90285981a550c67d40274dddc8eb921f6dc27029",
+        "screen": "inconclusive",
+        "margin": 0.19212692341753917
+      },
+      {
+        "kic": 5980208,
+        "label": "planet",
+        "period": 0.789160884,
+        "epoch": 131.50545,
+        "duration": 0.9268,
+        "file": "kplr005980208-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0059/005980208/kplr005980208-2010265121752_llc.fits",
+        "sha256": "000860fb9a1097fb89820935a47fe5d834fdbbe8b665612705625cd0c52ea48a",
+        "screen": "inconclusive",
+        "margin": 0.209233232387685
+      },
+      {
+        "kic": 11905011,
+        "label": "planet",
+        "period": 5.65178922,
+        "epoch": 172.27915,
+        "duration": 3.0933,
+        "file": "kplr011905011-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0119/011905011/kplr011905011-2010265121752_llc.fits",
+        "sha256": "9d1854ff2841c2ec484e24cbe4744cb2c76acdcd4d605ff804738e6265c4d1bd",
+        "screen": "planet-like transit",
+        "margin": 0.41749317407312125
+      },
+      {
+        "kic": 10525027,
+        "label": "planet",
+        "period": 3.27344784,
+        "epoch": 134.45023,
+        "duration": 1.7292,
+        "file": "kplr010525027-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0105/010525027/kplr010525027-2010265121752_llc.fits",
+        "sha256": "e2a3a232d0f8dc0084ca410080f208e3f2bf4e77ce2e5662425b8797d78100b4",
+        "screen": "inconclusive",
+        "margin": 0.19167521380292715
+      },
+      {
+        "kic": 7046035,
+        "label": "planet",
+        "period": 2.27164952,
+        "epoch": 131.82601,
+        "duration": 4.054,
+        "file": "kplr007046035-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0070/007046035/kplr007046035-2010265121752_llc.fits",
+        "sha256": "0993ed152e06df7387abc2972f949f0212e51ababad7418f175601c1d4ebc011",
+        "screen": "inconclusive",
+        "margin": 0.20555367457463333
+      },
+      {
+        "kic": 4149450,
+        "label": "planet",
+        "period": 3.215109385,
+        "epoch": 133.77747,
+        "duration": 4.365,
+        "file": "kplr004149450-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0041/004149450/kplr004149450-2010265121752_llc.fits",
+        "sha256": "0f50b1aa2ea89051ff8eafda665097199ece9a97661b1d7538d4b17c0d6c39d5",
+        "screen": "inconclusive",
+        "margin": 0.33311238772501306
+      },
+      {
+        "kic": 10351231,
+        "label": "planet",
+        "period": 7.6746614,
+        "epoch": 133.22431,
+        "duration": 1.9374,
+        "file": "kplr010351231-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0103/010351231/kplr010351231-2010265121752_llc.fits",
+        "sha256": "1521da3efaac4c5592ad3341cf8cab17cd5cf092368cc782d51b70c9373cce28",
+        "screen": "inconclusive",
+        "margin": 0.21812029536895886
+      },
+      {
+        "kic": 11046458,
+        "label": "planet",
+        "period": 3.311864148,
+        "epoch": 131.7427761,
+        "duration": 1.4049,
+        "file": "kplr011046458-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0110/011046458/kplr011046458-2010265121752_llc.fits",
+        "sha256": "c4bfa123e53b3ac640bc3e8f1ea889aa3ee38d8a941235e7dec88edc93fe0600",
+        "screen": "likely false positive",
+        "margin": -0.8277320848092906
+      },
+      {
+        "kic": 11403339,
+        "label": "planet",
+        "period": 4.79029482,
+        "epoch": 134.95277,
+        "duration": 2.7219,
+        "file": "kplr011403339-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0114/011403339/kplr011403339-2010265121752_llc.fits",
+        "sha256": "25a4185893f51aa060d2511dae78e1027125acadf6fae4158d40f8489621f76e",
+        "screen": "inconclusive",
+        "margin": 0.18533113582889857
+      },
+      {
+        "kic": 3438507,
+        "label": "planet",
+        "period": 8.39842977,
+        "epoch": 136.31152,
+        "duration": 6.344,
+        "file": "kplr003438507-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0034/003438507/kplr003438507-2010265121752_llc.fits",
+        "sha256": "264755047deed284da2e43a37fe49959ea44836724e6f80482d50dabc44f0323",
+        "screen": "planet-like transit",
+        "margin": 0.2676384681015725
+      }
+    ],
+    "external-kepler-q6-holdout2": [
+      {
+        "kic": 10272389,
+        "label": "not_planet",
+        "period": 4.56447463,
+        "epoch": 133.0783,
+        "duration": 6.415,
+        "file": "kplr010272389-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0102/010272389/kplr010272389-2010265121752_llc.fits",
+        "sha256": "4bfd00a866a1293ed913b0db201447666707d3e9e0fce9ec26a492dbf02ddefe",
+        "screen": "inconclusive",
+        "margin": 0.21974827338817424
+      },
+      {
+        "kic": 5126627,
+        "label": "not_planet",
+        "period": 1.0094779,
+        "epoch": 131.6463,
+        "duration": 3.72,
+        "file": "kplr005126627-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0051/005126627/kplr005126627-2010265121752_llc.fits",
+        "sha256": "50ef2ad0b77ca5dd32cc14654531c9f10c814d9ec9e051b8288c08a973cfdd6d",
+        "screen": "inconclusive",
+        "margin": 0.16335443385215564
+      },
+      {
+        "kic": 6938264,
+        "label": "not_planet",
+        "period": 1.121634781,
+        "epoch": 132.31311,
+        "duration": 1.155,
+        "file": "kplr006938264-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0069/006938264/kplr006938264-2010265121752_llc.fits",
+        "sha256": "27fc84e5acf56df748471ebd9a6f5214edaab5b50ded4e4a66da7cc741de811c",
+        "screen": "inconclusive",
+        "margin": 0.19017236249829217
+      },
+      {
+        "kic": 5201115,
+        "label": "not_planet",
+        "period": 1.728521892,
+        "epoch": 131.81736,
+        "duration": 3.361,
+        "file": "kplr005201115-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0052/005201115/kplr005201115-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 7919867,
+        "label": "not_planet",
+        "period": 1.60375114,
+        "epoch": 132.16816,
+        "duration": 1.498,
+        "file": "kplr007919867-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0079/007919867/kplr007919867-2010265121752_llc.fits",
+        "sha256": "7eae0a146dc66fbc8391fd21c4e3e6d2ab21b73cf47cbb9a47b8b3babaa122ee",
+        "screen": "inconclusive",
+        "margin": 0.1902634114312907
+      },
+      {
+        "kic": 8316503,
+        "label": "not_planet",
+        "period": 5.065329723,
+        "epoch": 134.9819163,
+        "duration": 4.90392,
+        "file": "kplr008316503-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0083/008316503/kplr008316503-2010265121752_llc.fits",
+        "sha256": "d30c9a7cf3f73c523eaf84bf389249277b8386180af945cfa1c28c6f0e9e36eb",
+        "screen": "likely false positive",
+        "margin": -1.0964236868241861
+      },
+      {
+        "kic": 6863840,
+        "label": "not_planet",
+        "period": 1.926366998,
+        "epoch": 131.7468446,
+        "duration": 3.98088,
+        "file": "kplr006863840-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0068/006863840/kplr006863840-2010265121752_llc.fits",
+        "sha256": "d5239efc0f6796d30f7803d340118b716539e3274c89727ca3c642fb85829ebe",
+        "screen": "likely false positive",
+        "margin": -1.034937407980061
+      },
+      {
+        "kic": 9658192,
+        "label": "not_planet",
+        "period": 1.886002102,
+        "epoch": 131.74153,
+        "duration": 1.021,
+        "file": "kplr009658192-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0096/009658192/kplr009658192-2010265121752_llc.fits",
+        "sha256": "e95bc13bdd14a35bfb5086fb8c9dbf4775c622c8aa256999b6ef8faa6587bb64",
+        "screen": "inconclusive",
+        "margin": 0.2014992873906878
+      },
+      {
+        "kic": 7109851,
+        "label": "not_planet",
+        "period": 1.086486129,
+        "epoch": 131.96598,
+        "duration": 0.8383,
+        "file": "kplr007109851-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0071/007109851/kplr007109851-2010265121752_llc.fits",
+        "sha256": "48964c2133168b95acf54a9412e1591979d831a99ad35da6a805c9f3bec2cb11",
+        "screen": "planet-like transit",
+        "margin": 0.3563770536767659
+      },
+      {
+        "kic": 6960456,
+        "label": "not_planet",
+        "period": 5.07442951,
+        "epoch": 171.55916,
+        "duration": 4.064,
+        "file": "kplr006960456-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0069/006960456/kplr006960456-2010265121752_llc.fits",
+        "sha256": "ff79560773a8908ec897415de1db61dc783492ae78f9b0f50714a6096452d2a2",
+        "screen": "inconclusive",
+        "margin": 0.20692607872034258
+      },
+      {
+        "kic": 6035335,
+        "label": "not_planet",
+        "period": 1.044408447,
+        "epoch": 132.31116,
+        "duration": 3.633,
+        "file": "kplr006035335-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0060/006035335/kplr006035335-2010265121752_llc.fits",
+        "sha256": "449c1b6fe7f3c5472e44c2ad8aace0fcb916ce24797995d9c5a962740135fa8e",
+        "screen": "inconclusive",
+        "margin": 0.19412107672321124
+      },
+      {
+        "kic": 3858767,
+        "label": "not_planet",
+        "period": 3.49550335,
+        "epoch": 132.0754,
+        "duration": 3.799,
+        "file": "kplr003858767-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0038/003858767/kplr003858767-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 6605493,
+        "label": "planet",
+        "period": 9.30991834,
+        "epoch": 136.39785,
+        "duration": 3.455,
+        "file": "kplr006605493-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0066/006605493/kplr006605493-2010265121752_llc.fits",
+        "sha256": "89ab7739c35ffed22488009d80e7821e2a4c953e3ca757d6fba53ff00ee1fd28",
+        "screen": "inconclusive",
+        "margin": 0.20629308035877555
+      },
+      {
+        "kic": 8229458,
+        "label": "planet",
+        "period": 1.646801683,
+        "epoch": 132.0615,
+        "duration": 1.1966,
+        "file": "kplr008229458-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0082/008229458/kplr008229458-2010265121752_llc.fits",
+        "sha256": "3d4c5a5f60263c08c747934a0926427ac310f9940de0f05dc965850521c734cd",
+        "screen": "inconclusive",
+        "margin": 0.1925494874424197
+      },
+      {
+        "kic": 9527334,
+        "label": "planet",
+        "period": 8.31377304,
+        "epoch": 175.99137,
+        "duration": 2.964,
+        "file": "kplr009527334-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0095/009527334/kplr009527334-2010265121752_llc.fits",
+        "sha256": "ff0399af0f2ef628e9675f63af288f50270bf2ec190233910bc06c079786730f",
+        "screen": "inconclusive",
+        "margin": 0.18825561168603983
+      },
+      {
+        "kic": 9285568,
+        "label": "planet",
+        "period": 2.55315031,
+        "epoch": 132.44849,
+        "duration": 1.849,
+        "file": "kplr009285568-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0092/009285568/kplr009285568-2010265121752_llc.fits",
+        "sha256": "269e94cf466187765b7d3b2dc38290c6c001da2f574ba18bff8b412983bc7277",
+        "screen": "inconclusive",
+        "margin": 0.20758237879566324
+      },
+      {
+        "kic": 6211812,
+        "label": "planet",
+        "period": 2.524017517,
+        "epoch": 133.85946,
+        "duration": 1.1968,
+        "file": "kplr006211812-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0062/006211812/kplr006211812-2010265121752_llc.fits",
+        "sha256": "ffed99d78feaf01d9167cadd12b12ba95157c5c1e4940f4a740d11812f534064",
+        "screen": "planet-like transit",
+        "margin": 0.2691403340421912
+      },
+      {
+        "kic": 5371777,
+        "label": "planet",
+        "period": 0.991659646,
+        "epoch": 131.53686,
+        "duration": 2.215,
+        "file": "kplr005371777-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0053/005371777/kplr005371777-2010265121752_llc.fits",
+        "excluded": "FITS product unavailable"
+      },
+      {
+        "kic": 6047072,
+        "label": "planet",
+        "period": 4.27103727,
+        "epoch": 133.14028,
+        "duration": 2.2759,
+        "file": "kplr006047072-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0060/006047072/kplr006047072-2010265121752_llc.fits",
+        "sha256": "39638b2ab03e53c02cf488135a96c17e2732a370b17d11c0e4dec64d11dbd39f",
+        "screen": "planet-like transit",
+        "margin": 0.13090461856819074
+      },
+      {
+        "kic": 9278725,
+        "label": "planet",
+        "period": 1.104462494,
+        "epoch": 132.32134,
+        "duration": 1.0458,
+        "file": "kplr009278725-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0092/009278725/kplr009278725-2010265121752_llc.fits",
+        "sha256": "bfa113dbf9c0c78c12ddc3e561a105c637f593a2b79aa75af2c61bba5e7235a9",
+        "screen": "inconclusive",
+        "margin": 0.19195710463926957
+      },
+      {
+        "kic": 7124613,
+        "label": "planet",
+        "period": 4.41746257,
+        "epoch": 170.79073,
+        "duration": 2.965,
+        "file": "kplr007124613-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0071/007124613/kplr007124613-2010265121752_llc.fits",
+        "sha256": "27b842a2759626af7deb4fd4a97a3a0a8ae63b2794d045d98255aa027cc351eb",
+        "screen": "planet-like transit",
+        "margin": 0.3068690985088198
+      },
+      {
+        "kic": 5450893,
+        "label": "planet",
+        "period": 4.82051088,
+        "epoch": 135.78541,
+        "duration": 3.588,
+        "file": "kplr005450893-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0054/005450893/kplr005450893-2010265121752_llc.fits",
+        "sha256": "40673509b2d8dda3b4a29756c8c1905844149705671fbeb7ed1797a8bfa53d38",
+        "screen": "planet-like transit",
+        "margin": 0.22709018138443005
+      },
+      {
+        "kic": 9549648,
+        "label": "planet",
+        "period": 5.99185827,
+        "epoch": 136.88244,
+        "duration": 1.7215,
+        "file": "kplr009549648-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0095/009549648/kplr009549648-2010265121752_llc.fits",
+        "sha256": "67c6e3ed0573966b0eaafff7768aed9c2ce772fd5c41af59ee6a1b2d38cdfa39",
+        "screen": "inconclusive",
+        "margin": 0.21178981626329582
+      },
+      {
+        "kic": 8507475,
+        "label": "planet",
+        "period": 3.58273837,
+        "epoch": 134.95108,
+        "duration": 1.523,
+        "file": "kplr008507475-2010265121752_llc.fits",
+        "url": "https://archive.stsci.edu/missions/kepler/lightcurves/0085/008507475/kplr008507475-2010265121752_llc.fits",
+        "sha256": "2083b90d272b076d9840ca09698cbef4881fba7c5c1f5e086c2cd26b356a96ba",
+        "screen": "inconclusive",
+        "margin": 0.19026893974783754
+      }
+    ]
+  }
+}

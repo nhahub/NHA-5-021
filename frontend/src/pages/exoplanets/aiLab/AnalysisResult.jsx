@@ -15,18 +15,32 @@ function download(completed) {
 }
 
 export default function AnalysisResult({ analysis }) {
+  const completed = analysis.completed;
+  const outcome = completed && (completed.mode === 'priority' ? completed.result.priority : completed.result.classification);
+  return (
+    <>
+      <p className="sr-only" role="status" aria-atomic="true">{!analysis.pending && !analysis.error && outcome ? 'Analysis complete. ' + outcome : ''}</p>
+      <ResultContent analysis={analysis} />
+    </>
+  );
+}
+
+function ResultContent({ analysis }) {
   if (analysis.pending) return <LoadingState message="Waiting for the scientific service…" />;
   if (analysis.error) return <p role="alert" className="analysis-error">{analysis.error} Use the Analyze button to retry.</p>;
   const completed = analysis.completed;
-  if (!completed) return null;
+  if (!completed) return <section className="analysis-panel analysis-result" aria-label="Analysis output">
+    <h2>Analysis output</h2><p>Submit valid inputs to view the result and its source metadata here.</p>
+  </section>;
   const { mode, input, origin, candidate, result } = completed;
   const priority = mode === 'priority';
   const comparison = referenceComparison(candidate?.reference_label, result.classification);
 
   return (
-    <section className="analysis-panel" data-destination={priority ? 'analytics' : mode === 'image' ? 'research' : 'exoplanets'} aria-labelledby="analysis-result">
+    <section className="analysis-panel analysis-result motion-enter" data-destination={priority ? 'analytics' : mode === 'image' ? 'research' : 'exoplanets'} aria-labelledby="analysis-result">
       <h2 id="analysis-result">Analysis result</h2>
-      <p className="analysis-outcome" role="status">{priority ? result.priority : result.classification}</p>
+      <p className="analysis-outcome">{priority ? result.priority : result.classification}</p>
+      {result.review_reason && <p>{result.review_reason}</p>}
       <dl className="exo-measurements">
         {priority ? (
           <>
@@ -36,7 +50,7 @@ export default function AnalysisResult({ analysis }) {
           </>
         ) : (
           <>
-            <div><dt>Decision margin</dt><dd><ScientificValue value={result.decision_score} digits={4} /></dd></div>
+            <div><dt>Decision margin</dt><dd className="exo-code">{result.decision_score}</dd></div>
             <div><dt>Score type</dt><dd>{result.score_type}</dd></div>
             <div><dt>Model returned by service</dt><dd className="exo-code">{result.model}</dd></div>
           </>

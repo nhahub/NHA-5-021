@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "source_dir": "C:/Users/shahd/Downloads/AI_Data final final",
+  "output_dir": "C:/Users/shahd/Downloads/NVIP_DATA_ENGINEERING",
+  "chunk_words": 240,
+  "chunk_min_words": 50,
+  "chunk_max_words": 320,
+  "chunk_overlap_words": 0,
+  "duplicate_similarity": 0.85,
+  "rights_tiers": {
+    "public_use_permitted_attribution": {
+      "eligible_for_active_reuse": true,
+      "requires_attribution": true
+    },
+    "us_government_work_attribution": {
+      "eligible_for_active_reuse": true,
+      "requires_attribution": true
+    },
+    "license_attribution_required_no_modification": {
+      "eligible_for_active_reuse": true,
+      "requires_attribution": true
+    },
+    "project_owned_source_grounded": {
+      "eligible_for_active_reuse": true,
+      "requires_attribution": false
+    },
+    "internal_verification_only": {
+      "eligible_for_active_reuse": false,
+      "requires_attribution": true
+    },
+    "unclear_or_restricted": {
+      "eligible_for_active_reuse": false,
+      "requires_attribution": true
+    }
+  },
+  "review_status_default": "machine_validated_scientific_review_pending",
+  "human_review_pending": true
+}

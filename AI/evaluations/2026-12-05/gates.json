@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-05",
+  "parent": "3037015cb262aed1523c7d8a5cd9b478fd26f73e",
+  "seed": 20261205,
+  "bootstrap": {
+    "seed": 20261205,
+    "replicates": 2000,
+    "unit": "location with replacement, retaining all pairs; percentile 95%; omit undefined resamples and report count"
+  },
+  "split": {
+    "dataset": "DynamicEarthNet",
+    "pairs": {
+      "train": 660,
+      "validation": 120,
+      "test": 120
+    },
+    "locations": {
+      "train": 55,
+      "validation": 10,
+      "test": 10
+    },
+    "history": "Previously published scores include these test locations. Preserve as a historical comparison. Fit on train and choose thresholds/model on validation only. Run one final test evaluation for this experiment after freezing artifacts, with no refitting. A separate, previously unseen region is required for an infrared water release."
+  },
+  "vegetation": {
+    "baseline": "default Sentinel-2 ResNet18 on the identical support",
+    "minimum_validation_f1": "at least incumbent pooled strict directional F1 minus 0.01; choose best F1 among eligible variants",
+    "minimum_test_f1_delta": -0.01,
+    "minimum_test_precision_and_recall_delta": -0.02,
+    "maximum_shift_unchanged_interior_flag_rate_exclusive": 0.05,
+    "original_controls": "60/60 documented unchanged transformations withheld, 20/20 identical pairs zero change; 20/20 real city pairs retain coverage",
+    "mixed_controls": "At least 95% of no-change local shifts and one-date mixed lighting cases correctly withheld or below 5% interior flags; 95% of positive localized-edit controls retain an estimate",
+    "registration": "Translation at 256-grid scale. Mark large residual inconclusive above 1.5 pixels of robust feature/tile disagreement; withhold if no reliable correspondence; report method, shift, residual and units. No full-image resampling without overlap accounting.",
+    "tolerance": "Directional micro precision: predicted pixels within Euclidean radius 2 of a reference event of same direction. Recall reverses the matching. Strict and tolerant computed on common valid support. Report coverage and count withheld events as missed in end-to-end recall."
+  },
+  "water": {
+    "validation": "choose threshold on validation by max directional F1 among settings with dry false flag rate <=0.0122; lock before test",
+    "external_region_gate": {
+      "min_precision": 0.2103,
+      "min_recall": 0.1828,
+      "max_stable_dry_fpr": 0.0122
+    },
+    "report": [
+      "directional precision, recall, F1, IoU separately",
+      "stable dry and stable water false-flag rates",
+      "location bootstrap intervals and support"
+    ],
+    "rgb": "inconclusive for RGB uploads; infrared model requires real matched bands and verified geographic holdout",
+    "missing_data": "Document acquisition specification if suitable regional pairs and labeled real negatives cannot be obtained. Do not infer burn-scar or asphalt labels from pixel darkness."
+  },
+  "release": "Only publish measured candidates satisfying all relevant gates. Keep v2. No production deployment from this experiment."
+}

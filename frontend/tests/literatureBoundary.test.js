@@ -3,12 +3,10 @@ import test from 'node:test';
 import { readSourceContext } from '../src/pages/research/sourceContext.js';
 import { bibliographicCitation, investigationPath, literatureModes, normalizeSource } from '../src/pages/research/literature/literatureBoundary.js';
 
-test('both literature modes start with retrieval unavailable', () => {
+test('both literature modes use their dedicated search endpoints', () => {
   assert.deepEqual(Object.keys(literatureModes), ['reference', 'publication']);
-  for (const mode of Object.values(literatureModes)) {
-    assert.equal(mode.available, false);
-    assert.match(mode.notice, /unavailable/);
-  }
+  assert.equal(literatureModes.reference.endpoint, '/research/knowledge');
+  assert.equal(literatureModes.publication.endpoint, '/research/papers');
 });
 
 test('normalizes optional plain-text metadata without inferring access or accepting unsafe URLs', () => {

@@ -1,0 +1,9925 @@
+{
+ "seeds": [
+  41,
+  42,
+  43
+ ],
+ "rows": [
+  {
+   "name": "Massachussets_Worcester_SE_2019_3.tif",
+   "city": "Massachussets_Worcester",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       800,
+       904,
+       3665,
+       801,
+       103,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       785,
+       873,
+       3665,
+       787,
+       86,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       789,
+       883,
+       3665,
+       790,
+       93,
+       61871
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       695,
+       749,
+       3665,
+       696,
+       53,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       695,
+       751,
+       3665,
+       696,
+       55,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       714,
+       787,
+       3665,
+       715,
+       72,
+       61871
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2033,
+       4813,
+       3665,
+       2174,
+       2639,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1991,
+       4685,
+       3665,
+       2122,
+       2563,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1904,
+       4481,
+       3665,
+       1996,
+       2485,
+       61871
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1914,
+       4860,
+       3665,
+       2021,
+       2839,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1843,
+       4737,
+       3665,
+       1926,
+       2811,
+       61871
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1825,
+       4558,
+       3665,
+       1902,
+       2656,
+       61871
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Tennessee_Nashville_NE_2019_4.tif",
+   "city": "Tennessee_Nashville",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       744,
+       810,
+       6498,
+       744,
+       66,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       786,
+       869,
+       6498,
+       786,
+       83,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       763,
+       842,
+       6498,
+       763,
+       79,
+       59038
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       718,
+       776,
+       6498,
+       718,
+       58,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       681,
+       731,
+       6498,
+       681,
+       50,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       792,
+       861,
+       6498,
+       792,
+       69,
+       59038
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3488,
+       7975,
+       6498,
+       3684,
+       4291,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3375,
+       7744,
+       6498,
+       3554,
+       4190,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3340,
+       7050,
+       6498,
+       3455,
+       3595,
+       59038
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3325,
+       7600,
+       6498,
+       3468,
+       4132,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3201,
+       7614,
+       6498,
+       3317,
+       4297,
+       59038
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3191,
+       6726,
+       6498,
+       3295,
+       3431,
+       59038
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Tennessee_Clarksville_NE_2019_4.tif",
+   "city": "Tennessee_Clarksville",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       2298,
+       2514,
+       10186,
+       2298,
+       216,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1922,
+       2059,
+       10186,
+       1922,
+       137,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3014,
+       3273,
+       10186,
+       3014,
+       259,
+       55350
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       1493,
+       1623,
+       10186,
+       1493,
+       130,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1505,
+       1607,
+       10186,
+       1505,
+       102,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1553,
+       1700,
+       10186,
+       1553,
+       147,
+       55350
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       8351,
+       11881,
+       10186,
+       8449,
+       3432,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       8360,
+       12300,
+       10186,
+       8447,
+       3853,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       8330,
+       11681,
+       10186,
+       8422,
+       3259,
+       55350
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       8052,
+       11934,
+       10186,
+       8144,
+       3790,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       8094,
+       11993,
+       10186,
+       8192,
+       3801,
+       55350
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       8369,
+       12223,
+       10186,
+       8464,
+       3759,
+       55350
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Virginia_NewportNews_E_2019_1.tif",
+   "city": "Virginia_NewportNews",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       358,
+       407,
+       3108,
+       358,
+       49,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       379,
+       480,
+       3108,
+       379,
+       101,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       406,
+       515,
+       3108,
+       406,
+       109,
+       62428
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       273,
+       305,
+       3108,
+       273,
+       32,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       272,
+       316,
+       3108,
+       272,
+       44,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       288,
+       337,
+       3108,
+       288,
+       49,
+       62428
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       1281,
+       3425,
+       3108,
+       1330,
+       2095,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1258,
+       3439,
+       3108,
+       1303,
+       2136,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1169,
+       3340,
+       3108,
+       1211,
+       2129,
+       62428
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1167,
+       3454,
+       3108,
+       1207,
+       2247,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1115,
+       3565,
+       3108,
+       1141,
+       2424,
+       62428
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1160,
+       3395,
+       3108,
+       1189,
+       2206,
+       62428
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Kentucky_Louisville_E_2019_4.tif",
+   "city": "Kentucky_Louisville",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       763,
+       971,
+       5232,
+       763,
+       208,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       882,
+       1135,
+       5232,
+       882,
+       253,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       783,
+       1017,
+       5232,
+       783,
+       234,
+       60304
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       578,
+       691,
+       5232,
+       578,
+       113,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       611,
+       758,
+       5232,
+       611,
+       147,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       596,
+       777,
+       5232,
+       596,
+       181,
+       60304
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3299,
+       9070,
+       5232,
+       3377,
+       5693,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3180,
+       9251,
+       5232,
+       3257,
+       5994,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3203,
+       8687,
+       5232,
+       3258,
+       5429,
+       60304
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3082,
+       9026,
+       5232,
+       3149,
+       5877,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2865,
+       9337,
+       5232,
+       2915,
+       6422,
+       60304
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3168,
+       8814,
+       5232,
+       3212,
+       5602,
+       60304
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Illinois_Evansville_C_2019_3.tif",
+   "city": "Illinois_Evansville",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       617,
+       780,
+       5826,
+       617,
+       163,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       766,
+       1037,
+       5826,
+       766,
+       271,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       641,
+       879,
+       5826,
+       641,
+       238,
+       59710
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       622,
+       765,
+       5826,
+       622,
+       143,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       562,
+       756,
+       5826,
+       562,
+       194,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       631,
+       919,
+       5826,
+       631,
+       288,
+       59710
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2921,
+       10686,
+       5826,
+       3039,
+       7647,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2761,
+       7160,
+       5826,
+       2859,
+       4301,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2642,
+       6939,
+       5826,
+       2735,
+       4204,
+       59710
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2592,
+       7161,
+       5826,
+       2656,
+       4505,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2347,
+       7702,
+       5826,
+       2407,
+       5295,
+       59710
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2660,
+       7794,
+       5826,
+       2736,
+       5058,
+       59710
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Maine_Portland_S_2019_3.tif",
+   "city": "Maine_Portland",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       346,
+       390,
+       1571,
+       346,
+       44,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       320,
+       364,
+       1571,
+       320,
+       44,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       327,
+       372,
+       1571,
+       327,
+       45,
+       63965
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       277,
+       312,
+       1571,
+       277,
+       35,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       267,
+       290,
+       1571,
+       267,
+       23,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       274,
+       302,
+       1571,
+       274,
+       28,
+       63965
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       917,
+       2314,
+       1571,
+       940,
+       1374,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       908,
+       2348,
+       1571,
+       928,
+       1420,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       872,
+       1814,
+       1571,
+       890,
+       924,
+       63965
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       871,
+       2010,
+       1571,
+       887,
+       1123,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       876,
+       2180,
+       1571,
+       888,
+       1292,
+       63965
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       885,
+       1839,
+       1571,
+       896,
+       943,
+       63965
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Portugal_Lisbon_NE_2019_2.tif",
+   "city": "Portugal_Lisbon",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       729,
+       861,
+       8090,
+       729,
+       132,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       879,
+       1093,
+       8090,
+       879,
+       214,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       876,
+       1088,
+       8090,
+       876,
+       212,
+       57446
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       568,
+       656,
+       8090,
+       568,
+       88,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       550,
+       621,
+       8090,
+       550,
+       71,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       603,
+       693,
+       8090,
+       603,
+       90,
+       57446
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3283,
+       5937,
+       8090,
+       3576,
+       2361,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3033,
+       5791,
+       8090,
+       3301,
+       2490,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3339,
+       6209,
+       8090,
+       3616,
+       2593,
+       57446
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2915,
+       5908,
+       8090,
+       3143,
+       2765,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2999,
+       6159,
+       8090,
+       3271,
+       2888,
+       57446
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3029,
+       6088,
+       8090,
+       3253,
+       2835,
+       57446
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Maine_Bangor_N_2019_1.tif",
+   "city": "Maine_Bangor",
+   "panel": "real20",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       193,
+       976,
+       1061,
+       193,
+       783,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       224,
+       826,
+       1061,
+       224,
+       602,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       244,
+       905,
+       1061,
+       244,
+       661,
+       64475
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       240,
+       862,
+       1061,
+       240,
+       622,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       158,
+       696,
+       1061,
+       158,
+       538,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       182,
+       723,
+       1061,
+       182,
+       541,
+       64475
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       824,
+       2533,
+       1061,
+       834,
+       1699,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       734,
+       2420,
+       1061,
+       741,
+       1679,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       725,
+       2593,
+       1061,
+       733,
+       1860,
+       64475
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       686,
+       3094,
+       1061,
+       694,
+       2400,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       624,
+       3114,
+       1061,
+       633,
+       2481,
+       64475
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       544,
+       2840,
+       1061,
+       550,
+       2290,
+       64475
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Norway_Oslo_C_2019_2.tif",
+   "city": "Norway_Oslo",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8079
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8361
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7071
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8277
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8035
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8205
+     }
+    }
+   }
+  },
+  {
+   "name": "Norway_Oslo_C_2019_2.tif",
+   "city": "Norway_Oslo",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthDakota_Minot_N_2019_1.tif",
+   "city": "NorthDakota_Minot",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 11
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 9
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 570
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5342
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4987
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5422
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6262
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6297
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5805
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthDakota_Minot_N_2019_1.tif",
+   "city": "NorthDakota_Minot",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Louisianna_LakeCharles_S_2019_4.tif",
+   "city": "Louisianna_LakeCharles",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2907
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3036
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3019
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3679
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3620
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3329
+     }
+    }
+   }
+  },
+  {
+   "name": "Louisianna_LakeCharles_S_2019_4.tif",
+   "city": "Louisianna_LakeCharles",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NewYork_Rochester_C_2019_2.tif",
+   "city": "NewYork_Rochester",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7224
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7425
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7435
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8476
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 9319
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8414
+     }
+    }
+   }
+  },
+  {
+   "name": "NewYork_Rochester_C_2019_2.tif",
+   "city": "NewYork_Rochester",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Utah_StGeorge_W_2019_4.tif",
+   "city": "Utah_StGeorge",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 404
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 39
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 93
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5464
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5527
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5488
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3482
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4261
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3680
+     }
+    }
+   }
+  },
+  {
+   "name": "Utah_StGeorge_W_2019_4.tif",
+   "city": "Utah_StGeorge",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Vermont_Burlington_NE_2019_3.tif",
+   "city": "Vermont_Burlington",
+   "panel": "shadow",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1193
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1293
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1333
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1366
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1523
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1391
+     }
+    }
+   }
+  },
+  {
+   "name": "Vermont_Burlington_NE_2019_3.tif",
+   "city": "Vermont_Burlington",
+   "panel": "identity",
+   "fold": 0,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Iowa_DesMoines_SE_2019_4.tif",
+   "city": "Iowa_DesMoines",
+   "panel": "real20",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       1850,
+       2066,
+       5134,
+       1850,
+       216,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1899,
+       2120,
+       5134,
+       1899,
+       221,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1876,
+       2084,
+       5134,
+       1876,
+       208,
+       60402
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       1675,
+       1779,
+       5134,
+       1675,
+       104,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1720,
+       1829,
+       5134,
+       1720,
+       109,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1787,
+       1933,
+       5134,
+       1787,
+       146,
+       60402
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3465,
+       5859,
+       5134,
+       3500,
+       2359,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3444,
+       5847,
+       5134,
+       3468,
+       2379,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3436,
+       5889,
+       5134,
+       3464,
+       2425,
+       60402
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3303,
+       5967,
+       5134,
+       3322,
+       2645,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3149,
+       6130,
+       5134,
+       3171,
+       2959,
+       60402
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3197,
+       6080,
+       5134,
+       3217,
+       2863,
+       60402
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Oklahoma_SanAntonio_SW_2019_1.tif",
+   "city": "Oklahoma_SanAntonio",
+   "panel": "real20",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       455,
+       495,
+       7250,
+       455,
+       40,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       580,
+       628,
+       7250,
+       580,
+       48,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       577,
+       631,
+       7250,
+       577,
+       54,
+       58286
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       381,
+       407,
+       7250,
+       381,
+       26,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       472,
+       506,
+       7250,
+       472,
+       34,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       414,
+       436,
+       7250,
+       414,
+       22,
+       58286
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3465,
+       6025,
+       7250,
+       3551,
+       2474,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3006,
+       5612,
+       7250,
+       3079,
+       2533,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3349,
+       5916,
+       7250,
+       3423,
+       2493,
+       58286
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2770,
+       5271,
+       7250,
+       2838,
+       2433,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2431,
+       4946,
+       7250,
+       2476,
+       2470,
+       58286
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2654,
+       5073,
+       7250,
+       2715,
+       2358,
+       58286
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Nebraska_Omaha_W_2019_3.tif",
+   "city": "Nebraska_Omaha",
+   "panel": "real20",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       435,
+       568,
+       4980,
+       452,
+       116,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       553,
+       741,
+       4980,
+       571,
+       170,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       431,
+       564,
+       4980,
+       451,
+       113,
+       60556
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       410,
+       520,
+       4980,
+       414,
+       106,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       454,
+       616,
+       4980,
+       461,
+       155,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       469,
+       634,
+       4980,
+       489,
+       145,
+       60556
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2129,
+       6741,
+       4980,
+       2235,
+       4506,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2086,
+       6461,
+       4980,
+       2188,
+       4273,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2015,
+       6599,
+       4980,
+       2117,
+       4482,
+       60556
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1788,
+       6575,
+       4980,
+       1924,
+       4651,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1652,
+       6495,
+       4980,
+       1794,
+       4701,
+       60556
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1703,
+       6446,
+       4980,
+       1829,
+       4617,
+       60556
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Ukraine_Odessa_W_2019_4.tif",
+   "city": "Ukraine_Odessa",
+   "panel": "real20",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       320,
+       1213,
+       10410,
+       320,
+       893,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       298,
+       1609,
+       10410,
+       298,
+       1311,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       240,
+       617,
+       10410,
+       240,
+       377,
+       55126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       173,
+       579,
+       10410,
+       173,
+       406,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       199,
+       644,
+       10410,
+       199,
+       445,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       154,
+       361,
+       10410,
+       154,
+       207,
+       55126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       4785,
+       10719,
+       10410,
+       5167,
+       5552,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       4408,
+       12586,
+       10410,
+       4967,
+       7619,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       4156,
+       14690,
+       10410,
+       5069,
+       9621,
+       55126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3717,
+       11247,
+       10410,
+       4218,
+       7029,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3945,
+       12676,
+       10410,
+       4584,
+       8092,
+       55126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       4033,
+       16423,
+       10410,
+       5119,
+       11304,
+       55126
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Pennsylvania_Pittsburgh_C_2019_2.tif",
+   "city": "Pennsylvania_Pittsburgh",
+   "panel": "real20",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       549,
+       932,
+       5906,
+       549,
+       383,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       620,
+       1212,
+       5906,
+       620,
+       592,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       589,
+       1065,
+       5906,
+       589,
+       476,
+       59630
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       511,
+       879,
+       5906,
+       511,
+       368,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       536,
+       1015,
+       5906,
+       536,
+       479,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       533,
+       938,
+       5906,
+       533,
+       405,
+       59630
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2415,
+       10880,
+       5906,
+       2736,
+       8144,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2332,
+       10330,
+       5906,
+       2635,
+       7695,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2284,
+       11091,
+       5906,
+       2614,
+       8477,
+       59630
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2253,
+       10036,
+       5906,
+       2525,
+       7511,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2143,
+       8263,
+       5906,
+       2331,
+       5932,
+       59630
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2191,
+       9371,
+       5906,
+       2422,
+       6949,
+       59630
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Poland_Wroclaw_C_2019_3.tif",
+   "city": "Poland_Wroclaw",
+   "panel": "burned7",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       334,
+       423,
+       7132,
+       334,
+       89,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       427,
+       571,
+       7132,
+       427,
+       144,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       467,
+       580,
+       7132,
+       468,
+       112,
+       58404
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       239,
+       300,
+       7132,
+       239,
+       61,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       255,
+       330,
+       7132,
+       255,
+       75,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       297,
+       369,
+       7132,
+       297,
+       72,
+       58404
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3422,
+       9412,
+       7132,
+       3586,
+       5826,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3261,
+       9121,
+       7132,
+       3377,
+       5744,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3215,
+       9208,
+       7132,
+       3331,
+       5877,
+       58404
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3062,
+       8580,
+       7132,
+       3149,
+       5431,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2753,
+       8440,
+       7132,
+       2827,
+       5613,
+       58404
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2897,
+       8365,
+       7132,
+       2967,
+       5398,
+       58404
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Louisianna_Shreveport_C_2019_2.tif",
+   "city": "Louisianna_Shreveport",
+   "panel": "burned7",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       1721,
+       2510,
+       4934,
+       1723,
+       787,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1595,
+       2470,
+       4934,
+       1598,
+       872,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1716,
+       2591,
+       4934,
+       1718,
+       873,
+       60602
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       950,
+       1445,
+       4934,
+       958,
+       487,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1108,
+       1760,
+       4934,
+       1111,
+       649,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1107,
+       1672,
+       4934,
+       1109,
+       563,
+       60602
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3119,
+       6583,
+       4934,
+       3197,
+       3386,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3031,
+       6775,
+       4934,
+       3101,
+       3674,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3055,
+       6477,
+       4934,
+       3129,
+       3348,
+       60602
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2838,
+       7047,
+       4934,
+       2887,
+       4160,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2530,
+       7778,
+       4934,
+       2564,
+       5214,
+       60602
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2723,
+       7180,
+       4934,
+       2772,
+       4408,
+       60602
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthDakota_GrandForks_C_2019_1.tif",
+   "city": "NorthDakota_GrandForks",
+   "panel": "burned7",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       819,
+       1033,
+       7106,
+       820,
+       213,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       835,
+       1123,
+       7106,
+       836,
+       287,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       858,
+       1188,
+       7106,
+       860,
+       328,
+       58430
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       625,
+       825,
+       7106,
+       625,
+       200,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       691,
+       935,
+       7106,
+       692,
+       243,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       739,
+       999,
+       7106,
+       740,
+       259,
+       58430
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2166,
+       5721,
+       7106,
+       2555,
+       3166,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2130,
+       5729,
+       7106,
+       2486,
+       3243,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2087,
+       5720,
+       7106,
+       2451,
+       3269,
+       58430
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1944,
+       5676,
+       7106,
+       2326,
+       3350,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1832,
+       5635,
+       7106,
+       2179,
+       3456,
+       58430
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1875,
+       5510,
+       7106,
+       2227,
+       3283,
+       58430
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Spain_Zaragoza_C_2019_4.tif",
+   "city": "Spain_Zaragoza",
+   "panel": "burned7",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       256,
+       282,
+       3931,
+       256,
+       26,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       296,
+       341,
+       3931,
+       296,
+       45,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       280,
+       329,
+       3931,
+       280,
+       49,
+       61605
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       217,
+       236,
+       3931,
+       217,
+       19,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       222,
+       267,
+       3931,
+       222,
+       45,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       239,
+       287,
+       3931,
+       239,
+       48,
+       61605
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       1813,
+       4166,
+       3931,
+       1850,
+       2316,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1693,
+       3904,
+       3931,
+       1722,
+       2182,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1704,
+       4335,
+       3931,
+       1730,
+       2605,
+       61605
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1576,
+       4032,
+       3931,
+       1600,
+       2432,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1446,
+       3786,
+       3931,
+       1470,
+       2316,
+       61605
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1527,
+       4123,
+       3931,
+       1552,
+       2571,
+       61605
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+   "city": "Pennsylvania_Harrisburg",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4981
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4877
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5964
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6506
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6905
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6863
+     }
+    }
+   }
+  },
+  {
+   "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+   "city": "Pennsylvania_Harrisburg",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NewYork_Albany_E_2019_3.tif",
+   "city": "NewYork_Albany",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1455
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1379
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1538
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1800
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1761
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1743
+     }
+    }
+   }
+  },
+  {
+   "name": "NewYork_Albany_E_2019_3.tif",
+   "city": "NewYork_Albany",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Mississippi_Gulfport_E_2019_2.tif",
+   "city": "Mississippi_Gulfport",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 25
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2343
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2980
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2624
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2584
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3317
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2745
+     }
+    }
+   }
+  },
+  {
+   "name": "Mississippi_Gulfport_E_2019_2.tif",
+   "city": "Mississippi_Gulfport",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+   "city": "Maryland_Gaithersburg",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3759
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3501
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4064
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4305
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4148
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4245
+     }
+    }
+   }
+  },
+  {
+   "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+   "city": "Maryland_Gaithersburg",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Maine_Lewiston_W_2019_4.tif",
+   "city": "Maine_Lewiston",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2962
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2852
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3013
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3244
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3537
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3446
+     }
+    }
+   }
+  },
+  {
+   "name": "Maine_Lewiston_W_2019_4.tif",
+   "city": "Maine_Lewiston",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthCarolina_Durham_S_2019_4.tif",
+   "city": "NorthCarolina_Durham",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2400
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2418
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2491
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2756
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2761
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2703
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthCarolina_Durham_S_2019_4.tif",
+   "city": "NorthCarolina_Durham",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Maryland_Rockville_C_2019_2.tif",
+   "city": "Maryland_Rockville",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       2,
+       0,
+       0,
+       2,
+       65536
+      ],
+      "raw_shadow_flags": 2
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       2486,
+       0,
+       0,
+       2486,
+       65536
+      ],
+      "raw_shadow_flags": 2486
+     },
+     "42": {
+      "counts": [
+       0,
+       2452,
+       0,
+       0,
+       2452,
+       65536
+      ],
+      "raw_shadow_flags": 2452
+     },
+     "43": {
+      "counts": [
+       0,
+       2827,
+       0,
+       0,
+       2827,
+       65536
+      ],
+      "raw_shadow_flags": 2827
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       3123,
+       0,
+       0,
+       3123,
+       65536
+      ],
+      "raw_shadow_flags": 3123
+     },
+     "42": {
+      "counts": [
+       0,
+       3333,
+       0,
+       0,
+       3333,
+       65536
+      ],
+      "raw_shadow_flags": 3333
+     },
+     "43": {
+      "counts": [
+       0,
+       3192,
+       0,
+       0,
+       3192,
+       65536
+      ],
+      "raw_shadow_flags": 3192
+     }
+    }
+   }
+  },
+  {
+   "name": "Maryland_Rockville_C_2019_2.tif",
+   "city": "Maryland_Rockville",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Tennessee_Knoxville_SE_2019_1.tif",
+   "city": "Tennessee_Knoxville",
+   "panel": "shadow",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1697
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2469
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 2592
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1487
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1541
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1394
+     }
+    }
+   }
+  },
+  {
+   "name": "Tennessee_Knoxville_SE_2019_1.tif",
+   "city": "Tennessee_Knoxville",
+   "panel": "identity",
+   "fold": 1,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Tennessee_Memphis_NW_2019_2.tif",
+   "city": "Tennessee_Memphis",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       693,
+       913,
+       6058,
+       694,
+       219,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       624,
+       830,
+       6058,
+       626,
+       204,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       722,
+       960,
+       6058,
+       724,
+       236,
+       59478
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       350,
+       489,
+       6058,
+       351,
+       138,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       484,
+       690,
+       6058,
+       486,
+       204,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       357,
+       509,
+       6058,
+       358,
+       151,
+       59478
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3008,
+       8594,
+       6058,
+       3077,
+       5517,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3005,
+       8764,
+       6058,
+       3072,
+       5692,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2957,
+       9119,
+       6058,
+       3020,
+       6099,
+       59478
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       2748,
+       7096,
+       6058,
+       2808,
+       4288,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2589,
+       7007,
+       6058,
+       2641,
+       4366,
+       59478
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2749,
+       8544,
+       6058,
+       2804,
+       5740,
+       59478
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Oklahoma_OklahomaCity_SE_2019_3.tif",
+   "city": "Oklahoma_OklahomaCity",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       5542,
+       5785,
+       11699,
+       5542,
+       243,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       5311,
+       5552,
+       11699,
+       5311,
+       241,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       5514,
+       5819,
+       11699,
+       5514,
+       305,
+       53837
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       5409,
+       5596,
+       11699,
+       5409,
+       187,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       5358,
+       5619,
+       11699,
+       5358,
+       261,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       4819,
+       4959,
+       11699,
+       4819,
+       140,
+       53837
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       8588,
+       13315,
+       11699,
+       8651,
+       4664,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       8716,
+       13351,
+       11699,
+       8778,
+       4573,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       8483,
+       13199,
+       11699,
+       8548,
+       4651,
+       53837
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       7957,
+       13410,
+       11699,
+       8003,
+       5407,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       7690,
+       13732,
+       11699,
+       7743,
+       5989,
+       53837
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       7915,
+       13573,
+       11699,
+       7957,
+       5616,
+       53837
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NewHampshire_Nashua_SW_2019_1.tif",
+   "city": "NewHampshire_Nashua",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       593,
+       648,
+       3626,
+       593,
+       55,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       594,
+       659,
+       3626,
+       594,
+       65,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       596,
+       667,
+       3626,
+       596,
+       71,
+       61910
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       282,
+       306,
+       3626,
+       282,
+       24,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       430,
+       463,
+       3626,
+       430,
+       33,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       287,
+       307,
+       3626,
+       287,
+       20,
+       61910
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2123,
+       4886,
+       3626,
+       2230,
+       2656,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2119,
+       4956,
+       3626,
+       2202,
+       2754,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1911,
+       4472,
+       3626,
+       1996,
+       2476,
+       61910
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1539,
+       3574,
+       3626,
+       1586,
+       1988,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1602,
+       3892,
+       3626,
+       1646,
+       2246,
+       61910
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1571,
+       3529,
+       3626,
+       1610,
+       1919,
+       61910
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NewYork_Syracuse_W_2019_2.tif",
+   "city": "NewYork_Syracuse",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       1222,
+       1342,
+       6410,
+       1222,
+       120,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1155,
+       1260,
+       6410,
+       1155,
+       105,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1181,
+       1274,
+       6410,
+       1181,
+       93,
+       59126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       349,
+       427,
+       6410,
+       349,
+       78,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       834,
+       927,
+       6410,
+       834,
+       93,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       490,
+       543,
+       6410,
+       490,
+       53,
+       59126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3261,
+       11131,
+       6410,
+       3500,
+       7631,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3310,
+       12386,
+       6410,
+       3541,
+       8845,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3233,
+       12170,
+       6410,
+       3458,
+       8712,
+       59126
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3058,
+       7311,
+       6410,
+       3284,
+       4027,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3052,
+       10230,
+       6410,
+       3238,
+       6992,
+       59126
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3163,
+       7843,
+       6410,
+       3390,
+       4453,
+       59126
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Oklahoma_Austin_E_2019_2.tif",
+   "city": "Oklahoma_Austin",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       1894,
+       2008,
+       12354,
+       1894,
+       114,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1839,
+       1979,
+       12354,
+       1840,
+       139,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       2136,
+       2326,
+       12354,
+       2136,
+       190,
+       53182
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       1330,
+       1387,
+       12354,
+       1330,
+       57,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1459,
+       1528,
+       12354,
+       1459,
+       69,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1348,
+       1397,
+       12354,
+       1348,
+       49,
+       53182
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       8491,
+       12811,
+       12354,
+       8554,
+       4257,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       8540,
+       13016,
+       12354,
+       8629,
+       4387,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       8296,
+       12728,
+       12354,
+       8380,
+       4348,
+       53182
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       7712,
+       11795,
+       12354,
+       7800,
+       3995,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       7546,
+       12137,
+       12354,
+       7636,
+       4501,
+       53182
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       7774,
+       12100,
+       12354,
+       7848,
+       4252,
+       53182
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Germany_Dortmund_S_2019_1.tif",
+   "city": "Germany_Dortmund",
+   "panel": "real20",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       1554,
+       1830,
+       9002,
+       1556,
+       274,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1522,
+       1735,
+       9002,
+       1527,
+       208,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1542,
+       1760,
+       9002,
+       1546,
+       214,
+       56534
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       995,
+       1115,
+       9002,
+       996,
+       119,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1145,
+       1272,
+       9002,
+       1145,
+       127,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1026,
+       1141,
+       9002,
+       1027,
+       114,
+       56534
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3895,
+       8259,
+       9002,
+       4272,
+       3987,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       4026,
+       8616,
+       9002,
+       4507,
+       4109,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       4030,
+       8483,
+       9002,
+       4474,
+       4009,
+       56534
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3732,
+       7920,
+       9002,
+       4056,
+       3864,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3658,
+       8013,
+       9002,
+       3974,
+       4039,
+       56534
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3804,
+       8159,
+       9002,
+       4165,
+       3994,
+       56534
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NorthCarolina_Charlotte_C_2019_4.tif",
+   "city": "NorthCarolina_Charlotte",
+   "panel": "burned7",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       916,
+       1134,
+       7019,
+       923,
+       211,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       942,
+       1149,
+       7019,
+       943,
+       206,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       965,
+       1203,
+       7019,
+       974,
+       229,
+       58517
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       786,
+       974,
+       7019,
+       786,
+       188,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       824,
+       996,
+       7019,
+       824,
+       172,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       775,
+       902,
+       7019,
+       775,
+       127,
+       58517
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       3318,
+       7298,
+       7019,
+       3445,
+       3853,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3380,
+       7284,
+       7019,
+       3507,
+       3777,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3265,
+       7249,
+       7019,
+       3371,
+       3878,
+       58517
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       3161,
+       7369,
+       7019,
+       3262,
+       4107,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       3005,
+       7515,
+       7019,
+       3113,
+       4402,
+       58517
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       3232,
+       7502,
+       7019,
+       3330,
+       4172,
+       58517
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Illinois_Peoria_C_2019_4.tif",
+   "city": "Illinois_Peoria",
+   "panel": "burned7",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       488,
+       559,
+       4188,
+       488,
+       71,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       525,
+       624,
+       4188,
+       525,
+       99,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       515,
+       623,
+       4188,
+       515,
+       108,
+       61348
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       377,
+       439,
+       4188,
+       377,
+       62,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       445,
+       509,
+       4188,
+       445,
+       64,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       402,
+       453,
+       4188,
+       402,
+       51,
+       61348
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       2151,
+       5833,
+       4188,
+       2237,
+       3596,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       2119,
+       5808,
+       4188,
+       2181,
+       3627,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1970,
+       5756,
+       4188,
+       2033,
+       3723,
+       61348
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       1831,
+       6263,
+       4188,
+       1892,
+       4371,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       1803,
+       6489,
+       4188,
+       1858,
+       4631,
+       61348
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1908,
+       6131,
+       4188,
+       1945,
+       4186,
+       61348
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Alabama_Tuscaloosa_C_2019_4.tif",
+   "city": "Alabama_Tuscaloosa",
+   "panel": "burned7",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       698,
+       827,
+       9251,
+       702,
+       125,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       641,
+       774,
+       9251,
+       641,
+       133,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       1004,
+       1250,
+       9251,
+       1004,
+       246,
+       56285
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       327,
+       377,
+       9251,
+       329,
+       48,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       385,
+       461,
+       9251,
+       387,
+       74,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       315,
+       349,
+       9251,
+       315,
+       34,
+       56285
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       5258,
+       9577,
+       9251,
+       5333,
+       4244,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       5319,
+       9544,
+       9251,
+       5382,
+       4162,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       5435,
+       9829,
+       9251,
+       5494,
+       4335,
+       56285
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       5334,
+       9807,
+       9251,
+       5390,
+       4417,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       5291,
+       10214,
+       9251,
+       5364,
+       4850,
+       56285
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       5339,
+       10254,
+       9251,
+       5406,
+       4848,
+       56285
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Idaho_Sandpoint_NW_2019_3.tif",
+   "city": "Idaho_Sandpoint",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 1
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 157
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 178
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 165
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 178
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 172
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 173
+     }
+    }
+   }
+  },
+  {
+   "name": "Idaho_Sandpoint_NW_2019_3.tif",
+   "city": "Idaho_Sandpoint",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Ohio_Columbus_W_2019_2.tif",
+   "city": "Ohio_Columbus",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 36
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 32
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8075
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7851
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7732
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8220
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8159
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7939
+     }
+    }
+   }
+  },
+  {
+   "name": "Ohio_Columbus_W_2019_2.tif",
+   "city": "Ohio_Columbus",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Massachussets_Boston_NW_2019_3.tif",
+   "city": "Massachussets_Boston",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10609
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10209
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10457
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10670
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10122
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 10063
+     }
+    }
+   }
+  },
+  {
+   "name": "Massachussets_Boston_NW_2019_3.tif",
+   "city": "Massachussets_Boston",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+   "city": "RhodeIsland_Cranston",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 21
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 13047
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 13319
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8238
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 8888
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7861
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 7772
+     }
+    }
+   }
+  },
+  {
+   "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+   "city": "RhodeIsland_Cranston",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "Nevada_LasVegas_N_2019_2.tif",
+   "city": "Nevada_LasVegas",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 23
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 180
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4527
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3685
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3538
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4059
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3981
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 3420
+     }
+    }
+   }
+  },
+  {
+   "name": "Nevada_LasVegas_N_2019_2.tif",
+   "city": "Nevada_LasVegas",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  },
+  {
+   "name": "NewMexico_LasCruces_NW_2019_1.tif",
+   "city": "NewMexico_LasCruces",
+   "panel": "shadow",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 138
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 191
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 976
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 0
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 6044
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5538
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4725
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5367
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 5065
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": 4532
+     }
+    }
+   }
+  },
+  {
+   "name": "NewMexico_LasCruces_NW_2019_1.tif",
+   "city": "NewMexico_LasCruces",
+   "panel": "identity",
+   "fold": 2,
+   "models": {
+    "E0b-paired": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E0b-paired-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    },
+    "E2-aug": {
+     "41": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "42": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     },
+     "43": {
+      "counts": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       65536
+      ],
+      "raw_shadow_flags": null
+     }
+    }
+   }
+  }
+ ]
+}

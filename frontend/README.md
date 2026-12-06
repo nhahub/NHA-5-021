@@ -60,6 +60,23 @@ The public landing page keeps its composition in src/pages/public/landing.css. S
 
 Copy `.env.example` to `.env.local` for local overrides. `API_PROXY_TARGET` defaults to `http://127.0.0.1:8000` and changes the Vite development proxy target. The proxy forwards `/api` with its path intact. `VITE_API_BASE_URL` defaults to `/api` and is public configuration embedded by Vite. Production hosting must route `/api` or supply the intended API base when building.
 
+### Genuine account testing on a local build
+
+The browser account routes use the managed-identity Azure SQL connection. A workstation backend without `NVIP_SQL_SERVER` returns HTTP 503 for sign-in. Both health and a signed-out session lookup can return HTTP 200 without connecting to that database. The legacy bearer-token connection string does not configure the browser account routes.
+
+Use the team-approved Azure App Service HTTPS URL or the HTTPS URL of its designated test slot. The Vite preview proxy inherits the development proxy and keeps the browser's API requests and session on the local origin. Set these variables in PowerShell from the frontend directory.
+
+```powershell
+$env:VITE_API_BASE_URL = '/api'
+$env:API_PROXY_TARGET = 'https://ai-in-space.azurewebsites.net'
+npm.cmd run build
+npm.cmd run preview -- --host localhost --port 4175 --strictPort
+```
+
+Open `http://localhost:4175/login` in Chromium and sign in using your existing team test account. Use the same hostname throughout the test. Visit a protected page, reload it to verify the session, and sign out when finished. The backend's `__Host-nvip-session` cookie stays Secure, HttpOnly, host-only, and SameSite=Lax. Keep this preview bound to loopback. Enter credentials only in the sign-in form.
+
+If the hosted upstream itself returns HTTP 503 for sign-in, the deployment team should verify the web app's SQL server setting, system-assigned identity, ODBC Driver 18, SQL connectivity, and grants on the web-account procedures. The private account route forwards its authenticated SQL calls through that identity.
+
 Use `apiFetch('/catalog', { signal })` for a future relative endpoint. It sends cookies by default, accepts Fetch options, parses JSON, returns null for empty-response statuses and HEAD requests, and throws `ApiError` for HTTP, network, or invalid JSON failures. Abort errors propagate to the caller. A separate-origin API must configure credentialed CORS and cookie settings when integrated.
 
 At `/login` or `/register`, the Vite development server offers an Explorer or Researcher preview. The Azure demo workflow also enables this option with `VITE_ENABLE_PUBLIC_DEMO=1` at build time. Preview roles are held in memory and reset on refresh or when you select Exit preview. Preview controls presentation only. Builds without the public demo option require a verified session for workspace routes.

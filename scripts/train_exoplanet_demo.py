@@ -160,8 +160,6 @@ def main():
         except ValueError:
             continue
     numeric=rows.loc[valid_rows].reset_index(drop=True)
-    tab, tx, tm, _=train_classifier("tabular",numeric,np.stack(features),partitions)
-    print("Tabular:",tab["test"],flush=True)
     visual_rows=[]; images=[]; rejected=0
     for mission,folder,segment in (("Kepler","kepler","quarter"),("TESS","tess","sector")):
         for path in sorted((DATA/"lightcurves/legacy_sample"/folder).glob("*.parquet")):
@@ -180,6 +178,21 @@ def main():
                     continue
                 visual_rows.append(row);images.append(picture)
     visual=pd.DataFrame(visual_rows).reset_index(drop=True)
+    # Group all observations of a star before rendering. Also reject copied plots
+    # under different identifiers if they would leak across the assigned splits.
+    star_split = {}
+    for row in rows.itertuples():
+        split = partitions[row.split_group]
+        if star_split.setdefault((row.mission, row.star_id), split) != split:
+            raise ValueError(f"Star assigned to multiple partitions: {row.signal_id}")
+    plot_split = {}
+    for row, image in zip(visual.itertuples(), images, strict=True):
+        split = partitions[row.split_group]
+        pixels = hashlib.sha256(image.tobytes()).digest()
+        if plot_split.setdefault(pixels, split) != split:
+            raise ValueError(f"Identical plot in multiple partitions: {row.signal_id}")
+    tab, tx, tm, _=train_classifier("tabular",numeric,np.stack(features),partitions)
+    print("Tabular:",tab["test"],flush=True)
     vx_all=np.stack([visual_features(im) for im in images])
     vision,vx,vm,test_ids=train_classifier("visual",visual,vx_all,partitions)
     print("Visual:",vision["test"],"excluded",rejected,flush=True)

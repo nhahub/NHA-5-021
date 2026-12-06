@@ -1,6 +1,13 @@
 const asset = (name) => `${import.meta.env.BASE_URL}imagery/${name}.webp`;
 
 export const imagery = {
+  sun: {
+    src: asset('sdo-sun'), width: 1024, height: 1024,
+    title: 'The Sun at 171 Å', kind: 'SDO / AIA',
+    alt: 'Active regions glow on the golden solar disk in an extreme-ultraviolet observation.',
+    credit: 'NASA / Solar Dynamics Observatory',
+    source: 'https://science.nasa.gov/resource/pumpkin-sun/',
+  },
   jupiter: {
     src: asset('crescent-jupiter'),
     width: 1920,
@@ -10,6 +17,31 @@ export const imagery = {
     alt: 'A sunlit crescent of Jupiter reveals swirling cloud bands as the rest of the planet falls into shadow.',
     credit: 'NASA/JPL-Caltech/SwRI/MSSS. Image processing by Kevin M. Gill © CC BY.',
     source: 'https://science.nasa.gov/photojournal/a-view-of-crescent-jupiter-from-juno/',
+  },
+  saturn: {
+    src: asset('cassini-saturn-pia17172'),
+    width: 1440,
+    height: 856,
+    title: 'The Day the Earth Smiled',
+    kind: 'Cassini mosaic · PIA17172',
+    alt: 'Saturn in shadow with its main rings and faint outer rings backlit by the Sun, photographed by Cassini.',
+    credit: 'NASA/JPL-Caltech/SSI',
+    source: 'https://science.nasa.gov/resource/the-day-the-earth-smiled/',
+  },
+  saturnRotation: {
+    src: asset('cassini-saturn-rotation'),
+    width: 1024, height: 940,
+    title: 'Staring at Saturn', kind: 'Cassini natural-color timelapse',
+    alt: 'Saturn’s golden cloud bands emerge from shadow inside its wide, tilted rings.',
+    credit: 'NASA/JPL-Caltech/Space Science Institute',
+    source: 'https://science.nasa.gov/resource/staring-at-saturn/',
+  },
+  saturnJewel: {
+    src: asset('cassini-saturn-jewel'), mobileSrc: asset('cassini-saturn-jewel-mobile'), width: 1920, height: 1440,
+    title: 'Jewel of the Solar System', kind: 'Cassini mosaic · PIA17474',
+    alt: 'Saturn casts its shadow across the rings, viewed from above in a natural-color Cassini mosaic.',
+    credit: 'NASA/JPL-Caltech/SSI/Cornell',
+    source: 'https://science.nasa.gov/image-detail/amf-pia17474/',
   },
   exoplanets: {
     src: asset('wasp-39b'),

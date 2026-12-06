@@ -6,11 +6,18 @@ on:
       - 'AI/**'
       - 'frontend/**'
       - 'src/nvip_imagery/__init__.py'
+      - 'src/nvip_imagery/city_cover.py'
+      - 'src/nvip_imagery/relative_cover.py'
       - 'src/nvip_imagery/change_prediction.py'
       - 'src/nvip_imagery/change_upload.py'
       - 'src/nvip_imagery/data_paths.py'
       - 'src/nvip_imagery/yolo_pairs.py'
       - 'models/rgb-change-v2/**'
+      - 'models/rgb-change-v3/**'
+      - 'src/nvip_imagery/registered_inference.py'
+      - 'src/nvip_imagery/registration.py'
+      - 'src/nvip_imagery/lighting.py'
+      - 'src/nvip_imagery/robust_policy.py'
       - '.github/workflows/deploy-exoplanet-demo.yml'
   workflow_dispatch:
 permissions: {}
@@ -21,7 +28,7 @@ jobs:
   deploy:
     if: github.repository == 'HassanG04/AI_in_Space' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: read
       id-token: write
@@ -42,8 +49,6 @@ jobs:
           package-manager-cache: false
       - name: Build and test the frontend
         working-directory: frontend
-        env:
-          VITE_ENABLE_PUBLIC_DEMO: '1'
         run: |
           npm ci --ignore-scripts
           npm run lint
@@ -56,9 +61,10 @@ jobs:
           package_dir="$RUNNER_TEMP/exoplanet-package"
           mkdir "$package_dir"
           git archive HEAD AI \
-            src/nvip_imagery/__init__.py src/nvip_imagery/change_prediction.py \
+            src/nvip_imagery/__init__.py src/nvip_imagery/city_cover.py src/nvip_imagery/relative_cover.py src/nvip_imagery/change_prediction.py \
             src/nvip_imagery/change_upload.py src/nvip_imagery/data_paths.py src/nvip_imagery/yolo_pairs.py \
-            models/rgb-change-v2 \
+            src/nvip_imagery/registered_inference.py src/nvip_imagery/registration.py src/nvip_imagery/lighting.py src/nvip_imagery/robust_policy.py \
+            models/rgb-change-v2 models/rgb-change-v3 \
             | tar -x -C "$package_dir"
           mkdir "$package_dir/frontend"
           cp -R frontend/dist "$package_dir/frontend/dist"
@@ -67,6 +73,9 @@ jobs:
             --target "$package_dir/.python_packages" -r AI/runtime-requirements.txt
           (
             cd "$package_dir"
+            python -B -m AI.rag.assets
+            python -B -c 'from AI.studentchatbot import StudentKnowledgeStore; assert StudentKnowledgeStore().cards'
+            PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 python -B -c 'from AI.rag.assistant import get_assistant; r=get_assistant().answer("What is a transit?"); assert r["status"] == "answered" and r["citations"]'
             PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 \
               python -B -c 'from AI.app import MODELS, CATALOG; assert set(MODELS) == {"tabular", "visual"} and CATALOG'
             PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 python -B - <<'PY'
@@ -79,7 +88,7 @@ jobs:
           temp = Path(os.environ['RUNNER_TEMP'])
           with Image.open('AI/static/examples/satellite-2018.jpg') as before, Image.open('AI/static/examples/satellite-2019.jpg') as after:
               catalog = load_satellite_model()
-              assert len(catalog.options) == 3
+              assert {m['id'] for m in catalog.options} == {'change-sentinel-v2', 'change-imagenet-v2', 'change-yolo-v2', 'change-registered-v3'}
               for option in catalog.options:
                   result = catalog.predict(before, after, model_id=option['id'])
                   assert result['model_id'] == option['id'] and result['valid_pixels'] > 0
@@ -121,12 +130,16 @@ jobs:
           set -euo pipefail
           host=$(az webapp show --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_EXOPLANET_APP" --query defaultHostName --output tsv)
           test -n "$host"
-          for attempt in {1..18}; do
-            if curl --fail --silent --show-error --max-time 12 "https://$host/api/health" \
-              | python -c 'import json,sys; health=json.load(sys.stdin); sys.exit(not (health.get("satellite_change") and health.get("deployment_commit") == sys.argv[1]))' "$GITHUB_SHA"; then
+          deadline=$((SECONDS + 720))
+          while true; do
+            if curl --fail --silent --show-error --max-time 15 "https://$host/api/health" -o "$RUNNER_TEMP/health.json" \
+              && jq -e --arg sha "$GITHUB_SHA" '.satellite_change and .deployment_commit == $sha' "$RUNNER_TEMP/health.json" > /dev/null; then
               break
             fi
-            if [[ "$attempt" -eq 18 ]]; then exit 1; fi
+            if (( SECONDS >= deadline )); then
+              echo "::error::Azure did not serve the expected release within 12 minutes"
+              exit 1
+            fi
             sleep 10
           done
           curl --fail --silent --show-error --max-time 20 "https://$host/" -o "$RUNNER_TEMP/landing.html"
@@ -134,10 +147,15 @@ jobs:
           cmp "$RUNNER_TEMP/landing.html" "$RUNNER_TEMP/catalog.html"
           asset=$(python -c 'import re,sys; print(re.search(r"src=\"(/assets/[^\"]+\.js)\"",open(sys.argv[1]).read()).group(1))' "$RUNNER_TEMP/landing.html")
           curl --fail --silent --show-error --max-time 20 "https://$host$asset" -o /dev/null
-          curl --fail --silent --show-error --max-time 20 "https://$host/api/catalog?mission=TESS" \
-            | python -c 'import json,sys; rows=json.load(sys.stdin)["results"]; assert rows and all(r["mission"] == "TESS" for r in rows)'
+          sql_server=$(az webapp config appsettings list --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_EXOPLANET_APP" \
+            --query "[?name=='NVIP_SQL_SERVER'].value | [0]" --output tsv)
+          curl --fail --silent --show-error --max-time 30 --retry 4 --retry-max-time 150 \
+            "https://$host/api/catalog?mission=TESS" -o "$RUNNER_TEMP/catalog.json"
+          jq -e --arg server "$sql_server" \
+            '(.results | type == "array" and length > 0 and all(.[]; .mission == "TESS")) and ($server == "" or .source == "azure-sql")' \
+            "$RUNNER_TEMP/catalog.json" > /dev/null
           curl --fail --max-time 20 --retry 3 --retry-all-errors -H 'Content-Type: application/json' -d '{"mission":"Kepler","period_days":9.488,"duration_hr":2.9575,"depth_ppm":615.8}' "https://$host/api/classify/tabular"
-          curl --fail --max-time 30 --retry 2 --retry-all-errors "https://$host/satellite-change" -o /dev/null
+          curl --fail --max-time 30 --retry 2 --retry-all-errors "https://$host/earth/change-detection" -o /dev/null
           for model in $(jq -r '.models[].id' models/rgb-change-v2/catalog.json); do
             curl --fail --max-time 60 --retry 2 --retry-all-errors \
               -F "before=@$RUNNER_TEMP/earlier.heic;type=image/heic" \

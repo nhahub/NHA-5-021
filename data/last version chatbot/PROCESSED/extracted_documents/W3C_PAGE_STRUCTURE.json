@@ -1,0 +1,19 @@
+{
+  "document_id": "W3C_PAGE_STRUCTURE",
+  "title": "Page Structure Tutorial | Web Accessibility Initiative (WAI) | W3C",
+  "source_url": "https://www.w3.org/WAI/tutorials/page-structure/",
+  "raw_path": "raw/W3C_PAGE_STRUCTURE.html",
+  "raw_sha256": "1556c0151a985fe1ace65c66506e3587a5987eaf7587e5e864ad841aa4acab0f",
+  "extraction_method": "beautifulsoup_main_content",
+  "extraction_version": "nvip-extract-v1.0",
+  "extracted_at_utc": "2026-11-29T20:35:00+00:00",
+  "page_count": null,
+  "word_count": 392,
+  "segments": [
+    {
+      "locator": "HTML main content",
+      "pdf_page_1based": null,
+      "text": "Page Structure Tutorial\n\nWell-structured content allows more efficient navigation and processing. Use HTML and WAI-ARIA to improve navigation and orientation on web pages and in applications.\n\nPage Regions\n:\nIdentify and mark up regions on web pages using HTML5 and WAI-ARIA roles.\n\nLabeling Regions\n:\nLabel regions to allow users to distinguish and access them.\n\nHeadings\n:\nAdd headings and nest them logically to label sections of web pages according to their relationships and importance.\n\nContent Structure\n:\nMark up the content on a page in a way that uses appropriate and meaningful elements.\n\nWhy is this important?\n\nPages with well-structured content are essential for many web users, for example:\n\nPeople with cognitive and learning disabilities\ncan more easily find and prioritize content on the page.\n\nPeople using screen readers\ncan skip to the main content directly and navigate to sections that are important to them.\n\nKeyboard users\ncan browse pages and their sections more efficiently. Otherwise, users have to press the tab key multiple times to navigate through all links in each section.\n\nPeople using software that only shows the main content\nof a web page, such as people with cognitive disabilities, will receive better results if the page structure is correctly marked up.\n\nPeople with visual impairments\n, including people with low vision, have cues that provide orientation on the page and in the content.\n\nMobile web users\noften have access to a so-called “reader” or “reading” mode that will only show the main content of the page if it is correctly marked up.\n\nPeople using certain browser plugins\ncan use landmark roles to jump to specific sections on a page.\n\nThere are additional benefits to a good, accessible page structure, beyond those experienced by people with disabilities. As an example, search engines can use the data to better index the content of a page.\n\nRelated WCAG resources\n\nThese tutorials provide best-practice guidance on implementing accessibility in different situations. This page combined the following WCAG success criteria and techniques from different conformance levels:\n\nSuccess Criteria:\n\n1.3.1\nInfo and Relationships\n\n(Level A)\n2.4.1\nBypass Blocks\n\n(Level A)\n2.4.6\nHeadings and Labels\n\n(Level AA)\n2.4.10\nSection Headings\n\n(Level AAA)\n\nHelp improve this page\nPlease share your ideas, suggestions, or comments via e-mail to the publicly-archived list\nwai@w3.org\nor via GitHub.\n\nE-mail\nFork & Edit on GitHub\nNew GitHub Issue\n\nBack to Top"
+    }
+  ]
+}

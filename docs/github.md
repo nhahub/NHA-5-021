@@ -91,31 +91,9 @@ git push -u origin main
 
 **Do not run both repo-creation paths.** If the repo already has commits, fetch and inspect them instead of force pushing or replacing history. An AI agent **must stop and request admin approval** before creating a remote repository, configuring access, or pushing.
 
-### Create the five engineer branches
+### Use the existing engineer branches
 
-`scripts/setup_branches.sh` wraps the cross-platform Python helper (Python 3.10+).
-Both default to a read-only dry run and accept `--apply` for real execution.
-After reviewing the existing `main`, **admin** executes:
-
-```bash
-bash scripts/setup_branches.sh           # inspect dry run
-bash scripts/setup_branches.sh --apply   # create/push missing branches
-
-git ls-remote --heads origin
-```
-
-On Windows without Git Bash, use `python scripts/setup_branches.py` and, only
-after admin review, `python scripts/setup_branches.py --apply`.
-
-The helper verifies the exact supplied repository for fetch and push, rejects
-unexpected branches or custom push/mirror/URL-rewrite configuration, and skips
-existing owner branches. It reads the live remote `main` SHA, fetches that object
-only on apply, rechecks refs, and pushes missing heads atomically without deleting,
-force-pushing, changing local branches or updating `main`. Apply requires a clean
-checkout. Run bootstrap exclusively: ordinary Git pushes cannot guarantee that a
-concurrent creator will not race the final check. Inspect remote heads on any
-failure; there is no automatic rollback. It does not configure permissions;
-complete the next section **before inviting engineers**.
+Follow the [contribution rules](../CONTRIBUTING.md). Run `python scripts/setup_branches.py` to inspect the existing owner branches. The helper is read-only.
 
 ## 4. Server-side restrictions — must configure
 

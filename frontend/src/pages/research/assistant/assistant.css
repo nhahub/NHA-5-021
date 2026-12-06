@@ -1,4 +1,4 @@
-.ask-workspace, .ask-main { display: grid; min-width: 0; gap: var(--space-6); }
+.ask-workspace, .ask-main { display: grid; min-width: 0; gap: var(--space-6); overflow-wrap: anywhere; }
 .ask-intro {
   position: relative;
   isolation: isolate;
@@ -27,7 +27,7 @@
 .ask-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
 .ask-actions .button { gap: var(--space-2); }
 .ask-count { color: var(--cosmic-dust); font: .75rem/1.5 var(--font-mono); }
-.ask-availability { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); border-left: 2px solid var(--accent); background: var(--observatory); }
+.ask-availability { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3);  background: var(--observatory); }
 .ask-availability svg { margin-top: .2rem; }
 .ask-note, .ask-context { color: var(--cosmic-dust); font-size: .875rem; }
 .ask-suggestions ul, .ask-evidence-list { list-style: none; padding: 0; margin: 0; }
@@ -49,10 +49,14 @@
 .ask-evidence-list dd { font-family: var(--font-mono); overflow-wrap: anywhere; }
 .ask-evidence-list blockquote { margin: var(--space-3) 0; border-left: 2px solid var(--accent); padding-left: var(--space-3); }
 .ask-preline { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ask-answer { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.ask-conversation > [role="status"]:empty { margin-block: calc(-1 * var(--space-2)); }
+.ask-evidence-list a { overflow-wrap: anywhere; }
 .ask-related { padding-block: var(--space-4); border-top: var(--border) solid var(--orbital-border); font-size: .9375rem; }
 @media (max-width: 65rem) { .ask-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 38rem) {
   .ask-suggestions ul { grid-template-columns: minmax(0, 1fr); }
+  .ask-panel { padding-inline: 12px; }
+  .ask-intro h1 { font-size: clamp(1.7rem, 9vw, 2.4rem); }
   .ask-orbit { opacity: .24; }
 }
-@media (prefers-reduced-motion: reduce) { .ask-suggestions button { transition: none; } }

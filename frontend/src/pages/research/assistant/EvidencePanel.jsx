@@ -2,9 +2,7 @@ import { BookOpen } from 'lucide-react';
 import { safeSourceUrl } from './assistantBoundary.js';
 
 const labels = {
-  author: 'Author', institution: 'Institution', sourceType: 'Source type',
-  publicationDate: 'Publication date', updatedDate: 'Updated date', doi: 'DOI',
-  documentId: 'Document ID', passageId: 'Passage ID', locator: 'Source locator', provenance: 'Provenance',
+  institution: 'Institution', locator: 'Source locator', documentId: 'Document ID', passageId: 'Passage ID',
 };
 
 export default function EvidencePanel({ evidence, researcher }) {
@@ -14,7 +12,7 @@ export default function EvidencePanel({ evidence, researcher }) {
       {evidence.size === 0 ? (
         <div className="ask-evidence-empty">
           <h3>No evidence retrieved</h3>
-          <p>When retrieval is available, cited sources and the passages they support will appear here.</p>
+          <p>When an answer has supporting material, its cited sources and excerpts appear here.</p>
         </div>
       ) : <ol className="ask-evidence-list">
         {[...evidence.values()].map((entry) => {
@@ -28,6 +26,8 @@ export default function EvidencePanel({ evidence, researcher }) {
                   ? <div key={key}><dt>{label}</dt><dd>{entry[key]}</dd></div> : null)}
               </dl>
               {typeof entry.excerpt === 'string' && entry.excerpt.trim() && <blockquote className="ask-preline">{entry.excerpt}</blockquote>}
+              <p className="ask-preline ask-note">{entry.notice}</p>
+              {entry.licenseUrl && <a href={entry.licenseUrl}>Rights and attribution for {entry.title}</a>}
             </li>
           );
         })}
@@ -35,7 +35,7 @@ export default function EvidencePanel({ evidence, researcher }) {
       <details>
         <summary>How to assess an answer</summary>
         <p>Check that each excerpt supports the claim it is cited for. Consider the source date, method, and limits. A generated explanation can contain errors and still needs scientific verification.</p>
-        <p>If the evidence is insufficient, the assistant should say so. The prepared corpus passed dataset integrity checks. Runtime answer quality has yet to be evaluated.</p>
+        <p>The assistant can return insufficient evidence. A matching excerpt establishes where the text came from. Review whether it answers the question.</p>
       </details>
     </aside>
   );

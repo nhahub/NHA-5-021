@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Button, ScientificNotice } from '../../components/common/primitives.jsx';
-import ImageComparison, { ObservationImage } from './ImageComparison.jsx';
-import { referencePair } from './observations.js';
+import { ComparisonWorkbench } from './ChangeDetectionLab.jsx';
+import { ObservationImage } from './ImageComparison.jsx';
 import { imagery } from '../public/imagery.js';
 
 import './earth.css';
@@ -11,23 +10,16 @@ const educationalImage = imagery.earth;
 export default function SatelliteGallery() {
   return (
     <div className="earth-page" data-destination="earth">
-      <header className="earth-heading"><nav aria-label="Breadcrumb"><Link to="/earth">Earth Observation</Link></nav>
+      <header className="earth-heading">
         <p className="earth-label">Observation archive</p><h1>Satellite Gallery</h1>
-        <p>One verified project comparison pair, with an additional Landsat observation for scientific context.</p>
+        <p>Inspect the two dates, then run a trained model here to map estimated vegetation and water changes.</p>
       </header>
-      <section className="earth-panel">
-        <p className="earth-label">Verified project example</p>
-        <h2>{referencePair.title}</h2>
-        <ImageComparison before={referencePair.before} after={referencePair.after} />
-        <dl className="earth-metadata">
-          <div><dt>Image representation</dt><dd>Compressed RGB · JPEG · 1,024 × 1,024 pixels</dd></div>
-          <div><dt>Source</dt><dd><a href={referencePair.sourceUrl}>{referencePair.source}</a> · {referencePair.license}</dd></div>
-          <div><dt>Quality mask</dt><dd>None supplied</dd></div>
-          <div><dt>Location, sensor and product identifier</dt><dd>Unavailable for the demo files</dd></div>
-        </dl>
-        <ScientificNotice>These are the original comparison files from the project demo. They are a documented model example and do not establish ground-truth change for this location.</ScientificNotice>
-        <Button to={`/earth/change-detection?pair=${referencePair.id}`}>Open pair in Change Detection Lab</Button>
-      </section>
+      <ComparisonWorkbench example gallery />
+      <details className="earth-panel">
+        <summary>About the comparison pair</summary>
+        <p>Two 1,024 × 1,024 compressed RGB observations. Location, sensor and product identifiers are unavailable for these files. The predictions are estimates.</p>
+        <Link to="/earth/change-detection">Compare your own images</Link>
+      </details>
       <section className="earth-panel earth-education">
         <div className="earth-image-stage"><ObservationImage image={educationalImage} label={educationalImage.alt} /></div>
         <div className="earth-stack">

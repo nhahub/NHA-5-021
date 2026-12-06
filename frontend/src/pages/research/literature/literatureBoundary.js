@@ -2,19 +2,16 @@ import { readSourceContext, safeSourceUrl } from '../sourceContext.js';
 
 export const queryLimit = 500;
 
-// Availability changes when a verified backend contract is integrated.
 export const literatureModes = {
   reference: {
     title: 'NVIP Reference Library',
     description: 'A curated project collection of scientific references, technical documentation, educational materials, project documents, and source-grounded passages.',
-    available: false,
-    notice: 'Reference search and passage retrieval are unavailable.',
+    endpoint: '/research/knowledge',
   },
   publication: {
     title: 'Scientific Paper Search',
     description: 'A workspace for finding publications by topic, title, author, or identifier and examining their bibliographic records.',
-    available: false,
-    notice: 'Paper search is unavailable. A publication provider has yet to be connected.',
+    endpoint: '/research/papers',
   },
 };
 

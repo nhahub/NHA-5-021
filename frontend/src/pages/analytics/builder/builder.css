@@ -1,0 +1,53 @@
+.dataset-results { display: grid; gap: var(--space-6); min-width: 0; }
+.dataset-panel {
+  display: grid; gap: var(--space-4); min-width: 0; padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--midnight); border: var(--border) solid var(--orbital-border); border-radius: var(--radius-card);
+}
+.dataset-section-title { display: grid; gap: var(--space-2); }
+.dataset-section-title h2 { display: flex; align-items: center; gap: var(--space-2); }
+.dataset-section-title h2 svg { flex: none; color: var(--accent); }
+.dataset-drop {
+  display: grid; gap: var(--space-2); min-width: 0; padding: var(--space-4);
+  border: var(--border) dashed var(--accent); border-radius: var(--radius-input); background: var(--deep-space);
+}
+.dataset-drop label, .dataset-column summary { font-weight: 650; }
+.dataset-drop input { width: min(100%, 29rem); min-height: 2.75rem; color: var(--starlight); }
+.dataset-drop input::file-selector-button {
+  padding: var(--space-2) var(--space-3); margin-inline-end: var(--space-3); cursor: pointer;
+  color: var(--deep-space); background: var(--accent); border: 0; border-radius: var(--radius-input); font: inherit;
+}
+.dataset-drop p, .dataset-panel > p, .dataset-status p, .dataset-column-content p { font-size: .875rem; }
+.dataset-status { display: grid; gap: var(--space-2); }
+.dataset-status [role="status"]:empty { display: none; }
+.dataset-status [role="alert"] { color: var(--error); }
+.dataset-file, .dataset-column code { font-family: var(--font-mono); font-size: .8125rem; }
+.dataset-metrics, .dataset-column-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr)); gap: var(--space-3); }
+.dataset-metrics > div, .dataset-column-counts > div { padding-left: var(--space-3);  }
+.dataset-metrics dt, .dataset-column-counts dt { color: var(--cosmic-dust); font-size: .8125rem; }
+.dataset-metrics dd { color: var(--accent); font: clamp(1.125rem, 2.2vw, 1.75rem)/1.4 var(--font-display); }
+.dataset-policy { display: flex; align-items: end; flex-wrap: wrap; gap: var(--space-3); }
+.dataset-policy label, .dataset-schema-fields label { display: grid; gap: var(--space-1); min-width: 0; font-size: .875rem; }
+.dataset-policy label { flex: 1 1 18rem; }
+.dataset-policy textarea, .dataset-schema-fields input, .dataset-schema-fields select {
+  width: 100%; min-width: 0; min-height: 2.75rem; padding: var(--space-2);
+  border: var(--border) solid var(--orbital-border); border-radius: var(--radius-input);
+  background: var(--deep-space); color: var(--starlight); font: inherit;
+}
+.dataset-policy textarea { resize: vertical; }
+.dataset-columns { border-top: var(--border) solid var(--orbital-border); }
+.dataset-column { border-bottom: var(--border) solid var(--orbital-border); }
+.dataset-column > summary { cursor: pointer; min-height: 2.75rem; padding: var(--space-2) var(--space-1); }
+.dataset-column-summary { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); max-width: 92%; }
+.dataset-column-summary strong { max-width: 100%; white-space: pre-wrap; }
+.dataset-column-summary code { color: var(--cosmic-dust); }
+.dataset-review, .dataset-cell-label { color: var(--accent); font-size: .75rem; }
+.dataset-column-content { display: grid; gap: var(--space-3); padding: var(--space-3); background: var(--deep-space); }
+.dataset-schema-fields { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.dataset-table-scroll { min-width: 0; overflow-x: auto; }
+.dataset-table { table-layout: auto; }
+.dataset-table th:not(:first-child), .dataset-table td { min-inline-size: 8rem; }
+.dataset-table th small { display: block; color: var(--cosmic-dust); font-weight: normal; }
+.dataset-raw { display: block; white-space: break-spaces; overflow-wrap: anywhere; max-inline-size: 26rem; }
+.dataset-raw summary { white-space: normal; color: var(--accent); cursor: pointer; }
+.dataset-cell-label { display: block; text-transform: uppercase; font-family: var(--font-mono); }
+[data-cell-status="invalid"] .dataset-cell-label { color: var(--error); }

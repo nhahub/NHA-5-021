@@ -86,9 +86,31 @@ def verify_update(client, source, branch):
     raise VerificationError(f"Unverified after {len(VERIFY_DELAYS)} reads: {detail}; inspect/rerun")
 
 
+def pending_branches(client, source):
+    """Audit all remote heads before the first write."""
+    page = 1
+    heads = {}
+    while True:
+        _, batch = client.request("GET", f"{PREFIX}/branches?per_page=100&page={page}")
+        heads.update((branch["name"], branch["commit"]["sha"]) for branch in batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    if heads.get("main") != source:
+        raise VerificationError("Main moved during the branch check. Rerun the workflow.")
+    issues = [(b, "missing", "Expected owner branch missing") for b in BRANCHES if b not in heads]
+    for branch, sha in heads.items():
+        if sha != source and behind(client, sha, source):
+            issues.append((branch, "needs-merge", "Test and merge this branch into main before syncing"))
+    return issues
+
+
 def synchronize(client, apply=False):
     # Pin one main snapshot per run; a later main push queues another run.
     source = branch_sha(client, "main")
+    issues = pending_branches(client, source)
+    if issues:
+        return source, issues
     results = []
     for branch in BRANCHES:
         try:
@@ -100,22 +122,20 @@ def synchronize(client, apply=False):
             if not apply:
                 results.append((branch, "would-update", current))
                 continue
-            # Server-side merge preserves branch work and refuses conflicts.
-            # Never PATCH/reset refs, force-push, delete branches or merge PRs.
+            # A concurrent contributor push makes this fast-forward fail safely.
             try:
-                status, _ = client.request("POST", f"{PREFIX}/merges", {
-                    "base": branch, "head": source,
-                    "commit_message": f"chore: sync main into {branch}"})
+                status, _ = client.request("PATCH", f"{PREFIX}/git/refs/heads/{branch}",
+                                           {"sha": source, "force": False})
             except (URLError, OSError):
                 # The server may have merged before the connection failed.
                 # Confirm through reads only; never repeat the write blindly.
                 updated = verify_update(client, source, branch)
                 results.append((branch, "current", updated))
                 continue
-            if status not in (201, 204):
+            if status != 200:
                 raise ValueError("Unexpected merge response")
             updated = verify_update(client, source, branch)
-            results.append((branch, "updated" if status == 201 else "current", updated))
+            results.append((branch, "updated", updated))
         except APIError as error:
             state = {409: "conflict", 403: "blocked", 404: "missing"}.get(error.status, "failed")
             results.append((branch, state, f"{error}; owner/admin action required"))
@@ -150,8 +170,8 @@ def main():
         parser.error("GH_TOKEN is required; do not store it in a file")
     try:
         source, results = synchronize(GitHub(token), apply=args.apply)
-    except (APIError, URLError, OSError, ValueError, KeyError, TypeError):
-        print("Unable to read main; no owner updates attempted.", file=sys.stderr)
+    except (APIError, URLError, OSError, ValueError, KeyError, TypeError, VerificationError):
+        print("Unable to verify all branch histories; no owner updates attempted.", file=sys.stderr)
         return 1
     report = render_summary(source, results, args.apply)
     print(report)

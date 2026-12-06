@@ -1,0 +1,9 @@
+{
+  "seed": 20261205,
+  "training_pairs": 660,
+  "steps": 480,
+  "batch_size": 8,
+  "unchanged_augmented_crops": 1363,
+  "mode": "augmented",
+  "weights_sha256": "e3b0970fc5d840ae5eeebfc9145e2422b95bf9255fcc293be6d60e685ecde54b"
+}

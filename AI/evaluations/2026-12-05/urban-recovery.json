@@ -1,0 +1,83 @@
+{
+  "new_cities": [
+    "Oregon_Gresham_C_2019_1.tif",
+    "UK_London_S_2019_3.tif",
+    "Montana_Missoula_NW_2019_1.tif",
+    "Michigan_AnnArbor_NE_2019_4.tif",
+    "Texas_Houston_E_2019_3.tif",
+    "Montana_Glasgow_S_2019_3.tif",
+    "Oregon_Salem_SE_2019_2.tif",
+    "Sweden_Stockholm_E_2019_1.tif",
+    "Washington_Wenatchee_NE_2019_1.tif",
+    "Iowa_SiouxCity_NE_2019_4.tif",
+    "Nebraska_GrandIsland_E_2019_3.tif",
+    "Oklahoma_Dallas_SE_2019_2.tif",
+    "Ukraine_Dnipro_N_2019_1.tif",
+    "Missouri_SaintLouis_N_2019_3.tif",
+    "Oregon_Eugene_SE_2019_3.tif",
+    "Massachussets_Lowell_SE_2019_4.tif",
+    "Ukraine_Lvov_NW_2019_2.tif",
+    "Italy_Rome_C_2019_3.tif",
+    "Michigan_GrandRapids_SW_2019_4.tif",
+    "Washington_Olympia_SE_2019_4.tif"
+  ],
+  "validation_precision_floor": 0.6,
+  "new_thresholds": [
+    0.5999999999999999,
+    0.39999999999999997
+  ],
+  "old_thresholds": [
+    0.65,
+    0.4
+  ],
+  "panels": {
+    "validation": {
+      "current": {
+        "tp": 18968,
+        "fp": 9904,
+        "fn": 49288,
+        "precision": 0.656968689387642,
+        "recall": 0.27789498359118614
+      },
+      "candidate": {
+        "tp": 21172,
+        "fp": 13612,
+        "fn": 47084,
+        "precision": 0.608670653173873,
+        "recall": 0.3101851851851852
+      }
+    },
+    "previous_test": {
+      "current": {
+        "tp": 42181,
+        "fp": 19917,
+        "fn": 83159,
+        "precision": 0.6792650326902637,
+        "recall": 0.33653263124301896
+      },
+      "candidate": {
+        "tp": 46642,
+        "fp": 25595,
+        "fn": 78698,
+        "precision": 0.6456801915915666,
+        "recall": 0.37212382320089354
+      }
+    },
+    "fresh_test": {
+      "current": {
+        "tp": 41440,
+        "fp": 27354,
+        "fn": 95846,
+        "precision": 0.6023781143704393,
+        "recall": 0.301851609049721
+      },
+      "candidate": {
+        "tp": 46147,
+        "fp": 36892,
+        "fn": 91139,
+        "precision": 0.5557268271535062,
+        "recall": 0.33613769794443715
+      }
+    }
+  }
+}

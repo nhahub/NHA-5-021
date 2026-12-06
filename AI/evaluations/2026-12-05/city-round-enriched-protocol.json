@@ -1,0 +1,4 @@
+{
+  "reason": "Original random test sample contained zero valid directional changes. Additional diagnostic for transfer; retain the original benchmark and all results.",
+  "design": "Geographic HRSCD_D35/val. For each of identical and different paired reference CRC strata, order by SHA256('rennes-strata:'+tile), exclude original tile IDs, review at most 256 per stratum in batches of 16. Take first 12 tiles per stratum with >=32768 valid cells and respectively zero or >=64 changed vegetation-proxy cells. No model predictions guide selection. Report as enriched, not representative. No refitting to French data or change to thresholds, seeds or class definition. A single region cannot establish a geographic CI."
+}

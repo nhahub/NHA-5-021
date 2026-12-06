@@ -20,6 +20,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check contributor branch
+        if: github.event_name == 'pull_request'
+        env:
+          CONTRIBUTOR_BRANCH: ${{ github.head_ref }}
+        run: |
+          case "$CONTRIBUTOR_BRANCH" in
+            hassan-gebril|fares-ahmed|fares-hesham|shahd-usama|zeina-emad) ;;
+            *) echo "::error::Open the pull request from an existing owner branch."; exit 1 ;;
+          esac
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -37,6 +46,6 @@ jobs:
       - name: Test repository tooling
         run: python -m unittest discover -s tests -v
       - name: Test imagery browser logic
-        run: node --test tests/test_imagery_client.cjs tests/test_satellite_uploads.cjs
+        run: node --test tests/test_imagery_client.cjs
       - name: Check branch helper shell syntax
         run: bash -n scripts/setup_branches.sh

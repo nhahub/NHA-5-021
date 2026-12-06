@@ -10,21 +10,21 @@ import './earth.css';
 const educationalImage = imagery.earth;
 
 export default function EarthDiscovery() {
-  const { session, preview } = useAuth();
-  const researcher = (session?.role ?? preview?.role) === 'researcher';
+  const { session } = useAuth();
+  const researcher = (session?.role) === 'researcher';
   return (
     <div className="earth-page" data-destination="earth">
-      <section className="earth-hero" aria-labelledby="earth-title">
+      <section className="earth-hero observatory-intro" aria-labelledby="earth-title">
         <img src={educationalImage.src} alt={educationalImage.alt} width={educationalImage.width}
           height={educationalImage.height} fetchPriority="high" />
         <div>
           <p className="earth-label">Earth Observation</p>
           <h1 id="earth-title">One planet.<br />Always changing.</h1>
           <p>{researcher ? 'Review repeated RGB observations and assess model-estimated land-cover transitions within comparable raster cells.'
-            : 'From orbit, rivers branch, vegetation shifts and water advances or recedes. Repeat observations help us ask what changed and why.'}</p>
+            : 'Start in the Satellite Gallery to compare a documented scene across two dates. When you have a matching pair of your own, use Compare images to estimate changes in vegetation and water.'}</p>
           <div className="actions">
             <Button to="/earth/gallery">Explore Satellite Gallery</Button>
-            <Button to="/earth/change-detection" variant="secondary">Open Change Detection Lab</Button>
+            <Button to="/earth/change-detection" variant="secondary">Compare images</Button>
           </div>
         </div>
         <p className="earth-credit">Yukon Delta · Landsat 7 · Educational image<br /><a href={educationalImage.source}>{educationalImage.credit}</a></p>

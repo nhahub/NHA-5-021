@@ -12,7 +12,14 @@ export function resultExport({ result, inputs, origin, timestamp }) {
     net: Object.fromEntries(['vegetation', 'water'].map((key) => [key, {
       percentage_points: net[key].percentage_points, direction: net[key].direction,
     }])),
-    limitations,
+    ...(result.alignment && { alignment: result.alignment, inconclusive_reason: result.inconclusive_reason }),
+    ...(result.structural_change && { visible_difference: result.structural_change }),
+    ...(result.urban_vegetation && { urban_vegetation: {
+      model_id: result.urban_vegetation.model_id, model_sha256: result.urban_vegetation.model_sha256,
+      valid_pixels: result.urban_vegetation.valid_pixels, gain_pixels: result.urban_vegetation.gain_pixels, loss_pixels: result.urban_vegetation.loss_pixels,
+    } }),
+    ...(result.water_assessment && { water_assessment: result.water_assessment }),
+    land_cover_status: 'experimental', limitations,
   };
 }
 

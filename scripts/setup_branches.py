@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admin helper: inspect by default; --apply creates missing owner branches."""
+"""Inspect existing owner branches. Branch creation is disabled."""
 
 import argparse
 from pathlib import Path
@@ -57,38 +57,17 @@ def setup(repo, apply=False):
     check_origin(repo)
     heads = read_heads(repo)
     missing = [branch for branch in BRANCHES if branch not in heads]
-    base = heads["main"]
-    print(f"Repository: {REPOSITORY}; remote main: {base}")
     for branch in BRANCHES:
-        print(f"{'CREATE' if branch in missing else 'KEEP'} {branch}")
-    if not apply:
-        print("DRY RUN: no local or remote changes. Admin may run --apply after review.")
-        return
-    if not missing:
-        print("All owner branches already exist; nothing changed.")
-        return
-    if git(repo, "status", "--porcelain"):
-        raise RuntimeError("Working tree is not clean; refusing apply.")
-    # Fetch only the accepted base object. Do not switch or create local branches.
-    git(repo, "fetch", "--no-tags", "origin", base)
-    check_origin(repo)
-    if read_heads(repo) != heads:
-        raise RuntimeError("Remote changed during planning; rerun the dry run.")
-    # Admin runs bootstrap exclusively. Never update main, delete, or force a ref.
-    git(repo, "-c", "push.followTags=false", "push", "--atomic", "--no-follow-tags", "origin",
-        *(f"{base}:refs/heads/{branch}" for branch in missing))
-    after = read_heads(repo)
-    if after.get("main") != base or any(after.get(branch) != heads[branch] for branch in heads):
-        raise RuntimeError("Existing heads changed concurrently; admin must inspect. No rollback attempted.")
-    if any(after.get(branch) != base for branch in missing):
-        raise RuntimeError("Branch creation could not be verified; admin must inspect.")
-    print("Verified missing owner heads at the reviewed main commit. Permissions are NOT configured.")
+        print(f"{'MISSING' if branch in missing else 'KEEP'} {branch}")
+    if apply and missing:
+        raise RuntimeError("Branch creation is disabled. Review missing owner branches.")
+    print("Inspection complete.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--apply", action="store_true", help="Human admin only: create missing remote heads")
+    parser.add_argument("--apply", action="store_true", help="Also fail if an expected owner branch is missing")
     args = parser.parse_args()
     try:
         setup(args.repo.resolve(), args.apply)

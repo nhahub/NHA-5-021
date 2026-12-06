@@ -1,0 +1,96 @@
+{
+ "unique_date_image_hashes": 170,
+ "city_count": 85,
+ "exact_cross_city_collisions": {},
+ "control_image_matches": [],
+ "fold_sizes": {
+  "0": 9,
+  "1": 9,
+  "2": 9
+ },
+ "reference_cells": {
+  "train": {
+   "stable": 2814113,
+   "gain": 178587,
+   "loss": 153028
+  },
+  "noise": {
+   "stable": 587104,
+   "gain": 27727,
+   "loss": 40529
+  },
+  "real20": {
+   "stable": 1182654,
+   "gain": 65294,
+   "loss": 62772
+  },
+  "burned7": {
+   "stable": 415191,
+   "gain": 27922,
+   "loss": 15639
+  }
+ },
+ "training_set": [
+  "Germany_Hamburg_SW_2019_4.tif",
+  "Germany_Hannover_N_2019_3.tif",
+  "Austria_Vienna_SE_2019_4.tif",
+  "France_Paris_S_2019_4.tif",
+  "California_SanFrancisco_S_2019_2.tif",
+  "Greece_Salonika_C_2019_2.tif",
+  "Colorado_ColoradoSprings_N_2019_1.tif",
+  "Connecticut_Stamford_W_2019_4.tif",
+  "California_Fresno_SE_2019_4.tif",
+  "Alabama_Birmingham_S_2019_4.tif",
+  "Bosnia_Sarajevo_W_2019_1.tif",
+  "Alabama_Montgomery_E_2019_1.tif",
+  "Germany_Essen_S_2019_3.tif",
+  "FederalDistrict_WashingtonDC_N_2019_2.tif",
+  "Germany_Munich_NE_2019_1.tif",
+  "Denmark_Copenhagen_E_2019_4.tif",
+  "Delaware_ColumbiaD_NE_2019_3.tif",
+  "Alabama_Huntsville_N_2019_4.tif",
+  "Arizona_Phoenix_NE_2019_1.tif",
+  "California_LA_E_2019_2.tif",
+  "Germany_Bremen_NE_2019_2.tif",
+  "Alabama_Mobile_S_2019_2.tif",
+  "California_Sacramento_SE_2019_4.tif",
+  "Alabama_Cleveland_NW_2019_4.tif",
+  "Germany_Cologne_S_2019_4.tif",
+  "California_SanJose_E_2019_2.tif",
+  "Connecticut_Bridgeport_N_2019_3.tif",
+  "Georgia_Atlanta_W_2019_3.tif",
+  "Germany_Berlin_N_2019_3.tif",
+  "Arkansas_FortSmith_SE_2019_4.tif",
+  "Connecticut_Waterbury_SE_2019_3.tif",
+  "California_SanDiego_W_2019_2.tif",
+  "Belarus_Minsk_W_2019_4.tif",
+  "Alabama_Toledo_NE_2019_4.tif",
+  "Germany_Frankfurt_SW_2019_3.tif",
+  "Arizona_Tucson_SE_2019_3.tif",
+  "Germany_Dusseldorf_NE_2019_4.tif",
+  "Arkansas_Jonesboro_C_2019_1.tif",
+  "Alabama_Cincinnati_S_2019_3.tif",
+  "Bulgaria_Sofia_E_2019_2.tif",
+  "Connecticut_NewHaven_C_2019_3.tif",
+  "Colorado_FortCollins_SE_2019_2.tif",
+  "Croatia_Zagreb_NE_2019_4.tif",
+  "Germany_Stuttgart_N_2019_4.tif",
+  "Finland_Helsinki_NE_2019_3.tif",
+  "Germany_Duisburg_N_2019_3.tif",
+  "Colorado_Denver_S_2019_1.tif",
+  "CzechRepublic_Prague_SE_2019_3.tif"
+ ],
+ "noise_validation": [
+  "NewMexico_Albuquerque_S_2019_3.tif",
+  "Ukraine_Donetsk_E_2019_1.tif",
+  "Arkansas_LittleRock_C_2019_1.tif",
+  "Alabama_Dayton_W_2019_1.tif",
+  "NorthCarolina_Greensboro_S_2019_2.tif",
+  "Nevada_Reno_SW_2019_1.tif",
+  "NewMexico_SantaFe_SE_2019_1.tif",
+  "Oklahoma_Tulsa_S_2019_3.tif",
+  "Hungary_Budapest_NE_2019_4.tif",
+  "Georgia_Augusta_N_2019_4.tif"
+ ],
+ "qualification": "Checks source bytes and provider city IDs across experiment partitions. Dates from the same tile stay together. It cannot establish historical exposure in upstream pretrained encoders."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "earlier": "Italy_Palermo_NW_2019_1.tif",
+    "files": {
+      "Italy_Palermo_NW_2019_1.tif": "98cd4bcc897cc484bcf9b93642aaf6d9d1f4a333dd2d20f6e67a913b30fa4c3e",
+      "m_Italy_Palermo_NW_2019_1.tif": "e0d98eba8c76ba38c2455c2c03c38c0e0af30a6a5a5f65ef7509ff5d319623c1",
+      "Italy_Palermo_NW_2024_1.tif": "52f2e9e5a75d5a54060dd85d40bac13010abc47f4356c29dda73c8d742b2b4aa",
+      "m_Italy_Palermo_NW_2024_1.tif": "e0f05bb9bf96b670b0b1f7cd897fbb1d817dc74075001037b4945a32399bdc8e"
+    }
+  },
+  {
+    "earlier": "Arizona_Chandler_E_2019_3.tif",
+    "files": {
+      "Arizona_Chandler_E_2019_3.tif": "9727ebd0fd5213d2282a89b75b49ae33b32abb583ffcd2bc0efe1c088c6be58f",
+      "m_Arizona_Chandler_E_2019_3.tif": "1f2f6ace7b0d9baefc78e06f645c8266836690c17313f688846bc29da30146b2",
+      "Arizona_Chandler_E_2024_3.tif": "a2ec283c849ea352ef7c36985fcd700e25b00ae843fdcc7fb72815ba7665d501",
+      "m_Arizona_Chandler_E_2024_3.tif": "76034bc8db90d624c0c10a798836f1c526aa7c9886208387e731b63844057a9b"
+    }
+  },
+  {
+    "earlier": "Netherlands_Rotterdam_N_2019_1.tif",
+    "files": {
+      "Netherlands_Rotterdam_N_2019_1.tif": "fd3a7d9fad43b266620c50c54dc624db0662f6cdb30139bdca5469b09093d6e6",
+      "m_Netherlands_Rotterdam_N_2019_1.tif": "b37fd4a1d28cbfbee71b348446da0cb3195cd74b50a2d179180f773fd2416cd1",
+      "Netherlands_Rotterdam_N_2024_1.tif": "b34956a35fbb995ce560e32db5356a1b1412beef88e4aea8f61ae24413c21bb3",
+      "m_Netherlands_Rotterdam_N_2024_1.tif": "52fc3f04d3bf64586335586adda2a2838c69d274a1fee597a0201a9fa1fe1164"
+    }
+  },
+  {
+    "earlier": "Massachussets_Springfield_NE_2019_1.tif",
+    "files": {
+      "Massachussets_Springfield_NE_2019_1.tif": "2ae381330f6280cabac55e89d09eda2250a6d5942e8c7c5791d19a387d5fa5dc",
+      "m_Massachussets_Springfield_NE_2019_1.tif": "2f63e07349553df5020468a7447196f908d2e19b4ddc2601a389d3cac801e99e",
+      "Massachussets_Springfield_NE_2024_1.tif": "9512f2fb5d23b5694fbd16f91a53e67476c2033347d7ec6da3dd06a5972587ce",
+      "m_Massachussets_Springfield_NE_2024_1.tif": "ebc8088e343ad9a2861f200074e224635692081cb985f23acf2bbe54c65167fa"
+    }
+  },
+  {
+    "earlier": "NorthCarolina_WinstonSalem_SW_2019_2.tif",
+    "files": {
+      "NorthCarolina_WinstonSalem_SW_2019_2.tif": "7ce2fb67bc5db14f3fd1119e907ce0b9d7e6ead3cbd2edf414397dfe4ae7b093",
+      "m_NorthCarolina_WinstonSalem_SW_2019_2.tif": "d6cd45be3f290fce59a1c63d5ca2b927de2defa42856e26a5994210fe41edea4",
+      "NorthCarolina_WinstonSalem_SW_2024_2.tif": "9d416ef40cf28169bf8cb29b1a23442ea21ea8e458d4eaf475b39a52729f40c1",
+      "m_NorthCarolina_WinstonSalem_SW_2024_2.tif": "40e6edfa2635f6abfac885c11a9a50325b540db7f4d93afad6e353e73805a9fb"
+    }
+  },
+  {
+    "earlier": "Kentucky_Lexington_W_2019_4.tif",
+    "files": {
+      "Kentucky_Lexington_W_2019_4.tif": "5fe6ebf5135969a769ccd693b40d71a541d84d4386307bfa16daecf2bf83cc12",
+      "m_Kentucky_Lexington_W_2019_4.tif": "6fd1724ac21c6cdec6bda319db459ad6156ed8f45498e7a9d86dd47ce3e12363",
+      "Kentucky_Lexington_W_2024_4.tif": "d39bfd84d9495cbaf69a5c79249ba785094bbfe73dd804a2fa8f07293946542e",
+      "m_Kentucky_Lexington_W_2024_4.tif": "c0dd93b4f519062be6c02c95135ad979a4378d31d359cf4c14e79c4d4ef78ab2"
+    }
+  },
+  {
+    "earlier": "Spain_Barcelona_S_2019_1.tif",
+    "files": {
+      "Spain_Barcelona_S_2019_1.tif": "76daa4674356960511e032d45c09be21edf93bc486a861e0874ee71ac8ae4ac9",
+      "m_Spain_Barcelona_S_2019_1.tif": "fc3e807a818de9a7eaf525c84127f251d9ea1e144ea58c874d4e4505dc5ef94a",
+      "Spain_Barcelona_S_2024_1.tif": "86bcd417c3acaed3629164178c9cf95db65badbff329a6c328b4534dbcd7f034",
+      "m_Spain_Barcelona_S_2024_1.tif": "3f39b2263acb4196346aa2bb214486ba31745535bd5f962755bdc96b5920820d"
+    }
+  },
+  {
+    "earlier": "France_Marseille_NW_2019_1.tif",
+    "files": {
+      "France_Marseille_NW_2019_1.tif": "628a31376258ac174085973a7ecc60dd98a7bd1f8484cd3c72182ad1e7dbf629",
+      "m_France_Marseille_NW_2019_1.tif": "6cba04364ab086aa7a10581f26a834fbff23618b29057732359ba3d1a106fed6",
+      "France_Marseille_NW_2024_1.tif": "bb3206bc01fdf3377b9ec716d3116029537f619a324e9f3dacc8b559fd0ba001",
+      "m_France_Marseille_NW_2024_1.tif": "56154253346f17c090759f3a9c98dfd72557f55917a44d961f488827a86c8bb6"
+    }
+  },
+  {
+    "earlier": "Illinois_Aurora_SE_2019_1.tif",
+    "files": {
+      "Illinois_Aurora_SE_2019_1.tif": "450111b115d5113aca92df44f50834742913f9f2a512cc8e140d4ff9e85f61d9",
+      "m_Illinois_Aurora_SE_2019_1.tif": "6091804dac39df081268b04229bdcdca642f6889e1eff03138f512736e994175",
+      "Illinois_Aurora_SE_2024_1.tif": "d7eefbcf1489e3134a882f72ad89676d7c4cb92cf75969d2bc4d8206975c2e5b",
+      "m_Illinois_Aurora_SE_2024_1.tif": "e12864151f63de315579a903ffbb7c53937c092fb2fcdc30c634a0363059add2"
+    }
+  },
+  {
+    "earlier": "Virginia_Richmond_W_2019_2.tif",
+    "files": {
+      "Virginia_Richmond_W_2019_2.tif": "f33ba30be8842d6b368b443aca94134b244f34d344c5a76a73d0998c5ed11050",
+      "m_Virginia_Richmond_W_2019_2.tif": "ebbd791e304a906ef60525505388dbc8f7019c0763c0c6cacb812216bb73628b",
+      "Virginia_Richmond_W_2024_2.tif": "5b312ce2e3d371df4270a3c8e0d343b6e7126f4a3917349f1a85579b285e02fa",
+      "m_Virginia_Richmond_W_2024_2.tif": "8bbab5bdb780f5f6b5ea81d1ff1f542514265646a7053b01a403241cc80d870d"
+    }
+  },
+  {
+    "earlier": "Kentucky_BowlingGreen_NW_2019_2.tif",
+    "files": {
+      "Kentucky_BowlingGreen_NW_2019_2.tif": "05d3d7af8095628144735e79060d184937e1412999b2e695afe65cc81569fa69",
+      "m_Kentucky_BowlingGreen_NW_2019_2.tif": "dcc61ef5b0929a00853aa143593e6945733aaa5b06207a9f78ef822b9d9b9df7",
+      "Kentucky_BowlingGreen_NW_2024_2.tif": "bc6f88805545547dfc0783bb21745e660a8663b87ac3981623811ec33841ffda",
+      "m_Kentucky_BowlingGreen_NW_2024_2.tif": "2b544a99e9ee9d5254944acaea7c2dc79dea315e2ed1f0b4b73132f0771792b2"
+    }
+  },
+  {
+    "earlier": "NorthCarolina_Raleigh_N_2019_4.tif",
+    "files": {
+      "NorthCarolina_Raleigh_N_2019_4.tif": "d97fdfe8f427d174e07efb9b657418e2838d832336e1bbba87ca70e5447c308c",
+      "m_NorthCarolina_Raleigh_N_2019_4.tif": "4c2d13c12319e8707894b6fc764532a4318b47082735cb6e7f618340883c0ea5",
+      "NorthCarolina_Raleigh_N_2024_4.tif": "4405d4ca70f5cf108d04bcd8c95242efec3ebb77ac8ffc2cf23dde8225802049",
+      "m_NorthCarolina_Raleigh_N_2024_4.tif": "010ff1dd7bd877f0915a602cffb9084120c8ca60ef92b2a15e19ae6d8e2182ea"
+    }
+  }
+]
