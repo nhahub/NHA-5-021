@@ -12,7 +12,7 @@ export function workspaceTrail(pathname) {
   if (pathname === '/methodology') return [...trail, { label: 'Behind the Science' }];
   const workspace = workspaceForPath(pathname);
   if (!workspace) return trail;
-  trail.push({ label: workspace.name, path: workspace.path });
+  trail.push({ label: workspace.name, path: workspace.defaultPath ?? workspace.path });
   const tool = workspace.tools.find(({ path }) => matchPath(`${workspace.path}/${path}`, pathname));
   if (!tool) return trail;
   if (tool.path === 'catalog/:id') trail.push({ label: 'Exoplanet Catalog', path: workspace.path + '/catalog' });

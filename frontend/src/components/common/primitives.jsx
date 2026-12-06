@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
 import { AlertCircle, Database, Info, LoaderCircle } from 'lucide-react';
+import AccessLink from '../../features/access/AccessLink.jsx';
 
 export function Button({ to, variant = 'primary', className = '', children, type = 'button', ...props }) {
   const classes = `button button--${variant} ${className}`;
-  if (to) return <Link to={to} className={classes} {...props}>{children}</Link>;
+  if (to) return <AccessLink to={to} className={classes} {...props}>{children}</AccessLink>;
   return <button type={type} className={classes} {...props}>{children}</button>;
 }
 

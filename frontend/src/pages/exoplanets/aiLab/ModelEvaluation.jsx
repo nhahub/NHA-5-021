@@ -55,8 +55,7 @@ export default function ModelEvaluation({ researcher }) {
     <section className="analysis-panel" aria-labelledby="analysis-evaluation">
       <h2 id="analysis-evaluation">Model Evaluation and Scientific Limitations</h2>
       <p>{classifierLimits} No prospective validation of unresolved candidates is established.</p>
-      <p>{imageLimits}</p>
-      <p>{priorityLimits}</p>
+      {researcher && <><p>{imageLimits}</p><p>{priorityLimits}</p></>}
       <Button variant="secondary" aria-expanded={open} aria-controls="analysis-metrics"
         onClick={() => setOpen(!open)}>{open ? 'Hide live evaluation' : 'Show live evaluation'}</Button>
       <div id="analysis-metrics" className="analysis-stack" hidden={!open}>
@@ -66,7 +65,7 @@ export default function ModelEvaluation({ researcher }) {
             {metrics.error && <ErrorState message={analyzeError(metrics.error)} onRetry={metrics.retry} />}
             {health.error && <ErrorState message="Live service availability could not be confirmed." onRetry={health.retry} />}
             {health.data && <p>Service release: <strong>{typeof health.data.version === 'string' ? health.data.version : 'Unavailable'}</strong>.
-              {' '}Loaded classifiers: {['tabular', 'visual'].filter((name) => Array.isArray(health.data.models) && health.data.models.includes(name)).join(', ') || 'Unavailable'}.</p>}
+              {' '}Loaded classifiers: {(researcher ? ['tabular', 'visual'] : ['tabular']).filter((name) => Array.isArray(health.data.models) && health.data.models.includes(name)).join(', ') || 'Unavailable'}.</p>}
             {metrics.data !== undefined && !valid && <ErrorState message="Evaluation metadata is unavailable or malformed." onRetry={metrics.retry} />}
             {versionMismatch && <p role="alert">The service and evaluation manifest report different releases. Evaluation values are withheld.</p>}
             {valid && !versionMismatch && (
@@ -74,7 +73,7 @@ export default function ModelEvaluation({ researcher }) {
                 <p>Evaluation source: live release manifest <span className="exo-code">{manifest.version}</span>. These results describe the released test sets.</p>
                 {researcher && <p>F1 is calculated from precision and recall. Error rates use the supplied confusion counts. Metrics with unavailable denominators remain unavailable.</p>}
                 <EvaluationTable title="Transit feature classifier" model={manifest.models.tabular} />
-                <EvaluationTable title="Image classifier" model={manifest.models.visual} />
+                {researcher && <EvaluationTable title="Image classifier" model={manifest.models.visual} />}
               </>
             )}
           </>

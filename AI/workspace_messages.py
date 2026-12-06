@@ -7,6 +7,7 @@ from urllib.parse import parse_qs
 from uuid import UUID
 
 from AI.sql_catalog import connect
+from AI.permissions import researcher_denial
 from AI.web_accounts import EDIT_HEADER, session_hash
 
 
@@ -56,6 +57,9 @@ def handle_messages(handler, workspace_id, query):
         with closing(connect(server)) as db, db:
             db.timeout = 10
             with closing(db.cursor()) as cursor:
+                current = cursor.execute("EXEC auth.WebSession ?", token_hash).fetchone()
+                if denial := researcher_denial(current.role if current else None, "research-workspaces"):
+                    return handler.respond(*denial)
                 if write:
                     message_id = cursor.execute("EXEC research.PostMessage ?,?,?,?", *args).fetchval()
                     result = {"message_id": str(message_id)}

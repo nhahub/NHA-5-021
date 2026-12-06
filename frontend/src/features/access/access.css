@@ -1,0 +1,9 @@
+.access-lock { flex: none; vertical-align: middle; margin-inline-start: .25em; opacity: .88; }
+.role-dialog .role-dialog-eyebrow {
+  color: var(--role-tone);
+  font: .8125rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  margin-block-end: .6rem;
+}
+.access-dialog-actions { margin-block-start: 1.5rem; }

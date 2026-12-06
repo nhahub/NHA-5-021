@@ -53,6 +53,15 @@
 .lc-plot { display: grid; gap: var(--space-2); }
 .lc-graph { min-width: 0; width: 100%; min-height: 400px; overflow: hidden; }
 .lc-geometry svg { display: block; max-width: 100%; width: 330px; height: auto; }
+.lc-transit-canvas {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  aspect-ratio: 100 / 44;
+  border-radius: var(--radius-card);
+  border: var(--border) solid var(--orbital-border);
+  background: #050810;
+}
 .lc-sonification {
   display: grid;
   min-width: 0;

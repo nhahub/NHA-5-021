@@ -1,0 +1,154 @@
+.workspace-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  gap: var(--space-3);
+  min-height: clamp(10.5rem, 20vh, 14.25rem);
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  overflow: hidden;
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-image);
+  background: var(--deep-space);
+  color: var(--starlight);
+  box-shadow: 0 14px 36px -22px rgb(3 8 18 / 75%);
+}
+
+.workspace-banner-media {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 42%;
+  opacity: 0.82;
+  transition: transform 1.2s var(--ease-enter);
+}
+
+.workspace-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(96deg, rgb(7 12 22 / 97%) 16%, rgb(7 12 22 / 90%) 54%, rgb(7 12 22 / 44%) 100%),
+    linear-gradient(0deg, rgb(7 12 22 / 88%) 0%, transparent 62%);
+}
+
+.workspace-banner-motif {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.42;
+}
+
+.workspace-banner--orbital .workspace-banner-motif {
+  background:
+    radial-gradient(circle at 86% 24%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 44%),
+    repeating-radial-gradient(circle at 88% 35%, transparent 0 44px, color-mix(in srgb, var(--accent) 18%, transparent) 44px 45px);
+}
+
+.workspace-banner--photometry .workspace-banner-motif {
+  background:
+    radial-gradient(ellipse at 82% 30%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 52%),
+    linear-gradient(125deg, transparent 58%, color-mix(in srgb, var(--accent) 16%, transparent) 68%, transparent 78%);
+}
+
+.workspace-banner--grid .workspace-banner-motif,
+.workspace-banner--telemetry .workspace-banner-motif {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(90deg, transparent 35%, black 85%);
+}
+
+.workspace-banner--scan .workspace-banner-motif {
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 100%);
+  background-size: 100% 36%;
+  background-repeat: no-repeat;
+}
+
+.workspace-banner--scan.is-animated .workspace-banner-motif {
+  animation: banner-scan 7.5s ease-in-out infinite alternate;
+}
+
+.workspace-banner--cosmos .workspace-banner-motif {
+  background:
+    radial-gradient(1.5px 1.5px at 78% 25%, #fff8, transparent),
+    radial-gradient(1.5px 1.5px at 88% 58%, #fff7, transparent),
+    radial-gradient(2px 2px at 70% 65%, color-mix(in srgb, var(--accent) 75%, white), transparent),
+    radial-gradient(circle at 85% 28%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 48%);
+}
+
+@keyframes banner-scan {
+  from { background-position-y: -20%; }
+  to { background-position-y: 120%; }
+}
+
+.workspace-banner-content {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 56rem;
+}
+
+.banner-eyebrow {
+  color: var(--accent);
+  font: .75rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.workspace-banner h1 {
+  font-size: clamp(1.9rem, 4vw, 3.15rem);
+  letter-spacing: -.045em;
+  line-height: 1.06;
+  color: var(--starlight);
+}
+
+.banner-description {
+  max-width: 62ch;
+  color: var(--cosmic-dust);
+  font-size: .97rem;
+}
+
+.workspace-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.banner-credit {
+  justify-self: end;
+  font-size: .75rem;
+  color: var(--cosmic-dust);
+  text-align: right;
+  padding: .25rem .6rem;
+  border-radius: var(--radius-input);
+  background: rgb(7 12 22 / 72%);
+}
+
+.banner-credit a {
+  color: var(--starlight);
+}
+
+@media (max-width: 44rem) {
+  .workspace-banner {
+    min-height: 10rem;
+    padding: 1.1rem;
+  }
+  .banner-credit {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+html[data-reduced-motion="true"] .workspace-banner-motif,
+html[data-reduced-motion="true"] .workspace-banner-media {
+  animation: none !important;
+  transition: none !important;
+}

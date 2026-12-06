@@ -24,7 +24,7 @@
 .research-hero h1 { max-width: 15ch; font-size: clamp(2.65rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.055em; margin-block: var(--space-3); }
 .research-hero-content > p:not(.research-label) { color: var(--starlight); max-width: 48ch; }
 .research-hero .actions { margin-top: var(--space-6); }
-.research-credit { margin-top: var(--space-6); font: .75rem/1.5 var(--font-mono); }
+.research-credit { margin-top: var(--space-3); font-size: .75rem; }
 .research-credit a { color: var(--cosmic-dust); }
 .research-discovery h2 { font-size: clamp(1.85rem, 3.5vw, 3rem); letter-spacing: -.04em; }
 .research-tools, .research-topics, .research-foundation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }

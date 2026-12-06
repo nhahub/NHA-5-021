@@ -1,0 +1,992 @@
+[
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-0-0",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0315,
+      -0.2801
+    ],
+    "revised_shift": [
+      0.0315,
+      -0.2801
+    ],
+    "v2": {
+      "gain": [
+        0,
+        26754,
+        0
+      ],
+      "loss": [
+        0,
+        8,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        26762,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        26456,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        26456,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-0-1",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0557,
+      -0.4767
+    ],
+    "revised_shift": [
+      0.0557,
+      -0.4767
+    ],
+    "v2": {
+      "gain": [
+        0,
+        25909,
+        0
+      ],
+      "loss": [
+        0,
+        11,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        25920,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        25286,
+        0
+      ],
+      "loss": [
+        0,
+        0,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        25286,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-0-2",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0789,
+      -0.2198
+    ],
+    "revised_shift": [
+      0.0789,
+      -0.2198
+    ],
+    "v2": {
+      "gain": [
+        0,
+        28348,
+        0
+      ],
+      "loss": [
+        0,
+        40,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        28388,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        27685,
+        0
+      ],
+      "loss": [
+        0,
+        2,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        27687,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-1-0",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.0099,
+      -0.043
+    ],
+    "revised_shift": [
+      -0.0099,
+      -0.043
+    ],
+    "v2": {
+      "gain": [
+        0,
+        19606,
+        0
+      ],
+      "loss": [
+        0,
+        3340,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        22946,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        19602,
+        0
+      ],
+      "loss": [
+        0,
+        73,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        19675,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-1-1",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0088,
+      -0.0733
+    ],
+    "revised_shift": [
+      0.0088,
+      -0.0733
+    ],
+    "v2": {
+      "gain": [
+        0,
+        19920,
+        0
+      ],
+      "loss": [
+        0,
+        2891,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        22811,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        19912,
+        0
+      ],
+      "loss": [
+        0,
+        351,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        20263,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-1-2",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.0111,
+      -0.0831
+    ],
+    "revised_shift": [
+      -0.0111,
+      -0.0831
+    ],
+    "v2": {
+      "gain": [
+        0,
+        22132,
+        0
+      ],
+      "loss": [
+        0,
+        287,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        22419,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        22106,
+        0
+      ],
+      "loss": [
+        0,
+        142,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        22248,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-2-0",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.0085,
+      -0.0991
+    ],
+    "revised_shift": [
+      -0.0085,
+      -0.0991
+    ],
+    "v2": {
+      "gain": [
+        0,
+        14890,
+        0
+      ],
+      "loss": [
+        0,
+        48,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        14938,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        14890,
+        0
+      ],
+      "loss": [
+        0,
+        15,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        14905,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-2-1",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.043,
+      0.016
+    ],
+    "revised_shift": [
+      -0.043,
+      0.016
+    ],
+    "v2": {
+      "gain": [
+        0,
+        16640,
+        0
+      ],
+      "loss": [
+        0,
+        12,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        16652,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        16632,
+        0
+      ],
+      "loss": [
+        0,
+        1,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        16633,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Chaco-Argentina",
+    "tile": "Chaco-Argentina-2-2",
+    "valid": 65536,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0616,
+      -0.1133
+    ],
+    "revised_shift": [
+      0.0616,
+      -0.1133
+    ],
+    "v2": {
+      "gain": [
+        0,
+        14710,
+        0
+      ],
+      "loss": [
+        0,
+        375,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        15085,
+        65536
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        14708,
+        0
+      ],
+      "loss": [
+        0,
+        179,
+        0
+      ],
+      "localization": [
+        0,
+        0
+      ],
+      "stable": [
+        14887,
+        65536
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-0-0",
+    "valid": 63474,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.1297,
+      0.271
+    ],
+    "revised_shift": [
+      0.1297,
+      0.271
+    ],
+    "v2": {
+      "gain": [
+        0,
+        3897,
+        46
+      ],
+      "loss": [
+        194,
+        12801,
+        788
+      ],
+      "localization": [
+        226,
+        834
+      ],
+      "stable": [
+        16472,
+        62640
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        2483,
+        46
+      ],
+      "loss": [
+        194,
+        13112,
+        788
+      ],
+      "localization": [
+        218,
+        834
+      ],
+      "stable": [
+        15377,
+        62640
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-0-1",
+    "valid": 63128,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0053,
+      0.09
+    ],
+    "revised_shift": [
+      0.0053,
+      0.09
+    ],
+    "v2": {
+      "gain": [
+        34,
+        4194,
+        191
+      ],
+      "loss": [
+        90,
+        9581,
+        1121
+      ],
+      "localization": [
+        332,
+        1312
+      ],
+      "stable": [
+        13443,
+        61816
+      ]
+    },
+    "v31": {
+      "gain": [
+        30,
+        2512,
+        191
+      ],
+      "loss": [
+        89,
+        9398,
+        1121
+      ],
+      "localization": [
+        261,
+        1312
+      ],
+      "stable": [
+        11649,
+        61816
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-0-2",
+    "valid": 64218,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.0224,
+      0.0796
+    ],
+    "revised_shift": [
+      -0.0224,
+      0.0796
+    ],
+    "v2": {
+      "gain": [
+        19,
+        6114,
+        119
+      ],
+      "loss": [
+        20,
+        7725,
+        229
+      ],
+      "localization": [
+        70,
+        348
+      ],
+      "stable": [
+        13769,
+        63870
+      ]
+    },
+    "v31": {
+      "gain": [
+        9,
+        3528,
+        119
+      ],
+      "loss": [
+        20,
+        7604,
+        229
+      ],
+      "localization": [
+        48,
+        348
+      ],
+      "stable": [
+        11084,
+        63870
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-1-0",
+    "valid": 62671,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.1401,
+      0.1311
+    ],
+    "revised_shift": [
+      -0.1401,
+      0.1311
+    ],
+    "v2": {
+      "gain": [
+        0,
+        4709,
+        41
+      ],
+      "loss": [
+        147,
+        5915,
+        1211
+      ],
+      "localization": [
+        367,
+        1252
+      ],
+      "stable": [
+        10257,
+        61419
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        3775,
+        41
+      ],
+      "loss": [
+        139,
+        5704,
+        1211
+      ],
+      "localization": [
+        307,
+        1252
+      ],
+      "stable": [
+        9172,
+        61419
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-1-1",
+    "valid": 64728,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0772,
+      0.0605
+    ],
+    "revised_shift": [
+      0.0772,
+      0.0605
+    ],
+    "v2": {
+      "gain": [
+        0,
+        3049,
+        19
+      ],
+      "loss": [
+        63,
+        10730,
+        763
+      ],
+      "localization": [
+        92,
+        782
+      ],
+      "stable": [
+        13687,
+        63946
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        2605,
+        19
+      ],
+      "loss": [
+        63,
+        10576,
+        763
+      ],
+      "localization": [
+        90,
+        782
+      ],
+      "stable": [
+        13091,
+        63946
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-1-2",
+    "valid": 64175,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      -0.0325,
+      0.1006
+    ],
+    "revised_shift": [
+      -0.0325,
+      0.1006
+    ],
+    "v2": {
+      "gain": [
+        38,
+        4655,
+        109
+      ],
+      "loss": [
+        161,
+        11772,
+        872
+      ],
+      "localization": [
+        220,
+        981
+      ],
+      "stable": [
+        16207,
+        63194
+      ]
+    },
+    "v31": {
+      "gain": [
+        30,
+        3118,
+        109
+      ],
+      "loss": [
+        161,
+        11698,
+        872
+      ],
+      "localization": [
+        212,
+        981
+      ],
+      "stable": [
+        14604,
+        63194
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-2-0",
+    "valid": 62901,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.043,
+      -0.0305
+    ],
+    "revised_shift": [
+      0.043,
+      -0.0305
+    ],
+    "v2": {
+      "gain": [
+        2,
+        5512,
+        19
+      ],
+      "loss": [
+        309,
+        8389,
+        1804
+      ],
+      "localization": [
+        355,
+        1823
+      ],
+      "stable": [
+        13546,
+        61078
+      ]
+    },
+    "v31": {
+      "gain": [
+        2,
+        4831,
+        19
+      ],
+      "loss": [
+        308,
+        8267,
+        1804
+      ],
+      "localization": [
+        350,
+        1823
+      ],
+      "stable": [
+        12748,
+        61078
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-2-1",
+    "valid": 64628,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.0562,
+      0.1069
+    ],
+    "revised_shift": [
+      0.0562,
+      0.1069
+    ],
+    "v2": {
+      "gain": [
+        0,
+        4089,
+        52
+      ],
+      "loss": [
+        211,
+        10500,
+        2222
+      ],
+      "localization": [
+        389,
+        2274
+      ],
+      "stable": [
+        14200,
+        62354
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        2862,
+        52
+      ],
+      "loss": [
+        211,
+        10452,
+        2222
+      ],
+      "localization": [
+        385,
+        2274
+      ],
+      "stable": [
+        12929,
+        62354
+      ]
+    }
+  },
+  {
+    "region": "Stung-Treng-Cambodia",
+    "tile": "Stung-Treng-Cambodia-2-2",
+    "valid": 65180,
+    "baseline_reason": null,
+    "candidate_reason": null,
+    "shift": [
+      0.1026,
+      0.1549
+    ],
+    "revised_shift": [
+      0.1026,
+      0.1549
+    ],
+    "v2": {
+      "gain": [
+        0,
+        3394,
+        27
+      ],
+      "loss": [
+        0,
+        10521,
+        11
+      ],
+      "localization": [
+        5,
+        38
+      ],
+      "stable": [
+        13910,
+        65142
+      ]
+    },
+    "v31": {
+      "gain": [
+        0,
+        2631,
+        27
+      ],
+      "loss": [
+        0,
+        10488,
+        11
+      ],
+      "localization": [
+        5,
+        38
+      ],
+      "stable": [
+        13114,
+        65142
+      ]
+    }
+  }
+]

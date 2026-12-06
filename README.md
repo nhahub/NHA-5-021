@@ -24,6 +24,8 @@
 
 **Contents** · [I. Discover](#chapter-i--discover-nvip) · [II. Data](#chapter-ii--behind-the-data) · [III. Intelligence](#chapter-iii--behind-the-intelligence) · [IV. Platform](#chapter-iv--behind-the-platform) · [V. Engineering](#chapter-v--engineering-reference)
 
+[Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md)
+
 ## Chapter I — Discover NVIP
 
 Scientific observations arrive as mission-specific tables, time series, raster imagery and publications. Each uses its own identifiers, units and quality conventions. NVIP brings selected datasets into a common web experience so a user can inspect an observation, understand how it was prepared, and see what an analysis can support. The project has three practical objectives: make evidence traceable, put scientific tools within reach of learners and researchers, and document the limits of every model-driven interpretation.
@@ -37,11 +39,11 @@ The infographic below summarizes the end-to-end journey of NVIP—from raw astro
 | Destination | What you can do |
 | --- | --- |
 | **Exoplanet Explorer** | Look up Kepler and TESS records and inspect a candidate’s supporting measurements. Upload photometry or try a simulated transit, examine phase and normalized flux, and try tabular or folded-curve image classification. |
-| **Earth Observation** | Inspect a documented satellite pair or upload two views of the same footprint. Compare dates, optionally exclude invalid cells with a mask, and review estimated vegetation and water gains or losses with the model’s provenance. |
+| **Earth Observation** | Inspect a documented satellite pair or upload two views of the same footprint. Compare dates, optionally exclude invalid cells with a mask, and review vegetation gain and loss, alignment and usable coverage. Water change is inconclusive. |
 | **Research Center** | Ask questions about the supported references, inspect quoted evidence, search curated passages or Crossref records, and use private research rooms with invitations and messages. |
 | **Analytics & Insights** | Explore prepared scientific summaries or upload a CSV to build charts. Review profiling results, adjust column interpretations, filter cohorts, and export selected data and charts. |
 
-**Explorer** presents guided explanations and entry points. **Researcher** brings methods and detailed evidence forward. Private room access is enforced by backend membership and ownership.
+**Explorer** presents guided explanations and entry points. **Researcher** brings methods and detailed evidence forward. Sensitive operations require a Researcher session. Private rooms also enforce membership and ownership. The header controls background music, and Accessibility controls motion and master sound.
 
 The public experience uses astronomical observations, a transit story, cinematic motion and an orbital Exploration Hub. **Voices of the Universe** pairs narration with a transcript and captions. **Light Curve Lab** maps observations to sound with synchronized chart position and explicit gaps for unusable observations. Motion and sound can be controlled independently. [Frontend routes](frontend/src/App.jsx) · [Audio system](frontend/AUDIO_SYSTEM.md) · [Light Curve Lab](frontend/LIGHT_CURVE_LAB.md)
 
@@ -58,7 +60,7 @@ We preserve supplied observations and provenance in **Bronze**, validate and sta
 | --- | --- | --- |
 | Kepler and TESS | 9,564 Kepler and 8,148 TESS catalog rows | 7,397 + 6,893 = **14,290** cleaned rows. The **11,457**-row priority release is built from a separate eligibility screen on the original catalogs. |
 | Confirmed planets and stellar context | Planet archive exports and mission host-star measurements | **6,425** cleaned planetary records. Mission identifiers and host properties remain part of catalog context. |
-| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. A complete shared Gold light-curve release is pending. |
+| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. The [partial Gold build](AI/evaluations/2026-12-06/partial-gold-validation.json) accepted 732 signals from 645 stars with no star overlap between partitions. |
 | Near-Earth objects and solar flares | Ten supplied NeoWs rows and ten supplied DONKI rows | NeoWs expands to **34** close-approach rows. DONKI yields **10** processed flare rows. These are bounded samples. |
 | Earth observation | **900** DynamicEarthNet pairs and **2,385** original Landsat-SCD pairs | Spatial split, pair and quality manifests support reproduction. Bulk imagery and intermediate training data have separate acquisition instructions. |
 | Research and education | **72** Bronze input files and **23** extracted documents | **727** Silver passages, **669** cited Gold passages, **567** retrieval-eligible passages and **1,640** indexed windows. Student materials, tutor cases and simulator packages are separately curated. |
@@ -74,19 +76,20 @@ The database uses domain tables, three scientific views, a checksum-keyed servin
 
 ![Transit, satellite change, research retrieval and priority processing](docs/assets/readme/ai-nlp-architecture.svg)
 
-| Trained system | Held-out population | Measured result |
+| Production system | Evaluation population | Measured result |
 | --- | --- | --- |
 | Tabular RBF SVM | 2,018 catalog signals | 79.8% accuracy · 81.6% balanced accuracy |
 | Visual RBF SVM | 40 phase-folded transit plots | 77.5% accuracy · 78.1% balanced accuracy |
-| Sentinel-2 ResNet18 | 120 held-out DynamicEarthNet RGB pairs | 0.131 mean directional change IoU |
-| ImageNet ResNet18 | Same 120 pairs | 0.142 mean directional change IoU |
-| YOLO26n-sem | Same 120 pairs | 0.097 mean directional change IoU |
+| Vegetation change, registered Sentinel-2 ResNet18 | 20 city pairs | 26.72% localization recall · 20 answered |
+| Same vegetation model | 24 Rennes tiles | 18.21% directional F1 across all tiles · 3 answered |
 
-The transit classifiers use mission-and-star partitions. Their scores are **uncalibrated decision margins**. The visual test has limited TESS coverage and the input contract is a phase-folded line plot. Satellite IoU averages four directional classes. The default model balances validation performance and water false alarms. Alignment, clouds, seasonal variation and transfer to other sensors can affect the result. [Transit manifest](AI/models/manifest.json) · [Satellite benchmark](docs/research/hassan-gebril/water-change-benchmark.md)
+Transit scores are uncalibrated decision margins. The small plot test included two TESS positives and zero TESS negatives. The city and Rennes comparisons were used for model selection, so they cannot establish accuracy in new regions. Withheld pairs count as missed changes in all-pairs scoring. Water stays inconclusive. [Transit manifest](AI/models/manifest.json) · [Vegetation selection and limitations](AI/evaluations/2026-12-06/release-selection.md)
 
 **Ask NVIP** combines lexical retrieval with MiniLM semantic representations, a fitted ranker and a cross-encoder. A pinned FLAN-T5 reader drafts an answer and evidence checks select supported text, return a sourced excerpt or abstain. Citations carry passage IDs, locators, excerpts and rights notices. On the recorded 50-question evaluation, normal retrieval and answer selection produced 17 fully correct, 9 partial, 6 wrong and 5 declined responses among 37 answerable questions. The assistant declined all 13 unsupported questions in that set. The result is specific to this evaluation. **Scientific Literature** searches curated evidence and Crossref publication metadata. Full-text availability follows the original publication and access terms. [RAG architecture and limits](AI/models/research-rag-v1/README.md) · [Evaluation](AI/models/research-rag-v1/evaluation.json) · [Literature integration](frontend/SCIENTIFIC_LITERATURE.md)
 
-**Deterministic tools** include the research-priority rubric, transit simulation, sonification and dashboard calculations. Priority uses radius, irradiation, transit depth and host brightness to screen follow-up value, with explicit coverage thresholds. Its score does not measure habitability. Scientific Analytics reads prepared, versioned snapshots. Dashboard Builder profiles and analyzes uploaded CSVs in browser workers and produces local exports. [Priority and model contracts](AI/README.md) · [Analytics snapshot](frontend/ANALYTICS_SNAPSHOT.md) · [Dashboard Builder](frontend/DASHBOARD_BUILDER.md)
+**Student learning** combines a card and glossary chatbot with a lunar resource simulator. It calculates quantities for the chosen crew, duration and reference profile and lists unresolved inputs. [Student service](AI/studentchatbot)
+
+**Deterministic tools** include the research-priority rubric, transit simulation, sonification and dashboard calculations. Priority uses radius, irradiation, transit depth and host brightness to screen follow-up value, with explicit coverage thresholds. Its score does not measure habitability. Scientific Analytics reads prepared, versioned snapshots. Dashboard Builder profiles and analyzes uploaded CSV and Parquet tables in browser workers and produces local exports. [Priority and model contracts](AI/README.md) · [Analytics snapshot](frontend/ANALYTICS_SNAPSHOT.md) · [Dashboard Builder](frontend/DASHBOARD_BUILDER.md)
 
 ## Chapter IV — Behind the Platform
 
@@ -127,7 +130,7 @@ The browser handles CSV profiling and chart exports, transit simulation, audio p
 | [data/](data/README.md) · [notebooks/](notebooks) | Domain datasets, manifests, notebooks and scientific preparation |
 | [scripts/](scripts) · [src/](src) | Acquisition, validation, experiments and reusable data/imagery code |
 | [Database/](Database) · [AI/sql/](AI/sql) | Scientific and account schema, views and stored procedures |
-| [AI/](AI/README.md) · [models/](models) | HTTP backend, research retrieval and released model artifacts |
+| [AI/](AI/README.md) · [models/](models) | HTTP backend and live artifacts under AI/models, plus historical benchmark sources under models |
 | [frontend/](frontend/README.md) · [tests/](tests) | React application, browser validation and repository checks |
 | [docs/](docs) · [.github/workflows/](.github/workflows) | Evidence, operational guides and automation |
 

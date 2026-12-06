@@ -59,6 +59,8 @@ export default function ChangeResults({ completed, researcher }) {
         local_warp_and_lighting: 'Local displacement and lighting explain the difference.',
         insufficient_alignment_evidence: 'Too few corresponding features could be verified.',
         unreliable_alignment: 'The alignment residual or displacement is too large.',
+        smooth_exposure: 'A smooth change in exposure explains the difference between the images.',
+        translation_below_confidence: 'A shift was detected, but alignment confidence was too low to estimate land-cover change.',
       })[result.inconclusive_reason] || 'Too little evidence to estimate change.'}</p>
       <p>Water change: inconclusive.</p>
       <Button variant="secondary" onClick={() => download('nvip-change.json', JSON.stringify(result, null, 2), 'application/json')}>Download comparison details</Button>

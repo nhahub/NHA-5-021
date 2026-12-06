@@ -44,7 +44,7 @@ export default function ScientificCohorts({ catalogs, researcher }) {
       </> : <p role="status">This combination is unavailable in the snapshot.</p>}
       <details className="analytics-provenance" open={researcher}>
         <summary>Measurement, screening, and source</summary>
-        <p>Repository snapshot · <code>{catalog.source.path}</code> · <code>{field}</code> ({unit}). {catalog.source.releaseDate ? 'Source release ' + catalog.source.releaseDate + '.' : 'A source release date is unavailable.'} The full checksum is in Provenance and methodology.</p>
+        <p>Verified source cohort · <code>{catalog.source.path}</code> · <code>{field}</code> ({unit}). {catalog.source.releaseDate ? 'Source release ' + catalog.source.releaseDate + '.' : 'Source release date unavailable.'} Full SHA-256 provenance is available in Provenance and methodology.</p>
         <p>Missing means a blank source cell. Invalid means the recorded token cannot be interpreted as a finite numeric value. No values are imputed. Screening accepts positive values{maximum === null ? '' : ' up to ' + number(maximum) + ' ' + unit + ', inclusive'}. Exclusions are provisional analysis choices.</p>
         <p>Distribution bins have fixed boundaries in the original unit. A right square bracket includes that boundary. The chart counts numeric values in the chosen cohort. Catalog estimates can reflect fitted or derived quantities.</p>
       </details>

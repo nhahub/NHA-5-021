@@ -1,4 +1,4 @@
-import { validateCsvFile } from './csv.js';
+import { validateDatasetFile } from './csv.js';
 
 export function createWorkerController(createWorker, notify) {
   let current = null;
@@ -34,7 +34,7 @@ export function createWorkerController(createWorker, notify) {
   function importFile(file) {
     stop();
     try {
-      validateCsvFile(file);
+      validateDatasetFile(file);
     } catch (error) {
       fail(error.message);
       return;
@@ -60,7 +60,7 @@ export function createWorkerController(createWorker, notify) {
       };
       worker.onerror = (event) => {
         event.preventDefault?.();
-        if (worker === current) fail('The browser could not run the CSV worker. Try again or reload the page.');
+        if (worker === current) fail('The browser could not run the dataset worker. Try again or reload the page.');
       };
       worker.onmessageerror = () => {
         if (worker === current) fail('The browser could not read the worker result. Try again.');
@@ -68,7 +68,7 @@ export function createWorkerController(createWorker, notify) {
       notify({ phase: 'working', operation: 'import' });
       send({ id: ++nextId, operation: 'import', file });
     } catch {
-      fail('This browser could not start a local CSV worker.');
+      fail('This browser could not start a local dataset worker.');
     }
   }
 

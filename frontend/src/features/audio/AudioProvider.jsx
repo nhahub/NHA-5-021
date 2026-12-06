@@ -13,6 +13,12 @@ function AudioRoute({ engine }) {
   return null;
 }
 
+const actionableControl = 'button, a[href], summary, [role="button"], select, input[type="radio"], input[type="checkbox"], input[type="submit"]';
+function interfaceControl(target) {
+  const control = target?.closest?.(actionableControl);
+  return control && !control.closest(':disabled, [aria-disabled="true"], [inert]') ? control : null;
+}
+
 export default function AudioProvider({ children }) {
   const [preferences, setPreferences] = useState(readPreferences);
   const [engine] = useState(() => {
@@ -28,16 +34,24 @@ export default function AudioProvider({ children }) {
     const updateVisibility = () => engine.setVisible(!document.hidden);
     function soundForPress(event) {
       if (!event.isTrusted || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      const control = event.target.closest?.('button, a[href], summary, [role="button"], input[type="radio"], input[type="checkbox"], input[type="submit"]');
-      if (!control || control.matches(':disabled, [aria-disabled="true"]') || control.closest('[data-own-audio]')) return;
-      const cue = control.matches('a[href]') ? 'navigation' : 'selection';
+      const control = interfaceControl(event.target);
+      if (!control || control.closest('[data-own-audio]')) return;
+      const cue = control.matches('a[href]') ? 'navigation'
+        : control.matches('summary, select, [aria-expanded="false"], [aria-haspopup]') ? 'menu' : 'selection';
       void engine.press(cue);
+    }
+    function soundForHover(event) {
+      if (!event.isTrusted || event.pointerType !== 'mouse' || event.buttons) return;
+      const control = interfaceControl(event.target);
+      if (control && !control.contains(event.relatedTarget)) engine.hover();
     }
     updateVisibility();
     document.addEventListener('click', soundForPress, true);
+    document.addEventListener('pointerover', soundForHover, { passive: true });
     document.addEventListener('visibilitychange', updateVisibility);
     return () => {
       document.removeEventListener('click', soundForPress, true);
+      document.removeEventListener('pointerover', soundForHover);
       document.removeEventListener('visibilitychange', updateVisibility);
       engine.dispose();
     };

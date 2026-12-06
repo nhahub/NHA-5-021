@@ -15,7 +15,7 @@
           preload.as = 'image';
           preload.fetchPriority = 'high';
           const saturn = matchMedia('(max-width: 42rem)').matches ? 'cassini-saturn-jewel-mobile.webp' : 'cassini-saturn-jewel.webp';
-          preload.href = '%BASE_URL%imagery/' + (theme === 'dark' ? saturn : 'sdo-sun.webp');
+          preload.href = '%BASE_URL%imagery/' + (theme === 'dark' ? saturn : 'sdo-active-sun.webp');
           document.head.append(preload);
         }
       })();

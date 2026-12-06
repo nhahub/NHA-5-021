@@ -1,0 +1,527 @@
+{
+  "backend": "TerraTorch PrithviViT",
+  "input": "six-band 30m surface reflectance",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "results": [
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 41,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          0,
+          31,
+          12
+        ],
+        "loss": [
+          0,
+          33,
+          0
+        ],
+        "dry": [
+          58,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.2049469964664311,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 41,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 41,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          9,
+          1741,
+          341
+        ],
+        "loss": [
+          0,
+          601,
+          519
+        ],
+        "dry": [
+          773,
+          9029
+        ],
+        "water": [
+          1569,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.005142857142857143,
+          "recall": 0.025714285714285714,
+          "F1": 0.008571428571428572,
+          "IoU": 0.00430416068866571
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.0856130246981947,
+        "water_false_flag": 0.07028625184786991
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 41,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          74,
+          350
+        ],
+        "loss": [
+          0,
+          7911,
+          519
+        ],
+        "dry": [
+          714,
+          9029
+        ],
+        "water": [
+          7271,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.07907852475357183,
+        "water_false_flag": 0.3257178694619899
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 42,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          0,
+          10,
+          12
+        ],
+        "loss": [
+          0,
+          47,
+          0
+        ],
+        "dry": [
+          50,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.17667844522968199,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 42,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 42,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          4,
+          1750,
+          346
+        ],
+        "loss": [
+          0,
+          886,
+          519
+        ],
+        "dry": [
+          880,
+          9029
+        ],
+        "water": [
+          1756,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.002280501710376283,
+          "recall": 0.011428571428571429,
+          "F1": 0.0038022813688212928,
+          "IoU": 0.0019047619047619048
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.09746372798759552,
+        "water_false_flag": 0.07866326210634772
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 42,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          767,
+          519
+        ],
+        "dry": [
+          73,
+          9029
+        ],
+        "water": [
+          694,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.008085059253516448,
+        "water_false_flag": 0.031089011333602114
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 43,
+      "threshold": 0.3,
+      "counts": {
+        "gain": [
+          0,
+          6,
+          12
+        ],
+        "loss": [
+          0,
+          122,
+          0
+        ],
+        "dry": [
+          116,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.4098939929328622,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 43,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 43,
+      "threshold": 0.3,
+      "counts": {
+        "gain": [
+          37,
+          1072,
+          313
+        ],
+        "loss": [
+          0,
+          298,
+          519
+        ],
+        "dry": [
+          629,
+          9029
+        ],
+        "water": [
+          741,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.033363390441839495,
+          "recall": 0.10571428571428572,
+          "F1": 0.05071967100753941,
+          "IoU": 0.026019690576652602
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.06966441466386089,
+        "water_false_flag": 0.03319446310979707
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 43,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          9995,
+          519
+        ],
+        "dry": [
+          1792,
+          9029
+        ],
+        "water": [
+          8188,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.19847159153837635,
+        "water_false_flag": 0.3667965775209425
+      },
+      "observed": 32221
+    }
+  ]
+}

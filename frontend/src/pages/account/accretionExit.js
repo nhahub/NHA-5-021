@@ -1,11 +1,5 @@
-import { motionIsReduced } from '../../features/accessibility/useReducedMotion.js';
-
 // Pull each visible group toward the same point in viewport coordinates.
-export function accretionExit(layout, disk, depart) {
-  if (motionIsReduced() || document.hidden || typeof disk.animate !== 'function') {
-    const immediate = setTimeout(depart, 0);
-    return () => clearTimeout(immediate);
-  }
+export function accretionExit(layout, disk, duration) {
   const animations = [];
   const bounds = disk.getBoundingClientRect();
   let x = bounds.left + bounds.width / 2;
@@ -20,7 +14,7 @@ export function accretionExit(layout, disk, depart) {
     x = innerWidth / 2;
     y = innerHeight * .42;
     animations.push(portal.animate([{ opacity: 0, scale: '.5' }, { opacity: 1, scale: '1' }],
-      { duration: 250, fill: 'both' }));
+      { duration: duration / 2, fill: 'both' }));
   }
   const selector = [
     '.auth-brand', '.sound-nav-actions > *', '.auth-heading > *', '.auth-role-group legend',
@@ -36,21 +30,14 @@ export function accretionExit(layout, disk, depart) {
       { transform: 'none', opacity: 1 },
       { transform: `translate(${dx * .36 - dy * .12}px, ${dy * .36 + dx * .12}px) rotate(9deg) scale(.78)`, opacity: .95, offset: .54 },
       { transform: `translate(${dx}px, ${dy}px) rotate(39deg) scale(.012)`, opacity: 0 },
-    ], { duration: 650, easing: 'cubic-bezier(.42,0,.8,.42)', fill: 'forwards' }));
+    ], { duration, easing: 'cubic-bezier(.42,0,.8,.42)', fill: 'forwards' }));
   }
-  if (!portal) animations.push(disk.animate([{ scale: '1' }, { scale: '1.13' }], { duration: 650, fill: 'both' }));
-  let finished = false;
-  function finish() {
-    if (finished) return;
-    finished = true;
-    depart();
-  }
-  const timeout = setTimeout(finish, 850);
-  Promise.allSettled(animations.map(animation => animation.finished)).then(finish);
-  return () => {
-    finished = true;
-    clearTimeout(timeout);
-    animations.forEach(animation => animation.cancel());
-    portal?.remove();
+  if (!portal) animations.push(disk.animate([{ scale: '1' }, { scale: '1.13' }], { duration, fill: 'both' }));
+  return {
+    x, y,
+    cancel() {
+      animations.forEach(animation => animation.cancel());
+      portal?.remove();
+    },
   };
 }

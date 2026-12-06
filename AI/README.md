@@ -1,13 +1,13 @@
-# NVIP Exoplanet Lab
+# NVIP AI services
 
-The demo provides two supervised transit-signal classifiers and a separately versioned prioritization rubric. Run from the repository root with Python 3.12.
+The website runs two transit classifiers, one vegetation-change model, research question answering, companion speech and a student learning service. Priority and lunar resources use explicit rules. Run from the repository root with Python 3.12.
 
 ```sh
 python -m pip install -r AI/runtime-requirements.txt
 python -m AI.app
 ```
 
-Open http://localhost:8000. The same application serves the frontend and API. The Azure workflow packages the built frontend, AI runtime, model weights and imagery inference modules. Training datasets stay in the repository. Artifacts in [models/](models) contain the serialized numerical parameters, research-priority policy, searchable catalog and measured evaluation results.
+Open http://localhost:8000. The same application serves the frontend and API. The Azure workflow packages the built frontend, AI runtime, model weights and imagery inference modules. Large training inputs and the full light-curve archive require separate acquisition. Artifacts in [models/](models) contain the serialized numerical parameters, research-priority policy, searchable catalog and measured evaluation results.
 
 The [research assistant model and frontend integration guide](models/research-rag-v1/README.md) covers Shahd's NASA and W3C corpus, the fitted retrieval model, local setup, evaluation and the question endpoint.
 
@@ -26,7 +26,7 @@ The split uses mission plus star ID, seed 42, 60% train, 20% validation and 20% 
 
 Logistic regression was also evaluated. Detailed validation and held-out results, per-mission metrics and artifact checksums are in [manifest.json](models/manifest.json). Exported scores reproduce the native scikit-learn decision margins on every test input. Scores are uncalibrated margins, not planet probabilities.
 
-The tabular training input is the original Bronze catalog, with invalid or missing depth/period/duration excluded. The visual input uses the 206 available historical raw curves, joins catalog signals by mission/star, rejects insufficient phase coverage, normalizes flux per quarter or sector, folds by the supplied period/epoch and bins the local transit. The model sees only the resulting line plot. TESS has two positive and zero negative samples in the visual test; its visual accuracy has no reliable estimate. The shared sample is much smaller than the 940 planned successful recent downloads. The latter's individual files are still required. Arbitrary telescope or satellite photos are outside the image contract.
+The tabular training input is the original Bronze catalog, with invalid or missing depth/period/duration excluded. The visual input uses the 206 available historical raw curves, joins catalog signals by mission/star, rejects insufficient phase coverage, normalizes flux per quarter or sector, folds by the supplied period/epoch and bins the local transit. The model sees only the resulting line plot. TESS has two positive and zero negative samples in the visual test; its visual accuracy has no reliable estimate. The shared sample is much smaller than the 940 planned successful recent downloads. A separate [partial Gold build](evaluations/2026-12-06/partial-gold-validation.json) accepted 732 signals from 645 stars. The [learning-curve study](evaluations/2026-12-06/transit-learning-curve.md) reports exploratory comparisons. The released classifiers still use the cohorts above. Arbitrary telescope or satellite photos are outside the image contract.
 
 The fixed example plots A and B are the first held-out Kepler examples per label.
 The model misclassifies B. C is a deliberately selected correct negative to
@@ -74,35 +74,24 @@ sessions/preferences after the test.
 
 The [deployment workflow](../.github/workflows/deploy-exoplanet-demo.yml) runs when a change to the packaged app, satellite model, or deployment workflow reaches `main`. It can also be run manually from `main`. It uses the documented Azure connection, an existing App Service and the `AZURE_EXOPLANET_APP` GitHub Actions variable. The workflow verifies the deployed Git commit through `/api/health` and tests both model families on the live site.
 
-## Satellite change demo
+## Vegetation change detection
 
-For the production sign-in and workspace configuration, see the [Azure SQL communication setup](../docs/setup/research-communication.md). The bearer-token API and the website share the same registered accounts on Azure.
+The website serves one vegetation-change model through `POST /api/v1/images/predict-change`. Upload two RGB observations of the same footprint and an optional binary quality mask. The backend returns the vegetation overlay, usable coverage, shift, residual and any reason for withholding an estimate. Water remains inconclusive.
 
-The same site serves `/satellite-change` and `POST /api/v1/images/predict-change`.
-The page accepts aligned raster imagery by drag and drop or the file chooser,
-including JPEG, PNG, TIFF, WebP, GIF, BMP, AVIF and HEIC. The earlier image is
-resized onto the later image's pixel grid if their sizes differ. The user is
-responsible for matching the map footprint and alignment. The page displays
-optional date labels, an adjustable change overlay, and estimated net vegetation
-and water changes. An optional binary grayscale PNG excludes clouds, shadows and other
-invalid pixels. The April 2018–2019 DynamicEarthNet validation example has no
-cloud mask. The [model release](../models/rgb-change-v2/README.md) documents
-the multipart request, benchmark, limitations and attribution.
+Install `AI/runtime-requirements.txt`, set `NVIP_ENABLE_SATELLITE_CHANGE=1` and run `python -m AI.app`. The model loads on the first request. Health advertises one gallery option. The [evaluation](evaluations/2026-12-06/release-selection.md) records the selection and its geographic limits. The [frontend handoff](../frontend.md) gives examples, compatibility behavior and measurements. Account editing uses the [database administrator migration](../docs/setup/account-management.md).
 
-The Azure packaging workflow includes the three v2 choices and the optional registered vegetation v3 model. Both web interfaces
-read their IDs, display names, and recommended default from `/api/health`.
-The optional `model` query parameter selects the checkpoint for a comparison.
-Azure enables the route with `NVIP_ENABLE_SATELLITE_CHANGE=1`, uses one CPU
-inference at a time and keeps uploads in memory for the request. To run the same
-site from the repo root locally, install `AI/runtime-requirements.txt` and set
-`NVIP_ENABLE_SATELLITE_CHANGE=1` before `python -m AI.app`. The app reports model
-availability at `/api/health` under `satellite_change`.
+On 20 city pairs the model found 26.72% of annotated vegetation changes. It answered 3 of 24 Rennes tiles. Directional F1 was 18.21% across all tiles and 40.57% on answered tiles alone. Withheld changes count as misses. The model produced zero false flags in 80 shifted-unchanged controls and 3,717 false cells on shadow controls. These are model selection results. The visible difference layer also includes lighting and texture changes.
 
+## Research and student services
 
-### Registered vegetation comparison
+| Operation | Implementation and limits |
+| --- | --- |
+| POST `/api/research/ask` or `/api/research/conversations` | Lexical search and MiniLM embeddings retrieve evidence. A fitted ranker and cross-encoder reorder passages. FLAN-T5-small drafts an answer. Evidence checks can select an excerpt or decline. |
+| GET `/api/research/knowledge` and `/api/research/papers` | Search curated sources and Crossref publication metadata. Paper search requires a Researcher session. |
+| POST `/api/research/speak` | Local speech synthesis returns a WAV. The browser supports a voice fallback. |
+| GET `/api/student/overview` and POST `/api/student/chat` | Search 12 cited learning cards, 57 glossary terms and eight guides. |
+| POST `/api/student/simulate` | Calculate supplies from crew, duration, resource profiles and 15 reference parameters. Overlapping profiles stay separate. Unknown engineering quantities remain unresolved. |
 
-Select **Registered vegetation · RGB v3** in the Earth gallery or send the same multipart request with `?model=change-registered-v3`. The default remains `change-sentinel-v2`. The registered option reports `alignment.shift_px` as the later observation's displacement from the earlier observation (x right, y down, on a 256-pixel analysis canvas). `alignment.residual_px` is the 65th percentile disagreement among tile or feature displacement estimates. A missing estimate is JSON null. `inconclusive_reason` is null on evaluated pairs. On abstention the overlay marks excluded cells, `valid_pixels` is zero, and the gallery withholds the estimate. Treat zero count fields on an abstention as unavailable. RGB water remains inconclusive.
+The research index contains 567 eligible passages in 1,640 windows. In a 12-question tutor check, retrieval placed a reference in the first three windows for 9 questions. The final answer cited a reference for 6. In a separate 50-question evaluation, 17 of 37 answerable questions were fully correct, 9 partial, 6 wrong and 5 declined. All 13 unsupported questions were declined. Citation presence alone does not establish factual correctness. [Method and generation evaluation](models/research-rag-v1/README.md) · [Retrieval evidence](models/research-rag-v1/evaluation.json) · [Student implementation](studentchatbot)
 
-Run locally with the existing AI requirements and satellite environment setting above. The small trained ONNX is in [models/rgb-change-v3](../models/rgb-change-v3/manifest.json) and uses the existing Sentinel v2 weights as a second input to the decision. The [evaluation and reproduction instructions](evaluations/2026-12-05/README.md#registered-rgb-vegetation-release) describe the eligible result and its limits.
-
-The optional **Registered vegetation · RGB v3.1** choice uses the same upload fields with `?model=change-registered-v3-1`. Read `mode_used` for `registered_predicted`, `predicted_unregistered` or `abstained`. The displacement and residual are in `alignment` and the withholding reason is in `inconclusive_reason`. Small, confidently verified translations can return a measured estimate. See the [evaluation and geographic limitations](evaluations/2026-12-05/followup-report.md).
+The image classifier, priority calculation, signal metadata, research paper search and private workspaces enforce Researcher access. The gallery and standard catalog are available to both website roles. [Permission checks](permissions.py) · [Engineering reference](../docs/nvip-engineering-reference.md)

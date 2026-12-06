@@ -56,11 +56,3 @@ html[data-reduced-motion="true"] .stardust-headline { visibility: hidden; }
 html[data-reduced-motion="true"] .static-headline { opacity: 1; }
 html[data-reduced-motion="true"] :is(.landing-account, .landing-portal, .hub-destination) { transform: none !important; }
 html[data-reduced-motion="true"] .auth-horizon { transform: none !important; }
-
-@media (prefers-reduced-motion: reduce) {
-  html *, html *::before, html *::after { animation: none !important; transition: none !important; }
-  html .stardust-headline { visibility: hidden; }
-  html .static-headline { opacity: 1; }
-  html :is(.landing-account, .landing-portal, .hub-destination) { transform: none !important; }
-  html .auth-horizon { transform: none !important; }
-}

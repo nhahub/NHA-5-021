@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useAudio } from '../../features/audio/context.js';
 import { workspaceTrail } from './workspaceRoutes.js';
+import AccessLink from '../../features/access/AccessLink.jsx';
 
 export function WorkspaceBreadcrumbs() {
   const { pathname } = useLocation();
@@ -15,7 +16,7 @@ export function WorkspaceBreadcrumbs() {
           <li key={label}>
             {index > 0 && <ChevronRight size={14} aria-hidden="true" />}
             {index === trail.length - 1 ? <span aria-current="page">{label}</span>
-              : <Link to={path} onClick={onNavigationClick}>{label}</Link>}
+              : <AccessLink to={path} onClick={onNavigationClick}>{label}</AccessLink>}
           </li>
         ))}
       </ol>
@@ -29,6 +30,7 @@ export default function WorkspaceNavigation({ workspace }) {
   const trigger = useRef(null);
   const { onNavigationClick } = useAudio();
   const open = expandedOn === location.key;
+  const normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
   const { Icon } = workspace;
   function closeOnEscape(event) {
     if (event.key !== 'Escape' || !open) return;
@@ -44,11 +46,14 @@ export default function WorkspaceNavigation({ workspace }) {
         <Icon size={19} aria-hidden="true" /><span>{workspace.name} tools</span><ChevronDown size={16} aria-hidden="true" />
       </button>
       <nav id="workspace-navigation" aria-label="Workspace navigation" className={open ? 'is-open' : undefined} data-own-audio>
-        <NavLink to={workspace.path} end onClick={onNavigationClick}>Overview</NavLink>
-        {workspace.tools.filter(({ path }) => !path.includes(':')).map(({ path, name }) => (
-          <NavLink key={path} to={`${workspace.path}/${path}`} end={path !== 'catalog'} onClick={onNavigationClick}
-            aria-current={path === 'catalog' && location.pathname.replace(/\/$/, '') !== `${workspace.path}/${path}` ? 'location' : 'page'}>{name}</NavLink>
-        ))}
+        {workspace.tools.filter(({ path }) => !path.includes(':')).map(({ path, name }) => {
+          const to = `${workspace.path}/${path}`;
+          const isCandidateDetail = path === 'catalog' && normalizedPath.startsWith(`${workspace.path}/catalog/`);
+          return (
+            <AccessLink as={NavLink} key={path} to={to} end={path !== 'catalog'} onClick={onNavigationClick}
+              aria-current={isCandidateDetail ? 'location' : undefined}>{name}</AccessLink>
+          );
+        })}
       </nav>
     </aside>
   );

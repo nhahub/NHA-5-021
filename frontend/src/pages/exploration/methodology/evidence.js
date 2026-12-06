@@ -60,11 +60,11 @@ export const datasets = [
     limitation: 'Eligible dispositions define a narrower cohort than the original mission catalogs. Scores support follow-up triage.',
   },
   {
-    name: 'Curated research knowledge', domain: 'Literature', organization: 'NVIP · NASA, W3C and project sources',
+    name: 'Curated research knowledge', domain: 'Literature', organization: 'NVIP · NASA, W3C and platform sources',
     count: 711, entity: 'Passage, learning card, or navigation record', format: 'JSONL',
-    stage: 'Prepared repository corpus', source: { path: 'data/AI_Data/processed/knowledge.jsonl' }, artifactDate: '2026-10-25 audit',
+    stage: 'Prepared retrieval corpus', source: { path: 'data/AI_Data/processed/knowledge.jsonl' }, artifactDate: 'Verified corpus snapshot',
     fields: 'document ID, title, source URL, locator, retrieval date, checksum',
-    limitation: 'This earlier snapshot documents preparation. Ask NVIP uses the later Gold retrieval bundle for question answering. Scientific Literature search remains unavailable.',
+    limitation: 'Powers Ask NVIP citation retrieval and Scientific Literature reference search alongside live Crossref paper lookup.',
   },
 ];
 

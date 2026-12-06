@@ -16,8 +16,8 @@ class ScienceResearchApiTests(unittest.TestCase):
             thread = Thread(target=server.serve_forever)
             thread.start()
             url = f"http://127.0.0.1:{server.server_port}"
-            def get(path):
-                with urlopen(url + path, timeout=5) as response:
+            def get(path, headers=None):
+                with urlopen(Request(url + path, headers=headers or {}), timeout=5) as response:
                     return json.load(response)
             try:
                 base = "/api/catalog?mission=TESS"
@@ -30,8 +30,8 @@ class ScienceResearchApiTests(unittest.TestCase):
                     get(base + "&limit=-2")
                 self.assertEqual(error.exception.code, 400)
                 error.exception.close()
-                with self.assertRaises(HTTPError) as error:
-                    get("/api/research/papers?id=invalid")
+                with patch("AI.request_access.get_user_for_token", return_value={"role": "researcher"}), self.assertRaises(HTTPError) as error:
+                    get("/api/research/papers?id=invalid", {"Authorization": "Bearer test-token"})
                 self.assertEqual(error.exception.code, 400)
                 error.exception.close()
                 req = Request(url + "/api/research/conversations", data=b'{"history":[]}', headers={"Content-Type":"application/json"})

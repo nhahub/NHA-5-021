@@ -1,4 +1,4 @@
-"""Same-origin sign-in, private workspace membership and expiring invitations."""
+"""Same-origin sign-in, account management, private workspace membership and expiring invitations."""
 from contextlib import closing
 from hashlib import pbkdf2_hmac, sha256
 from hmac import compare_digest
@@ -11,12 +11,24 @@ from threading import BoundedSemaphore
 from uuid import UUID
 
 from AI.sql_catalog import connect
+from AI.permissions import researcher_denial
 
 COOKIE = "__Host-nvip-session"
 EDIT_HEADER = "X-NVIP-Request"
-ACCOUNT_PATHS = {"/api/web/auth/me", "/api/web/auth/register", "/api/web/auth/login", "/api/web/auth/logout",
-                 "/api/workspaces", "/api/workspaces/invites", "/api/workspaces/join"}
+ACCOUNT_PATHS = {
+    "/api/web/auth/me",
+    "/api/web/auth/register",
+    "/api/web/auth/login",
+    "/api/web/auth/logout",
+    "/api/web/auth/profile",
+    "/api/web/auth/password",
+    "/api/workspaces",
+    "/api/workspaces/invites",
+    "/api/workspaces/join",
+}
 HASH_SLOTS = BoundedSemaphore(2)
+ACCOUNT_EDITS = {"/api/web/auth/profile": "PATCH", "/api/web/auth/password": "POST"}
+EDIT_UNAVAILABLE = "Account updates are temporarily unavailable. Try again later."
 
 
 def digest(value):
@@ -65,18 +77,33 @@ def read_body(handler):
     return body
 
 
-def credential_form(body, register):
-    email = body.get("email")
-    password = body.get("password")
-    if not isinstance(email, str) or not email.isascii() or len(email)>255 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email.strip()):
+def validate_email(email):
+    if not isinstance(email, str) or not email.isascii() or len(email) > 255 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email.strip()):
         raise RequestError(400, "Enter a valid email address.")
-    if not isinstance(password, str) or not 1 <= len(password) <= 128 or (register and len(password)<12):
+    return email.strip().lower()
+
+
+def validate_name(name):
+    if not isinstance(name, str) or not name.strip() or len(name.strip().encode("utf-16-le")) > 400:
+        raise RequestError(400, "Enter a full name of up to 200 characters.")
+    return name.strip()
+
+
+def credential_form(body, register):
+    email = validate_email(body.get("email"))
+    password = body.get("password")
+    if not isinstance(password, str) or not 1 <= len(password) <= 128 or (register and len(password) < 12):
         raise RequestError(400, "Use a password of 12 to 128 characters.")
-    return email.strip().lower(), password.encode("utf-8")
+    return email, password.encode("utf-8")
 
 
 def profile(row):
-    return {"user_id": row.user_id, "name": row.full_name, "role": row.role.lower()}
+    return {
+        "user_id": row.user_id,
+        "name": row.full_name,
+        "email": getattr(row, "email", None),
+        "role": row.role.lower(),
+    }
 
 
 def api_profile(row):
@@ -92,21 +119,21 @@ def authenticate(cursor, body, register, *, browser=True):
         if register:
             name = body.get("name")
             role = body.get("role")
-            if not isinstance(name,str) or not name.strip() or len(name.strip().encode("utf-16-le"))>400 or role not in ("explorer","researcher"):
-                raise RequestError(400,"Enter a name and choose an account type.")
+            if not isinstance(name, str) or not name.strip() or len(name.strip().encode("utf-16-le")) > 400 or role not in ("explorer", "researcher"):
+                raise RequestError(400, "Enter a name and choose an account type.")
             salt = secrets.token_bytes(16)
-            verifier = pbkdf2_hmac("sha256",password,salt,600000).hex()
-            registered = cursor.execute("EXEC auth.RegisterWebUser ?,?,?,?,?",email,name.strip(),role,salt,verifier).fetchone()
+            verifier = pbkdf2_hmac("sha256", password, salt, 600000).hex()
+            registered = cursor.execute("EXEC auth.RegisterWebUser ?,?,?,?,?", email, name.strip(), role, salt, verifier).fetchone()
             if not browser:
                 return 201, {"user": api_profile(registered)}, None
-        row = cursor.execute("EXEC auth.BeginWebLogin ?",email).fetchone()
+        row = cursor.execute("EXEC auth.BeginWebLogin ?", email).fetchone()
         if not register or row is None:
-            verifier = pbkdf2_hmac("sha256",password,bytes(row.salt) if row else bytes(16),600000).hex()
-        if row is None or not compare_digest(row.password_hash,verifier):
+            verifier = pbkdf2_hmac("sha256", password, bytes(row.salt) if row else bytes(16), 600000).hex()
+        if row is None or not compare_digest(row.password_hash, verifier):
             # Caller commits the attempt counter even when verification fails.
-            return 401, {"error":"Unable to sign in with these credentials."}, None
+            return 401, {"error": "Unable to sign in with these credentials."}, None
         token = secrets.token_urlsafe(32)
-        current = cursor.execute("EXEC auth.OpenWebSession ?,?,?",row.user_id,verifier,digest(token)).fetchone()
+        current = cursor.execute("EXEC auth.OpenWebSession ?,?,?", row.user_id, verifier, digest(token)).fetchone()
         if not browser:
             return 200, {"user": api_profile(current), "session_token": token, "expires_in_seconds": 43200}, None
         return (201 if register else 200), {"user": profile(current)}, session_cookie(token)
@@ -114,23 +141,75 @@ def authenticate(cursor, body, register, *, browser=True):
         HASH_SLOTS.release()
 
 
+def update_profile(cursor, body, token):
+    if "role" in body:
+        raise RequestError(403, "Account roles cannot be changed from profile settings.")
+    if "email" in body:
+        raise RequestError(403, "Email changes are unavailable in account settings.")
+    name = validate_name(body.get("name"))
+    updated = cursor.execute("EXEC auth.UpdateWebProfile ?,?", token, name).fetchone()
+    if updated is None:
+        raise RequestError(401, "Sign in again.")
+    return 200, {"user": profile(updated)}, None
+
+
+def update_password(cursor, body, token):
+    current_password = body.get("current_password")
+    new_password = body.get("new_password")
+    if not isinstance(current_password, str) or not 1 <= len(current_password) <= 128:
+        raise RequestError(400, "Enter your current password.")
+    if not isinstance(new_password, str) or not 12 <= len(new_password) <= 128:
+        raise RequestError(400, "Use a new password of 12 to 128 characters.")
+    if new_password == current_password:
+        raise RequestError(400, "Choose a new password different from your current password.")
+    if not HASH_SLOTS.acquire(blocking=False):
+        raise RequestError(429, "Account service is busy. Try again shortly.")
+    try:
+        reauth = cursor.execute("EXEC auth.BeginWebReauth ?", token).fetchone()
+        if reauth is None:
+            return 429, {"error": "Too many password attempts. Try again in 10 minutes."}, None
+        old_verifier = pbkdf2_hmac("sha256", current_password.encode("utf-8"), bytes(reauth.salt), 600000).hex()
+        if not compare_digest(reauth.password_hash, old_verifier):
+            # Commit the failed attempt without writing credentials or a session.
+            return 401, {"error": "Current password is incorrect."}, None
+        new_salt = secrets.token_bytes(16)
+        new_verifier = pbkdf2_hmac("sha256", new_password.encode("utf-8"), new_salt, 600000).hex()
+        new_token = secrets.token_urlsafe(32)
+        updated = cursor.execute(
+            "EXEC auth.UpdateWebPassword ?,?,?,?,?",
+            token, old_verifier, new_salt, new_verifier, digest(new_token),
+        ).fetchone()
+        if updated is None:
+            raise RequestError(401, "Sign in again.")
+        return 200, {"user": profile(updated)}, session_cookie(new_token)
+    finally:
+        HASH_SLOTS.release()
+
+
 def run_action(cursor, path, method, body, token):
-    if path in ("/api/web/auth/login","/api/web/auth/register"):
-        return authenticate(cursor,body,path.endswith("/register"))
+    if path in ("/api/web/auth/login", "/api/web/auth/register"):
+        return authenticate(cursor, body, path.endswith("/register"))
     if path == "/api/web/auth/logout":
         if token:
-            cursor.execute("EXEC auth.CloseWebSession ?",token)
-        return 200, {"user":None}, session_cookie("")
+            cursor.execute("EXEC auth.CloseWebSession ?", token)
+        return 200, {"user": None}, session_cookie("")
     if path == "/api/web/auth/me":
-        row = cursor.execute("EXEC auth.WebSession ?",token).fetchone()
-        return 200, {"user":profile(row) if row else None}, None
+        row = cursor.execute("EXEC auth.WebSession ?", token).fetchone()
+        return 200, {"user": profile(row) if row else None}, None
+    if path == "/api/web/auth/profile":
+        return update_profile(cursor, body, token)
+    if path == "/api/web/auth/password":
+        return update_password(cursor, body, token)
+    current = cursor.execute("EXEC auth.WebSession ?", token).fetchone()
+    if denial := researcher_denial(current.role if current else None, "research-workspaces"):
+        return (*denial, None)
     room = title = code_hash = invitation = None
     if path == "/api/workspaces" and method == "GET":
         action = "list"
     elif path == "/api/workspaces":
         action, title = "create", body.get("title")
-        if not isinstance(title,str) or not title.strip() or len(title.encode("utf-16-le")) > 320:
-            raise RequestError(400,"Use a workspace name of up to 160 characters.")
+        if not isinstance(title, str) or not title.strip() or len(title.encode("utf-16-le")) > 320:
+            raise RequestError(400, "Use a workspace name of up to 160 characters.")
         title = title.strip()
     elif path.endswith("/invites"):
         action, room = "invite", str(UUID(str(body.get("workspace_id"))))
@@ -138,12 +217,12 @@ def run_action(cursor, path, method, body, token):
         code_hash = digest(invitation)
     else:
         action, code = "join", body.get("code")
-        if not isinstance(code,str) or not re.fullmatch(r"[A-Za-z0-9_-]{43}",code):
-            raise RequestError(400,"Enter the full invitation code.")
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9_-]{43}", code):
+            raise RequestError(400, "Enter the full invitation code.")
         code_hash = digest(code)
-    records = cursor.execute("EXEC research.ManageRooms ?,?,?,?,?",token,action,room,title,code_hash)
-    rooms = [{"id":str(r.workspace_id).lower(),"title":r.title,"owner":bool(r.is_owner)} for r in records]
-    result = {"workspaces":rooms}
+    records = cursor.execute("EXEC research.ManageRooms ?,?,?,?,?", token, action, room, title, code_hash)
+    rooms = [{"id": str(r.workspace_id).lower(), "title": r.title, "owner": bool(r.is_owner)} for r in records]
+    result = {"workspaces": rooms}
     if invitation:
         result["code"] = invitation
     return 200, result, None
@@ -151,34 +230,51 @@ def run_action(cursor, path, method, body, token):
 
 def handle_account(handler, path):
     method = handler.command
-    if method == "GET" and path not in ("/api/web/auth/me","/api/workspaces") or method == "POST" and path == "/api/web/auth/me":
-        return handler.respond(405, {"error":"Unsupported method."})
+    if path in ACCOUNT_EDITS:
+        if method != ACCOUNT_EDITS[path]:
+            return handler.respond(405, {"error": "Unsupported method."})
+    elif method == "GET" and path not in ("/api/web/auth/me", "/api/workspaces") or method == "POST" and path == "/api/web/auth/me" or method == "PATCH":
+        return handler.respond(405, {"error": "Unsupported method."})
     try:
-        body = read_body(handler) if method == "POST" else {}
+        if path in ACCOUNT_EDITS and handler.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+            raise RequestError(403, "Submit through the website.")
         token = session_hash(handler.headers)
-        if not token and path == "/api/web/auth/me":
-            return handler.respond(200, {"user":None})
         if not token and path.startswith("/api/workspaces"):
-            raise RequestError(401,"Sign in to open private workspaces.")
+            return handler.respond(401, {"error": "Sign in to open private workspaces."})
+        body = read_body(handler) if method in ("POST", "PATCH") else {}
+        if not token and path == "/api/web/auth/me":
+            return handler.respond(200, {"user": None})
+        if not token and path in ACCOUNT_EDITS:
+            raise RequestError(401, "Sign in to manage your account or open private workspaces.")
         server = os.environ.get("NVIP_SQL_SERVER")
         if not server:
-            raise RequestError(503,"Account services are unavailable.")
+            raise RequestError(503, EDIT_UNAVAILABLE if path in ACCOUNT_EDITS else "Account services are unavailable.")
         import pyodbc
         try:
             with closing(connect(server)) as db, db, closing(db.cursor()) as cursor:
                 db.timeout = 12
-                status, data, cookie = run_action(cursor,path,method,body,token)
+                status, data, cookie = run_action(cursor, path, method, body, token)
         except pyodbc.Error as exc:
-            for n, code, message in ((2627,409,"Unable to create this account. Try signing in."),(2601,409,"Unable to create this account. Try signing in."),
-                                      (51013,401,"Sign in again."),(51001,403,"Workspace access denied."),
-                                      (51014,400,"Invitation invalid or expired.")):
+            conflict_msg = "Unable to create this account. Try signing in."
+            for n, code, message in (
+                (2627, 409, conflict_msg),
+                (2601, 409, conflict_msg),
+                (51013, 401, "Sign in again."),
+                (51015, 401, "Current password is incorrect."),
+                (51001, 403, "Workspace access denied."),
+                (51014, 400, "Invitation invalid or expired."),
+            ):
                 if f"({n})" in str(exc):
-                    raise RequestError(code,message) from exc
-            raise RequestError(503,"Account services are unavailable.") from exc
+                    raise RequestError(code, message) from exc
+            if path in ACCOUNT_EDITS:
+                code = next((n for n in (2812, 229, 8144, 201, 1205) if f"({n})" in str(exc)), "unknown")
+                handler.log_error("Account edit failed: %s SQL code %s", path, code)
+                raise RequestError(503, EDIT_UNAVAILABLE) from exc
+            raise RequestError(503, "Account services are unavailable.") from exc
     except RequestError as e:
-        return handler.respond(e.status, {"error":str(e)})
+        return handler.respond(e.status, {"error": str(e)})
     except (ValueError, TypeError, RecursionError):
-        return handler.respond(400, {"error":"Invalid request."})
+        return handler.respond(400, {"error": "Invalid request."})
     except (ImportError, OSError):
-        return handler.respond(503, {"error":"Account services are unavailable."})
-    return handler.respond(status,data, cookie=cookie)
+        return handler.respond(503, {"error": "Account services are unavailable."})
+    return handler.respond(status, data, cookie=cookie)

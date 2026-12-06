@@ -1,0 +1,3911 @@
+{
+  "region": "Rennes (previously evaluated)",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "units": "percentage points for scores; abstention as fraction",
+  "summary": {
+    "v2": {
+      "pairs": 24,
+      "answered": 24,
+      "abstention": 0.0,
+      "all_pairs": {
+        "f1": 19.436340410158714,
+        "localization": 40.41570553611199,
+        "stable": 35.50730765641767
+      },
+      "answered_only": {
+        "f1": 19.436340410158714,
+        "localization": 40.41570553611199,
+        "stable": 35.50730765641767
+      }
+    },
+    "v3.1": {
+      "pairs": 24,
+      "answered": 3,
+      "abstention": 0.875,
+      "all_pairs": {
+        "f1": 13.666875165294634,
+        "localization": 8.139615812917596,
+        "stable": 1.50804250454906
+      },
+      "answered_only": {
+        "f1": 33.950694531347764,
+        "localization": 27.829619431271567,
+        "stable": 15.014334966430775
+      }
+    },
+    "E2-aug": {
+      "pairs": 24,
+      "answered": 3,
+      "abstention": 0.875,
+      "all_pairs": {
+        "f1": 15.86349153799901,
+        "localization": 14.932157439813343,
+        "stable": 1.9889500614317484
+      },
+      "answered_only": {
+        "f1": 35.36952192703394,
+        "localization": 51.053547045592325,
+        "stable": 19.802334724490414
+      }
+    },
+    "fixed": {
+      "pairs": 24,
+      "answered": 5,
+      "abstention": 0.7916666666666666,
+      "all_pairs": {
+        "f1": 15.373402356267496,
+        "localization": 18.84213596351681,
+        "stable": 4.378397214575655
+      },
+      "answered_only": {
+        "f1": 26.730961273932536,
+        "localization": 51.168923510325676,
+        "stable": 23.681730537954095
+      }
+    }
+  },
+  "change_strata": {
+    "(-1,0]": {
+      "v2": {
+        "pairs": 12,
+        "answered": 12,
+        "abstention": 0.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 38.35322062174479
+        },
+        "answered_only": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 38.35322062174479
+        }
+      },
+      "v3.1": {
+        "pairs": 12,
+        "answered": 1,
+        "abstention": 0.9166666666666666,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 1.485443115234375
+        },
+        "answered_only": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 17.8253173828125
+        }
+      },
+      "E2-aug": {
+        "pairs": 12,
+        "answered": 1,
+        "abstention": 0.9166666666666666,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 1.6522301567925348
+        },
+        "answered_only": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 19.826761881510418
+        }
+      },
+      "fixed": {
+        "pairs": 12,
+        "answered": 2,
+        "abstention": 0.8333333333333334,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 3.4412384033203125
+        },
+        "answered_only": {
+          "f1": 0.0,
+          "localization": null,
+          "stable": 20.647430419921875
+        }
+      }
+    },
+    "(0,0.05]": {
+      "v2": {
+        "pairs": 3,
+        "answered": 3,
+        "abstention": 0.0,
+        "all_pairs": {
+          "f1": 3.648455466467773,
+          "localization": 21.147233510472024,
+          "stable": 29.759213500867464
+        },
+        "answered_only": {
+          "f1": 3.648455466467773,
+          "localization": 21.147233510472024,
+          "stable": 29.759213500867464
+        }
+      },
+      "v3.1": {
+        "pairs": 3,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      },
+      "E2-aug": {
+        "pairs": 3,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      },
+      "fixed": {
+        "pairs": 3,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      }
+    },
+    "(0.05,0.2]": {
+      "v2": {
+        "pairs": 1,
+        "answered": 1,
+        "abstention": 0.0,
+        "all_pairs": {
+          "f1": 3.834717034992982,
+          "localization": 26.674093328382227,
+          "stable": 55.35095810780236
+        },
+        "answered_only": {
+          "f1": 3.834717034992982,
+          "localization": 26.674093328382227,
+          "stable": 55.35095810780236
+        }
+      },
+      "v3.1": {
+        "pairs": 1,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      },
+      "E2-aug": {
+        "pairs": 1,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      },
+      "fixed": {
+        "pairs": 1,
+        "answered": 0,
+        "abstention": 1.0,
+        "all_pairs": {
+          "f1": 0.0,
+          "localization": 0.0,
+          "stable": 0.0
+        },
+        "answered_only": null
+      }
+    },
+    "(0.2,1]": {
+      "v2": {
+        "pairs": 8,
+        "answered": 8,
+        "abstention": 0.0,
+        "all_pairs": {
+          "f1": 40.278623040067274,
+          "localization": 41.67081826704165,
+          "stable": 28.739414655241358
+        },
+        "answered_only": {
+          "f1": 40.278623040067274,
+          "localization": 41.67081826704165,
+          "stable": 28.739414655241358
+        }
+      },
+      "v3.1": {
+        "pairs": 8,
+        "answered": 2,
+        "abstention": 0.75,
+        "all_pairs": {
+          "f1": 15.352837983136212,
+          "localization": 8.770858443819472,
+          "stable": 2.666958914496776
+        },
+        "answered_only": {
+          "f1": 38.66049162807268,
+          "localization": 27.829619431271567,
+          "stable": 12.464181397859882
+        }
+      },
+      "E2-aug": {
+        "pairs": 8,
+        "answered": 2,
+        "abstention": 0.75,
+        "all_pairs": {
+          "f1": 17.745722823427283,
+          "localization": 16.090174545779206,
+          "stable": 4.232360720706845
+        },
+        "answered_only": {
+          "f1": 39.793143305127884,
+          "localization": 51.053547045592325,
+          "stable": 19.780174144160355
+        }
+      },
+      "fixed": {
+        "pairs": 8,
+        "answered": 3,
+        "abstention": 0.625,
+        "all_pairs": {
+          "f1": 17.856447020941427,
+          "localization": 20.30337931342351,
+          "stable": 9.773320340152779
+        },
+        "answered_only": {
+          "f1": 31.74810208193774,
+          "localization": 51.168923510325676,
+          "stable": 26.927377037139802
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "tile": "Rennes-val-15196",
+      "changed_fraction": 0.41546630859375,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 3,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              1053,
+              8703,
+              27228,
+              1472,
+              7231,
+              38308
+            ],
+            [
+              1053,
+              8703,
+              27228,
+              1472,
+              7231,
+              38308
+            ],
+            [
+              1053,
+              8703,
+              27228,
+              1472,
+              7231,
+              38308
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ],
+            [
+              0,
+              0,
+              27228,
+              0,
+              0,
+              38308
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-3675",
+      "changed_fraction": 0.0497894287109375,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 0,
+          "inliers": 0,
+          "cells": 0,
+          "shift": null,
+          "residual": null
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              569,
+              5754,
+              3263,
+              745,
+              5009,
+              62273
+            ],
+            [
+              569,
+              5754,
+              3263,
+              745,
+              5009,
+              62273
+            ],
+            [
+              569,
+              5754,
+              3263,
+              745,
+              5009,
+              62273
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ],
+            [
+              0,
+              0,
+              3263,
+              0,
+              0,
+              62273
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-7981",
+      "changed_fraction": 0.0389404296875,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          0.5335,
+          1.5639
+        ],
+        "residual_px": 2.2066,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          1.5741,
+          1.8024
+        ],
+        "residual_px": 1.8238,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          0.5335,
+          1.5639
+        ],
+        "match": {
+          "matches": 6,
+          "inliers": 2,
+          "cells": 2,
+          "shift": null,
+          "residual": 0.5062943546255748
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              174,
+              23276,
+              2552,
+              176,
+              23100,
+              62984
+            ],
+            [
+              174,
+              23276,
+              2552,
+              176,
+              23100,
+              62984
+            ],
+            [
+              174,
+              23276,
+              2552,
+              176,
+              23100,
+              62984
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ],
+            [
+              0,
+              0,
+              2552,
+              0,
+              0,
+              62984
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-9707",
+      "changed_fraction": 0.2938690185546875,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          3.3793,
+          1.088
+        ],
+        "residual_px": 2.1374,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          3.3793,
+          0.7267
+        ],
+        "residual_px": 4.2947,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          3.3793,
+          1.088
+        ],
+        "match": {
+          "matches": 4,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              14608,
+              31389,
+              19259,
+              15101,
+              16288,
+              46277
+            ],
+            [
+              14608,
+              31389,
+              19259,
+              15101,
+              16288,
+              46277
+            ],
+            [
+              14608,
+              31389,
+              19259,
+              15101,
+              16288,
+              46277
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ],
+            [
+              0,
+              0,
+              19259,
+              0,
+              0,
+              46277
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-24980",
+      "changed_fraction": 0.263641357421875,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          2.7012,
+          -1.6766
+        ],
+        "residual_px": 1.4719,
+        "reason": null
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          2.6631,
+          -1.655
+        ],
+        "residual_px": 2.4425,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": null,
+        "shift": [
+          2.7012,
+          -1.6766
+        ],
+        "match": null
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              12687,
+              27893,
+              17278,
+              12803,
+              15090,
+              48258
+            ],
+            [
+              12687,
+              27893,
+              17278,
+              12803,
+              15090,
+              48258
+            ],
+            [
+              12687,
+              27893,
+              17278,
+              12803,
+              15090,
+              48258
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": null,
+          "counts": [
+            [
+              8546,
+              17059,
+              17278,
+              8637,
+              8422,
+              48258
+            ],
+            [
+              8546,
+              17059,
+              17278,
+              8637,
+              8422,
+              48258
+            ],
+            [
+              8546,
+              17059,
+              17278,
+              8637,
+              8422,
+              48258
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": null,
+          "counts": [
+            [
+              8513,
+              16048,
+              17278,
+              9012,
+              7036,
+              48258
+            ],
+            [
+              7416,
+              15445,
+              17278,
+              7774,
+              7671,
+              48258
+            ],
+            [
+              8876,
+              16036,
+              17278,
+              9092,
+              6944,
+              48258
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": null,
+          "counts": [
+            [
+              8513,
+              16048,
+              17278,
+              9012,
+              7036,
+              48258
+            ],
+            [
+              7416,
+              15445,
+              17278,
+              7774,
+              7671,
+              48258
+            ],
+            [
+              8876,
+              16036,
+              17278,
+              9092,
+              6944,
+              48258
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-12443",
+      "changed_fraction": 0.232513427734375,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          2.2422,
+          0.532
+        ],
+        "residual_px": 1.8077,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          2.2207,
+          0.5471
+        ],
+        "residual_px": 1.7884,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": null,
+        "shift": [
+          2.0,
+          0.0
+        ],
+        "match": {
+          "shift": [
+            2.0,
+            0.0
+          ],
+          "matches": 10,
+          "inliers": 9,
+          "residual": 1.4142135623730951,
+          "method": "gradient_patch_consensus"
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              1027,
+              12699,
+              15238,
+              1939,
+              10760,
+              50298
+            ],
+            [
+              1027,
+              12699,
+              15238,
+              1939,
+              10760,
+              50298
+            ],
+            [
+              1027,
+              12699,
+              15238,
+              1939,
+              10760,
+              50298
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ],
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ],
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ],
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ],
+            [
+              0,
+              0,
+              15238,
+              0,
+              0,
+              50298
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": null,
+          "counts": [
+            [
+              2565,
+              27721,
+              15238,
+              8296,
+              19425,
+              50298
+            ],
+            [
+              3443,
+              17399,
+              15238,
+              5810,
+              11589,
+              50298
+            ],
+            [
+              1536,
+              34596,
+              15238,
+              9489,
+              25107,
+              50298
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-13573",
+      "changed_fraction": 0.2171630859375,
+      "old_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          0.3159,
+          7.7174
+        ],
+        "residual_px": 7.8048,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          0.2477,
+          7.9814
+        ],
+        "residual_px": 7.8187,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          0.3159,
+          7.7174
+        ],
+        "match": {
+          "matches": 2,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              6416,
+              29915,
+              14232,
+              6565,
+              23350,
+              51304
+            ],
+            [
+              6416,
+              29915,
+              14232,
+              6565,
+              23350,
+              51304
+            ],
+            [
+              6416,
+              29915,
+              14232,
+              6565,
+              23350,
+              51304
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ],
+            [
+              0,
+              0,
+              14232,
+              0,
+              0,
+              51304
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-12608",
+      "changed_fraction": 0.6340789794921875,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          0.2453,
+          2.4473
+        ],
+        "residual_px": 0.4178,
+        "reason": null
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          0.2614,
+          2.3985
+        ],
+        "residual_px": 0.3338,
+        "reason": null
+      },
+      "decision": {
+        "reason": null,
+        "shift": [
+          0.2453,
+          2.4473
+        ],
+        "match": null
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              11161,
+              11863,
+              41555,
+              11173,
+              690,
+              23981
+            ],
+            [
+              11161,
+              11863,
+              41555,
+              11173,
+              690,
+              23981
+            ],
+            [
+              11161,
+              11863,
+              41555,
+              11173,
+              690,
+              23981
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": null,
+          "counts": [
+            [
+              7732,
+              8318,
+              41555,
+              7736,
+              582,
+              23981
+            ],
+            [
+              7732,
+              8318,
+              41555,
+              7736,
+              582,
+              23981
+            ],
+            [
+              7732,
+              8318,
+              41555,
+              7736,
+              582,
+              23981
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": null,
+          "counts": [
+            [
+              15551,
+              26983,
+              41555,
+              21314,
+              5669,
+              23981
+            ],
+            [
+              10060,
+              31845,
+              41555,
+              21888,
+              9957,
+              23981
+            ],
+            [
+              11014,
+              26619,
+              41555,
+              21029,
+              5590,
+              23981
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": null,
+          "counts": [
+            [
+              15551,
+              26983,
+              41555,
+              21314,
+              5669,
+              23981
+            ],
+            [
+              10060,
+              31845,
+              41555,
+              21888,
+              9957,
+              23981
+            ],
+            [
+              11014,
+              26619,
+              41555,
+              21029,
+              5590,
+              23981
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-9754",
+      "changed_fraction": 0.0088958740234375,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 4,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              431,
+              28928,
+              583,
+              432,
+              28496,
+              64953
+            ],
+            [
+              431,
+              28928,
+              583,
+              432,
+              28496,
+              64953
+            ],
+            [
+              431,
+              28928,
+              583,
+              432,
+              28496,
+              64953
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ],
+            [
+              0,
+              0,
+              583,
+              0,
+              0,
+              64953
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-20660",
+      "changed_fraction": 0.1232757568359375,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          12.8241,
+          -7.3031
+        ],
+        "residual_px": 10.143,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          11.7462,
+          -7.2585
+        ],
+        "residual_px": 7.6534,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          12.8241,
+          -7.3031
+        ],
+        "match": {
+          "matches": 2,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              806,
+              33958,
+              8079,
+              2155,
+              31803,
+              57457
+            ],
+            [
+              806,
+              33958,
+              8079,
+              2155,
+              31803,
+              57457
+            ],
+            [
+              806,
+              33958,
+              8079,
+              2155,
+              31803,
+              57457
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ],
+            [
+              0,
+              0,
+              8079,
+              0,
+              0,
+              57457
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-13209",
+      "changed_fraction": 0.4322662353515625,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          0.8274,
+          2.3118
+        ],
+        "residual_px": 2.1243,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          0.3878,
+          4.1011
+        ],
+        "residual_px": 3.5416,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          0.8274,
+          2.3118
+        ],
+        "match": {
+          "matches": 5,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              19467,
+              28946,
+              28329,
+              19832,
+              9114,
+              37207
+            ],
+            [
+              19467,
+              28946,
+              28329,
+              19832,
+              9114,
+              37207
+            ],
+            [
+              19467,
+              28946,
+              28329,
+              19832,
+              9114,
+              37207
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ],
+            [
+              0,
+              0,
+              28329,
+              0,
+              0,
+              37207
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-21673",
+      "changed_fraction": 0.35943603515625,
+      "old_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          -0.3631,
+          2.3215
+        ],
+        "residual_px": 4.0761,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          -2.3292,
+          -29.2248
+        ],
+        "residual_px": 29.896,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          -0.3631,
+          2.3215
+        ],
+        "match": {
+          "matches": 5,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              6383,
+              23409,
+              23556,
+              8904,
+              14505,
+              41980
+            ],
+            [
+              6383,
+              23409,
+              23556,
+              8904,
+              14505,
+              41980
+            ],
+            [
+              6383,
+              23409,
+              23556,
+              8904,
+              14505,
+              41980
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ],
+            [
+              0,
+              0,
+              23556,
+              0,
+              0,
+              41980
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-22661",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          -0.8696,
+          -0.725
+        ],
+        "residual_px": 2.8037,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          -0.8696,
+          -0.725
+        ],
+        "residual_px": 2.8037,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": null,
+        "shift": [
+          -0.5,
+          0.5
+        ],
+        "match": {
+          "shift": [
+            -0.5,
+            0.5
+          ],
+          "matches": 5,
+          "inliers": 4,
+          "residual": 1.0567196007456048,
+          "method": "gradient_patch_consensus"
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              22500,
+              0,
+              0,
+              22500,
+              65536
+            ],
+            [
+              0,
+              22500,
+              0,
+              0,
+              22500,
+              65536
+            ],
+            [
+              0,
+              22500,
+              0,
+              0,
+              22500,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              13826,
+              0,
+              0,
+              13826,
+              65536
+            ],
+            [
+              0,
+              16818,
+              0,
+              0,
+              16818,
+              65536
+            ],
+            [
+              0,
+              11564,
+              0,
+              0,
+              11564,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-19415",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          -0.1424,
+          0.8387
+        ],
+        "residual_px": 6.597,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          -0.1424,
+          0.8387
+        ],
+        "residual_px": 6.597,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          -0.1424,
+          0.8387
+        ],
+        "match": {
+          "matches": 3,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              17792,
+              0,
+              0,
+              17792,
+              65536
+            ],
+            [
+              0,
+              17792,
+              0,
+              0,
+              17792,
+              65536
+            ],
+            [
+              0,
+              17792,
+              0,
+              0,
+              17792,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-24588",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          1.11,
+          -1.7674
+        ],
+        "residual_px": 1.9302,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          1.11,
+          -1.7674
+        ],
+        "residual_px": 1.9302,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          1.11,
+          -1.7674
+        ],
+        "match": {
+          "matches": 5,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              34354,
+              0,
+              0,
+              34354,
+              65536
+            ],
+            [
+              0,
+              34354,
+              0,
+              0,
+              34354,
+              65536
+            ],
+            [
+              0,
+              34354,
+              0,
+              0,
+              34354,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-7962",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 5,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              20901,
+              0,
+              0,
+              20901,
+              65536
+            ],
+            [
+              0,
+              20901,
+              0,
+              0,
+              20901,
+              65536
+            ],
+            [
+              0,
+              20901,
+              0,
+              0,
+              20901,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-27175",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 0,
+          "inliers": 0,
+          "cells": 0,
+          "shift": null,
+          "residual": null
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              23219,
+              0,
+              0,
+              23219,
+              65536
+            ],
+            [
+              0,
+              23219,
+              0,
+              0,
+              23219,
+              65536
+            ],
+            [
+              0,
+              23219,
+              0,
+              0,
+              23219,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-19908",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          4.9502,
+          1.9907
+        ],
+        "residual_px": 2.2534,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          4.9502,
+          1.9907
+        ],
+        "residual_px": 2.2534,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          4.9502,
+          1.9907
+        ],
+        "match": {
+          "matches": 0,
+          "inliers": 0,
+          "cells": 0,
+          "shift": null,
+          "residual": null
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              28227,
+              0,
+              0,
+              28227,
+              65536
+            ],
+            [
+              0,
+              28227,
+              0,
+              0,
+              28227,
+              65536
+            ],
+            [
+              0,
+              28227,
+              0,
+              0,
+              28227,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-11893",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          3.9741,
+          0.5089
+        ],
+        "residual_px": 2.6417,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          3.9741,
+          0.5089
+        ],
+        "residual_px": 2.6417,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          3.9741,
+          0.5089
+        ],
+        "match": {
+          "matches": 8,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              35002,
+              0,
+              0,
+              35002,
+              65536
+            ],
+            [
+              0,
+              35002,
+              0,
+              0,
+              35002,
+              65536
+            ],
+            [
+              0,
+              35002,
+              0,
+              0,
+              35002,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-18869",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          -0.0472,
+          1.062
+        ],
+        "residual_px": 4.7835,
+        "reason": "unreliable_alignment"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": [
+          -0.0472,
+          1.062
+        ],
+        "residual_px": 4.7835,
+        "reason": "unreliable_alignment"
+      },
+      "decision": {
+        "reason": "unreliable_alignment",
+        "shift": [
+          -0.0472,
+          1.062
+        ],
+        "match": {
+          "matches": 4,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              16088,
+              0,
+              0,
+              16088,
+              65536
+            ],
+            [
+              0,
+              16088,
+              0,
+              0,
+              16088,
+              65536
+            ],
+            [
+              0,
+              16088,
+              0,
+              0,
+              16088,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "unreliable_alignment",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-758",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 2,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              30755,
+              0,
+              0,
+              30755,
+              65536
+            ],
+            [
+              0,
+              30755,
+              0,
+              0,
+              30755,
+              65536
+            ],
+            [
+              0,
+              30755,
+              0,
+              0,
+              30755,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-14079",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 0,
+          "inliers": 0,
+          "cells": 0,
+          "shift": null,
+          "residual": null
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              38950,
+              0,
+              0,
+              38950,
+              65536
+            ],
+            [
+              0,
+              38950,
+              0,
+              0,
+              38950,
+              65536
+            ],
+            [
+              0,
+              38950,
+              0,
+              0,
+              38950,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-20007",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          1.0406,
+          2.6974
+        ],
+        "residual_px": 1.3216,
+        "reason": null
+      },
+      "stable_only_geometry": {
+        "method": "phase_correlation",
+        "shift_px": [
+          1.0406,
+          2.6974
+        ],
+        "residual_px": 1.3216,
+        "reason": null
+      },
+      "decision": {
+        "reason": null,
+        "shift": [
+          1.0406,
+          2.6974
+        ],
+        "match": null
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              19724,
+              0,
+              0,
+              19724,
+              65536
+            ],
+            [
+              0,
+              19724,
+              0,
+              0,
+              19724,
+              65536
+            ],
+            [
+              0,
+              19724,
+              0,
+              0,
+              19724,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              11682,
+              0,
+              0,
+              11682,
+              65536
+            ],
+            [
+              0,
+              11682,
+              0,
+              0,
+              11682,
+              65536
+            ],
+            [
+              0,
+              11682,
+              0,
+              0,
+              11682,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              13212,
+              0,
+              0,
+              13212,
+              65536
+            ],
+            [
+              0,
+              14904,
+              0,
+              0,
+              14904,
+              65536
+            ],
+            [
+              0,
+              10865,
+              0,
+              0,
+              10865,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              13212,
+              0,
+              0,
+              13212,
+              65536
+            ],
+            [
+              0,
+              14904,
+              0,
+              0,
+              14904,
+              65536
+            ],
+            [
+              0,
+              10865,
+              0,
+              0,
+              10865,
+              65536
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "tile": "Rennes-val-14994",
+      "changed_fraction": 0.0,
+      "old_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "stable_only_geometry": {
+        "method": "tracked_features",
+        "shift_px": null,
+        "residual_px": null,
+        "reason": "insufficient_alignment_evidence"
+      },
+      "decision": {
+        "reason": "insufficient_alignment_evidence",
+        "shift": null,
+        "match": {
+          "matches": 4,
+          "inliers": 1,
+          "cells": 1,
+          "shift": null,
+          "residual": 0.0
+        }
+      },
+      "arms": {
+        "v2": {
+          "reason": null,
+          "counts": [
+            [
+              0,
+              14110,
+              0,
+              0,
+              14110,
+              65536
+            ],
+            [
+              0,
+              14110,
+              0,
+              0,
+              14110,
+              65536
+            ],
+            [
+              0,
+              14110,
+              0,
+              0,
+              14110,
+              65536
+            ]
+          ]
+        },
+        "v3.1": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "E2-aug": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        },
+        "fixed": {
+          "reason": "insufficient_alignment_evidence",
+          "counts": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              65536
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

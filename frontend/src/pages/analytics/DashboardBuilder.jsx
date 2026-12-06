@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import WorkspaceBanner from '../../components/common/WorkspaceBanner.jsx';
 import WorkspaceSections from '../../components/common/WorkspaceSections.jsx';
 import { Button } from '../../components/common/primitives.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -20,6 +21,15 @@ import './builder/builder.css';
 import './builder/dashboard.css';
 
 const idle = { phase: 'idle' };
+const builderBannerImage = {
+  src: `${import.meta.env.BASE_URL}imagery/hub-lunar-mosaic.webp`,
+  width: 1024,
+  height: 1024,
+  title: 'LRO Moon Mosaic',
+  kind: 'NASA Scientific Visualization Studio',
+  credit: 'NASA SVS / LRO',
+  source: 'https://svs.gsfc.nasa.gov/5001/',
+};
 
 export default function DashboardBuilder() {
   const { session } = useAuth();
@@ -86,7 +96,7 @@ export default function DashboardBuilder() {
   function chooseFile(files) {
     if (!files.length) return;
     clearOptions();
-    if (files.length !== 1) worker.reject('Choose one CSV file at a time.');
+    if (files.length !== 1) worker.reject('Choose one CSV or Parquet file at a time.');
     else worker.importFile(files[0]);
   }
 
@@ -144,12 +154,16 @@ export default function DashboardBuilder() {
 
   return (
     <div className="analytics-workspace" data-destination="analytics">
-      <header className="analytics-intro">
-        <Link to="/analytics">Analytics &amp; Insights</Link>
-        <h1>Intelligent Dashboard Builder</h1>
-        <p>{researcher ? 'Inspect CSV schema, missingness, and type compatibility before statistical analysis.' :
-          'Open a CSV to see what’s in it, check for gaps, and review how each column should be interpreted.'}</p>
-      </header>
+      <WorkspaceBanner
+        eyebrow="Analytics & Insights · Browser-Local Data Engineering"
+        title="Intelligent Dashboard Builder"
+        description={researcher
+          ? 'Inspect CSV or Apache Parquet schema, missingness, and type compatibility in browser Web Workers before statistical analysis.'
+          : 'Open a CSV or Apache Parquet dataset locally in your browser to inspect quality, filter cohorts, and build interactive Plotly visualizations.'}
+        image={builderBannerImage}
+        motif="grid"
+        actions={<Link className="button button--secondary" to="/analytics/scientific">View Scientific Analytics</Link>}
+      />
 
       <WorkspaceSections label="Dashboard workflow" sections={[
         ['dataset-import', 'Import'], ...(dataset ? [['dataset-overview', 'Profile'], ['dashboard-filters', 'Filter']] : []),
@@ -157,18 +171,18 @@ export default function DashboardBuilder() {
       ]} />
 
       <section className="dataset-panel" aria-labelledby="dataset-import">
-        <div className="dataset-section-title"><h2 id="dataset-import" tabIndex={-1}><FileUp aria-hidden="true" size={23} /> Load a CSV</h2>
+        <div className="dataset-section-title"><h2 id="dataset-import" tabIndex={-1}><FileUp aria-hidden="true" size={23} /> Load a CSV or Parquet file</h2>
           <p>Your file and results stay in this browser tab and are cleared when you leave the page.</p></div>
         <div className="dataset-drop" onDragOver={(event) => event.preventDefault()}
           onDrop={(event) => { event.preventDefault(); chooseFile(event.dataTransfer.files); }}>
-          <label htmlFor="builder-file">{dataset ? 'Replace CSV file' : 'Choose or drop a CSV file'}</label>
-          <input ref={input} id="builder-file" type="file" accept=".csv,text/csv" aria-describedby="builder-limits"
+          <label htmlFor="builder-file">{dataset ? 'Replace CSV or Parquet file' : 'Choose or drop a CSV or Parquet file'}</label>
+          <input ref={input} id="builder-file" type="file" accept=".csv,.parquet,text/csv" aria-describedby="builder-limits"
             onChange={(event) => { chooseFile(event.target.files); event.target.value = ''; }} />
-          <p id="builder-limits">One UTF-8 CSV up to 3 MiB, with a header, up to 25,000 rows, 50 columns, 500,000 cells, and 8 KiB per field.</p>
+          <p id="builder-limits">One UTF-8 CSV (up to 3 MiB) or Apache Parquet (up to 12 MiB), up to 25,000 decoded rows, 50 columns, 500,000 cells, and 8 KiB per field.</p>
         </div>
         <div className="dataset-status">
           <p role="status">{refreshing ? 'Updating the profile. The last completed profile is shown below.' :
-            busy && !analyzing ? 'Reading and profiling CSV…' : state.phase === 'canceled' ? 'Processing canceled. Choose a CSV to begin again.' :
+            busy && !analyzing ? 'Reading and profiling dataset…' : state.phase === 'canceled' ? 'Processing canceled. Choose a file to begin again.' :
             dataset ? 'Dataset profile ready.' : state.phase === 'idle' ? 'Choose a file to begin.' : ''}</p>
           {state.phase === 'error' && state.operation !== 'analyze' && <p role="alert">{state.message}</p>}
           {(dataset || busy) && <div className="actions"><Button variant="secondary" onClick={() => reset(locked ? 'canceled' : 'idle')}>
@@ -214,7 +228,7 @@ export default function DashboardBuilder() {
         </Button></div>
         <p role="status">{analyzing ? 'Calculating statistics and preparing charts…' : analysis ? 'Dashboard ready.' :
           refreshing ? 'Wait for the updated profile, then generate a dashboard.' : dataset ? 'Generate a dashboard from this profile.' :
-          'Dashboard generation becomes available after a CSV is profiled.'}</p>
+          'Dashboard generation becomes available after a CSV or Parquet file is profiled.'}</p>
         {state.phase === 'error' && state.operation === 'analyze' && <p role="alert">{state.message}</p>}
       </section>
       {analysis && dataset && <>

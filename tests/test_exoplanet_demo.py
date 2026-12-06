@@ -22,7 +22,9 @@ from AI.app import DemoServer
 class ExoplanetDemoTests(unittest.TestCase):
     def test_frontend_and_api_share_one_origin(self):
         with TemporaryDirectory() as directory, DemoServer(("127.0.0.1", 0)) as server:
-            frontend = Path(directory)
+            frontend = Path(directory) / "dist"
+            frontend.mkdir()
+            (Path(directory) / "outside.mp3").write_bytes(b"private")
             index = b"<title>NVIP React</title>"
             (frontend / "index.html").write_bytes(index)
             (frontend / "assets").mkdir()
@@ -30,6 +32,11 @@ class ExoplanetDemoTests(unittest.TestCase):
             music = frontend / "audio" / "music"
             music.mkdir(parents=True)
             (music / "track.ogg").write_bytes(b"OggS-test")
+            narration = frontend / "audio" / "narration"
+            narration.mkdir()
+            clip = (ROOT / "frontend/public/audio/narration/starlight-1.mp3").read_bytes()
+            (narration / "starlight-1.mp3").write_bytes(clip)
+            (frontend / "audio" / "unlisted.mp3").write_bytes(clip)
             thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
             with patch("AI.app.FRONTEND", frontend):
                 thread.start()
@@ -43,11 +50,18 @@ class ExoplanetDemoTests(unittest.TestCase):
                     with urlopen(origin + "/audio/music/track.ogg", timeout=5) as response:
                         self.assertEqual(response.headers.get_content_type(), "audio/ogg")
                         self.assertEqual(response.read(), b"OggS-test")
+                    with urlopen(origin + "/audio/narration/starlight-1.mp3", timeout=5) as response:
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.headers.get_content_type(), "audio/mpeg")
+                        self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+                        self.assertEqual(response.read(), clip)
                     with urlopen(origin + "/api/catalog?mission=TESS", timeout=5) as response:
                         rows = json.load(response)["results"]
                         self.assertTrue(rows)
                         self.assertTrue(all(row["mission"] == "TESS" for row in rows))
-                    for route in ("/api/unknown", "/assets/missing.js", "/audio/music/missing.ogg"):
+                    for route in ("/api/unknown", "/assets/missing.js", "/audio/music/missing.ogg",
+                                  "/audio/narration/missing.mp3", "/audio/unlisted.mp3",
+                                  "/audio/narration/../../../outside.mp3"):
                         with self.assertRaises(HTTPError) as error:
                             urlopen(origin + route, timeout=5)
                         error.exception.close()

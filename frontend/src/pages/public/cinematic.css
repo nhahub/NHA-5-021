@@ -7,11 +7,12 @@
   min-height: max(48rem, 97svh);
   background: radial-gradient(ellipse at 77% 49%, #30291f 0%, #152032 33%, #070c16 65%, #050811 88%);
 }
+.landing .hero-content, .landing .landing-hero-footer { z-index: 1; }
 .landing .hero-content { position: relative; }
 .landing .hero--landing h1 { position: relative; max-inline-size: 11ch; min-block-size: 2.08em; }
 .landing .hero--landing h1 > .static-headline { color: var(--starlight); }
 .stardust-headline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.landing h1:has(.stardust-headline[data-ready]) .static-headline { opacity: 0; }
+.landing .hero--landing:has(> .stardust-headline[data-ready]) .static-headline { opacity: 0; }
 .landing .hero-content > h1 { animation: none; }
 
 .landing-hero-media { isolation: isolate; pointer-events: none; }
@@ -28,23 +29,40 @@
     linear-gradient(0deg, #090f19, #090f1933 21%, transparent 75%, #080d1859);
 }
 .orbit-slide--saturn { mix-blend-mode: screen; }
-.landing-hero-media .hero-saturn {
+.landing-hero-media .saturn-plate {
   position: absolute;
   inset: 50% auto auto 56%;
   translate: -50% -50%;
   width: max(100%, 70rem);
-  height: auto;
-  max-width: none;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
   mask-image: linear-gradient(90deg, transparent, #000 11%, #000 94%, transparent),
     linear-gradient(0deg, transparent, #000 13%, #000 89%, transparent);
   mask-composite: intersect;
 }
+.landing-hero-media .saturn-plate .hero-saturn {
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.saturn-clouds {
+  position: absolute;
+  inset: 4.5% auto auto 2.6%;
+  width: 83%;
+  max-width: none;
+  opacity: 0;
+  /* Register the Cassini sequences over the lit atmosphere, feathering the
+     seam well inside the limb so the mosaic still supplies the rings and shadow. */
+  mask-image: radial-gradient(ellipse 19% 26% at 60% 45%, #000 28%, #000b 59%, transparent 98%);
+  transition: opacity .7s ease;
+}
+.saturn-clouds[data-ready="true"] { opacity: .78; }
+html[data-reduced-motion="true"] .saturn-clouds { visibility: hidden; }
 .saturn-scene { position: absolute; inset: 0; transform-origin: 60% 50%; animation: saturn-drift 56s ease-in-out infinite alternate; }
 @keyframes saturn-drift {
-  from { transform: translate(1.1%, .7%) scale(1.012) rotate(-1deg); }
-  to { transform: translate(-2.8%, -1.4%) scale(1.092) rotate(1deg); }
+  from { transform: translate(.7%, .5%) scale(1.012); }
+  to { transform: translate(-1.7%, -1%) scale(1.06); }
 }
 .landing-starfield { position: absolute; inset: 0; z-index: 1; }
 .landing-starfield .ambient-sky--landing { z-index: auto; }
@@ -66,10 +84,10 @@
 .orbit-slide[aria-hidden="true"] .saturn-scene { animation-play-state: paused; }
 .landing-hero-media[data-active="false"] .orbit-slide:not([aria-hidden="true"]) img { animation-play-state: paused; }
 .landing .hero-description { max-width: 42ch; font-size: clamp(1rem, 1.7vw, 1.15rem); }
-.landing-hero-credit .rotation-credit { display: block; margin-block-start: .25rem; }
 .landing .hero-content .eyebrow::before { color: var(--observatory-warm); }
-.landing-hero-credit, .landing .hero--landing .ambient-control {
+.landing-hero-credit {
   --deep-space: #0a1321;
+  --midnight: #122035;
   --starlight: #f2f5fa;
   --cosmic-dust: #d1d9e8;
 }
@@ -95,6 +113,8 @@
 .cinematic-chapters h3 { font-size: clamp(1.45rem, 3vw, 2.3rem); margin-block: .3em; }
 .cinematic-transit .transit-demo { box-shadow: 0 1.5rem 4rem #03071030; }
 .cinematic-transit .transit-panel:first-child { background: radial-gradient(ellipse, color-mix(in srgb, var(--analytics) 23%, var(--midnight)), var(--midnight) 75%); }
+.cinematic-transit .transit-planet { stroke: #ca9971; stroke-width: .5; }
+[data-high-contrast="true"] .cinematic-transit .transit-planet { stroke: var(--starlight); stroke-width: 1.5; }
 .transit-follow { display: none; min-height: 2.75rem; padding-inline: .6rem; color: var(--starlight); background: var(--observatory); border: 1px solid var(--control-border); border-radius: var(--radius-input); }
 
 @media (min-width: 58.01rem) and (min-height: 44rem) and (pointer: fine) {
@@ -119,20 +139,24 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .cinematic-chapters ar
   border-radius: var(--radius-image);
   background: #0a101c;
 }
-.encounter-picture img {
+.encounter-planet {
+  position: absolute;
+  inset: 0;
+  transition: transform 3.3s ease;
+}
+.encounter-planet :is(img, svg) {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 3.3s ease, opacity .9s ease;
 }
-.encounter-picture img + img { opacity: 0; object-fit: contain; }
-.encounter-picture[data-chapter="1"] img:first-child { transform: scale(1.16) translateX(5%); }
-.encounter-picture[data-chapter="2"] img:first-child { opacity: 0; }
-.encounter-picture[data-chapter="2"] img + img { opacity: 1; }
-.encounter-orbit { position: absolute; width: 75%; height: 24%; inset: 48% 15%; border: 1px solid #f4d1a288; border-radius: 50%; transform: rotate(-29deg); pointer-events: none; }
-.encounter-picture[data-chapter="2"] .encounter-orbit { display: none; }
+.encounter-picture[data-chapter="1"] .encounter-planet { transform: scale(1.12) translateX(3%); }
+.encounter-picture[data-chapter="2"] .encounter-planet { transform: scale(1.04) translateX(-1%); }
+.encounter-limb {
+  mix-blend-mode: screen;
+  opacity: calc(var(--voice-level, 0) * .56);
+}
 .encounter-content > * + * { margin-block-start: var(--space-4); }
 .encounter-content .landing-label { display: flex; gap: .6rem; align-items: center; }
 .encounter-caption { min-block-size: 7em; border-inline-start: 1px solid var(--accent); padding-inline-start: var(--space-4); }
@@ -142,6 +166,7 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .cinematic-chapters ar
 .encounter-content summary { cursor: pointer; color: var(--celestial-blue); }
 .encounter-content li { padding-block-start: .7rem; }
 
+.landing-destinations { padding-block-end: clamp(1.75rem, 4vw, 3.5rem); }
 .landing-portals { grid-template-columns: repeat(10, minmax(0, 1fr)); }
 .landing-portal { position: relative; isolation: isolate; grid-column: span 4; overflow: clip; }
 .landing-portal:is([data-destination="exoplanets"], [data-destination="analytics"]) { grid-column: span 6; }
@@ -161,44 +186,51 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .cinematic-chapters ar
   background: linear-gradient(0deg, #08111e 2%, #08111edc 34%, #08111e54 63%, transparent),
     radial-gradient(ellipse at var(--portal-light, 70%) 25%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 58%);
 }
-.landing-portal-copy { position: relative; }
 .landing-portal-copy, .landing-portal-arrow {
   --starlight: #f5f7ff;
   --cosmic-dust: #e2e8f3;
   color: var(--starlight);
 }
 .landing-portal-copy .landing-label { color: #e9edfa; }
+.landing-portal-arrow {
+  --midnight: #111c2c;
+  --observatory: #223551;
+  --orbital-border: #718ba7;
+}
+.landing-portal[data-destination="exoplanets"] img { object-position: 70% 44%; }
 .landing-portal[data-destination="earth"] img { object-position: 68% 34%; }
-.landing-portal[data-destination="research"] img { object-position: 44% 35%; }
+.landing-portal[data-destination="research"] img { object-position: 50% 45%; }
 .landing-portal[data-destination="analytics"] img { object-position: 95% 10%; object-fit: cover; }
-.landing-portal > .image-credit { position: relative; margin-block: .35rem 1.1rem; }
 .landing-portal-link:focus-within .landing-portal-media img { transform: scale(1.025); }
-.landing-tool-links { margin-block-start: var(--space-6); }
+.landing-accounts {
+  padding-block-start: clamp(2.5rem, 5vw, 4.5rem);
+  border-block-start: 1px solid var(--orbital-border);
+}
 .landing-account { background: linear-gradient(151deg, color-mix(in srgb, var(--accent) 13%, var(--midnight)), var(--midnight) 65%); }
+.landing-account[data-destination="exoplanets"] img { object-position: 50% 41%; }
 .landing-account-copy .button { border-color: var(--accent); }
 
 @media (max-width: 58rem) {
   .landing .hero--landing { min-height: max(43rem, 91svh); }
-  .landing-hero-media .hero-saturn { inset-inline-start: 60%; width: max(110%, 50rem); }
+  .landing-hero-media .saturn-plate { inset-inline-start: 60%; width: max(110%, 50rem); }
   .cinematic-chapters article { padding-block-end: 2.4rem; }
 }
 @media (max-width: 42rem) {
   .landing .hero--landing { padding-top: max(13.5rem, 30svh); }
   .landing .hero--landing h1 { max-inline-size: 12ch; }
-  .landing .hero--landing .eyebrow {
-    inline-size: fit-content;
-    padding: .35em .55em;
-    margin-inline-start: -.55em;
-    border-radius: var(--radius-input);
-    background: linear-gradient(90deg, #09111be6, #09111bc9 75%, #09111b60);
+  .landing .hero--landing:has([data-theme-scene="saturn"]) .eyebrow { color: #d8e9ff; }
+  .landing-hero-media .saturn-plate { inset: max(7rem, 10%) auto auto 57%; translate: -50% 0; width: max(117%, 27rem); }
+  .landing-hero-media::after {
+    background: radial-gradient(ellipse 130% 42% at 10% 39%, #080f1cec, #080f1c62 65%, transparent),
+      linear-gradient(0deg, #090f19 12%, #090f19d9 43%, transparent 82%);
   }
-  .landing-hero-media .hero-saturn { inset: max(7rem, 10%) auto auto 57%; translate: -50% 0; width: max(117%, 27rem); }
-  .landing-hero-media::after { background: linear-gradient(0deg, #090f19 12%, #090f19d9 43%, transparent 82%); }
   .landing-hero-media[data-theme-scene="saturn"]::after {
-    background: linear-gradient(0deg, #090f19 9%, #090f19c7 46%, transparent 78%), linear-gradient(90deg, #080d1840, transparent 82%);
+    background: radial-gradient(ellipse 115% 33% at 20% 37%, #080d18db, #080d188c 69%, transparent),
+      linear-gradient(0deg, #090f19 9%, #090f19c7 46%, transparent 78%);
   }
   .landing-portals, .encounter { grid-template-columns: minmax(0, 1fr); }
   .landing-portal:is([data-destination]) { grid-column: auto; }
+  .landing-portal[data-destination="exoplanets"] img { object-position: 81% 40%; }
   .landing-portal-link { min-height: 22rem; }
   .landing-portal-arrow { inset: auto .8rem .8rem auto; }
   .landing-portal-copy { padding-inline-end: 3.6rem; }
@@ -217,17 +249,13 @@ html[data-high-contrast="true"] .landing-portal-copy,
 html[data-high-contrast="true"] .landing-portal-copy .landing-label { color: var(--starlight); }
 html[data-high-contrast="true"] .landing-portal-copy p { color: var(--starlight); }
 html[data-high-contrast="true"] .landing h1 .static-headline,
+html:is([data-text-scale="150"], [data-text-scale="200"]) .landing h1 .static-headline,
 html[data-reduced-motion="true"] .landing h1 .static-headline { opacity: 1 !important; }
 html[data-high-contrast="true"] .stardust-headline,
+html:is([data-text-scale="150"], [data-text-scale="200"]) .stardust-headline,
 html[data-high-contrast="true"] .transit-halo { visibility: hidden; }
+html[data-reduced-motion="true"] .encounter-picture[data-chapter] .encounter-planet { transition: none; transform: none; }
 html[data-reduced-motion="true"] :is(.saturn-scene, .saturn-atmosphere) { animation: none; }
 html[data-reduced-motion="true"] .landing-portal { --portal-light: 70% !important; }
 html[data-reduced-motion="true"] .cinematic-transit .transit-demo { position: static; }
 html[data-reduced-motion="true"] .cinematic-chapters article { min-height: 0; }
-@media (prefers-reduced-motion: reduce) {
-  html .landing h1 .static-headline { opacity: 1 !important; }
-  html :is(.saturn-scene, .saturn-atmosphere) { animation: none; }
-  html .landing-portal { --portal-light: 70% !important; }
-  html .cinematic-transit .transit-demo { position: static; }
-  html .cinematic-chapters article { min-height: 0; }
-}

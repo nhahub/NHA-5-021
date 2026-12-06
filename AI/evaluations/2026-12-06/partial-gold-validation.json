@@ -1,0 +1,61 @@
+{
+  "version": "lc-2026-12-06.1",
+  "source": "complete MAST stars at build time",
+  "accepted": 732,
+  "evaluated": 735,
+  "stars": 645,
+  "cross_split_stars": 0,
+  "dropped": {
+    "insufficient local transit coverage": 2,
+    "global bin coverage below 20 percent": 1
+  },
+  "mission_labels": {
+    "Kepler": {
+      "not_planet": 403,
+      "planet": 154,
+      "to_score": 146
+    },
+    "TESS": {
+      "not_planet": 3,
+      "planet": 4,
+      "to_score": 22
+    }
+  },
+  "partitions": {
+    "test": {
+      "not_planet": 81,
+      "planet": 32,
+      "to_score": 5
+    },
+    "train": {
+      "not_planet": 239,
+      "planet": 91,
+      "to_score": 13
+    },
+    "unscored": {
+      "not_planet": 0,
+      "planet": 0,
+      "to_score": 143
+    },
+    "validation": {
+      "not_planet": 86,
+      "planet": 35,
+      "to_score": 7
+    }
+  },
+  "mean_observed_bin_fraction": {
+    "global": 0.9976214078752973,
+    "local": 0.9770138379142539,
+    "odd": 0.9444308512084385,
+    "even": 0.9534091835902456,
+    "secondary": 0.9729902400565479
+  },
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.0",
+    "astropy": "8.0.3"
+  }
+}

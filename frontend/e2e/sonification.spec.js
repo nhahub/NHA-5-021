@@ -40,12 +40,12 @@ test('saved music stays silent until activation and keeps playing across public 
   const loads = musicRequests(page);
   await monitorAudio(page, true);
   await page.goto('/');
-  await expect(page.getByRole('button', { name: 'NVIP sound' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Background music' })).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate(() => window.nvipVoices.length)).toBe(0);
   expect(loads).toEqual([]);
   await page.getByText('Music credits', { exact: true }).press('Enter');
   await expect(page.getByRole('link', { name: 'Almost New' })).toHaveAttribute('href', /USUAN1800008$/);
-  const sound = page.getByRole('button', { name: 'NVIP sound' });
+  const sound = page.getByRole('button', { name: 'Background music' });
   await expect.poll(() => page.evaluate(() => window.nvipLoops.length)).toBe(1);
   expect(loads).toEqual(['almost-new.ogg']);
   expect(await page.evaluate(() => {
@@ -60,7 +60,7 @@ test('saved music stays silent until activation and keeps playing across public 
   await page.getByLabel('Full name').fill('Audio tester');
   await page.getByLabel('Email address').fill('audio@example.test');
   await page.getByLabel('Password',{exact:true}).fill('Audio-password-927!');
-  await page.getByLabel('Confirm password').fill('Audio-password-927!');
+  await page.getByLabel('Confirm password', { exact: true }).fill('Audio-password-927!');
   await page.getByRole('button',{name:'Create Explorer account'}).click();
   await expect(page).toHaveURL(/\/hub$/);
   expect(loads).toEqual(['almost-new.ogg']);
@@ -97,7 +97,7 @@ test('workspace music loads on demand, crossfades across tracks and continues ac
   await workspaceLink(page, 'Research Center');
   await expect.poll(loopCount).toBe(4);
   await workspaceLink(page, 'Analytics & Insights');
-  await expect(page).toHaveURL(/\/analytics$/);
+  await expect(page).toHaveURL(/\/analytics\/scientific$/);
   expect(loads).toEqual(['almost-new.ogg', 'clean-soul.ogg', 'friday-morning.ogg', 'backed-vibes-clean.ogg']);
   expect(await loopCount()).toBe(4);
   await workspaceLink(page, 'Behind the Science');
@@ -114,25 +114,26 @@ test('a failed music asset is silent and an explicit retry can recover', async (
     return attempts === 1 ? route.fulfill({ status: 404, body: '' }) : route.continue();
   });
   await page.goto('/');
-  const sound = page.getByRole('button', { name: 'NVIP sound' });
+  const sound = page.getByRole('button', { name: 'Background music' });
   const failed = page.waitForResponse((response) => response.url().endsWith('/almost-new.ogg') && response.status() === 404);
   await page.getByRole('button', { name: 'Dark theme' }).click();
   await failed;
   expect(await page.evaluate(() => window.nvipLoops.length)).toBe(0);
-  await expect(sound).toHaveAttribute('title', 'Retry NVIP sound');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
   await sound.click();
   await expect.poll(() => page.evaluate(() => window.nvipLoops.some((v) => v.source.loop))).toBe(true);
   expect(attempts).toBe(2);
 });
 
-test('uploaded flux synchronizes with the chart and playback stops on changes or master mute', async ({ page }) => {
+test('uploaded flux synchronizes with the chart and playback continues when only music is muted', async ({ page }) => {
   await monitorAudio(page);
   await preview(page, 'Researcher');
   await enterDestination(page, 'Exoplanet Explorer');
   await workspaceLink(page, 'Light Curve Lab');
   await expect(page.getByRole('region', { name: 'Light curve sonification' })).toContainText('Import and map a valid CSV');
   await page.getByRole('button', { name: 'Upload Your Own Light Curve' }).click();
-  const input = page.getByLabel('Choose or drop a CSV file');
+  const input = page.getByLabel('Choose or drop a CSV or Parquet file');
   const file = (name) => ({ name, mimeType: 'text/csv', buffer: Buffer.from('time,flux\n0,98\n1,99\n2,100\n3,101\n30,102\n31,\n') });
   await input.setInputFiles(file('observations.csv'));
   await page.getByRole('button', { name: 'Apply mapping' }).click();
@@ -173,11 +174,9 @@ test('uploaded flux synchronizes with the chart and playback stops on changes or
   await expect(player).toContainText('increasing folded phase');
   await play.press('Enter');
   await expect(status).toHaveText('Playing');
-  await page.getByRole('button', { name: 'NVIP sound' }).click();
-  await expect(status).toHaveText('Interrupted');
-  await expect(play).toBeDisabled();
-  await page.getByRole('button', { name: 'NVIP sound' }).click();
-  await play.press('Enter');
+  await page.getByRole('button', { name: 'Background music' }).click();
+  await expect(status).toHaveText('Playing');
+  await page.getByRole('button', { name: 'Background music' }).click();
   await expect(status).toHaveText('Playing');
   await input.setInputFiles(file('replacement.csv'));
   await expect(player.getByRole('button', { name: 'Pause', exact: true })).toHaveCount(0);

@@ -1,0 +1,14 @@
+{
+  "QLP": {
+    "products": 4559,
+    "stars": 719
+  },
+  "SPOC-2min": {
+    "products": 40620,
+    "stars": 6635
+  },
+  "SPOC-FFI": {
+    "products": 1440,
+    "stars": 377
+  }
+}

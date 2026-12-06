@@ -2,7 +2,7 @@ export const storageKey = 'nvip.audio.preferences.v1';
 const version = 1;
 
 export const defaultPreferences = Object.freeze({
-  enabled: true, ambient: true, effects: true, ambientVolume: 20, effectsVolume: 30,
+  enabled: true, ambient: true, effects: true, hoverEffects: true, ambientVolume: 20, effectsVolume: 30, speechVolume: 100,
 });
 
 export function validatePreferences(values) {

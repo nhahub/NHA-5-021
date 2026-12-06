@@ -1,4 +1,5 @@
-import { decodeCsv, parseCsv, validateCsvFile } from './csv.js';
+import { decodeCsv, limits, parseCsv, validateDatasetFile } from './csv.js';
+import { parseParquet } from '../../../utils/parquetReader.js';
 import { prepareDataset, profileDataset } from './profiling.js';
 import { prepareAnalysis } from './analysis.js';
 import { categoryOptions, profileCohort, selectCohort } from './filters.js';
@@ -15,12 +16,28 @@ export function createWorkerSession() {
   return async function run({ operation, file, settings }) {
     if (operation === 'import') {
       dataset = undefined;
-      validateCsvFile(file);
-      const text = decodeCsv(await file.arrayBuffer());
-      dataset = prepareDataset(parseCsv(text));
-      fileInfo = { name: file.name, size: file.size };
+      const format = validateDatasetFile(file);
+      const buffer = await file.arrayBuffer();
+      let parsed;
+      if (format === 'parquet') {
+        const { headers, rows } = await parseParquet(buffer, {
+          maxFileBytes: limits.parquetBytes,
+          maxRows: limits.rows,
+          maxColumns: limits.columns,
+          maxCells: limits.cells,
+          maxFieldBytes: limits.fieldBytes,
+        });
+        parsed = {
+          columns: headers.map((name, index) => ({ id: 'column-' + (index + 1), name, repeated: false })),
+          rows,
+        };
+      } else {
+        parsed = parseCsv(decodeCsv(buffer));
+      }
+      dataset = prepareDataset(parsed);
+      fileInfo = { name: file.name, size: file.size, format };
     } else if (!dataset) {
-      throw new Error('Choose a CSV file before profiling.');
+      throw new Error('Choose a CSV or Parquet file before profiling.');
     } else if (operation === 'analyze') {
       const filters = settings?.filters ?? [];
       const key = JSON.stringify(filters);

@@ -1,4 +1,6 @@
 import { BookOpen } from 'lucide-react';
+import ReferenceLink from '../../../components/common/ReferenceLink.jsx';
+import { ReferenceInfo } from '../../../components/common/ImageCredits.jsx';
 import { safeSourceUrl } from './assistantBoundary.js';
 
 const labels = {
@@ -19,7 +21,7 @@ export default function EvidencePanel({ evidence, researcher }) {
           const url = safeSourceUrl(entry.url);
           return (
             <li key={entry.id} id={entry.anchor} tabIndex={-1}>
-              <h3>{url ? <a href={url}>{entry.title || 'Open original source'}</a> : entry.title || 'Source title unavailable'}</h3>
+              <h3>{url ? <ReferenceLink href={url}>{entry.title || 'Open original source'}</ReferenceLink> : entry.title || 'Source title unavailable'}</h3>
               <dl>
                 {Object.entries(labels).map(([key, label]) => typeof entry[key] === 'string' && entry[key].trim() &&
                   ((key !== 'documentId' && key !== 'passageId') || researcher)
@@ -27,7 +29,9 @@ export default function EvidencePanel({ evidence, researcher }) {
               </dl>
               {typeof entry.excerpt === 'string' && entry.excerpt.trim() && <blockquote className="ask-preline">{entry.excerpt}</blockquote>}
               <p className="ask-preline ask-note">{entry.notice}</p>
-              {entry.licenseUrl && <a href={entry.licenseUrl}>Rights and attribution for {entry.title}</a>}
+              {entry.licenseUrl && <ReferenceInfo label={`Rights and attribution for ${entry.title}`}>
+                <ReferenceLink href={entry.licenseUrl}>View rights and attribution</ReferenceLink>
+              </ReferenceInfo>}
             </li>
           );
         })}

@@ -34,7 +34,8 @@ class TranslationVegetation(RegisteredVegetation):
                 raise ValueError("Translation policy and reference release disagree")
         self.manifest = manifest
 
-    def translated_pair(self, earlier, later, valid, shift):
+    @staticmethod
+    def translated_pair(earlier, later, valid, shift):
         center = np.round(np.asarray(shift) * 2) / 2
         for offset in [(0, 0), (-0.5, 0), (0.5, 0), (0, -0.5), (0, 0.5)]:
             dx, dy = center + offset

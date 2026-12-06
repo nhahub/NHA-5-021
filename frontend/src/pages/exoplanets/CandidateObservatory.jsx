@@ -1,6 +1,7 @@
 import { useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { Button, EmptyState, LoadingState, ScientificNotice } from '../../components/common/primitives.jsx';
 import WorkspaceSections from '../../components/common/WorkspaceSections.jsx';
+import AccessLink from '../../features/access/AccessLink.jsx';
 import { useResearcherPresentation } from './useResearcherPresentation.js';
 import { candidatePath, catalogParams, lookupCandidate, missions, validIdentifier } from './catalogApi.js';
 import { CatalogError, ScientificValue } from './ScientificValues.jsx';
@@ -98,7 +99,7 @@ function CandidateProfile({ row }) {
         <h2 id="candidate-tools-title">Continue investigating</h2>
         <p>The catalog does not yet link this record to a verified observation or light curve. Light Curve Lab supports independent CSV uploads and educational simulation. AI Analysis Lab can prefill available catalog measurements for your review.</p>
         <div className="actions">
-          <Button to={`/exoplanets/light-curves?${context}`} variant="secondary">Light Curve Lab</Button>
+          <AccessLink as={Button} to={`/exoplanets/light-curves?${context}`} variant="secondary">Light Curve Lab</AccessLink>
           <Button to={`/exoplanets/ai-lab?${context}`} variant="secondary">AI Analysis Lab</Button>
         </div>
       </section>

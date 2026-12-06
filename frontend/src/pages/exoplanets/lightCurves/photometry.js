@@ -50,8 +50,8 @@ export function displayPoints(points) {
   return [...result, sorted.at(-1)];
 }
 
-export function transitBrightness(radius, position) {
-  const distance = Math.abs(position);
+export function transitBrightness(radius, position, impact = 0) {
+  const distance = Math.hypot(position, impact);
   if (distance >= 1 + radius) return 1;
   if (distance <= 1 - radius) return 1 - radius ** 2;
   const clamp = (value) => Math.max(-1, Math.min(1, value));
@@ -62,9 +62,11 @@ export function transitBrightness(radius, position) {
   return 1 - Math.max(0, area) / Math.PI;
 }
 
-export function simulateTransit(radius, duration) {
+export function simulateTransit(radius, duration, impact = 0) {
+  const halfChord = Math.sqrt(Math.max(0, (1 + radius) ** 2 - impact ** 2));
+  const span = halfChord > 0 ? halfChord : 1 + radius;
   return Array.from({ length: 241 }, (_, index) => {
     const x = (index - 120) * duration / 160;
-    return { x, y: transitBrightness(radius, 2 * x * (1 + radius) / duration) };
+    return { x, y: transitBrightness(radius, 2 * x * span / duration, impact) };
   });
 }

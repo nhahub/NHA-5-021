@@ -34,6 +34,7 @@ test('sign-in validates locally, reports rejected credentials generically, and c
   await submit.click();
   const alert = page.getByRole('alert');
   await expect(alert).toHaveText('Incorrect email or password. Please try again.');
+  await expect(page.locator('.auth-recovery').getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/register');
   await expect(address).not.toHaveAttribute('aria-invalid', 'true');
   expect(requests).toEqual([{ email, password }]);
   await secret.fill('different-password');
@@ -109,8 +110,8 @@ test('registration reports the password rules and mismatch and keeps account con
   await submit.click();
   const alert = page.getByRole('alert');
   const signIn = page.locator('.auth-availability').getByRole('link', { name: 'Sign in' });
-  await expect(alert).toHaveText('Could not create your account. Check your details and try again.');
-  await expect(signIn).toBeVisible();
+  await expect(alert).toHaveText('Check your name, email address and password, then try again.');
+  await expect(signIn).toHaveCount(0);
   status = 409;
   await submit.click();
   await expect(alert).toHaveText('Could not create your account. Check your details and try again.');
@@ -258,6 +259,7 @@ for (const [theme, width] of [['dark', 1440], ['light', 390]]) {
       await expect(signIn).toBeFocused();
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL('/login');
+      await expect(page.getByLabel('Email address')).toHaveValue(email);
     });
   });
 }

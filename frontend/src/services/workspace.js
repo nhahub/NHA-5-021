@@ -1,7 +1,7 @@
 import { apiFetch } from './api.js';
 
-export function submitWorkspace(path, body) {
-  return apiFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-NVIP-Request': '1' },
+export function submitWorkspace(path, body, method = 'POST') {
+  return apiFetch(path, { method, headers: { 'Content-Type': 'application/json', 'X-NVIP-Request': '1' },
     body: JSON.stringify(body) });
 }
 

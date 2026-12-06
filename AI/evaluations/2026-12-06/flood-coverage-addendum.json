@@ -1,0 +1,10 @@
+{
+  "before_any_test_model_prediction": true,
+  "original_events_retained": true,
+  "reason": "The fixed Zomba window contained zero jointly usable reference/optical pixels before scoring. Its coverage remains zero in the final report. One other same-date pair was identified in the metadata, outside the original training and validation events.",
+  "additional_test": [
+    "EMSR427_AOI03_DEL_PRODUCT",
+    "EMSR427_AOI03_DEL_MONIT01"
+  ],
+  "selection": "Same unaltered center, window, QA, date-matching rules and thresholds. Include even if this event also has zero usable pixels."
+}

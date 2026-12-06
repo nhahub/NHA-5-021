@@ -10,6 +10,7 @@ import { createMeasurementTally, measurements, tallyMeasurement } from './analyt
 
 const repository = new URL('../../', import.meta.url);
 export const snapshotUrl = new URL('../src/pages/analytics/snapshot.json', import.meta.url);
+export const domainsSnapshotUrl = new URL('../src/pages/analytics/domains-snapshot.json', import.meta.url);
 const catalogPath = 'data/Exoplanet_Data/catalogs/';
 const imageryPath = 'data/Imagery_Data/gold/catalogs/';
 const lightCurvePath = 'data/lightcurves/';
@@ -270,9 +271,202 @@ export async function generateSnapshot(generatedOn) {
   };
 }
 
+async function readCsvObjects(path) {
+  const rows = [];
+  const parser = Papa.parse(Papa.NODE_STREAM_INPUT, { header: true, skipEmptyLines: 'greedy' });
+  const input = createReadStream(sourceUrl(path));
+  input.on('error', (error) => parser.destroy(error));
+  input.pipe(parser);
+  for await (const row of parser) rows.push(row);
+  return rows;
+}
+
+const finiteNumber = (value) => {
+  if (value === undefined || value === null || String(value).trim() === '') return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+};
+
+const summarizeNumbers = (values) => {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) return { count: 0, min: null, median: null, max: null };
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  return { count: sorted.length, min: sorted[0], median, max: sorted.at(-1) };
+};
+
+export async function generateDomainsSnapshot(generatedOn) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(generatedOn) ||
+    new Date(generatedOn).toISOString().slice(0, 10) !== generatedOn) throw new Error('Supply a valid YYYY-MM-DD generation date');
+
+  const donkiPath = 'data/Exoplanet_Data/Cleaned/Donki/Donki_cleaned.csv';
+  const neowsPath = 'data/Exoplanet_Data/Cleaned/NeoWs/NeoWs_cleaned.csv';
+  const planetsPath = 'data/Exoplanet_Data/Cleaned/Planets/Planets_Cleaned.csv';
+  const aiCoveragePath = 'data/AI_Data/coverage.json';
+  const ragManifestPath = 'AI/models/research-rag-v1/manifest.json';
+
+  const [donkiRows, neowsRows, planetsRows, aiCoverage, ragManifest,
+    donkiSource, neowsSource, planetsSource, aiCoverageSource, ragSource] = await Promise.all([
+    readCsvObjects(donkiPath), readCsvObjects(neowsPath), readCsvObjects(planetsPath),
+    json(aiCoveragePath), json(ragManifestPath),
+    source(donkiPath), source(neowsPath), source(planetsPath), source(aiCoveragePath, null, true), source(ragManifestPath, null, true),
+  ]);
+
+  const flareClasses = {};
+  const activeRegions = new Set();
+  const donkiEvents = donkiRows.map((row) => {
+    const flareClass = (row.flare_class || '').trim() || 'Unknown';
+    flareClasses[flareClass] = (flareClasses[flareClass] ?? 0) + 1;
+    if ((row.activeRegionNum || '').trim()) activeRegions.add(row.activeRegionNum.trim());
+    return {
+      id: row.flrID,
+      classType: row.classType,
+      flareClass,
+      beginTime: row.beginTime,
+      peakTime: row.peakTime,
+      endTime: row.endTime,
+      durationMin: finiteNumber(row.duration_min),
+      riseTimeMin: finiteNumber(row.rise_time_min),
+      peakFluxWm2: finiteNumber(row.peak_flux_wm2),
+      sourceLocation: row.sourceLocation,
+      activeRegion: row.activeRegionNum || null,
+      hasCme: String(row.has_cme).toLowerCase() === 'true',
+      alertCount: finiteNumber(row.alert_count) ?? 0,
+      instrument: row.instrument,
+    };
+  });
+  const donkiDates = donkiEvents.map((e) => e.beginTime.slice(0, 10)).sort();
+  const donki = {
+    sampleType: 'historical_cleaned_sample',
+    records: donkiEvents.length,
+    dateRange: { start: donkiDates[0] ?? null, end: donkiDates.at(-1) ?? null },
+    classCounts: flareClasses,
+    cmeLinkedCount: donkiEvents.filter((e) => e.hasCme).length,
+    distinctActiveRegions: activeRegions.size,
+    durationMin: summarizeNumbers(donkiEvents.map((e) => e.durationMin)),
+    riseTimeMin: summarizeNumbers(donkiEvents.map((e) => e.riseTimeMin)),
+    events: donkiEvents,
+    source: donkiSource,
+  };
+
+  const neoDistinctIds = new Set();
+  const neowsByDate = {};
+  const neowsApproaches = neowsRows.map((row) => {
+    const id = String(row.neo_reference_id || row.id || '').trim();
+    if (id) neoDistinctIds.add(id);
+    const date = String(row.close_approach_date || '').trim();
+    if (date) neowsByDate[date] = (neowsByDate[date] ?? 0) + 1;
+    return {
+      id,
+      name: row.name,
+      date,
+      diameterMinM: finiteNumber(row.estimated_diameter_min_m),
+      diameterMaxM: finiteNumber(row.estimated_diameter_max_m),
+      diameterAvgM: finiteNumber(row.estimated_diameter_avg_m),
+      velocityKmS: finiteNumber(row.relative_velocity_km_s),
+      missLunar: finiteNumber(row.miss_distance_lunar),
+      missAu: finiteNumber(row.miss_distance_astronomical),
+      missKm: finiteNumber(row.miss_distance_km),
+      hazardous: String(row.is_potentially_hazardous).toLowerCase() === 'true',
+      sentry: String(row.is_sentry_object).toLowerCase() === 'true',
+      magnitudeH: finiteNumber(row.absolute_magnitude_h),
+    };
+  });
+  const neowsDates = Object.keys(neowsByDate).sort();
+  const neows = {
+    sampleType: 'historical_close_approach_sample',
+    approachRecords: neowsApproaches.length,
+    distinctNeoIds: neoDistinctIds.size,
+    dateRange: { start: neowsDates[0] ?? null, end: neowsDates.at(-1) ?? null },
+    approachesByDate: Object.fromEntries(neowsDates.map((d) => [d, neowsByDate[d]])),
+    hazardousCount: neowsApproaches.filter((r) => r.hazardous).length,
+    sentryCount: neowsApproaches.filter((r) => r.sentry).length,
+    diameterAvgM: summarizeNumbers(neowsApproaches.map((r) => r.diameterAvgM)),
+    velocityKmS: summarizeNumbers(neowsApproaches.map((r) => r.velocityKmS)),
+    missLunar: summarizeNumbers(neowsApproaches.map((r) => r.missLunar)),
+    approaches: neowsApproaches,
+    source: neowsSource,
+  };
+
+  const planetHosts = new Set();
+  const discoveryMethods = {};
+  const discoveryLocales = {};
+  const discoveryEras = { 'Before 2005': 0, '2005–2013': 0, '2014–2017': 0, '2018–2021': 0, '2022–Present': 0 };
+  const radiusRegimes = { 'Sub-Earth (< 1.25 R⊕)': 0, 'Super-Earth (1.25–2 R⊕)': 0, 'Sub-Neptune (2–4 R⊕)': 0, 'Neptune-like (4–10 R⊕)': 0, 'Gas giant (> 10 R⊕)': 0 };
+  const radiusValues = [];
+  const periodValues = [];
+  let eqtAvailable = 0;
+  let controversialCount = 0;
+  for (const row of planetsRows) {
+    if ((row.hostname || '').trim()) planetHosts.add(row.hostname.trim());
+    const method = (row.discoverymethod || '').trim() || 'Unknown';
+    discoveryMethods[method] = (discoveryMethods[method] ?? 0) + 1;
+    const locale = (row.disc_locale || '').trim() || 'Unknown';
+    discoveryLocales[locale] = (discoveryLocales[locale] ?? 0) + 1;
+    const year = finiteNumber(row.disc_year);
+    if (year !== null) {
+      if (year < 2005) discoveryEras['Before 2005']++;
+      else if (year <= 2013) discoveryEras['2005–2013']++;
+      else if (year <= 2017) discoveryEras['2014–2017']++;
+      else if (year <= 2021) discoveryEras['2018–2021']++;
+      else discoveryEras['2022–Present']++;
+    }
+    const rade = finiteNumber(row.pl_rade);
+    if (rade !== null && rade > 0) {
+      radiusValues.push(rade);
+      if (rade < 1.25) radiusRegimes['Sub-Earth (< 1.25 R⊕)']++;
+      else if (rade < 2) radiusRegimes['Super-Earth (1.25–2 R⊕)']++;
+      else if (rade < 4) radiusRegimes['Sub-Neptune (2–4 R⊕)']++;
+      else if (rade < 10) radiusRegimes['Neptune-like (4–10 R⊕)']++;
+      else radiusRegimes['Gas giant (> 10 R⊕)']++;
+    }
+    const orbper = finiteNumber(row.pl_orbper);
+    if (orbper !== null && orbper > 0) periodValues.push(orbper);
+    if (finiteNumber(row.pl_eqt) !== null) eqtAvailable++;
+    if (String(row.pl_controv_flag).trim() === '1') controversialCount++;
+  }
+  const planets = {
+    sampleType: 'cleaned_confirmed_planets',
+    records: planetsRows.length,
+    distinctHosts: planetHosts.size,
+    discoveryMethods,
+    discoveryLocales,
+    discoveryEras,
+    radiusRegimes,
+    radiusEarth: summarizeNumbers(radiusValues),
+    periodDays: summarizeNumbers(periodValues),
+    eqtAvailable,
+    controversialCount,
+    source: planetsSource,
+  };
+
+  const researchCorpus = {
+    version: ragManifest.version,
+    preparedAt: aiCoverage.prepared_at_utc,
+    downloadedSources: aiCoverage.downloaded_sources,
+    excludedSources: aiCoverage.excluded_sources,
+    totalKnowledgeRecords: aiCoverage.total_knowledge_records,
+    externalReferencePassages: aiCoverage.external_reference_passages,
+    projectDocumentPassages: aiCoverage.project_document_passages,
+    curatedPassages: aiCoverage.curated_passages,
+    retrievalEligiblePassages: ragManifest.passages,
+    indexedSearchWindows: ragManifest.windows,
+    studentLearningCards: aiCoverage.student_learning_cards,
+    navigationGuides: aiCoverage.navigation_guides,
+    workedExamples: aiCoverage.worked_examples,
+    qaCases: aiCoverage.qa_cases,
+    sources: [aiCoverageSource, ragSource],
+  };
+
+  return { schemaVersion: 1, generatedOn, donki, neows, planets, researchCorpus };
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const generatedOn = process.argv[2] ?? new Date().toISOString().slice(0, 10);
-  const result = await generateSnapshot(generatedOn);
-  await writeFile(snapshotUrl, JSON.stringify(result, null, 2) + '\n');
-  console.log('Wrote ' + fileURLToPath(snapshotUrl));
+  const [result, domains] = await Promise.all([generateSnapshot(generatedOn), generateDomainsSnapshot(generatedOn)]);
+  await Promise.all([
+    writeFile(snapshotUrl, JSON.stringify(result, null, 2) + '\n'),
+    writeFile(domainsSnapshotUrl, JSON.stringify(domains, null, 2) + '\n'),
+  ]);
+  console.log('Wrote ' + fileURLToPath(snapshotUrl) + ' and ' + fileURLToPath(domainsSnapshotUrl));
 }

@@ -26,13 +26,13 @@ export function MethodologyMethods({ researcher }) {
       </article>
       <article className="methods-panel">
         <h3>Research evidence and citations</h3>
-        <p>The corpus preserves source identity, rights notes, page or paragraph locators and checksums. Citation formatting requires attributable metadata. Evidence passages are separate from draft questions.</p>
-        <p>Ask NVIP submits each question independently and displays exact source excerpts when the local research model returns them. Scientific Literature has no live external paper search or standalone passage retrieval.</p>
+        <p>The corpus preserves source identity, rights notes, page or paragraph locators, and SHA-256 checksums. Citation formatting requires attributable metadata while keeping draft questions separate from evidence passages.</p>
+        <p>Ask NVIP supports multi-turn follow-up questions grounded in curated passages and speaks answers aloud when requested. Scientific Literature provides standalone reference search alongside live Crossref publication lookup.</p>
       </article>
       <article className="methods-panel">
-        <h3>Deterministic analytics</h3>
-        <p>The browser worker profiles CSV data, applies measurement-specific filters, calculates descriptive statistics and pairwise Pearson correlation, then recommends charts using explicit rules. Descriptive results depend on the available pairs.</p>
-        <p>Scientific Analytics uses precomputed mission and disposition cohorts with field-level screening. The Builder analyzes only the user’s local input.</p>
+        <h3>Deterministic browser &amp; snapshot analytics</h3>
+        <p>Browser Web Workers decode user CSV and Apache Parquet files, apply measurement-specific filters, calculate descriptive statistics and pairwise Pearson correlation, and generate charts using explicit rules.</p>
+        <p>Scientific Analytics displays precomputed multi-domain cohorts (Kepler, TESS, Confirmed Planets, NeoWs, DONKI, Earth, and Research) while keeping Dashboard Builder strictly local to your browser tab.</p>
       </article>
     </div>
     <article className="methods-panel methods-satellite">

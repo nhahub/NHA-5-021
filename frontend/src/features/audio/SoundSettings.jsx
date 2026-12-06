@@ -11,6 +11,7 @@ const channelControls = [
   { key: 'effects', title: 'Interface effects', label: 'Interface effects preference', volume: 'Effects volume' },
 ];
 const availableTones = [
+  [audioEvents.hover, 'Hover shimmer'], [audioEvents.menu, 'Menu opening'],
   [audioEvents.navigation, 'Navigation'], [audioEvents.selection, 'Selection'],
   [audioEvents.success, 'Action completed'], [audioEvents.analysisComplete, 'Analysis completed'],
   [audioEvents.warning, 'Input warning'],
@@ -52,9 +53,21 @@ export default function SoundSettings() {
                 aria-valuetext={preferences[volumeKey] + '%'}
                 onChange={(event) => update({ [volumeKey]: event.target.valueAsNumber })} />
             </label>
+            {key === 'effects' && <label className="sound-setting"><input data-own-audio="" type="checkbox"
+              checked={preferences.hoverEffects} onChange={event => update({ hoverEffects: event.target.checked })} />Hover sounds</label>}
             {unavailable && <p>Background music is unavailable. These settings will apply when music is installed.</p>}
           </fieldset>;
         })}
+        <fieldset>
+          <legend>Companion voice</legend>
+          <p>Controls Ask NVIP spoken response volume independently of interface tones and site audio.</p>
+          <label className="sound-volume">
+            <span>Voice volume<span aria-hidden="true">{preferences.speechVolume}%</span></span>
+            <input type="range" min="0" max="100" step="1" value={preferences.speechVolume}
+              aria-valuetext={preferences.speechVolume + '%'}
+              onChange={(event) => update({ speechVolume: event.target.valueAsNumber })} />
+          </label>
+        </fieldset>
       </div>
       <p className="sound-status" role="status">{!preferences.enabled ? 'Master sound is off.' :
         playbackState === 'retry' ? 'The background track could not play. Select Start sound to retry.' :

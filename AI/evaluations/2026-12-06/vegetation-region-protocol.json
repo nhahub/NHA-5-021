@@ -1,0 +1,24 @@
+{
+  "purpose": "External geographic transfer; annual mapped land-cover agreement is a proxy and cannot alone qualify the model for promotion.",
+  "areas": [
+    {
+      "id": "Chaco-Argentina",
+      "lon": -61.8,
+      "lat": -25.9
+    },
+    {
+      "id": "Stung-Treng-Cambodia",
+      "lon": 106.03,
+      "lat": 13.53
+    }
+  ],
+  "years": [
+    2020,
+    2023
+  ],
+  "dates": "Same local season per region in both years: June-August in Chaco, January-March in Stung Treng. Pick least cloudy L2A tile covering the center; one selected item per year. No reselection based on labels, predictions or window cloudiness.",
+  "windows": "3x3 adjacent 256x256 windows at 10m centered as one 768x768 grid on the projected point. All usable pixels scored; report stable-only windows. Resample categorical layers nearest.",
+  "reference": "Impact Observatory annual maps, CC BY 4.0. Require agreement of the 2019/2020 semantic state for date 1 and 2022/2023 for date 2. Trees, crops, flooded vegetation and rangeland are vegetation. Water, built and bare are nonvegetation. Ignore clouds, snow and no data. Model-generated annual reference; not field truth or acquisition-date labels.",
+  "imagery": "8-bit Sentinel-2 L2A TCI plus scene classification. Clear surface classes 4,5,6,7 at both dates. No model training or threshold tuning on these scenes.",
+  "report": "Use locked settings, three seeds and all-pairs counts by region. Report confidence intervals resampled by region with the two-region limitation. Keep water inconclusive."
+}

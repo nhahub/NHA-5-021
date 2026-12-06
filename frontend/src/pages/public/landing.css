@@ -100,9 +100,7 @@
 
 
 }
-.landing-hero-credit p { color: var(--starlight); font: var(--type-caption)/1.5 var(--font-mono); }
-.image-credit { color: var(--cosmic-dust); font-size: var(--type-caption); }
-.image-credit:hover { color: var(--starlight); }
+.landing-hero-credit p { color: var(--cosmic-dust); font-size: .75rem; }
 
 .landing-intro {
   display: grid;
@@ -180,7 +178,14 @@
 .landing-portal-copy { padding: var(--space-6) max(4rem, 10%) var(--space-3) var(--space-6); }
 .landing-portal-copy h3 { font-size: clamp(1.6rem, 3vw, 2.5rem); margin: var(--space-2) 0; }
 .landing-portal-copy p:last-child { max-width: 52ch; }
-.landing-portal > .image-credit { align-self: start; margin: 0 var(--space-6) var(--space-6); }
+.landing-portal-credit { display: contents; }
+.landing-portal-credit > .image-credit { display: block; margin-block-start: .55rem; }
+.landing-portal-credit .image-information {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-4);
+}
 .landing-portal-arrow {
   position: absolute;
   right: var(--space-4);
@@ -292,8 +297,8 @@
 }
 .landing-account-copy svg, .landing-account-identity { color: var(--accent); }
 .landing-account h3 { font-size: clamp(2rem, 4vw, 3.25rem); margin-top: var(--space-3); }
-.landing-account-copy ul { color: var(--cosmic-dust); padding-left: var(--space-4); margin-block: var(--space-4) var(--space-6); }
-.landing-account-copy li::marker { color: var(--accent); }
+.landing-account-copy > ul { color: var(--cosmic-dust); padding-left: var(--space-4); margin-block: var(--space-4) var(--space-6); }
+.landing-account-copy > ul > li::marker { color: var(--accent); }
 .landing-account-copy .button { margin-top: auto; }
 
 .landing-footer .footer-inner {
@@ -318,7 +323,7 @@
 }
 .landing-footer summary { color: var(--celestial-blue); cursor: pointer; }
 .landing-footer details ul { margin-bottom: 0; padding-left: var(--space-4); }
-.landing-footer details li { color: var(--cosmic-dust); margin-top: var(--space-2); }
+.landing-footer details li { color: var(--cosmic-dust); }
 
 @media (max-width: 58rem) {
   .landing-transit-inner { grid-template-columns: minmax(0, 1fr); }
@@ -345,15 +350,11 @@
   .landing .hero--landing h1 { max-width: none; font-size: clamp(2.2rem, 8vw, 3.8rem); }
   html[data-text-scale]:not([data-text-scale="100"]) .landing .eyebrow::before { display: none; }
   .landing-portal-copy { padding-inline: var(--space-4); }
-  .landing-portal > .image-credit { margin-inline: var(--space-4); }
   .landing-portal-arrow { inset-block: var(--space-3) auto; background: var(--midnight); }
   .landing .hero .actions { margin-top: var(--space-6); }
   .landing-hero-footer { position: static; margin-top: var(--space-4); align-items: start; flex-direction: column; gap: var(--space-2); }
   .landing-hero-credit {
     text-align: left;
-
-
-
   }
   .landing-intro, .landing-portals, .landing-account-grid, .landing-footer .footer-inner {
     grid-template-columns: minmax(0, 1fr);
@@ -395,6 +396,9 @@
 [data-theme="light"] .landing .hero--landing::before { opacity: 1; }
 html[data-theme="light"]:not([data-high-contrast="true"]) .landing .hero--landing {
   --deep-space: #192b40;
+  --midnight: #0e1625;
+  --observatory: #172334;
+  --orbital-border: #334866;
   --starlight: #f5f8ff;
   --cosmic-dust: #d5e1ed;
   --accent: #bcdcff;
@@ -402,19 +406,46 @@ html[data-theme="light"]:not([data-high-contrast="true"]) .landing .hero--landin
   color: var(--starlight);
 }
 .landing .hero-content h1 { color: var(--starlight); }
-.landing-hero-media .hero-sun {
+.landing-hero-media .sun-plate {
+  position: absolute;
   width: clamp(37rem, 63vw, 86rem);
-  max-width: none;
-  height: auto;
   aspect-ratio: 1;
   top: clamp(-14rem, -9vw, -4rem);
   right: -6%;
-  border-radius: 50%;
   mask-image: radial-gradient(closest-side, black 83%, transparent 99%);
-  animation: solar-rotation 240s linear infinite;
+}
+.landing-hero-media .sun-plate .hero-sun,
+.landing-hero-media .sun-plate .hero-sun-sphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.landing-hero-media .sun-plate .hero-sun-sphere {
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+  pointer-events: none;
+}
+.landing-hero-media .sun-plate .hero-sun-sphere[data-ready="true"] {
+  opacity: 1;
 }
 .orbit-slide--sun { mix-blend-mode: screen; }
-@keyframes solar-rotation { to { transform: rotate(1turn); } }
+
+/* Gently lift the recorded limb detail while the solar disk stays sharp and fixed. */
+.sun-plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--solar-observation) center / contain no-repeat;
+  mask-image: radial-gradient(closest-side, transparent 74%, black 85%, #0008 92%, transparent 98%);
+  mix-blend-mode: screen;
+  animation: solar-corona 26s ease-in-out infinite alternate;
+}
+@keyframes solar-corona { from { opacity: .03; } to { opacity: .22; } }
+.landing-hero-media:not([data-active="true"]) .sun-plate::after,
+.orbit-slide--sun[aria-hidden="true"] .sun-plate::after { animation-play-state: paused; }
+html[data-reduced-motion="true"] .sun-plate::after { display: none; }
 @media (max-width: 58rem) {
-  .landing-hero-media .hero-sun { width: min(88vw, 43rem); top: -5%; right: -16%; }
+  .landing-hero-media .sun-plate { width: min(88vw, 43rem); top: -5%; right: -16%; }
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ReferenceLink from '../../components/common/ReferenceLink.jsx';
 import { ArrowUpRight, BookOpen, ListFilter, MessageSquareText, Search, Telescope } from 'lucide-react';
 import { Button, SectionHeading } from '../../components/common/primitives.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -83,7 +84,7 @@ export default function ResearchDiscovery() {
             {researcher && <Button to="/research/workspaces" variant="secondary">Open research workspaces</Button>}
           </div>
         </div>
-        <p className="research-credit">{image.title} · {image.kind}<br /><a href={image.source}>{image.credit}</a></p>
+        <p className="research-credit">{image.title} · {image.kind}<br /><ReferenceLink href={image.source}>{image.credit}</ReferenceLink></p>
       </section>
 
       <section aria-labelledby="research-tools-title">

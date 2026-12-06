@@ -1,0 +1,190 @@
+.pipeline-visual {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-card);
+  background: radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 9%, var(--midnight)), var(--midnight) 65%);
+}
+
+.pipeline-visual-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-4);
+}
+
+.pipeline-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--accent);
+  font: .75rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.pipeline-domain-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.pipeline-domain-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.5rem;
+  padding: .4rem .8rem;
+  border: var(--border) solid var(--orbital-border);
+  background: var(--deep-space);
+  color: var(--cosmic-dust);
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--interaction), background-color var(--interaction), color var(--interaction);
+}
+
+.pipeline-domain-tab:hover {
+  border-color: var(--accent);
+  color: var(--starlight);
+}
+
+.pipeline-domain-tab.is-active {
+  background: var(--observatory);
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  color: var(--starlight);
+}
+
+.pipeline-summary {
+  margin: 0;
+  color: var(--starlight);
+  max-width: 72ch;
+}
+
+.pipeline-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.pipeline-step-wrap {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.pipeline-stage-card {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  min-height: 7.4rem;
+  padding: .8rem;
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-input);
+  background: var(--observatory);
+  color: var(--starlight);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--interaction), box-shadow var(--interaction), transform var(--interaction);
+}
+
+.pipeline-stage-card:hover,
+.pipeline-stage-card.is-current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 8px 22px -12px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.pipeline-stage-card[data-stage-state="incomplete"] {
+  border-style: dashed;
+  border-color: var(--warning);
+}
+
+.pipeline-step-index {
+  font: .72rem/1 var(--font-mono);
+  color: var(--accent);
+}
+
+.pipeline-stage-card strong {
+  font-size: .95rem;
+}
+
+.pipeline-stage-detail {
+  font-size: .8rem;
+  color: var(--cosmic-dust);
+  line-height: 1.4;
+}
+
+.pipeline-stage-badge {
+  justify-self: start;
+  margin-top: auto;
+  padding: .15rem .45rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--deep-space));
+  color: var(--accent);
+  font: .7rem/1.3 var(--font-mono);
+}
+
+.pipeline-stage-card[data-stage-state="incomplete"] .pipeline-stage-badge {
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+}
+
+.pipeline-connector {
+  flex: none;
+  width: 1.85rem;
+  color: var(--accent);
+}
+
+.pipeline-connector svg {
+  display: block;
+  width: 100%;
+  height: 1rem;
+}
+
+.pipeline-packet {
+  fill: var(--accent);
+  animation: pipeline-flow 2.4s linear infinite;
+}
+
+@keyframes pipeline-flow {
+  0% { transform: translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0; }
+}
+
+.pipeline-boundary-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  padding-top: var(--space-2);
+  border-top: var(--border) solid var(--orbital-border);
+  color: var(--cosmic-dust);
+  font-size: .8125rem;
+}
+
+.pipeline-boundary-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.pipeline-boundary-legend svg {
+  color: var(--accent);
+}
+
+@media (max-width: 64rem) {
+  .pipeline-connector { display: none; }
+}
+
+html[data-reduced-motion="true"] .pipeline-packet {
+  display: none;
+}

@@ -1,0 +1,1902 @@
+{
+  "summary": {
+    "dim": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "tint": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "shift": {
+      "total": 20,
+      "old_withheld": 0,
+      "new_withheld": 0,
+      "flags": 0
+    },
+    "half": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "local": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "mixed": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "gradient": {
+      "total": 20,
+      "old_withheld": 20,
+      "new_withheld": 20,
+      "flags": 0
+    },
+    "edit": {
+      "total": 20,
+      "old_withheld": 0,
+      "new_withheld": 0,
+      "flags": 22562
+    },
+    "identity": {
+      "total": 20,
+      "old_withheld": 0,
+      "new_withheld": 0,
+      "flags": 0
+    },
+    "shadow": {
+      "total": 20,
+      "old_withheld": 19,
+      "new_withheld": 19,
+      "flags": 3095
+    },
+    "shifted": {
+      "total": 80,
+      "old_withheld": 0,
+      "new_withheld": 0,
+      "flags": 0
+    },
+    "real": {
+      "total": 20,
+      "old_withheld": 0,
+      "new_withheld": 0,
+      "flags": 98404
+    }
+  },
+  "rows": {
+    "dim": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      }
+    ],
+    "tint": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "global_color_transform",
+        "new": "global_color_transform",
+        "flags": 0
+      }
+    ],
+    "shift": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      }
+    ],
+    "half": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      }
+    ],
+    "local": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      }
+    ],
+    "mixed": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "local_warp_and_lighting",
+        "new": "local_warp_and_lighting",
+        "flags": 0
+      }
+    ],
+    "gradient": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "spatial_lighting",
+        "new": "spatial_lighting",
+        "flags": 0
+      }
+    ],
+    "edit": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 1333
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 403
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 1865
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 913
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 1187
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 1367
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 600
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 896
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 1774
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 1534
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 1476
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 3004
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 213
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 4
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 565
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 2122
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 1178
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 647
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 291
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 1190
+      }
+    ],
+    "identity": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      }
+    ],
+    "shadow": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 3095
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": "smooth_exposure",
+        "new": "smooth_exposure",
+        "flags": 0
+      }
+    ],
+    "shifted": [
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Idaho_Sandpoint_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Pennsylvania_Harrisburg_SW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Ohio_Columbus_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Albany_E_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Mississippi_Gulfport_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Norway_Oslo_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Gaithersburg_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Massachussets_Boston_NW_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthDakota_Minot_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maine_Lewiston_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Louisianna_LakeCharles_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NorthCarolina_Durham_S_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "RhodeIsland_Cranston_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Nevada_LasVegas_N_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Maryland_Rockville_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Tennessee_Knoxville_SE_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewMexico_LasCruces_NW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "NewYork_Rochester_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Utah_StGeorge_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      },
+      {
+        "name": "Vermont_Burlington_NE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 0
+      }
+    ],
+    "real": [
+      {
+        "name": "Massachussets_Worcester_SE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 4229
+      },
+      {
+        "name": "Tennessee_Memphis_NW_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 3944
+      },
+      {
+        "name": "Tennessee_Nashville_NE_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 4400
+      },
+      {
+        "name": "Iowa_DesMoines_SE_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 7163
+      },
+      {
+        "name": "Oklahoma_OklahomaCity_SE_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 7261
+      },
+      {
+        "name": "Tennessee_Clarksville_NE_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 12218
+      },
+      {
+        "name": "Virginia_NewportNews_E_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 4785
+      },
+      {
+        "name": "Oklahoma_SanAntonio_SW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 1123
+      },
+      {
+        "name": "Kentucky_Louisville_E_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 5001
+      },
+      {
+        "name": "NewHampshire_Nashua_SW_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 4139
+      },
+      {
+        "name": "NewYork_Syracuse_W_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 2338
+      },
+      {
+        "name": "Nebraska_Omaha_W_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 3380
+      },
+      {
+        "name": "Oklahoma_Austin_E_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 5266
+      },
+      {
+        "name": "Ukraine_Odessa_W_2019_4.tif",
+        "old": null,
+        "new": null,
+        "flags": 10301
+      },
+      {
+        "name": "Illinois_Evansville_C_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 1260
+      },
+      {
+        "name": "Germany_Dortmund_S_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 4949
+      },
+      {
+        "name": "Pennsylvania_Pittsburgh_C_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 3265
+      },
+      {
+        "name": "Maine_Portland_S_2019_3.tif",
+        "old": null,
+        "new": null,
+        "flags": 3934
+      },
+      {
+        "name": "Portugal_Lisbon_NE_2019_2.tif",
+        "old": null,
+        "new": null,
+        "flags": 2728
+      },
+      {
+        "name": "Maine_Bangor_N_2019_1.tif",
+        "old": null,
+        "new": null,
+        "flags": 6720
+      }
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import Papa from 'papaparse';
 
 export const maxBytes = 3 * 1024 * 1024;
+export const maxParquetBytes = 12 * 1024 * 1024;
 export const maxRows = 25000;
 
 export function numberValue(input) {
@@ -24,9 +25,9 @@ export function parseCsv(text) {
 }
 
 const aliases = {
-  time: ['time', 'bjd', 'bkjd', 'btjd', 'timestamp'],
-  flux: ['flux', 'pdcsap_flux', 'sap_flux', 'relative_flux'],
-  uncertainty: ['flux_err', 'flux_error', 'uncertainty', 'pdcsap_flux_err', 'sap_flux_err'],
+  time: ['time', 'bjd', 'bkjd', 'btjd', 'time_bjd', 'bjd_tdb', 'timestamp'],
+  flux: ['flux', 'flux_norm', 'flux_detrend', 'pdcsap_flux', 'sap_flux', 'relative_flux'],
+  uncertainty: ['flux_err', 'flux_err_norm', 'flux_err_detrend', 'flux_error', 'uncertainty', 'pdcsap_flux_err', 'sap_flux_err'],
   quality: ['quality', 'quality_flag', 'sap_quality'],
 };
 

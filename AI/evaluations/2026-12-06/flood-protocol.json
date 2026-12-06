@@ -1,0 +1,15 @@
+{
+  "status": "frozen before predictions or scores on the two flood test events",
+  "source": "WorldFloodsv2 1f3faa2989e69930ac31d5c0a79fd224461123f8; Copernicus EMS dated flood references",
+  "training": "EMSR280 Malung",
+  "validation": "EMSR444 AOI03",
+  "test": [
+    "EMSR347 Zomba",
+    "EMSR446 AOI01"
+  ],
+  "selection": "First pair listed in acquire_calibrated_flood_pairs.py. Single 224 x 224 30m window centered on the overlapping reference footprints. No selection by model output or label prevalence.",
+  "preprocessing": "HLS S30 when available, otherwise Sentinel-2 L2A on the identical date averaged to the 30m grid. HLS and L2A are identified separately. Restrict scoring to jointly clear observations and known land/water reference on both dates.",
+  "heads": "Frozen Prithvi last-layer tokens, bilinearly upsampled spatial features. Per-date water head and three-way paired change head. Train two linear heads for 100 Adam steps on balanced samples of measured pixels, seeds 41,42,43. Validate per-date thresholds 0.3 to 0.7 in 0.1 steps, choose highest validation macro directional F1, tie closest to 0.5. Paired head uses argmax.",
+  "reporting": "Class-specific water gain/loss counts and stable land/water false flags. Two event-cluster interval is descriptive, with only two independent observations. No vegetation labels in these flood references.",
+  "eligibility": "Research-only. Water promotion still requires the committed gates, matched hard negatives, verified independent regions and deployment constraints. Website RGB cannot consume these six bands."
+}

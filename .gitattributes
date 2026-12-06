@@ -32,3 +32,4 @@
 
 # Preserve the exact pre-evaluation gate bytes used by the frozen model policy.
 /AI/evaluations/2026-12-05/gates.json -text whitespace=cr-at-eol
+/AI/models/vegetation-change/model.onnx binary

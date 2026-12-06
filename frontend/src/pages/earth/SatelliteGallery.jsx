@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Compass, Layers, ScanSearch } from 'lucide-react';
+import ImageCredits from '../../components/common/ImageCredits.jsx';
+import WorkspaceBanner from '../../components/common/WorkspaceBanner.jsx';
 import { ComparisonWorkbench } from './ChangeDetectionLab.jsx';
 import { ObservationImage } from './ImageComparison.jsx';
 import { imagery } from '../public/imagery.js';
@@ -6,14 +9,46 @@ import { imagery } from '../public/imagery.js';
 import './earth.css';
 
 const educationalImage = imagery.earth;
+const galleryBannerImage = {
+  src: `${import.meta.env.BASE_URL}imagery/hub-blue-marble.webp`,
+  width: 1024,
+  height: 1024,
+  title: 'Blue Marble',
+  kind: 'Suomi NPP / VIIRS',
+  credit: 'Norman Kuring (NASA/GSFC)',
+  source: 'https://science.nasa.gov/svs/npp-blue-marble-2/',
+};
 
 export default function SatelliteGallery() {
   return (
     <div className="earth-page" data-destination="earth">
-      <header className="earth-heading">
-        <p className="earth-label">Observation archive</p><h1>Satellite Gallery</h1>
-        <p>Inspect the two dates, then run a trained model here to map estimated vegetation and water changes.</p>
-      </header>
+      <WorkspaceBanner
+        eyebrow="Earth Observation · Observation Archive"
+        title="Satellite Gallery"
+        description="Inspect paired Earth observations and compare dates with trained change-detection models from the NVIP imagery service."
+        image={galleryBannerImage}
+        motif="orbital"
+      />
+      <section className="earth-panel" aria-labelledby="earth-workflow-title">
+        <h2 id="earth-workflow-title">How orbital change observation works</h2>
+        <div className="earth-steps">
+          <div>
+            <Compass size={20} aria-hidden="true" />
+            <h3>1. Observe</h3>
+            <p>Select an earlier and later co-registered RGB scene covering the same geographic footprint.</p>
+          </div>
+          <div>
+            <Layers size={20} aria-hidden="true" />
+            <h3>2. Compare</h3>
+            <p>Inspect pixel-by-pixel shifts with side-by-side and interactive swipe-reveal views before inference.</p>
+          </div>
+          <div>
+            <ScanSearch size={20} aria-hidden="true" />
+            <h3>3. Detect</h3>
+            <p>Run trained ONNX models to estimate directional vegetation and water change alongside alignment diagnostics.</p>
+          </div>
+        </div>
+      </section>
       <ComparisonWorkbench example gallery />
       <details className="earth-panel">
         <summary>About the comparison pair</summary>
@@ -26,7 +61,7 @@ export default function SatelliteGallery() {
           <p className="earth-label">Educational observation</p><h2>{educationalImage.title}</h2>
           <p>Landsat 7 ETM+ · September 22, 2002 · Natural-color observation. The winding channels and sediment trace the interaction between river and coast.</p>
           <p>This single scene has no compatible paired input in the gallery.</p>
-          <p><a href={educationalImage.source}>{educationalImage.credit}</a></p>
+          <ImageCredits images={[educationalImage]} />
         </div>
       </section>
     </div>

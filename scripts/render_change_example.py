@@ -9,7 +9,7 @@ from PIL import Image, ImageColor, ImageDraw, ImageFont
 import torch
 
 from train_yolo_pair_change import ROOT, load_rows
-from nvip_imagery.change_prediction import ChangePredictor, draw_overlay
+from nvip_imagery.change_prediction import ChangeModelCatalog, draw_overlay
 from nvip_imagery.data_paths import resolve_data_path
 from nvip_imagery.yolo_pairs import COLORS, NAMES, bits_from_cover, reference_pair
 
@@ -22,7 +22,7 @@ def main():
     row = next(r for r in load_rows() if r["pair_id"] == args.pair)
     torch.set_num_threads(4)
     with Image.open(resolve_data_path(ROOT, row["before_rgb_path"])) as a, Image.open(resolve_data_path(ROOT, row["after_rgb_path"])) as b:
-        result = ChangePredictor().predict(a, b)
+        result = ChangeModelCatalog().predict(a, b)
         earlier, later = a.copy(), b.copy()
     overlay = Image.open(BytesIO(base64.b64decode(result["overlay_png"].split(",",1)[1])))
     _, labels = reference_pair(ROOT, row, result["grid_size"])

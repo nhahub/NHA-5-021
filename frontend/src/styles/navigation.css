@@ -2,6 +2,51 @@
 .navigation-header .navbar { flex-wrap: nowrap; }
 .navigation-header .primary-navigation { gap: .25rem clamp(.35rem, 1vw, .85rem); }
 .navigation-header .destination-menu { list-style: none; padding: 0; margin: 0; }
+.navigation-header .navbar .primary-navigation > a:not(.button),
+.navigation-header .navigation-trigger {
+  position: relative;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 550;
+}
+.navigation-header .navbar .primary-navigation > a:not(.button):hover,
+.navigation-header .navigation-trigger:is(:hover, [aria-expanded="true"]) {
+  color: var(--starlight);
+  background: var(--observatory);
+}
+.navigation-header .navbar .primary-navigation > a:not(.button)[aria-current="page"],
+.navigation-header .navigation-trigger[data-active] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--midnight));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 43%, transparent);
+  border-radius: var(--radius-button);
+  text-decoration: none;
+}
+.navigation-home {
+  min-inline-size: 44px;
+  justify-content: center;
+  justify-self: start;
+}
+.navigation-header .navbar .primary-navigation > .button {
+  border: 1px solid color-mix(in srgb, var(--starlight) 38%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--starlight) 8%, transparent);
+  color: var(--starlight);
+}
+.navigation-header .navbar .primary-navigation > .button:hover { border-color: var(--accent); color: var(--accent); }
+.navigation-header .sound-nav-actions button {
+  border-color: transparent;
+  border-radius: 50%;
+  background: transparent;
+}
+.navigation-header .sound-nav-actions button:hover {
+  color: var(--starlight);
+  background: var(--observatory);
+}
+[data-high-contrast="true"] .navigation-header .sound-nav-actions button {
+  border: 1px solid var(--control-border);
+}
 .navigation-disclosure { position: relative; min-inline-size: 0; }
 .navigation-trigger, .profile-menu button, .sidebar-tools-toggle {
   display: flex;
@@ -20,9 +65,10 @@
   color: var(--starlight);
   background: var(--observatory);
 }
-.navigation-trigger[data-active], .navigation-panel-secondary[aria-current], .destination-menu li:has(a[aria-current]) {
+.navigation-panel-secondary[aria-current], .destination-menu li:has(a[aria-current]), .profile-menu a[aria-current="page"] {
   color: var(--accent);
-  box-shadow: inset 2px 0 var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--midnight));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 43%, transparent);
 }
 .navigation-trigger svg, .destination-menu svg, .sidebar-tools-toggle svg, .sidebar-destination svg { flex: none; }
 .navigation-trigger[aria-expanded="true"] svg:last-child, .sidebar-tools-toggle[aria-expanded="true"] svg:last-child { rotate: 180deg; }
@@ -45,7 +91,8 @@
 .destination-menu svg { margin-block-start: .15em; color: var(--accent); }
 .navigation-panel small { display: block; line-height: 1.4; margin-block-start: .16em; color: var(--cosmic-dust); }
 .destination-menu small { padding-inline-start: calc(19px + .75em); }
-.navigation-panel .navigation-panel-secondary, .profile-menu > p { border-block-start: 1px solid var(--orbital-border); }
+.navigation-panel .navigation-panel-secondary, .navigation-panel-divider, .profile-menu > p { border-block-start: 1px solid var(--orbital-border); }
+.navigation-panel-divider { margin-top: .35rem; padding-top: .35rem; }
 .navigation-panel:has(.profile-menu) { width: min(17rem, 90vw); }
 .profile-menu > p { padding: .55em .75em; color: var(--starlight); overflow-wrap: anywhere; }
 .profile-menu > :first-child { border-block-start: 0; border-block-end: 1px solid var(--orbital-border); }
@@ -105,4 +152,8 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .workspace-full.worksp
   html:is([data-text-scale="150"], [data-text-scale="200"]) .navigation-header .brand-text strong { font-size: 1.05rem; }
   .navigation-header .sound-nav-actions { gap: 4px; }
   .navigation-header .sound-nav-actions button { inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; }
+}
+
+@media (max-width: 24rem) {
+  .navigation-header .navbar .brand-text { display: none; }
 }

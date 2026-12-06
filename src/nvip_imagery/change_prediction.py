@@ -128,6 +128,8 @@ class ChangePredictor:
             weights = release / "model.onnx"
             if export["source_sha256"] != self.manifest["sha256"] or digest(weights) != export["sha256"]:
                 raise ValueError("ONNX change model checksum or source mismatch")
+            if "encoder_sha256" in export and digest(release / "encoder.bin") != export["encoder_sha256"]:
+                raise ValueError("Vegetation encoder checksum mismatch")
             self.model = onnx_session(weights)
             self.artifact_sha256 = export["sha256"]
             self._forward = self._forward_onnx
@@ -215,9 +217,10 @@ class ChangePredictor:
         if hasattr(self, "pipeline"):
             from .robust_policy import registered_grid
 
-            bits, valid, _, registration, reason = self.pipeline.run(before, after, valid_mask)
+            extra = {"model_grid": inputs} if self.manifest.get("task") == "vegetation-change" else {}
+            bits, valid, _, registration, reason = self.pipeline.run(before, after, valid_mask, **extra)
             count = int(valid.sum())
-            quality = dict(alignment=registration, inconclusive_reason=reason)
+            quality = dict(alignment=registration, inconclusive_reason=reason, status="inconclusive" if reason else "answered")
             if "mode_used" in registration:
                 quality["mode_used"] = registration["mode_used"]
             if not reason:
@@ -269,54 +272,30 @@ class ChangePredictor:
 
 
 class ChangeModelCatalog:
-    """Serve the measured finalists and cache CPU inference sessions between requests."""
-
-    def __init__(self, root=MODEL_CATALOG):
-        self.root = release_directory(root)
-        catalog = json.loads((self.root / "catalog.json").read_text(encoding="utf-8"))
-        self.options = catalog["models"]
-        self.default = catalog["default"]
-        self.ids = {option["id"] for option in self.options}
-        if len(self.ids) != len(self.options) or self.default not in self.ids:
-            raise ValueError("Invalid satellite model catalog")
-        for model_id in self.ids:
-            if not model_id.isascii() or not model_id.replace("-", "").isalnum():
-                raise ValueError("Invalid satellite model ID")
-            folder = self.root / model_id
-            manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
-            if manifest["model_id"] != model_id or not (folder / "model.onnx").is_file():
-                raise ValueError(f"Incomplete satellite release: {model_id}")
-        self.registered_folders = {}
-        if self.root.resolve() == MODEL_CATALOG.resolve():
-            for folder in (REGISTERED_RELEASE, REGISTERED_RELEASE.parent / "rgb-change-v3.1"):
-                manifest = folder / "manifest.json"
-                if not manifest.is_file():
-                    continue
-                extra = json.loads(manifest.read_bytes())
-                model_id = extra["model_id"]
-                if model_id in self.ids or not (REGISTERED_RELEASE / "model.onnx").is_file():
-                    raise ValueError("Invalid registered vegetation release")
-                self.registered_folders[model_id] = folder
-                self.ids.add(model_id)
-                self.options.append({"id": model_id, "label": extra["label"]})
+    """Resolve earlier client IDs to one lazily loaded vegetation predictor."""
+    def __init__(self, root=None):
+        self.root = Path(root) if root else Path(__file__).resolve().parents[2] / "AI/models/vegetation-change"
+        self.settings = json.loads((self.root / "manifest.json").read_bytes())
+        self.default = self.settings["gallery_id"]
+        self.options = [{"id": self.default, "label": self.settings["label"]}]
+        self.ids = {self.default, self.settings["task"], *self.settings["aliases"]}
         self.lock = Lock()
-        self.sessions = {}
         self.active = None
-        self.select(self.default)
 
     def select(self, model_id):
         if model_id not in self.ids:
             raise KeyError("Unknown satellite model")
         with self.lock:
-            predictor = self.sessions.get(model_id)
-            if predictor is None:
-                if model_id in self.registered_folders:
-                    predictor = ChangePredictor.registered(self.registered_folders[model_id], self.root / "change-sentinel-v2/model.onnx")
-                else:
-                    predictor = ChangePredictor(self.root / model_id, runtime="onnx")
-                self.sessions[model_id] = predictor
-            self.active = predictor
-            return predictor
+            if self.active is None:
+                from .vegetation_change import VegetationChange
+
+                predictor = ChangePredictor(self.root, runtime="onnx")
+                predictor.pipeline = VegetationChange(predictor.model, self.settings)
+                self.active = predictor
+            return self.active
 
     def predict(self, before, after, valid_mask=None, *, model_id=None):
-        return self.select(self.default if model_id is None else model_id).predict(before, after, valid_mask)
+        requested = model_id or self.default
+        result = self.select(requested).predict(before, after, valid_mask)
+        result["model_id"] = requested
+        return result

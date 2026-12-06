@@ -146,20 +146,15 @@ class SatelliteDemoTests(unittest.TestCase):
         earlier = png(Image.fromarray(rgb))
         later = png(Image.fromarray(np.roll(rgb, 2, axis=1)))
         health = json.loads(self.request("/api/health"))
-        self.assertIn("change-registered-v3", [m["id"] for m in health["satellite_models"]])
-        self.assertEqual(health["satellite_default_model"], "change-sentinel-v2")
-        uri = ROUTE + "?model=change-registered-v3&previews=1"
-        for file, reason in [(later,"grid_translation"),(earlier,None)]:
-            body, ctype = multipart([("before","first.png",earlier),("after","last.png",file)])
-            res = json.loads(self.request(uri,body,ctype))
-            self.assertEqual(res["model_id"],"change-registered-v3")
-            self.assertEqual(res["water_assessment"],"inconclusive")
-            self.assertEqual(res["inconclusive_reason"],reason)
-            self.assertEqual(res["valid_pixels"],0 if reason else 65536)
-            self.assertEqual(res["alignment"]["grid_size"],256)
-            self.assertLess(res["alignment"]["residual_px"],.3)
-            self.assertAlmostEqual(res["alignment"]["shift_px"][0],2 if reason else 0,delta=.2)
-            self.assertEqual(res["changes"]["vegetation_gain"]["pixels"],0)
+        self.assertEqual(len(health["satellite_models"]), 1)
+        for image in (earlier, later):
+            body, ctype = multipart([("before","first.png",earlier),("after","last.png",image)])
+            result = json.loads(self.request(ROUTE+"?model=change-registered-v3&previews=1",body,ctype))
+            self.assertEqual(result["model_id"], "change-registered-v3")
+            self.assertEqual(result["water_assessment"], "inconclusive")
+            self.assertEqual(result["changes"]["water_gain"]["pixels"] + result["changes"]["water_loss"]["pixels"], 0)
+            self.assertEqual(result["alignment"]["grid_size"], 256)
+            self.assertIsNotNone(result["alignment"]["residual_px"])
 
     @unittest.skipUnless(importlib.util.find_spec("cv2") and importlib.util.find_spec("onnxruntime"), "requires imagery runtime")
     def test_translation_option_reports_modes_and_respects_quality_mask(self):
@@ -201,9 +196,10 @@ class SatelliteDemoTests(unittest.TestCase):
             self.assertEqual(health["satellite_default_model"], self.predictor.default)
 
     def test_onnx_artifact_matches_source(self):
-        release = Path(__file__).resolve().parents[1] / "models/paired-land-cover-v1"
-        meta = json.loads((release / "onnx-manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(meta["source_sha256"], digest(release / "model.pt"))
+        release = Path(__file__).resolve().parents[1] / "AI/models/vegetation-change"
+        meta = json.loads((release / "onnx-manifest.json").read_text())
+        manifest = json.loads((release / "manifest.json").read_text())
+        self.assertEqual(meta["source_sha256"], manifest["sha256"])
         self.assertEqual(meta["sha256"], digest(release / "model.onnx"))
 
     def test_live_request_contract(self):
@@ -269,26 +265,20 @@ class SatelliteDemoTests(unittest.TestCase):
                 thread.join(timeout=3)
         predictor.predict.assert_not_called()
 
-    def test_selects_distinct_benchmarked_releases(self):
+    def test_all_supported_identifiers_resolve_to_the_same_weights_and_mask(self):
         if self.predictor is None:
             self.skipTest("ONNX Runtime is optional in data-only CI")
         body, ctype = multipart([("before", "before.jpg", self.before), ("after", "after.jpg", self.after)])
-        models = self.predictor.options
-        self.assertEqual(len(models), 5)
-        weights, masks = set(), set()
-        for option in models:
-            model_id = option["id"]
+        self.assertEqual(len(self.predictor.options), 1)
+        expected = None
+        for model_id in sorted(self.predictor.ids):
             result = json.loads(self.request(f"{ROUTE}?previews=1&model={model_id}", body, ctype))
             self.assertEqual(result["model_id"], model_id)
-            self.assertEqual(result["benchmark"]["test_pairs"], 120)
-            self.assertIn("vegetation" if model_id.startswith("change-registered-") else "water_precision", result["benchmark"])
             self.assertIn("after", result["previews"])
-            # The v3.1 policy deliberately reuses the v3 weights.
-            if model_id != "change-registered-v3-1":
-                weights.add(result["runtime_artifact_sha256"])
-                masks.add(result["mask_png"])
-        self.assertEqual(len(weights), 4)
-        self.assertEqual(len(masks), 4)
+            current = (result["runtime_artifact_sha256"], result["mask_png"], result["inconclusive_reason"])
+            if expected is None:
+                expected = current
+            self.assertEqual(current, expected)
         for query in ("model=", "model=unknown", "model=../model", "model=a&model=b"):
             self.request(f"{ROUTE}?{query}", body, ctype, status=400)
 

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import WorkspaceBanner from '../../components/common/WorkspaceBanner.jsx';
 import { Button, LoadingState, ScientificNotice } from '../../components/common/primitives.jsx';
+import ImageCredits from '../../components/common/ImageCredits.jsx';
+import { imagery } from '../public/imagery.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useCatalogRequest } from '../exoplanets/useCatalogRequest.js';
 import ChangeResults from './ChangeResults.jsx';
@@ -164,11 +167,15 @@ export function ComparisonWorkbench({ example, unknownPair = false, gallery = fa
 
   return (
     <div className="earth-page" data-destination="earth">
-      {!gallery && <><header className="earth-heading">
-        <p className="earth-label">Paired raster analysis</p><h1>Compare images</h1>
-        <p>{researcher ? 'Compare aligned RGB rasters and inspect directional model outputs, joint support and release provenance.'
-          : 'Compare two views of the same place to see where the model estimates gains or losses in vegetation and surface water.'}</p>
-      </header>
+      {!gallery && <><WorkspaceBanner
+        eyebrow="Earth Observation · Paired Raster Analysis"
+        title="Compare images"
+        description={researcher
+          ? 'Compare aligned RGB satellite scenes and inspect directional vegetation, water, alignment diagnostics, and release provenance.'
+          : 'Compare two satellite views of the same region to visualize estimated vegetation, water, and structural surface changes.'}
+        image={imagery.earth}
+        motif="scan"
+      />
       <div className="actions workspace-tool-switch" aria-label="Analysis input source" role="group">
         <Button to={`?pair=${referencePair.id}`} variant={example ? 'primary' : 'secondary'}>Verified example</Button>
         <Button to="/earth/change-detection" variant={example ? 'secondary' : 'primary'}>Upload a pair</Button>
@@ -183,7 +190,15 @@ export function ComparisonWorkbench({ example, unknownPair = false, gallery = fa
         </div>
         {example ? (
           <>
-            <p><a href={referencePair.sourceUrl}>{referencePair.source}</a> · {referencePair.license} · Compressed RGB · No supplied quality mask.</p>
+            <div className="comparison-source">
+              <p className="reference-note">Compressed RGB · No supplied quality mask.</p>
+              <ImageCredits images={[{
+                title: referencePair.title,
+                source: referencePair.sourceUrl,
+                credit: referencePair.source,
+                license: { name: referencePair.license, url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+              }]} />
+            </div>
             <ImageComparison before={shown.before} after={shown.after} />
           </>
         ) : (

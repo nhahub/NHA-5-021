@@ -105,7 +105,7 @@ export default function Sonification({ plan, source, phase, excluded, unavailabl
           <label className="field">Sonification volume ({volume}%)<input type="range" min="0" max="100" step="5" value={volume}
             aria-label="Sonification volume" aria-valuetext={volume + '%'} onChange={(event) => change(event, setVolume)} /></label>
         </div>
-        {!preferences.enabled && <p>Enable NVIP sound in the sidebar or Account and Settings to play this curve.</p>}
+        {!preferences.enabled && <p>Enable Master sound in Accessibility or Account and Settings to play this curve.</p>}
         <div className="actions">
           <Button data-own-audio="" onClick={() => { void play(); }} disabled={busy || !preferences.enabled || !volume}>
             {playback.label === 'Paused' ? 'Resume' : playback.label === 'Complete' ? 'Replay' : 'Play'}</Button>

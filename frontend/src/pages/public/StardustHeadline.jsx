@@ -4,8 +4,11 @@ import { useAccessibility } from '../../features/accessibility/context.js';
 
 const phrases = [['NVIP'], ['Beyond', 'observation.'], ['Into', 'discovery.']];
 const hold = 3000;
-const flight = 1150;
+const flight = 1450;
 const cycle = hold + flight * 2;
+const particleBudget = 1050;
+const pixelBudget = 1_350_000;
+const dustColors = ['#c7d9f6', '#9ebbe5', '#efd0ab'];
 const displayFont = '"Space Grotesk Variable", sans-serif';
 
 function measureLetters(ctx, width, height) {
@@ -21,7 +24,7 @@ function letterforms(ctx, lines, size, height) {
   lines.forEach((line, index) => ctx.fillText(line, 3, first + index * size * .94));
 }
 
-function makeMasks(width, height, size) {
+function makeMasks(width, height, size, stageWidth, stageHeight, originX, originY) {
   const sample = document.createElement('canvas');
   sample.width = width;
   sample.height = height;
@@ -32,16 +35,29 @@ function makeMasks(width, height, size) {
     letterforms(ctx, phrase, size, height);
     const pixels = ctx.getImageData(0, 0, width, height).data;
     const points = [];
-    const grid = Math.max(2, Math.ceil(Math.sqrt(width * height / 8600)));
+    const grid = Math.max(2, Math.ceil(Math.sqrt(width * height / 6100)));
     for (let y = 0; y < height; y += grid) {
       for (let x = 0; x < width; x += grid) {
         if (pixels[(y * width + x) * 4 + 3] < 170) continue;
-        const angle = Math.random() * Math.PI * 2;
-        const distance = width * (.08 + Math.random() * .44);
-        points.push({ x, y, dx: Math.cos(angle) * distance, dy: Math.sin(angle) * distance * .48, size: Math.random() * 1.55 + .7 });
+        points.push({ x: x + originX, y: y + originY });
       }
     }
-    return points;
+    const count = Math.min(points.length, particleBudget);
+    return Array.from({ length: count }, (_, index) => {
+      const { x, y } = points[Math.floor(index * points.length / count)];
+      const depth = Math.random();
+      const reach = depth < .52 ? .28 + depth * .6 : .72 + depth * .28;
+      return {
+        x, y,
+        dx: (stageWidth * (.04 + Math.random() * .92) - x) * reach,
+        dy: (stageHeight * (.05 + Math.random() * .90) - y) * reach,
+        arc: (Math.random() - .5) * Math.min(stageHeight * .18, 95),
+        pace: .68 + Math.random() * 1.08,
+        size: .85 + depth * 1.65,
+        brightness: .34 + depth * .54,
+        color: dustColors[Math.floor(Math.random() * dustColors.length)],
+      };
+    });
   });
 }
 
@@ -50,15 +66,16 @@ export default function StardustHeadline() {
   const activity = useRef(false);
   const play = useRef(null);
   const { preferences } = useAccessibility();
-  const contrast = preferences.high_contrast;
+  const showMotion = !preferences.high_contrast && preferences.text_scale < 150;
   const sync = useCallback((active) => {
-    activity.current = active && !contrast;
+    activity.current = active && showMotion;
     play.current?.();
-  }, [contrast]);
+  }, [showMotion]);
   useSceneActivity(canvas, sync);
 
   useEffect(() => {
     const element = canvas.current;
+    const heading = element.parentElement.querySelector('h1');
     const ctx = element.getContext('2d');
     if (!ctx) return;
     let frame = 0;
@@ -69,6 +86,7 @@ export default function StardustHeadline() {
     let height = 0;
     let scale = 0;
     let letterSize = 0;
+    let alignment = null;
     let heldPhrase = -1;
     let cancelPrepare;
     let fontReady = !document.fonts;
@@ -77,7 +95,7 @@ export default function StardustHeadline() {
     function tick(now) {
       frame = requestAnimationFrame(tick);
       if (last !== null && now - last < 26) return;
-      time += last === null ? 0 : Math.min(70, now - last);
+      time += last === null ? 0 : Math.min(125, now - last);
       last = now;
       const index = Math.floor(time / cycle) % phrases.length;
       const within = time % cycle;
@@ -85,17 +103,21 @@ export default function StardustHeadline() {
       if (spread === 0 && heldPhrase === index) return;
       heldPhrase = spread === 0 ? index : -1;
       ctx.clearRect(0, 0, width, height);
-      if (spread < .17) {
-        ctx.globalAlpha = 1 - spread / .17;
+      if (spread < .22) {
+        ctx.globalAlpha = 1 - spread / .22;
         ctx.fillStyle = '#f3f6ff';
-        letterforms(ctx, phrases[index], letterSize, height);
+        ctx.save();
+        ctx.translate(alignment.x, alignment.y);
+        letterforms(ctx, phrases[index], letterSize, alignment.height);
+        ctx.restore();
       }
       if (spread > 0) {
-        const drift = spread ** 1.45;
-        ctx.globalAlpha = Math.min(1, spread * 8, (1 - spread) * 4);
-        ctx.fillStyle = '#bedbff';
-        for (const { x, y, dx, dy, size } of masks[index]) {
-          ctx.fillRect(x + dx * drift, y + dy * drift, size, size);
+        const presence = Math.min(1, spread * 10) * (1 - spread) ** .56;
+        for (const { x, y, dx, dy, arc, pace, size, brightness, color } of masks[index]) {
+          const drift = spread ** pace;
+          ctx.globalAlpha = brightness * presence;
+          ctx.fillStyle = color;
+          ctx.fillRect(x + dx * drift, y + dy * drift + Math.sin(Math.PI * drift) * arc, size, size);
         }
       }
       ctx.globalAlpha = 1;
@@ -120,19 +142,29 @@ export default function StardustHeadline() {
       cancelPrepare = undefined;
       if (!activity.current) return;
       const box = element.getBoundingClientRect();
+      const title = heading.getBoundingClientRect();
       const nextWidth = Math.round(box.width);
       const nextHeight = Math.round(box.height);
-      if (!nextWidth || !nextHeight) return;
-      const nextScale = Math.min(1.75, devicePixelRatio || 1, 1100 / nextWidth);
-      if (masks.length && nextWidth === width && nextHeight === height && nextScale === scale) return;
+      const anchor = {
+        x: Math.round(title.left - box.left),
+        y: Math.round(title.top - box.top),
+        width: Math.round(title.width),
+        height: Math.round(title.height),
+      };
+      if (!nextWidth || !nextHeight || !anchor.width || !anchor.height) return;
+      const nextScale = Math.min(1.5, devicePixelRatio || 1, Math.sqrt(pixelBudget / (nextWidth * nextHeight)));
+      if (masks.length && nextWidth === width && nextHeight === height && nextScale === scale
+        && Object.keys(anchor).every(key => alignment[key] === anchor[key])) return;
       width = nextWidth;
       height = nextHeight;
       scale = nextScale;
-      element.width = Math.round(width * scale);
-      element.height = Math.round(height * scale);
+      alignment = anchor;
+      element.width = Math.floor(width * scale);
+      element.height = Math.floor(height * scale);
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      letterSize = measureLetters(ctx, width, height);
-      masks = makeMasks(width, height, letterSize);
+      letterSize = measureLetters(ctx, anchor.width, anchor.height);
+      masks = makeMasks(anchor.width, anchor.height, letterSize, width, height, anchor.x, anchor.y);
+      if (!masks.length) return;
       heldPhrase = -1;
       if (masks.length && !frame) frame = requestAnimationFrame(tick);
     }
@@ -152,6 +184,7 @@ export default function StardustHeadline() {
     play.current = start;
     start();
     sizes?.observe(element);
+    sizes?.observe(heading);
     function fontSettled() {
       if (disposed) return;
       fontReady = true;

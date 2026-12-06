@@ -6,7 +6,7 @@ export const button = (page, name) => page.getByRole('button', { name, exact: tr
 export const fixture = (name) => fileURLToPath(new URL('../fixtures/' + name, import.meta.url));
 
 export async function upload(page, file = 'basic.csv') {
-  await page.getByLabel(/(?:Choose or drop|Replace) (?:a )?CSV file/).setInputFiles(typeof file === 'string' ? fixture(file) : file);
+  await page.getByLabel(/(?:Choose or drop|Replace) (?:a )?CSV(?: or Parquet)? file/).setInputFiles(typeof file === 'string' ? fixture(file) : file);
   await expect(page.getByRole('region', { name: 'Source dataset overview' })).toContainText(typeof file === 'string' ? file : file.name);
   await expect(button(page, 'Generate dashboard')).toBeEnabled();
 }

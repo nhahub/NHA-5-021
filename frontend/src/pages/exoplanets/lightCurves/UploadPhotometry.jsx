@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, FormField, LoadingState } from '../../../components/common/primitives.jsx';
 import DataTable from '../../../components/common/DataTable.jsx';
-import { maxBytes, numberValue, suggestMapping, validateRows } from './csv.js';
+import { maxBytes, maxParquetBytes, numberValue, suggestMapping, validateRows } from './csv.js';
+import { isParquetName } from '../../../utils/parquetReader.js';
 import { downloadCsv, photometryCsv } from './export.js';
 import { displayPoints, medianFlux, phaseError, transformPoints } from './photometry.js';
 
@@ -16,10 +17,11 @@ const metadataOptions = [
 ];
 
 function DataPreview({ parsed }) {
+  const formatLabel = parsed.format === 'parquet' ? 'Parquet' : 'CSV';
   return (
-    <div className="exo-table-scroll" role="region" aria-label="CSV preview" tabIndex={0}>
+    <div className="exo-table-scroll" role="region" aria-label={`${formatLabel} preview`} tabIndex={0}>
       <table className="exo-table lc-preview">
-        <caption>Parsed CSV preview · first {Math.min(4, parsed.rows.length)} records and up to 6 columns</caption>
+        <caption>Parsed {formatLabel} preview · first {Math.min(4, parsed.rows.length)} records and up to 6 columns</caption>
         <thead><tr>{parsed.columns.slice(0, 6).map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
         <tbody>{parsed.rows.slice(0, 4).map((row, index) => (
           <tr key={index}>{parsed.columns.slice(0, 6).map((column, cell) => <td key={column}>{row[cell]?.slice(0, 140) || '—'}</td>)}</tr>
@@ -111,7 +113,7 @@ function Analysis({ points, researcher, file, active, excluded }) {
             {view === 'original' && 'The original flux values are displayed. '}</p>
           <SonifiablePlot points={drawn} xLabel={xLabel} yLabel={yLabel} uncertainties={uncertainties}
             sourcePoints={active && metadata.fluxUnit !== 'magnitude' ? transformed : null} phase={view === 'phase'} excluded={excluded}
-            source={`Imported CSV · ${view === 'original' ? 'original flux' : view === 'normalized' ? 'median-normalized flux' : 'phase-folded flux'}`}
+            source={`Imported ${file?.format === 'parquet' ? 'Parquet' : 'CSV'} · ${view === 'original' ? 'original flux' : view === 'normalized' ? 'median-normalized flux' : 'phase-folded flux'}`}
             unavailable={metadata.fluxUnit === 'magnitude' ? 'Magnitude is an inverse brightness scale. Select flux measurements to sonify this curve.' : undefined}
             description={`User-provided data. Displaying ${drawn.length.toLocaleString()} of ${points.length.toLocaleString()} valid observations. ${drawn.length < points.length ? 'The plot samples flux extrema across sorted buckets. CSV exports retain every valid observation. ' : ''}Markers show individual measurements without connecting gaps.`} />
           <details className="lc-fieldset">
@@ -188,14 +190,21 @@ export default function UploadPhotometry({ researcher, active }) {
     if (!file) return;
     clear();
     const current = generation.current;
-    const info = { name: file.name, size: file.size };
-    if (!/\.csv$/i.test(file.name) || !file.size || file.size > maxBytes) {
-      setUpload({ ...info, error: 'Choose a nonempty CSV file no larger than 3 MiB.' });
+    const parquet = isParquetName(file.name);
+    const csv = /\.csv$/i.test(file.name);
+    const info = { name: file.name, size: file.size, format: parquet ? 'parquet' : 'csv' };
+    if ((!csv && !parquet) || !file.size || file.size > (parquet ? maxParquetBytes : maxBytes)) {
+      setUpload({
+        ...info,
+        error: parquet
+          ? 'Choose a nonempty Parquet file no larger than 12 MiB.'
+          : 'Choose a nonempty CSV or Parquet file (CSV ≤ 3 MiB, Parquet ≤ 12 MiB).',
+      });
       return;
     }
     setUpload({ ...info, loading: true });
     try {
-      const text = await file.text();
+      const payload = parquet ? { format: 'parquet', buffer: await file.arrayBuffer() } : { format: 'csv', text: await file.text() };
       if (generation.current !== current) return;
       const parser = new Worker(new URL('./csv.worker.js', import.meta.url), { type: 'module' });
       worker.current = parser;
@@ -207,8 +216,9 @@ export default function UploadPhotometry({ researcher, active }) {
         if (result.result) setMapping(suggestMapping(result.result.columns));
       }
       parser.onmessage = (event) => finish(event.data);
-      parser.onerror = () => finish({ error: 'The CSV could not be parsed.' });
-      parser.postMessage(text);
+      parser.onerror = () => finish({ error: `The ${parquet ? 'Parquet' : 'CSV'} file could not be parsed.` });
+      if (parquet) parser.postMessage(payload, [payload.buffer]);
+      else parser.postMessage(payload);
     } catch {
       if (generation.current === current) setUpload({ ...info, error: 'The file could not be read.' });
     }
@@ -228,26 +238,26 @@ export default function UploadPhotometry({ researcher, active }) {
   const counts = validated?.counts;
   const excluded = counts ? counts.shape + counts.missing + counts.invalid : 0;
   const importStatus = validated ? `${validated.points.length.toLocaleString()} valid measurements. ${excluded.toLocaleString()} excluded.` :
-    upload?.result && !validationError ? `${upload.result.rows.length.toLocaleString()} CSV records parsed. Map columns to continue.` : '';
+    upload?.result && !validationError ? `${upload.result.rows.length.toLocaleString()} ${upload.format === 'parquet' ? 'Parquet' : 'CSV'} records parsed. Map columns to continue.` : '';
   return (
     <section className="lc-panel" aria-labelledby="lc-upload-title">
       <h2 id="lc-upload-title">Upload Your Own Light Curve</h2>
-      <p>Choose a comma-separated CSV with a header, time and flux columns. Optional columns can carry uncertainty and quality flags. Limits are 3 MiB and 25,000 nonblank data records.</p>
+      <p>Choose a comma-separated CSV or Apache Parquet file with time and flux columns. Optional columns can carry uncertainty and quality flags. Limits are 3 MiB (CSV), 12 MiB (Parquet), and 25,000 nonblank decoded data records.</p>
       <p>Files stay in this browser tab. Refreshing clears the temporary upload. Supplied data are not independently verified.</p>
       {!researcher && <p>Each valid row pairs a timestamp with a brightness measurement. Confirm which columns represent those values before plotting.</p>}
       <div className="lc-drop" onDragOver={(event) => event.preventDefault()} onDrop={(event) => {
         event.preventDefault();
         load(event.dataTransfer.files[0]);
       }}>
-        <label className="field">Choose or drop a CSV file
-          <input ref={input} type="file" accept=".csv,text/csv" onChange={(event) => load(event.target.files[0])} />
+        <label className="field">Choose or drop a CSV or Parquet file
+          <input ref={input} type="file" accept=".csv,.parquet,text/csv" onChange={(event) => load(event.target.files[0])} />
         </label>
         {upload && <Button variant="secondary" onClick={clear}>Clear file</Button>}
       </div>
       <Button variant="secondary" onClick={() => downloadCsv('nvip-synthetic-csv-template.csv',
         'time,flux,flux_err,quality\r\n0,1.00,0.01,0\r\n1,0.98,0.01,0\r\n2,1.00,0.01,0\r\n')}>Download synthetic CSV template</Button>
       {upload && <p className="exo-code">{upload.name} · {upload.size.toLocaleString()} bytes</p>}
-      {upload?.loading && <LoadingState message="Parsing CSV locally…" />}
+      {upload?.loading && <LoadingState message={`Parsing ${upload.format === 'parquet' ? 'Parquet' : 'CSV'} locally…`} />}
       <p className="sr-only" role="status" aria-atomic="true">{importStatus}</p>
       {upload?.error && <p role="alert" className="lc-error">{upload.error}</p>}
       {upload?.result && (

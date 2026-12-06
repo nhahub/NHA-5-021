@@ -1,4 +1,5 @@
 import LandingTransit from '../public/LandingTransit.jsx';
+import ReferenceLink from '../../components/common/ReferenceLink.jsx';
 import { Button, SectionHeading } from '../../components/common/primitives.jsx';
 import { useResearcherPresentation } from './useResearcherPresentation.js';
 import { imagery } from '../public/imagery.js';
@@ -42,7 +43,7 @@ export default function ExoplanetDiscovery() {
         </div>
         <figure>
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} />
-          <figcaption>{image.title} · {image.kind} · <a href={image.source}>{image.credit}</a></figcaption>
+          <figcaption>{image.title} · {image.kind} · <ReferenceLink href={image.source}>{image.credit}</ReferenceLink></figcaption>
         </figure>
       </section>
       <section className="exo-discovery-transit" aria-labelledby="exo-transit-title">
@@ -50,7 +51,7 @@ export default function ExoplanetDiscovery() {
           <SectionHeading id="exo-transit-title" title="Reading the light of a star" />
           <p>Kepler and TESS measured stellar brightness over time. A planet crossing in front of its star can block a small fraction of its light. Repeated dips can reveal a possible orbit.</p>
           <p>A <strong>transit-like signal</strong> is a brightness pattern. A <strong>candidate</strong> is a possible planet selected for further study. A <strong>confirmed planet</strong> has additional evidence that supports its planetary nature and rules out plausible alternatives.</p>
-          <a href="https://science.nasa.gov/mission/roman-space-telescope/transit-method/">Read about the transit method at NASA</a>
+          <ReferenceLink className="reference-note" href="https://science.nasa.gov/mission/roman-space-telescope/transit-method/">Read about the transit method at NASA</ReferenceLink>
         </div>
         <TransitSchematic />
       </section>

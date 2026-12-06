@@ -1,0 +1,57 @@
+{
+  "version": "lc-2026-12-06.1",
+  "source": "legacy parquet",
+  "accepted": 272,
+  "evaluated": 272,
+  "stars": 206,
+  "cross_split_stars": 0,
+  "dropped": {},
+  "mission_labels": {
+    "Kepler": {
+      "not_planet": 106,
+      "planet": 141,
+      "to_score": 19
+    },
+    "TESS": {
+      "not_planet": 3,
+      "planet": 3,
+      "to_score": 0
+    }
+  },
+  "partitions": {
+    "test": {
+      "not_planet": 21,
+      "planet": 19,
+      "to_score": 0
+    },
+    "train": {
+      "not_planet": 73,
+      "planet": 87,
+      "to_score": 3
+    },
+    "unscored": {
+      "not_planet": 0,
+      "planet": 0,
+      "to_score": 11
+    },
+    "validation": {
+      "not_planet": 15,
+      "planet": 38,
+      "to_score": 5
+    }
+  },
+  "mean_observed_bin_fraction": {
+    "global": 0.9990390833994767,
+    "local": 0.9939822944103014,
+    "odd": 0.9808677202224174,
+    "even": 0.9830260462393914,
+    "secondary": 0.9935067310506294
+  },
+  "libraries": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.0"
+  }
+}

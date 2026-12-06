@@ -7,7 +7,7 @@ const demoRegion = (page) => page.getByRole('region', { name: 'Some discoveries 
 
 test('keyboard scrubbing keeps the planet, brightness and marker in sync', async ({ page }) => {
   await preview(page);
-  await page.goto('/exoplanets');
+  await page.goto('/#overview');
   const demo = demoRegion(page);
   const position = demo.getByRole('slider', { name: 'Position along the transit path' });
   const brightness = demo.locator('data');
@@ -15,7 +15,7 @@ test('keyboard scrubbing keeps the planet, brightness and marker in sync', async
   const marker = demo.locator('.transit-marker');
   await expect(demo.getByText('Illustrative simulation')).toBeVisible();
   await expect(page.getByText('From raw data to discovery.')).toHaveCount(0);
-  await expect(demo.getByRole('link', { name: 'Visit the Light Curve Lab' })).toHaveAttribute('href', '/exoplanets/light-curves');
+  await expect(demo.getByRole('link', { name: 'Light Curve Lab' })).toHaveAttribute('href', '/exoplanets/light-curves');
 
   await position.press('Home');
   await expect(brightness).toHaveText('100.00% brightness');
@@ -34,7 +34,7 @@ test('keyboard scrubbing keeps the planet, brightness and marker in sync', async
   expect(Number(await brightness.getAttribute('value'))).toBeCloseTo(1 - .14 ** 2, 9);
   await expect(geometry).toHaveAttribute('cx', '150');
   expect(Number(await geometry.getAttribute('r'))).toBeCloseTo(53 * .14, 9);
-  const samples = (await demo.locator('.transit-curve').getAttribute('points')).split(' ');
+  const samples = (await demo.locator('.transit-curve').first().getAttribute('points')).split(' ');
   const [midX, midY] = samples[120].split(',').map(Number);
   expect(Number(await marker.getAttribute('cx'))).toBeCloseTo(midX, 9);
   expect(Number(await marker.getAttribute('cy'))).toBeCloseTo(midY, 9);
@@ -47,9 +47,9 @@ test('keyboard scrubbing keeps the planet, brightness and marker in sync', async
   await demo.getByRole('button', { name: 'Reset', exact: true }).press('Enter');
   await expect(position).toHaveValue('-150');
 
-  await demo.getByRole('link', { name: 'Visit the Light Curve Lab' }).click();
-  await expect(page).toHaveURL(/\/exoplanets\/light-curves$/);
-  await expect(page.getByRole('heading', { name: 'Light Curve Lab' })).toBeVisible();
+  await demo.getByRole('link', { name: 'Light Curve Lab' }).click();
+  await expect(page.getByRole('dialog')).toContainText('Light Curve Lab requires a Researcher account.');
+  await expect(page).toHaveURL(/\/#overview$/);
 });
 
 test('playback pauses, finishes once, and stops when scrolled away without playing sound', async ({ page }) => {
@@ -65,12 +65,13 @@ test('playback pauses, finishes once, and stops when scrolled away without playi
   }, storageKey);
   await preview(page);
   await page.clock.install();
-  await page.goto('/exoplanets');
-  await expect(page.getByRole('button', { name: 'NVIP sound' })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/#overview');
+  await expect(page.getByRole('button', { name: 'Background music' })).toHaveAttribute('aria-pressed', 'true');
   const demo = demoRegion(page);
   const position = demo.getByRole('slider');
   const play = demo.getByRole('button', { name: 'Play transit' });
   const pause = demo.getByRole('button', { name: 'Pause transit' });
+  await demo.getByRole('button', { name: 'Reset', exact: true }).click();
   await expect(position).toHaveValue('-150');
   await play.click();
   await page.clock.runFor(1100);
@@ -107,7 +108,8 @@ test('hero content is actionable and a section entrance runs once', async ({ pag
   });
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Begin your journey' })).toBeVisible();
-  await expect(page.locator('.orbit-slide[aria-hidden="false"] :is(.saturn-scene, .hero-sun)')).toHaveCSS('animation-name', /saturn-drift|solar-rotation/);
+  const activeHero = page.locator('.orbit-slide[aria-hidden="false"] .saturn-scene, .orbit-slide[aria-hidden="false"] .hero-sun-sphere[data-ready="true"]');
+  await expect(activeHero).toBeVisible();
   const overview = page.locator('#overview');
   await overview.scrollIntoViewIfNeeded();
   await expect(overview).toHaveAttribute('data-revealed', '');
@@ -119,17 +121,18 @@ test('hero content is actionable and a section entrance runs once', async ({ pag
   await expect(page.locator('#accounts-title')).toBeFocused();
 });
 
-test('the transit pauses when the system requests reduced motion and keeps the slider usable', async ({ page }) => {
+test('the transit continues playing when the device requests reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await preview(page);
-  await page.goto('/exoplanets');
+  await page.goto('/#overview');
   const demo = demoRegion(page);
   await demo.getByRole('button', {name:'Play transit'}).click();
   await page.emulateMedia({reducedMotion:'reduce'});
   const position = demo.getByRole('slider');
   await expect(demo.getByRole('button', {name:'Play transit'})).toHaveCount(0);
   const first = await position.inputValue();
-  await expect(position).toHaveValue(first);
+  await expect.poll(() => position.inputValue()).not.toBe(first);
+  await demo.getByRole('button', {name:'Pause transit'}).click();
   await position.press('End');
   await expect(position).toHaveValue('150');
 });
@@ -141,7 +144,7 @@ test('local reduced motion allows manual use at 200% text and high contrast', as
     reduced_motion: true, high_contrast: true, text_scale: 200,
   })), preferenceKey);
   await preview(page);
-  await page.goto('/exoplanets');
+  await page.goto('/#overview');
   const demo = demoRegion(page);
   const play = demo.getByRole('button', { name: 'Play transit' });
   const slider = demo.getByRole('slider');
@@ -160,5 +163,5 @@ test('the landing sections remain available without IntersectionObserver', async
   await expect(page.locator('#destinations-title')).toBeFocused();
   await expect(page.locator('#destinations')).toHaveCSS('opacity', '1');
   await expect(demoRegion(page)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Explore Researcher' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Learn more about the Researcher role' })).toBeVisible();
 });

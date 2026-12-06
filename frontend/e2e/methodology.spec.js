@@ -14,7 +14,7 @@ for (const [role, width] of [['Explorer', 390], ['Researcher', 1440]]) {
     await page.goBack();
     await expect(page).toHaveURL(/\/methodology$/);
     await page.goBack();
-    await expect(page).toHaveURL(/\/exoplanets$/);
+    await expect(page).toHaveURL(/\/exoplanets\/catalog$/);
     await page.goForward();
     await expect(page).toHaveURL(/\/methodology$/);
   });
@@ -30,20 +30,20 @@ test('public navigation opens a keyboard-ready architecture with honest service 
   const architecture = page.getByRole('region', { name: 'System Architecture', exact: true });
   await expect(architecture).toBeFocused();
   const legend = architecture.locator('dl').first();
-  for (const label of ['Repository verified', 'Implemented · live unverified', 'Conditional or unavailable', 'Planned or incomplete']) {
+  for (const label of ['Verified artifact', 'Configured service', 'Runtime dependent', 'Incomplete or roadmap']) {
     await expect(legend).toContainText(label);
   }
   const node = architecture.getByRole('button', { name: /Python scientific API/ });
   await node.click();
   await expect(node).toHaveAttribute('aria-pressed', 'true');
   const detail = architecture.getByRole('region', { name: 'Selected architecture component' });
-  await expect(detail).toContainText('Implemented · live unverified');
-  await architecture.getByRole('button', { name: /Azure demo deployment/ }).click();
-  await expect(detail).toContainText('A GitHub Actions workflow builds the public demo');
-  await architecture.getByRole('button', { name: /Storage and identity roadmap/ }).click();
-  await expect(detail).toContainText('Planned or incomplete');
+  await expect(detail).toContainText('Configured service');
+  await architecture.getByRole('button', { name: /Azure App Service/ }).click();
+  await expect(detail).toContainText('GitHub Actions builds the frontend');
+  await architecture.getByRole('button', { name: /Light-curve Gold/ }).click();
+  await expect(detail).toContainText('Incomplete or roadmap');
   await architecture.getByText('Read the full architecture as text').click();
-  await expect(architecture.getByText('A user CSV goes to a worker in the same browser tab.', { exact: false })).toBeVisible();
+  await expect(architecture.getByText('User CSV and Parquet files stay in browser Web Workers', { exact: false })).toBeVisible();
   const protectedLink = page.getByRole('link', { name: 'Explore Scientific Analytics' });
   await protectedLink.click();
   await expect(page).toHaveURL(/\/login$/);
@@ -58,7 +58,7 @@ test('pipeline and searchable catalog distinguish entities and unavailable produ
   await domain.selectOption({ label: 'Light curves' });
   await pipeline.getByRole('button', { name: /^Gold/ }).click();
   await expect(detail).toContainText('Gold light-curve product incomplete');
-  await expect(detail).toContainText('no Gold light-curve product is tracked');
+  await expect(detail).toContainText('light-curve Gold serving directory is currently empty');
   await expect(pipeline.getByText('17,594', { exact: true })).toBeVisible();
   await expect(pipeline.getByText('1,231', { exact: true })).toBeVisible();
   await expect(pipeline.getByText('87', { exact: true })).toBeVisible();
@@ -68,12 +68,12 @@ test('pipeline and searchable catalog distinguish entities and unavailable produ
   await expect(detail).toContainText('Curated pair and quality indexes');
   await domain.selectOption({ label: 'Scientific literature' });
   await pipeline.getByRole('button', { name: /^Downstream/ }).click();
-  await expect(detail).toContainText('Gold retrieval bundle');
-  await expect(detail).toContainText('no verified live search for documents or external papers');
+  await expect(detail).toContainText('Research Center services');
+  await expect(detail).toContainText('Crossref /api/research/papers lookup');
   await pipeline.getByText('Read all domain pipelines as text').click();
   await expect(pipeline.getByRole('heading', { name: 'Exoplanet catalogs' })).toBeVisible();
 
-  const catalog = page.getByRole('region', { name: 'Scientific Data Catalog' });
+  const catalog = page.getByRole('region', { name: 'Scientific Data & Databases' });
   await catalog.getByRole('combobox', { name: 'Dataset domain' }).selectOption('Exoplanets');
   await catalog.getByRole('combobox', { name: 'File format' }).selectOption('CSV');
   await expect(catalog.getByRole('status')).toContainText('2 of 12 datasets');
@@ -95,20 +95,24 @@ test('preview roles share metrics and status, and Researcher has extra reference
     await preview(page, role);
     await workspaceLink(page, 'Behind the Science');
     const toc = page.getByRole('navigation', { name: 'Behind the Science sections' });
-    await toc.getByRole('link', { name: 'AI & Methodology' }).click();
+    await toc.getByRole('link', { name: 'AI & Scientific Methodology' }).click();
     const evaluations = page.getByRole('table', { name: 'Offline DynamicEarthNet test evidence by release' });
     await expect(evaluations.getByRole('row', { name: /paired-land-cover-v1/ })).toContainText('13.81%');
     await expect(evaluations.getByRole('row', { name: /change-sentinel-v2/ })).toContainText('13.08%');
     summaries.push(await evaluations.getByRole('row').allTextContents());
     await expect(page.getByText(/group[s]? mission and star/)).toHaveCount(role === 'Researcher' ? 1 : 0);
-    await toc.getByRole('link', { name: 'Scientific Integrity' }).click();
-    const integrity = page.getByRole('region', { name: 'Scientific Integrity' });
+    await toc.getByRole('link', { name: 'Validation & Scientific Integrity' }).click();
+    const integrity = page.getByRole('region', { name: 'Validation & Scientific Integrity' });
     await expect(integrity).toBeFocused();
-    await expect(integrity).toContainText('Catalog rows include candidates and false positives');
-    await expect(integrity).toContainText('worker in the current tab');
+    await expect(integrity).toContainText('Catalog cohorts keep candidates and false positives distinct');
+    await expect(integrity).toContainText('browser Web Workers without transmitting uploaded user datasets to any server');
     await expect(integrity.getByRole('heading', { name: 'Reproduce the scientific snapshot' })).toHaveCount(role === 'Researcher' ? 1 : 0);
     await page.getByRole('link', { name: 'Explore Scientific Analytics' }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Scientific Analytics' })).toBeVisible();
+    if (role === 'Explorer') {
+      await expect(page.getByRole('dialog')).toContainText('Analytics & Insights requires a Researcher account.');
+    } else {
+      await expect(page.getByRole('heading', { level: 1, name: 'Scientific Analytics' })).toBeVisible();
+    }
   }
   expect(summaries[0]).toEqual(summaries[1]);
 });
@@ -122,11 +126,11 @@ test.describe('narrow methodology', () => {
     await expect(architecture).toBeFocused();
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    const node = architecture.getByRole('button', { name: /Offline snapshot generator/ });
+    const node = architecture.getByRole('button', { name: /Deterministic snapshot builder/ });
     await expect(node).toBeFocused();
     expect(await node.evaluate((element) => element.matches(':focus-visible'))).toBe(true);
     await page.keyboard.press('Enter');
-    await expect(architecture.getByRole('region', { name: 'Selected architecture component' })).toContainText('bounded statistics');
+    await expect(architecture.getByRole('region', { name: 'Selected architecture component' })).toContainText('bounded cohort statistics');
     await expect(architecture.getByText('Read the full architecture as text')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(2);
   });

@@ -12,8 +12,8 @@ on:
       - 'src/nvip_imagery/change_upload.py'
       - 'src/nvip_imagery/data_paths.py'
       - 'src/nvip_imagery/yolo_pairs.py'
-      - 'models/rgb-change-v2/**'
-      - 'models/rgb-change-v3/**'
+      - 'src/nvip_imagery/vegetation_change.py'
+      - 'src/nvip_imagery/translation_inference.py'
       - 'src/nvip_imagery/registered_inference.py'
       - 'src/nvip_imagery/registration.py'
       - 'src/nvip_imagery/lighting.py'
@@ -64,15 +64,21 @@ jobs:
             src/nvip_imagery/__init__.py src/nvip_imagery/city_cover.py src/nvip_imagery/relative_cover.py src/nvip_imagery/change_prediction.py \
             src/nvip_imagery/change_upload.py src/nvip_imagery/data_paths.py src/nvip_imagery/yolo_pairs.py \
             src/nvip_imagery/registered_inference.py src/nvip_imagery/registration.py src/nvip_imagery/lighting.py src/nvip_imagery/robust_policy.py \
-            models/rgb-change-v2 models/rgb-change-v3 \
+            src/nvip_imagery/vegetation_change.py src/nvip_imagery/translation_inference.py \
             | tar -x -C "$package_dir"
           mkdir "$package_dir/frontend"
           cp -R frontend/dist "$package_dir/frontend/dist"
+          for chapter in 1 2 3; do
+            asset="audio/narration/starlight-$chapter.mp3"
+            test -s "$package_dir/frontend/dist/$asset"
+            cmp "frontend/public/$asset" "$package_dir/frontend/dist/$asset"
+          done
           printf '%s\n' "$GITHUB_SHA" > "$package_dir/AI/deployment-commit.txt"
           python -m pip install --disable-pip-version-check --only-binary=:all: --no-compile \
             --target "$package_dir/.python_packages" -r AI/runtime-requirements.txt
           (
             cd "$package_dir"
+            PYTHONPATH="$PWD/.python_packages" python -B -c 'import subprocess,sys,wave,io; audio=subprocess.run([sys.executable,"AI/speech_worker.py"],input=b"Welcome to the observatory.",capture_output=True,check=True,timeout=15).stdout; assert wave.open(io.BytesIO(audio)).getnframes()>1000'
             python -B -m AI.rag.assets
             python -B -c 'from AI.studentchatbot import StudentKnowledgeStore; assert StudentKnowledgeStore().cards'
             PYTHONPATH="$PWD/.python_packages" OPENBLAS_NUM_THREADS=1 python -B -c 'from AI.rag.assistant import get_assistant; r=get_assistant().answer("What is a transit?"); assert r["status"] == "answered" and r["citations"]'
@@ -88,7 +94,7 @@ jobs:
           temp = Path(os.environ['RUNNER_TEMP'])
           with Image.open('AI/static/examples/satellite-2018.jpg') as before, Image.open('AI/static/examples/satellite-2019.jpg') as after:
               catalog = load_satellite_model()
-              assert {m['id'] for m in catalog.options} == {'change-sentinel-v2', 'change-imagenet-v2', 'change-yolo-v2', 'change-registered-v3'}
+              assert catalog.active is None and len(catalog.options) == 1 and catalog.options[0]['id'] == catalog.default
               for option in catalog.options:
                   result = catalog.predict(before, after, model_id=option['id'])
                   assert result['model_id'] == option['id'] and result['valid_pixels'] > 0
@@ -98,7 +104,7 @@ jobs:
           with Image.open(temp / 'earlier.heic') as heic:
               assert heic.format == 'HEIF' and heic.convert('RGB').size == (605, 680)
           PY
-            zip -q -r "$GITHUB_WORKSPACE/demo.zip" AI frontend src models .python_packages
+            zip -q -r "$GITHUB_WORKSPACE/demo.zip" AI frontend src .python_packages
           )
       - name: Sign in with GitHub OIDC
         id: azure-login
@@ -147,6 +153,13 @@ jobs:
           cmp "$RUNNER_TEMP/landing.html" "$RUNNER_TEMP/catalog.html"
           asset=$(python -c 'import re,sys; print(re.search(r"src=\"(/assets/[^\"]+\.js)\"",open(sys.argv[1]).read()).group(1))' "$RUNNER_TEMP/landing.html")
           curl --fail --silent --show-error --max-time 20 "https://$host$asset" -o /dev/null
+          for chapter in 1 2 3; do
+            asset="audio/narration/starlight-$chapter.mp3"
+            media_type=$(curl --fail --silent --show-error --max-time 20 \
+              --output "$RUNNER_TEMP/starlight-$chapter.mp3" --write-out '%{content_type}' "https://$host/$asset")
+            test "$media_type" = 'audio/mpeg'
+            cmp "frontend/public/$asset" "$RUNNER_TEMP/starlight-$chapter.mp3"
+          done
           sql_server=$(az webapp config appsettings list --resource-group "$AZURE_RESOURCE_GROUP" --name "$AZURE_EXOPLANET_APP" \
             --query "[?name=='NVIP_SQL_SERVER'].value | [0]" --output tsv)
           curl --fail --silent --show-error --max-time 30 --retry 4 --retry-max-time 150 \
@@ -156,12 +169,26 @@ jobs:
             "$RUNNER_TEMP/catalog.json" > /dev/null
           curl --fail --max-time 20 --retry 3 --retry-all-errors -H 'Content-Type: application/json' -d '{"mission":"Kepler","period_days":9.488,"duration_hr":2.9575,"depth_ppm":615.8}' "https://$host/api/classify/tabular"
           curl --fail --max-time 30 --retry 2 --retry-all-errors "https://$host/earth/change-detection" -o /dev/null
-          for model in $(jq -r '.models[].id' models/rgb-change-v2/catalog.json); do
+          jq -e '(.satellite_models | length == 1) and .satellite_models[0].label == "Vegetation change"
+            and .satellite_models[0].id == .satellite_default_model' "$RUNNER_TEMP/health.json" > /dev/null
+          for model in $(jq -r '.satellite_models[].id' "$RUNNER_TEMP/health.json"); do
             curl --fail --max-time 60 --retry 2 --retry-all-errors \
               -F "before=@$RUNNER_TEMP/earlier.heic;type=image/heic" \
               -F "after=@$RUNNER_TEMP/later.webp;type=image/webp" \
               "https://$host/api/v1/images/predict-change?previews=1&model=$model" \
-              | python -c 'import json,sys; result=json.load(sys.stdin); assert result["model_id"] == sys.argv[1]; geometry=result["input_geometry"]; assert geometry["earlier_resized"] and geometry["before_dimensions"] == [605,680] and geometry["comparison_dimensions"] == [598,665]; assert result["overlay_png"].startswith("data:image/png;base64,") and len(result["previews"]) == 2; print(result["model_id"], geometry)' "$model"
+              | python -c '
+          import json, sys
+          result = json.load(sys.stdin)
+          assert result["model_id"] == sys.argv[1]
+          geometry = result["input_geometry"]
+          assert geometry["earlier_resized"] and geometry["before_dimensions"] == [605, 680]
+          assert geometry["comparison_dimensions"] == [598, 665]
+          assert result["overlay_png"].startswith("data:image/png;base64,") and len(result["previews"]) == 2
+          assert isinstance(result["alignment"], dict)
+          assert result["valid_pixels"] > 0 or result["inconclusive_reason"]
+          assert result["water_assessment"] == "inconclusive"
+          print(result["model_id"], geometry)
+          ' "$model"
           done
       - name: Read startup errors if deployment fails
         if: failure() && steps.azure-login.outcome == 'success'

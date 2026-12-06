@@ -1,0 +1,1356 @@
+{
+  "summary": {
+    "bitemporal": {
+      "eligible_events": [
+        "EMSR427_AOI03_DEL_PRODUCT",
+        "EMSR446_AOI01_DEL_MONIT04"
+      ],
+      "metrics": {
+        "gain_precision": {
+          "estimate": null,
+          "ci95": null,
+          "defined_draws": 0
+        },
+        "gain_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "gain_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "gain_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "loss_precision": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "stable_dry_false_flag": {
+          "estimate": 0.09231815578465064,
+          "ci95": [
+            0.0,
+            0.09521172518182154
+          ],
+          "defined_draws": 2000
+        },
+        "stable_water_false_flag": {
+          "estimate": 0.24112554112554116,
+          "ci95": [
+            0.0,
+            0.24120115277217816
+          ],
+          "defined_draws": 2000
+        }
+      },
+      "directional_F1": 0.0,
+      "rgb_v2_paired_delta_ci95": [
+        -0.009732360097323601,
+        0.0
+      ],
+      "rgb_date_paired_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "per_date": {
+      "eligible_events": [
+        "EMSR427_AOI03_DEL_PRODUCT",
+        "EMSR446_AOI01_DEL_MONIT04"
+      ],
+      "metrics": {
+        "gain_precision": {
+          "estimate": 0.01350159033938382,
+          "ci95": [
+            0.0,
+            0.013595583098357641
+          ],
+          "defined_draws": 2000
+        },
+        "gain_recall": {
+          "estimate": 0.04604051565377532,
+          "ci95": [
+            0.0,
+            0.047619047619047616
+          ],
+          "defined_draws": 2000
+        },
+        "gain_F1": {
+          "estimate": 0.020754644112420836,
+          "ci95": [
+            0.0,
+            0.02103112698259642
+          ],
+          "defined_draws": 2000
+        },
+        "gain_IoU": {
+          "estimate": 0.010598963544844691,
+          "ci95": [
+            0.0,
+            0.010742871056693406
+          ],
+          "defined_draws": 2000
+        },
+        "loss_precision": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "loss_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "loss_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "stable_dry_false_flag": {
+          "estimate": 0.08970504009163803,
+          "ci95": [
+            0.08424705578321705,
+            0.2638398115429918
+          ],
+          "defined_draws": 2000
+        },
+        "stable_water_false_flag": {
+          "estimate": 0.060695626212867594,
+          "ci95": [
+            0.0,
+            0.060714659021338234
+          ],
+          "defined_draws": 2000
+        }
+      },
+      "directional_F1": 0.012775396697068972,
+      "rgb_v2_paired_delta_ci95": [
+        0.0,
+        0.0037286715495983246
+      ],
+      "rgb_date_paired_delta_ci95": [
+        0.0,
+        0.013461031646921926
+      ]
+    },
+    "rgb_date": {
+      "eligible_events": [
+        "EMSR427_AOI03_DEL_PRODUCT",
+        "EMSR446_AOI01_DEL_MONIT04"
+      ],
+      "metrics": {
+        "gain_precision": {
+          "estimate": null,
+          "ci95": null,
+          "defined_draws": 0
+        },
+        "gain_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "gain_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "gain_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "loss_precision": {
+          "estimate": null,
+          "ci95": null,
+          "defined_draws": 0
+        },
+        "loss_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "stable_dry_false_flag": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "stable_water_false_flag": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        }
+      },
+      "directional_F1": 0.0,
+      "rgb_v2_paired_delta_ci95": [
+        -0.009732360097323601,
+        0.0
+      ],
+      "rgb_date_paired_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "rgb_v2": {
+      "eligible_events": [
+        "EMSR427_AOI03_DEL_PRODUCT",
+        "EMSR446_AOI01_DEL_MONIT04"
+      ],
+      "metrics": {
+        "gain_precision": {
+          "estimate": 0.008431703204047217,
+          "ci95": [
+            0.008431703204047217,
+            0.008431703204047217
+          ],
+          "defined_draws": 1513
+        },
+        "gain_recall": {
+          "estimate": 0.027624309392265192,
+          "ci95": [
+            0.0,
+            0.02857142857142857
+          ],
+          "defined_draws": 2000
+        },
+        "gain_F1": {
+          "estimate": 0.012919896640826873,
+          "ci95": [
+            0.0,
+            0.013020833333333334
+          ],
+          "defined_draws": 2000
+        },
+        "gain_IoU": {
+          "estimate": 0.006501950585175552,
+          "ci95": [
+            0.0,
+            0.006553079947575359
+          ],
+          "defined_draws": 2000
+        },
+        "loss_precision": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1502
+        },
+        "loss_recall": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 1513
+        },
+        "loss_F1": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "loss_IoU": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "defined_draws": 2000
+        },
+        "stable_dry_false_flag": {
+          "estimate": 0.06701030927835051,
+          "ci95": [
+            0.0546018385203234,
+            0.4628975265017668
+          ],
+          "defined_draws": 2000
+        },
+        "stable_water_false_flag": {
+          "estimate": 0.03058665472458576,
+          "ci95": [
+            0.0,
+            0.03059624602427989
+          ],
+          "defined_draws": 2000
+        }
+      },
+      "directional_F1": 0.009066183136899365,
+      "rgb_v2_paired_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "rgb_date_paired_delta_ci95": [
+        0.0,
+        0.009732360097323601
+      ]
+    }
+  },
+  "selection": {
+    "EMSR427_AOI03_DEL_PRODUCT": {
+      "center": [
+        415500.0,
+        6476970.0
+      ],
+      "clear_gain": 145,
+      "clear_loss": 0
+    },
+    "EMSR347_07ZOMBA_DEL_v2": {
+      "reason": "no disjoint window containing clear reference changes"
+    },
+    "EMSR446_AOI01_DEL_MONIT04": {
+      "center": [
+        483300.0,
+        152550.0
+      ],
+      "clear_gain": 369,
+      "clear_loss": 666
+    }
+  },
+  "sources": [
+    {
+      "partition": "test",
+      "date_pair": [
+        {
+          "event": "EMSR427_AOI03_DEL_PRODUCT",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR427_AOI03_DEL_PRODUCT.tif",
+          "reference_sha256": "c9982c42dd7be1721fed16b9555ddf4ef7fa094b52faadd7018e9f038fd249df",
+          "item": "S2B_33VVE_20200219_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/SCL.tif"
+          },
+          "date": "2020-02-19",
+          "TCI_item": "S2B_33VVE_20200219_0_L2A"
+        },
+        {
+          "event": "EMSR427_AOI03_DEL_MONIT01",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR427_AOI03_DEL_MONIT01.tif",
+          "reference_sha256": "1ce3bf01fcc74e379aa68ad81a65c5b02beea7beee5a3ac76c6abf014ab44ccd",
+          "item": "S2A_33VVE_20200221_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/SCL.tif"
+          },
+          "date": "2020-02-21",
+          "TCI_item": "S2A_33VVE_20200221_0_L2A"
+        }
+      ],
+      "crs": "EPSG:32633",
+      "transform": [
+        30.0,
+        0.0,
+        412140.0,
+        0.0,
+        -30.0,
+        6480330.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        13.553179765292606,
+        58.42529340912094
+      ],
+      "usable_cells": 302,
+      "array_sha256": "e60af992bc84b222951071880f1062e9c81bb597482db41757a99cdf49f9b1d5"
+    },
+    {
+      "partition": "test",
+      "date_pair": [
+        {
+          "event": "EMSR446_AOI01_DEL_MONIT04",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR446_AOI01_DEL_MONIT04.tif",
+          "reference_sha256": "bfb6c4e981509c1a5a8ab00f20d58c547b16960ffe2bb2351b3e5b040fc12fb5",
+          "item": "HLS.S30.T36NVG.2020230T075621.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.Fmask.tif"
+          },
+          "date": "2020-08-17",
+          "TCI_item": "S2A_36NVG_20200817_0_L2A"
+        },
+        {
+          "event": "EMSR446_AOI01_DEL_MONIT05",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR446_AOI01_DEL_MONIT05.tif",
+          "reference_sha256": "6ac770608f251d0624870cb68b629ceed511d9547e9277448ce668f14ab47674",
+          "item": "HLS.S30.T36NVG.2020235T075609.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.Fmask.tif"
+          },
+          "date": "2020-08-22",
+          "TCI_item": "S2B_36NVG_20200822_0_L2A"
+        }
+      ],
+      "crs": "EPSG:32636",
+      "transform": [
+        30.0,
+        0.0,
+        479940.0,
+        0.0,
+        -30.0,
+        155910.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        32.84987822834276,
+        1.3801602565537623
+      ],
+      "usable_cells": 32221,
+      "array_sha256": "22cbcb0b1ce502bcf0d51b7db4551394184cce008bd03183e4309fedb16f21ca"
+    }
+  ],
+  "results": [
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 41,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          0,
+          31,
+          12
+        ],
+        "loss": [
+          0,
+          33,
+          0
+        ],
+        "dry": [
+          58,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.2049469964664311,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 41,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 41,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          9,
+          1741,
+          341
+        ],
+        "loss": [
+          0,
+          601,
+          519
+        ],
+        "dry": [
+          773,
+          9029
+        ],
+        "water": [
+          1569,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.005142857142857143,
+          "recall": 0.025714285714285714,
+          "F1": 0.008571428571428572,
+          "IoU": 0.00430416068866571
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.0856130246981947,
+        "water_false_flag": 0.07028625184786991
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 41,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          74,
+          350
+        ],
+        "loss": [
+          0,
+          7911,
+          519
+        ],
+        "dry": [
+          714,
+          9029
+        ],
+        "water": [
+          7271,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.07907852475357183,
+        "water_false_flag": 0.3257178694619899
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 42,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          0,
+          10,
+          12
+        ],
+        "loss": [
+          0,
+          47,
+          0
+        ],
+        "dry": [
+          50,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.17667844522968199,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 42,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 42,
+      "threshold": 0.5,
+      "counts": {
+        "gain": [
+          4,
+          1750,
+          346
+        ],
+        "loss": [
+          0,
+          886,
+          519
+        ],
+        "dry": [
+          880,
+          9029
+        ],
+        "water": [
+          1756,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.002280501710376283,
+          "recall": 0.011428571428571429,
+          "F1": 0.0038022813688212928,
+          "IoU": 0.0019047619047619048
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.09746372798759552,
+        "water_false_flag": 0.07866326210634772
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 42,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          767,
+          519
+        ],
+        "dry": [
+          73,
+          9029
+        ],
+        "water": [
+          694,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.008085059253516448,
+        "water_false_flag": 0.031089011333602114
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "per_date",
+      "seed": 43,
+      "threshold": 0.3,
+      "counts": {
+        "gain": [
+          0,
+          6,
+          12
+        ],
+        "loss": [
+          0,
+          122,
+          0
+        ],
+        "dry": [
+          116,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": null,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.4098939929328622,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "bitemporal",
+      "seed": 43,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": null,
+          "recall": null,
+          "F1": null,
+          "IoU": null
+        },
+        "dry_false_flag": 0.0,
+        "water_false_flag": 0.0
+      },
+      "observed": 302
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "per_date",
+      "seed": 43,
+      "threshold": 0.3,
+      "counts": {
+        "gain": [
+          37,
+          1072,
+          313
+        ],
+        "loss": [
+          0,
+          298,
+          519
+        ],
+        "dry": [
+          629,
+          9029
+        ],
+        "water": [
+          741,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": 0.033363390441839495,
+          "recall": 0.10571428571428572,
+          "F1": 0.05071967100753941,
+          "IoU": 0.026019690576652602
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.06966441466386089,
+        "water_false_flag": 0.03319446310979707
+      },
+      "observed": 32221
+    },
+    {
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "bitemporal",
+      "seed": 43,
+      "threshold": null,
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          9995,
+          519
+        ],
+        "dry": [
+          1792,
+          9029
+        ],
+        "water": [
+          8188,
+          22323
+        ]
+      },
+      "metrics": {
+        "gain": {
+          "precision": null,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "loss": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "F1": 0.0,
+          "IoU": 0.0
+        },
+        "dry_false_flag": 0.19847159153837635,
+        "water_false_flag": 0.3667965775209425
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 41,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          139,
+          0
+        ],
+        "dry": [
+          131,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 42,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          139,
+          0
+        ],
+        "dry": [
+          131,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 43,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          139,
+          0
+        ],
+        "dry": [
+          131,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 41,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 42,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 43,
+      "event": "EMSR427_AOI03_DEL_PRODUCT",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          12
+        ],
+        "loss": [
+          0,
+          0,
+          0
+        ],
+        "dry": [
+          0,
+          283
+        ],
+        "water": [
+          0,
+          7
+        ]
+      },
+      "observed": 302
+    },
+    {
+      "seed": 41,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          10,
+          1176,
+          340
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          493,
+          9029
+        ],
+        "water": [
+          683,
+          22323
+        ]
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 42,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          10,
+          1176,
+          340
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          493,
+          9029
+        ],
+        "water": [
+          683,
+          22323
+        ]
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 43,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_v2",
+      "counts": {
+        "gain": [
+          10,
+          1176,
+          340
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          493,
+          9029
+        ],
+        "water": [
+          683,
+          22323
+        ]
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 41,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          0,
+          9029
+        ],
+        "water": [
+          0,
+          22323
+        ]
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 42,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          0,
+          9029
+        ],
+        "water": [
+          0,
+          22323
+        ]
+      },
+      "observed": 32221
+    },
+    {
+      "seed": 43,
+      "event": "EMSR446_AOI01_DEL_MONIT04",
+      "head": "rgb_date",
+      "counts": {
+        "gain": [
+          0,
+          0,
+          350
+        ],
+        "loss": [
+          0,
+          0,
+          519
+        ],
+        "dry": [
+          0,
+          9029
+        ],
+        "water": [
+          0,
+          22323
+        ]
+      },
+      "observed": 32221
+    }
+  ]
+}

@@ -15,7 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from nvip_imagery.change_prediction import ChangePredictor, DEFAULT_RELEASE, draw_overlay
+from nvip_imagery.change_prediction import ChangeModelCatalog, draw_overlay
 from nvip_imagery.yolo_pairs import digest
 from serve_change_model import Handler, ROUTE, read_parts
 
@@ -37,36 +37,15 @@ def multipart(parts):
 
 
 class ContractTests(unittest.TestCase):
-    def test_water_catalog_ships_the_three_validation_finalists(self):
-        releases = ROOT / "AI/models/rgb-change-v2"
-        catalog = json.loads((releases / "catalog.json").read_text())
-        report = json.loads((ROOT / "docs/research/hassan-gebril/results/water-change-benchmark.json").read_text())
-        selected = report["ranking"][:3]
-        ids = [model["id"] for model in catalog["models"]]
-        self.assertEqual(ids, [f"change-{name}-v2" for name in selected])
-        self.assertEqual(catalog["default"], ids[0])
-        self.assertEqual(len(set(ids)), 3)
-        for model_id, name in zip(ids, selected):
-            release = releases / model_id
-            manifest = json.loads((release / "manifest.json").read_text())
-            onnx = json.loads((release / "onnx-manifest.json").read_text())
-            self.assertEqual(onnx["sha256"], digest(release / "model.onnx"))
-            self.assertEqual(onnx["source_sha256"], manifest["sha256"])
-            self.assertEqual(manifest["water_threshold"], report["thresholds"][name])
-            self.assertEqual(manifest["benchmark"]["water_precision"], report["test"][name]["water_precision"])
-            self.assertEqual(manifest["benchmark"]["change_miou"], report["test"][name]["macro_iou"])
-
-    def test_artifact_matches_manifest(self):
-        meta = json.loads((DEFAULT_RELEASE/"manifest.json").read_text())
-        self.assertEqual(meta["sha256"], digest(DEFAULT_RELEASE/"model.pt"))
-        self.assertEqual(meta["output_size"], 256)
-        report_path = ROOT / "docs/research/hassan-gebril/results/paired-model-benchmark.json"
-        report = json.loads(report_path.read_text())
-        self.assertEqual(meta["sha256"], report["artifact_sha256"])
-        self.assertEqual(meta["candidate"], report["winner"])
-        selected = report["candidates"][report["winner"]]
-        self.assertEqual(meta["input_size"], selected["size"])
-        self.assertEqual(meta["benchmark"]["change_miou"], selected["test"]["macro_iou"])
+    def test_task_catalog_is_lazy_and_pins_both_artifacts(self):
+        catalog = ChangeModelCatalog()
+        self.assertIsNone(catalog.active)
+        self.assertEqual(catalog.options, [{"id": catalog.default, "label": "Vegetation change"}])
+        meta = json.loads((catalog.root / "onnx-manifest.json").read_bytes())
+        self.assertEqual(meta["sha256"], digest(catalog.root / "model.onnx"))
+        self.assertEqual(meta["encoder_sha256"], digest(catalog.root / "encoder.bin"))
+        self.assertEqual(meta["source_sha256"], catalog.settings["sha256"])
+        self.assertEqual(catalog.settings["water_assessment"], "inconclusive")
 
     def test_overlay_transparency_and_overlapping_colors(self):
         bits = np.full((4, 4), 6, dtype=np.uint8)
@@ -86,13 +65,11 @@ class ContractTests(unittest.TestCase):
                 read_parts(*multipart(parts))
 
 
-@unittest.skipUnless(importlib.util.find_spec("torch"), "PyTorch is optional for the repository's data-only CI")
+@unittest.skipUnless(importlib.util.find_spec("onnxruntime") and importlib.util.find_spec("cv2"), "Requires the imagery runtime")
 class PredictorTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        import torch
-        torch.set_num_threads(2)
-        cls.runtime = ChangePredictor()
+        cls.runtime = ChangeModelCatalog()
         cls.a = Image.fromarray(np.random.default_rng(4).integers(1, 255, (64,96,3), dtype=np.uint8))
         cls.b = Image.fromarray(np.random.default_rng(9).integers(1, 160, (64,96,3), dtype=np.uint8))
 

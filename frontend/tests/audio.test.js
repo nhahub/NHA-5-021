@@ -130,11 +130,13 @@ test('shared navigation and menu gestures obey master mute, effects preference, 
 test('preferences default to enabled and accept only validated, versioned browser-local preferences', () => {
   const data = new Map();
   const getStorage = () => ({ getItem: (key) => data.get(key), setItem: (...args) => data.set(...args) });
-  assert.deepEqual(readPreferences(getStorage), { enabled: true, ambient: true, effects: true, ambientVolume: 20, effectsVolume: 30 });
+  assert.deepEqual(readPreferences(getStorage), { enabled: true, ambient: true, effects: true, hoverEffects: true, ambientVolume: 20, effectsVolume: 30, speechVolume: 100 });
   for (const value of ['bad JSON', '{"version":2,"preferences":{"enabled":true}}', 'null']) {
     data.set(storageKey, value);
     assert.deepEqual(readPreferences(getStorage), defaultPreferences);
   }
+  data.set(storageKey, JSON.stringify({ version: 1, preferences: { enabled: true, ambient: true, effects: true, hoverEffects: true, ambientVolume: 20, effectsVolume: 30 } }));
+  assert.deepEqual(readPreferences(getStorage), { ...defaultPreferences, speechVolume: 100 });
   assert.equal(writePreferences({ ...enabled, effects: false, effectsVolume: 0, ambientVolume: 101, account: 'discard' }, getStorage), true);
   assert.deepEqual(JSON.parse(data.get(storageKey)), { version: 1, preferences: { ...enabled, effects: false, effectsVolume: 0 } });
   assert.deepEqual(readPreferences(getStorage), { ...enabled, effects: false, effectsVolume: 0 });
@@ -186,11 +188,11 @@ test('music fetches only after explicit activation, continues across shared rout
   const [landing] = calls.sources;
   assert.equal(landing.loop, true);
   assert.equal(landing.started, true);
-  assert.deepEqual(calls.gains[0].ramps[0], [.048, 3.4]);
+  assert.deepEqual(calls.gains[0].ramps[0], [.024, 3.4]);
   engine.setScope('landing');
   engine.setPreferences({ ...enabled, effects: false, ambientVolume: 55 });
   assert.equal(calls.sources.length, 1);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.132, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.066, 2.12]);
   engine.setScope('exoplanets');
   await flushAudio();
   assert.equal(calls.sources.length, 2);
@@ -267,7 +269,7 @@ test('volume, readiness, rate limits, visibility and cleanup gate tones', async 
   assert.equal(engine.play(audioEvents.analysisComplete), true);
   const [first] = calls.oscillators;
   assert.equal(first.type, 'sine');
-  assert.ok(Math.abs(calls.gains[0].ramps[0][0] - 0.0135) < 1e-10);
+  assert.ok(Math.abs(calls.gains[0].ramps[0][0] - 0.0225) < 1e-10);
   assert.equal(calls.gains[0].ramps[1][0], 0);
   assert.equal(engine.play(audioEvents.navigation), false);
   first.onended();
@@ -279,7 +281,7 @@ test('volume, readiness, rate limits, visibility and cleanup gate tones', async 
   assert.equal(engine.play(audioEvents.navigation), false);
   engine.setPreferences({ ...enabled, effectsVolume: 100 });
   assert.equal(engine.play(audioEvents.navigation), true);
-  assert.equal(calls.gains[1].ramps[0][0], 0.045);
+  assert.equal(calls.gains[1].ramps[0][0], 0.075);
   engine.setVisible(false);
   assert.equal(calls.oscillators[1].onended, null);
   assert.equal(calls.oscillators[1].disconnected, true);
@@ -308,12 +310,12 @@ test('ambient and effects are independent and master mute stops both immediately
   const [first] = calls.sources;
   assert.equal(first.started, true);
   assert.equal(first.loop, true);
-  assert.deepEqual(calls.gains[0].ramps[0], [.24 * .64, 3.4]);
+  assert.deepEqual(calls.gains[0].ramps[0], [.12 * .64, 3.4]);
   assert.equal(calls.contexts.length, 1);
   engine.setPreferences({ ...enabled, ambientVolume: 45 });
   await engine.activate();
   await engine.preview(audioEvents.selection);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.24 * .45, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.12 * .45, 2.12]);
   assert.equal(calls.requests.length, 1);
   engine.setPreferences({ ...enabled, ambient: false });
   assert.equal(first.disconnected, true);
@@ -428,9 +430,9 @@ test('science ducks an active soundscape, including a retiring track, and restor
   const elapsed = await engine.startSonification(owner, { frames: [{ frequency: 330 }], duration: 8, offset: 0, volume: .25 }, () => {});
   assert.equal(elapsed(), 0);
   assert.deepEqual(calls.gains[0].ramps.at(-1), [0, 2.12]);
-  assert.deepEqual(calls.gains[1].ramps.at(-1), [.048 * .08, 2.12]);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [.024 * .08, 2.12]);
   engine.stopSonification(owner);
-  assert.deepEqual(calls.gains[1].ramps.at(-1), [.048, 2.12]);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [.024, 2.12]);
   engine.dispose();
 });
 
@@ -445,13 +447,19 @@ test('one narration ducks music, releases the mix and yields to mute or scientif
   let stops = 0;
   const interrupt = () => { stops++; };
   assert.equal(engine.startNarration(first, interrupt), true);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.048 * .08, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024 * .08, 2.12]);
   assert.equal(engine.startNarration(second, interrupt), true);
   assert.equal(stops, 1);
   engine.stopNarration(first);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.048 * .08, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024 * .08, 2.12]);
   engine.stopNarration(second);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.048, 2.12]);
+  assert.equal(calls.gains[0].ramps.at(-1)[0], .024);
+  engine.setPreferences({ ...enabled, effectsVolume: 0, speechVolume: 100 });
+  assert.equal(engine.startNarration(first, interrupt, undefined, { silenceAmbient: true }), true);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [0, 2.12]);
+  engine.stopNarration(first);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024, 2.12]);
+  engine.setPreferences(enabled);
   engine.startNarration(first, interrupt);
   await engine.startSonification(second, { frames: [{ frequency: 330 }], duration: 8, offset: 0, volume: .25 }, () => {});
   assert.equal(stops, 2);

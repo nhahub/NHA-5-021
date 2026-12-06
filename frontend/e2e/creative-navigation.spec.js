@@ -2,10 +2,10 @@ import { expect } from '@playwright/test';
 import { enterDestination, mockCatalog, openMainMenu, syntheticCandidate, test, workspaceLink } from './helpers/navigation.js';
 
 const workspaces = [
-  ['Exoplanet Explorer', 'Exoplanet Catalog', '/exoplanets'],
-  ['Earth Observation', 'Satellite Gallery', '/earth'],
-  ['Research Center', 'Ask NVIP', '/research'],
-  ['Analytics & Insights', 'Dashboard Builder', '/analytics'],
+  ['Exoplanet Explorer', 'Exoplanet Catalog', '/exoplanets/catalog'],
+  ['Earth Observation', 'Satellite Gallery', '/earth/gallery'],
+  ['Research Center', 'Ask NVIP', '/research/assistant'],
+  ['Analytics & Insights', 'Dashboard Builder', '/analytics/scientific'],
 ];
 
 for (const { label, viewport, role, isMobile } of [
@@ -56,6 +56,13 @@ for (const { label, viewport, role, isMobile } of [
 
       for (const [name, tool, path] of workspaces) {
         await enterDestination(page, name);
+        if (role === 'explorer' && name === 'Analytics & Insights') {
+          const restriction = page.getByRole('dialog');
+          await expect(restriction).toContainText('Analytics & Insights requires a Researcher account.');
+          await restriction.getByRole('button', { name: 'Continue exploring' }).click();
+          await expect(page).toHaveURL('/hub');
+          continue;
+        }
         await expect(page).toHaveURL(path);
         await workspaceLink(page, tool);
         const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });

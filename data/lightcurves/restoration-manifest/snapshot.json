@@ -1,0 +1,30 @@
+{
+  "inventory_units_pending": 0,
+  "products": 168522,
+  "verified": 2970,
+  "verified_bytes": 1398139200,
+  "targets": {
+    "Kepler": {
+      "complete": 189,
+      "in progress": 8025,
+      "no matching product": 0
+    },
+    "TESS": {
+      "complete": 23,
+      "in progress": 6612,
+      "no matching product": 1096
+    }
+  },
+  "product_status": {
+    "Kepler": {
+      "failed": 0,
+      "ok": 2903,
+      "queued": 124999
+    },
+    "TESS": {
+      "failed": 2,
+      "ok": 67,
+      "queued": 40551
+    }
+  }
+}

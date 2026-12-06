@@ -1,0 +1,179 @@
+.role-dialog {
+  --role-tone: #a9d7fa;
+  --role-light: #314f81;
+  position: fixed;
+  inset: 0;
+  width: min(44rem, calc(100vi - 1.5rem));
+  max-width: none;
+  max-height: min(90dvh, 58rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f4f7ff;
+  background: #0a1424;
+  border: 1px solid color-mix(in srgb, var(--role-tone) 42%, #1f2c43);
+  border-radius: clamp(1rem, 4vi, 1.6rem);
+  box-shadow: 0 1.25rem 4.5rem #030710b8;
+  opacity: 0;
+  transform: translateY(.55rem) scale(.985);
+  transition: transform 180ms var(--ease-enter), opacity 180ms ease,
+    display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+.role-dialog[data-role="researcher"] { --role-tone: #d4c1fa; --role-light: #504379; }
+.role-dialog[open] { opacity: 1; transform: none; }
+.role-dialog[data-departing="true"] { transition: none; }
+.role-dialog::backdrop {
+  background: #030814b5;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 180ms ease, display 180ms allow-discrete, overlay 180ms allow-discrete;
+}
+.role-dialog[open]::backdrop { opacity: 1; }
+.role-dialog[data-departing="true"]::backdrop { transition: none; }
+@starting-style {
+  .role-dialog[open] { opacity: 0; transform: translateY(.55rem) scale(.985); }
+  .role-dialog[open]::backdrop { opacity: 0; }
+}
+html:has(.role-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.role-dialog-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 100% 0%, var(--role-light), transparent 60%),
+    linear-gradient(150deg, #101e32, #0a1324 58%, #0b1527);
+}
+.role-dialog-stage .ambient-sky { height: 100%; z-index: -1; opacity: .78; }
+.role-dialog-orbit {
+  position: absolute;
+  z-index: -1;
+  inset: -4rem -5rem auto auto;
+  width: clamp(13rem, 55%, 22rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 39% 56%, #111d33 0 22%, transparent 23%),
+    radial-gradient(ellipse at 41% 48%, color-mix(in srgb, var(--role-tone) 28%, transparent), transparent 65%);
+}
+.role-dialog-orbit i {
+  position: absolute;
+  inset: 29% 12%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--role-tone) 32%, transparent);
+  transform: rotate(-32deg);
+}
+.role-dialog-orbit i:nth-child(2) { inset: 21% 3%; opacity: .6; }
+.role-dialog-orbit i:nth-child(3) { inset: 38% 19%; opacity: .64; }
+.role-dialog-close {
+  position: absolute;
+  z-index: 1;
+  inset: .8rem .8rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: #f4f7ff;
+  background: #101d31;
+  border: 1px solid #60748f;
+  cursor: pointer;
+}
+.role-dialog-close:hover { border-color: var(--role-tone); background: #203452; }
+.role-dialog-content { padding: clamp(1.05rem, 5vi, 2.25rem); }
+.role-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in srgb, var(--role-tone) 65%, transparent);
+  border-radius: .9rem;
+  color: var(--role-tone);
+  background: #111e34;
+  margin-block-end: 1rem;
+}
+.role-dialog h2 {
+  font: 680 clamp(2.15rem, 6vi, 3.65rem)/.98 var(--font-display);
+  letter-spacing: -.05em;
+  margin-block-end: .65rem;
+  overflow-wrap: anywhere;
+}
+.role-dialog-content > p { max-width: 42ch; color: #e3ebfa; }
+.role-dialog-capabilities {
+  display: grid;
+  gap: 1.1rem;
+  margin-block: 1.25rem 1.5rem;
+}
+.role-capability-section {
+  display: grid;
+  gap: .55rem;
+}
+.role-dialog .role-capability-section > h3 {
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--role-tone);
+}
+.role-dialog .role-capability-section--locked > h3 {
+  color: #d4c1fa;
+}
+.role-dialog .role-dialog-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem .7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.role-dialog-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: .6rem .7rem;
+  min-width: 0;
+  border-radius: .65rem;
+  border: 1px solid #425470;
+  background: #0a1424e3;
+  color: #edf3ff;
+  font-size: .84rem;
+  overflow-wrap: anywhere;
+}
+.role-dialog-features li > span {
+  display: grid;
+  gap: .15rem;
+  min-width: 0;
+}
+.role-dialog-features strong {
+  color: #f4f7ff;
+  font-weight: 620;
+  line-height: 1.28;
+}
+.role-dialog-features small {
+  color: #c5d3ea;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.role-dialog-features svg { flex: none; margin-top: .15rem; color: var(--role-tone); }
+.role-dialog-features--locked li { border-color: color-mix(in srgb, #d4c1fa 36%, #2c3852); }
+.role-dialog-features--locked svg { color: #d4c1fa; }
+.role-dialog-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.role-dialog .button.role-dialog-primary { gap: .5rem; background: var(--role-tone); color: #101b2a; border-color: var(--role-tone); }
+.role-dialog .button.role-dialog-primary:hover { background: #f0f5ff; color: #101b2a; border-color: #f0f5ff; }
+.role-dialog .button.role-dialog-secondary { color: #edf3ff; background: #101d31; border-color: #697d99; }
+.role-dialog .button.role-dialog-secondary:hover { color: #fff; border-color: var(--role-tone); background: #203452; }
+.role-dialog :is(button, a):focus-visible { outline: 2px solid var(--role-tone); outline-offset: 3px; }
+:root[data-high-contrast="true"] .role-dialog-stage { background: #08101d; }
+:root[data-high-contrast="true"] .role-dialog-orbit { display: none; }
+:root[data-high-contrast="true"] .role-dialog-features li { border-color: #aebfd9; }
+@media (max-width: 34rem) {
+  .role-dialog .role-dialog-features { grid-template-columns: 1fr; margin-block: .9rem 1.05rem; }
+  .role-dialog-features li { padding: .4rem .65rem; }
+}
+@media (max-width: 23rem) {
+  .role-dialog-actions > .button { width: 100%; }
+}
+:root[data-reduced-motion="true"] .role-dialog,
+:root[data-reduced-motion="true"] .role-dialog::backdrop { transition: none; transform: none; }

@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 
 from AI.transit import screen_plot, numeric_features
 from src.nvip_imagery.change_prediction import structural_change_map
-from src.nvip_imagery.city_cover import analyze_urban_pair
+from src.nvip_imagery.change_prediction import ChangeModelCatalog
 
 
 class ImageEvidenceTests(unittest.TestCase):
@@ -47,16 +47,16 @@ class ImageEvidenceTests(unittest.TestCase):
             Image.open(path / "satellite-2019.jpg") as b,
         ):
             first, second = a.convert("RGB"), b.convert("RGB")
-        fwd = analyze_urban_pair(first, second)
-        rev = analyze_urban_pair(second, first)
-        self.assertEqual(
-            (fwd["gain_pixels"], fwd["loss_pixels"]),
-            (rev["loss_pixels"], rev["gain_pixels"]),
-        )
-        same = analyze_urban_pair(first, first)
-        self.assertEqual(same["gain_pixels"] + same["loss_pixels"], 0)
-        masked = analyze_urban_pair(first, second, Image.new("L", first.size, 0))
-        self.assertEqual(masked["valid_pixels"], 0)
+        predictor = ChangeModelCatalog()
+        for earlier, later in [(first, second), (second, first)]:
+            result = predictor.predict(earlier, later)
+            self.assertEqual(result["water_assessment"], "inconclusive")
+            for direction in ("gain", "loss"):
+                self.assertEqual(result["changes"]["water_"+direction]["pixels"], 0)
+        same = predictor.predict(first, first)
+        self.assertEqual(same["changes"]["vegetation_gain"]["pixels"] + same["changes"]["vegetation_loss"]["pixels"], 0)
+        with self.assertRaisesRegex(ValueError, "No jointly valid"):
+            predictor.predict(first, second, Image.new("L", first.size, 0))
 
     def test_scene_wide_adjustments_and_shift_are_distinguished_from_local_changes(
         self,

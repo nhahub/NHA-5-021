@@ -7,6 +7,8 @@ const scenes = {
   landing: { shootingStar: true, density: 1.35 },
   saturn: { shootingStar: true, glow: '#4e719b' },
   hub: { glow: '#536f99', density: 1.4, radiusScale: 1.5, speedScale: 1.65, twinkleDepth: .25 },
+  roleExplorer: { shootingStar: true, glow: '#426994', density: 1.35, radiusScale: 1.08, speedScale: 1.55 },
+  roleResearch: { shootingStar: true, glow: '#67599b', density: 1.35, radiusScale: 1.08, speedScale: 1.55 },
 };
 
 export default function AmbientSky({ scene }) {

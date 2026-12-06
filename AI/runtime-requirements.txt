@@ -5,3 +5,4 @@ onnxruntime==1.23.2
 tokenizers==0.22.2
 pillow-heif==1.9.0
 pyodbc==5.3.0
+espeakng-loader==0.2.4; sys_platform == "linux"

@@ -1,0 +1,571 @@
+{
+  "reference": "Annual map proxy; 2 geographic clusters, 9 contiguous tiles each. Conditional interval excludes undefined draws. All-pairs metrics count withheld changes as misses.",
+  "provenance": [
+    {
+      "area": {
+        "id": "Chaco-Argentina",
+        "lon": -61.8,
+        "lat": -25.9
+      },
+      "items": [
+        "S2B_20JPS_20200817_1_L2A",
+        "20J-2019",
+        "20J-2020",
+        "S2B_20JPS_20230802_0_L2A",
+        "20J-2022",
+        "20J-2023"
+      ],
+      "transform": [
+        10.0,
+        0.0,
+        616360.0,
+        0.0,
+        -10.0,
+        7138680.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:32720",
+      "sha256": "9668cb8d4a68bc525c9e67a575555c7c5483b3334b2a7cc914ed7bd640b65b2d"
+    },
+    {
+      "area": {
+        "id": "Stung-Treng-Cambodia",
+        "lon": 106.03,
+        "lat": 13.53
+      },
+      "items": [
+        "S2B_48PXV_20200121_1_L2A",
+        "48P-2019",
+        "48P-2020",
+        "S2B_48PXA_20230306_0_L2A",
+        "48P-2022",
+        "48P-2023"
+      ],
+      "transform": [
+        10.0,
+        0.0,
+        607620.0,
+        0.0,
+        -10.0,
+        1499820.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "crs": "EPSG:32648",
+      "sha256": "e9dc7b1c1a4205ceb11dd24bdef52bb218e5ace0aa39846d197bc11c2d581349"
+    }
+  ],
+  "regional": {
+    "Chaco-Argentina": {
+      "valid": 589824,
+      "ref_gain": 0,
+      "ref_loss": 0,
+      "stable_tiles": 9,
+      "old_answered": 9,
+      "revised_answered": 9,
+      "scores": {
+        "v2": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 33.21685791015625
+        },
+        "v31": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 31.880696614583332
+        },
+        "E2": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 18.914173267505785
+        },
+        "revised": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 18.914173267505785
+        },
+        "date": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 6.070285373263888
+        },
+        "paired": {
+          "directional_F1": 0.0,
+          "gain_recall": null,
+          "loss_recall": null,
+          "localization": null,
+          "stable_false_flag": 0.9141710069444443
+        }
+      }
+    },
+    "Stung-Treng-Cambodia": {
+      "valid": 575103,
+      "ref_gain": 623,
+      "ref_loss": 9021,
+      "stable_tiles": 0,
+      "old_answered": 9,
+      "revised_answered": 9,
+      "scores": {
+        "v2": {
+          "directional_F1": 1.8776741914557078,
+          "gain_recall": 14.927768860353131,
+          "loss_recall": 13.246868418135461,
+          "localization": 21.318954790543344,
+          "stable_false_flag": 22.192767291704616
+        },
+        "v31": {
+          "directional_F1": 2.0049805248706978,
+          "gain_recall": 11.396468699839486,
+          "loss_recall": 13.136015962753575,
+          "localization": 19.45250933222729,
+          "stable_false_flag": 20.119584266940663
+        },
+        "E2": {
+          "directional_F1": 3.7044582965466666,
+          "gain_recall": 2.8892455858747996,
+          "loss_recall": 19.68000591213095,
+          "localization": 26.856076316880962,
+          "stable_false_flag": 15.022721953905295
+        },
+        "revised": {
+          "directional_F1": 3.7044582965466666,
+          "gain_recall": 2.8892455858747996,
+          "loss_recall": 19.68000591213095,
+          "localization": 26.856076316880962,
+          "stable_false_flag": 15.022721953905295
+        },
+        "date": {
+          "directional_F1": 1.8578151784100392,
+          "gain_recall": 2.4612092027822365,
+          "loss_recall": 15.885156856224365,
+          "localization": 26.807686990183882,
+          "stable_false_flag": 24.942922475369567
+        },
+        "paired": {
+          "directional_F1": 2.367590075895445,
+          "gain_recall": 0.16051364365971107,
+          "loss_recall": 8.90884233085763,
+          "localization": 15.508779206415042,
+          "stable_false_flag": 9.318506440490529
+        }
+      }
+    }
+  },
+  "overall": {
+    "v2": {
+      "directional_F1": {
+        "percent": 0.77331348015082,
+        "ci95": [
+          0.0,
+          1.8776741914557078
+        ],
+        "paired_delta_vs_v2": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 14.927768860353131,
+        "ci95": [
+          14.927768860353131,
+          14.927768860353131
+        ],
+        "paired_delta_vs_v2": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 13.246868418135461,
+        "ci95": [
+          13.246868418135461,
+          13.246868418135461
+        ],
+        "paired_delta_vs_v2": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 21.318954790543344,
+        "ci95": [
+          21.318954790543344,
+          21.318954790543344
+        ],
+        "paired_delta_vs_v2": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 27.821062025495053,
+        "ci95": [
+          22.192767291704616,
+          33.21685791015625
+        ],
+        "paired_delta_vs_v2": 0.0,
+        "paired_ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      }
+    },
+    "v31": {
+      "directional_F1": {
+        "percent": 0.8017157738855131,
+        "ci95": [
+          0.0,
+          2.0049805248706978
+        ],
+        "paired_delta_vs_v2": 0.02840229373469305,
+        "paired_ci95": [
+          0.0,
+          0.12730633341498998
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 11.396468699839486,
+        "ci95": [
+          11.396468699839486,
+          11.396468699839486
+        ],
+        "paired_delta_vs_v2": -3.531300160513645,
+        "paired_ci95": [
+          -3.531300160513645,
+          -3.531300160513645
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 13.136015962753575,
+        "ci95": [
+          13.136015962753575,
+          13.136015962753575
+        ],
+        "paired_delta_vs_v2": -0.11085245538188637,
+        "paired_ci95": [
+          -0.11085245538188637,
+          -0.11085245538188637
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 19.45250933222729,
+        "ci95": [
+          19.45250933222729,
+          19.45250933222729
+        ],
+        "paired_delta_vs_v2": -1.8664454583160541,
+        "paired_ci95": [
+          -1.8664454583160541,
+          -1.8664454583160541
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 26.124161785467283,
+        "ci95": [
+          20.119584266940663,
+          31.880696614583332
+        ],
+        "paired_delta_vs_v2": -1.6969002400277695,
+        "paired_ci95": [
+          -2.073183024763953,
+          -1.3361612955729179
+        ],
+        "defined_draws": 2000
+      }
+    },
+    "E2": {
+      "directional_F1": {
+        "percent": 2.1174631719362886,
+        "ci95": [
+          0.0,
+          3.7044582965466666
+        ],
+        "paired_delta_vs_v2": 1.3441496917854687,
+        "paired_ci95": [
+          0.0,
+          1.8267841050909588
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 2.8892455858747996,
+        "ci95": [
+          2.8892455858747996,
+          2.8892455858747996
+        ],
+        "paired_delta_vs_v2": -12.038523274478331,
+        "paired_ci95": [
+          -12.038523274478331,
+          -12.038523274478331
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 19.68000591213095,
+        "ci95": [
+          19.68000591213095,
+          19.68000591213095
+        ],
+        "paired_delta_vs_v2": 6.43313749399549,
+        "paired_ci95": [
+          6.43313749399549,
+          6.43313749399549
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 26.856076316880962,
+        "ci95": [
+          26.856076316880962,
+          26.856076316880962
+        ],
+        "paired_delta_vs_v2": 5.537121526337618,
+        "paired_ci95": [
+          5.537121526337618,
+          5.537121526337618
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 17.009483102120146,
+        "ci95": [
+          15.022721953905295,
+          18.914173267505785
+        ],
+        "paired_delta_vs_v2": -10.811578923374906,
+        "paired_ci95": [
+          -14.302684642650465,
+          -7.170045337799321
+        ],
+        "defined_draws": 2000
+      }
+    },
+    "revised": {
+      "directional_F1": {
+        "percent": 2.1174631719362886,
+        "ci95": [
+          0.0,
+          3.7044582965466666
+        ],
+        "paired_delta_vs_v2": 1.3441496917854687,
+        "paired_ci95": [
+          0.0,
+          1.8267841050909588
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 2.8892455858747996,
+        "ci95": [
+          2.8892455858747996,
+          2.8892455858747996
+        ],
+        "paired_delta_vs_v2": -12.038523274478331,
+        "paired_ci95": [
+          -12.038523274478331,
+          -12.038523274478331
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 19.68000591213095,
+        "ci95": [
+          19.68000591213095,
+          19.68000591213095
+        ],
+        "paired_delta_vs_v2": 6.43313749399549,
+        "paired_ci95": [
+          6.43313749399549,
+          6.43313749399549
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 26.856076316880962,
+        "ci95": [
+          26.856076316880962,
+          26.856076316880962
+        ],
+        "paired_delta_vs_v2": 5.537121526337618,
+        "paired_ci95": [
+          5.537121526337618,
+          5.537121526337618
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 17.009483102120146,
+        "ci95": [
+          15.022721953905295,
+          18.914173267505785
+        ],
+        "paired_delta_vs_v2": -10.811578923374906,
+        "paired_ci95": [
+          -14.302684642650465,
+          -7.170045337799321
+        ],
+        "defined_draws": 2000
+      }
+    },
+    "date": {
+      "directional_F1": {
+        "percent": 1.5051614024036954,
+        "ci95": [
+          0.0,
+          1.8578151784100392
+        ],
+        "paired_delta_vs_v2": 0.7318479222528754,
+        "paired_ci95": [
+          -0.019859013045668616,
+          0.7318479222528754
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 2.4612092027822365,
+        "ci95": [
+          2.4612092027822365,
+          2.4612092027822365
+        ],
+        "paired_delta_vs_v2": -12.466559657570894,
+        "paired_ci95": [
+          -12.466559657570894,
+          -12.466559657570894
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 15.885156856224365,
+        "ci95": [
+          15.885156856224365,
+          15.885156856224365
+        ],
+        "paired_delta_vs_v2": 2.638288438088903,
+        "paired_ci95": [
+          2.638288438088903,
+          2.638288438088903
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 26.807686990183882,
+        "ci95": [
+          26.807686990183882,
+          26.807686990183882
+        ],
+        "paired_delta_vs_v2": 5.488732199640538,
+        "paired_ci95": [
+          5.488732199640538,
+          5.488732199640538
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 15.307591300140311,
+        "ci95": [
+          6.070285373263888,
+          24.942922475369567
+        ],
+        "paired_delta_vs_v2": -12.513470725354741,
+        "paired_ci95": [
+          -27.14657253689236,
+          2.750155183664951
+        ],
+        "defined_draws": 2000
+      }
+    },
+    "paired": {
+      "directional_F1": {
+        "percent": 2.2195363358062927,
+        "ci95": [
+          0.0,
+          2.367590075895445
+        ],
+        "paired_delta_vs_v2": 1.4462228556554728,
+        "paired_ci95": [
+          0.0,
+          1.4462228556554728
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "percent": 0.16051364365971107,
+        "ci95": [
+          0.16051364365971107,
+          0.16051364365971107
+        ],
+        "paired_delta_vs_v2": -14.767255216693421,
+        "paired_ci95": [
+          -14.767255216693421,
+          -14.767255216693421
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "percent": 8.90884233085763,
+        "ci95": [
+          8.90884233085763,
+          8.90884233085763
+        ],
+        "paired_delta_vs_v2": -4.338026087277832,
+        "paired_ci95": [
+          -4.338026087277832,
+          -4.338026087277832
+        ],
+        "defined_draws": 1513
+      },
+      "localization": {
+        "percent": 15.508779206415042,
+        "ci95": [
+          15.508779206415042,
+          15.508779206415042
+        ],
+        "paired_delta_vs_v2": -5.810175584128302,
+        "paired_ci95": [
+          -5.810175584128302,
+          -5.810175584128302
+        ],
+        "defined_draws": 1513
+      },
+      "stable_false_flag": {
+        "percent": 5.027714710017661,
+        "ci95": [
+          0.9141710069444443,
+          9.318506440490529
+        ],
+        "paired_delta_vs_v2": -22.79334731547739,
+        "paired_ci95": [
+          -32.30268690321181,
+          -12.874260851214087
+        ],
+        "defined_draws": 2000
+      }
+    }
+  }
+}

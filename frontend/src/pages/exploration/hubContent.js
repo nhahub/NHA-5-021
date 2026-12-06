@@ -2,11 +2,11 @@ export const hubContent = {
   explorer: {
     label: 'Your scientific journey',
     title: 'The universe awaits.',
-    description: 'Follow your curiosity through distant worlds, our changing planet, and the science hidden within data.',
+    description: 'Explore planet candidates, classify transit features, compare Earth observations, and investigate questions with Ask NVIP and Student literature.',
     activityTitle: 'Start with curiosity.',
     activities: [
       ['exoplanets', '/exoplanets/catalog', 'Discover planetary candidates'],
-      ['exoplanets', '/exoplanets/light-curves', 'Understand transit light curves'],
+      ['exoplanets', '/exoplanets/ai-lab', 'Classify transit features'],
       ['earth', '/earth/gallery', 'Observe Earth from orbit'],
       ['research', '/research/assistant', 'Explore scientific questions'],
     ],

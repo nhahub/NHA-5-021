@@ -1,4 +1,5 @@
 const asset = (name) => `${import.meta.env.BASE_URL}imagery/${name}.webp`;
+const webbLicense = { name: 'ESA/Webb image terms · CC BY 4.0', url: 'https://esawebb.org/copyright/' };
 
 export const imagery = {
   sun: {
@@ -8,7 +9,15 @@ export const imagery = {
     credit: 'NASA / Solar Dynamics Observatory',
     source: 'https://science.nasa.gov/resource/pumpkin-sun/',
   },
+  activeSun: {
+    src: asset('sdo-active-sun'), width: 1280, height: 1280,
+    title: 'The Active Sun at 171 Å', kind: 'SDO / AIA observation (illustrative spherical rotation)',
+    alt: 'Golden coronal loops trace magnetic activity across the Sun and around its edge in extreme ultraviolet light.',
+    credit: 'NASA/Goddard Space Flight Center Scientific Visualization Studio, the SDO Science Team, and the Virtual Solar Observatory',
+    source: 'https://svs.gsfc.nasa.gov/3980/',
+  },
   jupiter: {
+    visibleCredit: true,
     src: asset('crescent-jupiter'),
     width: 1920,
     height: 1080,
@@ -44,6 +53,8 @@ export const imagery = {
     source: 'https://science.nasa.gov/image-detail/amf-pia17474/',
   },
   exoplanets: {
+    visibleCredit: true,
+    license: webbLicense,
     src: asset('wasp-39b'),
     width: 1440,
     height: 810,
@@ -52,6 +63,23 @@ export const imagery = {
     alt: 'Artist’s concept of the gas giant WASP-39 b beside its glowing host star.',
     credit: 'NASA, ESA, CSA, and J. Olmsted (STScI)',
     source: 'https://esawebb.org/images/weic2213a/',
+  },
+  rockyExoplanet: {
+    visibleCredit: true,
+    license: webbLicense,
+    src: asset('lhs-475-b'), smallSrc: asset('lhs-475-b-small'), width: 1600, height: 900,
+    title: 'LHS 475 b', kind: 'Artist’s concept',
+    alt: 'A rocky, partially illuminated exoplanet against a fine starfield.',
+    credit: 'NASA, ESA, CSA, L. Hustak (STScI)',
+    source: 'https://esawebb.org/images/weic2302b/',
+  },
+  cosmicCliffs: {
+    visibleCredit: true,
+    license: webbLicense,
+    src: asset('cosmic-cliffs'), width: 1280, height: 741,
+    title: 'Cosmic Cliffs in Carina', kind: 'Webb NIRCam observation',
+    credit: 'NASA, ESA, CSA, and STScI',
+    source: 'https://esawebb.org/images/weic2205a/',
   },
   earth: {
     src: asset('yukon-delta'),
@@ -64,6 +92,8 @@ export const imagery = {
     source: 'https://science.nasa.gov/earth/earth-observatory/yukon-delta-alaska-72762/',
   },
   research: {
+    visibleCredit: true,
+    license: webbLicense,
     src: asset('webb-deep-field'),
     width: 1280,
     height: 1306,
@@ -73,7 +103,18 @@ export const imagery = {
     credit: 'NASA, ESA, CSA, and STScI',
     source: 'https://esawebb.org/images/webb-first-deep-field/',
   },
+  einsteinRing: {
+    visibleCredit: true,
+    license: webbLicense,
+    src: asset('webb-einstein-ring'), width: 1146, height: 1146,
+    title: 'Einstein ring', kind: 'Webb and Hubble composite',
+    alt: 'The distorted light of a distant spiral galaxy curls around the brighter core of a foreground galaxy.',
+    credit: 'ESA/Webb, NASA & CSA, G. Mahler\nAcknowledgement: M. A. McDonald',
+    source: 'https://esawebb.org/images/potm2503a/',
+  },
   analytics: {
+    visibleCredit: true,
+    license: webbLicense,
     src: asset('wasp-39b-transits'),
     width: 1440,
     height: 1133,

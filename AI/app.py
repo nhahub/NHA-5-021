@@ -27,6 +27,7 @@ from AI.auth import (
 from AI.inference import Classifier, ROOT, research_priority
 from AI.rag.assistant import ROUTE as RESEARCH_ROUTE, get_assistant, validate_question
 from AI.rag.discovery import CONVERSATION, KNOWLEDGE, PAPERS, conversation_query, serve_discovery
+from AI.speech import SPEECH_ROUTE, SPEECH_SLOT, SpeechUnavailable, synthesize_local_speech
 from AI.studentchatbot import (
     get_student_chatbot,
     validate_chat_payload,
@@ -36,8 +37,9 @@ from AI.sql_catalog import CatalogUnavailable, search_sql_catalog
 from AI.science_api import pagination, parameters, serve_science
 from AI.workspace_messages import MESSAGE_ROUTE, handle_messages
 from AI.web_accounts import ACCOUNT_PATHS, RequestError, handle_account
+from AI.permissions import SCIENTIFIC_PERMISSIONS
+from AI.request_access import scientific_denial
 from AI.transit import numeric_features, screen_plot
-from src.nvip_imagery.city_cover import ARTIFACT as URBAN_MODEL, UrbanModelUnavailable, analyze_urban_pair
 from src.nvip_imagery.change_prediction import ChangeModelCatalog
 from src.nvip_imagery.change_upload import (
     ChangeUploadError, MAX_BYTES, ROUTE, check_upload_type, prepare_comparison, read_upload, upload_length,
@@ -128,6 +130,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url=urlsplit(self.path)
+        if permission := SCIENTIFIC_PERMISSIONS.get((self.command, url.path)):
+            if denial := scientific_denial(self, permission):
+                return self.respond(*denial)
         if url.path in ACCOUNT_PATHS:
             return handle_account(self, url.path)
         if url.path == "/api/auth/me":
@@ -187,7 +192,7 @@ class Handler(BaseHTTPRequestHandler):
                                      "deployment_commit":DEPLOYMENT_COMMIT,
                                      "satellite_change":self.server.change_predictor is not None,
                                      "satellite_models":self.server.satellite_models,
-                                     "urban_vegetation": self.server.change_predictor is not None and URBAN_MODEL.is_file(),
+                                     "urban_vegetation": False,
                                      "satellite_default_model":self.server.satellite_default_model,
                                      "satellite_upload_policy":"raster-resize-v1"})
         if url.path=="/api/metrics":
@@ -222,11 +227,14 @@ class Handler(BaseHTTPRequestHandler):
             if paged:
                 response.update(limit=limit, offset=offset, next_offset=offset+limit if len(results)>limit else None)
             return self.respond(200,response)
-        if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(("/assets/", "/imagery/", "/audio/music/"))):
+        if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(
+            ("/assets/", "/imagery/", "/audio/music/", "/audio/narration/")
+        )):
             relative_path = url.path.lstrip("/")
             asset = (FRONTEND / relative_path).resolve()
             if asset.is_relative_to(FRONTEND.resolve()) and asset.is_file():
-                media_type = "audio/ogg" if asset.suffix.lower() == ".ogg" else guess_type(asset.name)[0]
+                audio_types = {".ogg": "audio/ogg", ".mp3": "audio/mpeg"}
+                media_type = audio_types.get(asset.suffix.lower()) or guess_type(asset.name)[0]
                 media_type = media_type or "application/octet-stream"
                 return self.respond(200, asset.read_bytes(), media_type)
         elif (has_frontend and url.path != "/api" and not url.path.startswith("/api/")
@@ -236,6 +244,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PATCH(self):
         url = urlsplit(self.path)
+        if url.path in ACCOUNT_PATHS:
+            return handle_account(self, url.path)
         if url.path != "/api/user/preferences":
             return self.respond(404, {"error": "Unknown endpoint."})
         scheme, separator, token = self.headers.get("Authorization", "").partition(" ")
@@ -274,11 +284,13 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == ROUTE:
             return self.handle_satellite_upload(parse_qs(url.query, keep_blank_values=True))
         if self.path not in ("/api/classify/tabular", "/api/classify/image", "/api/priority", RESEARCH_ROUTE, CONVERSATION,
-                             STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE,
+                             SPEECH_ROUTE, STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE,
                              "/api/auth/register", "/api/auth/login", "/api/auth/logout"):
             return self.respond(404,{"error":"Unknown endpoint."})
         try:
             size=int(self.headers.get("Content-Length","0"))
+            if self.path == SPEECH_ROUTE and size > 8_192:
+                return self.respond(413, {"error":"Speech request exceeds 8 KiB."})
             if self.path == RESEARCH_ROUTE and size > 32_768:
                 return self.respond(413, {"error":"Research request exceeds 32 KiB."})
             if self.path in (CONVERSATION, STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE) and size > 65_536:
@@ -287,7 +299,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(413,{"error":"Request size must be between 1 byte and 1.5 MB."})
             if self.headers.get_content_type()!="application/json":
                 return self.respond(415,{"error":"Use application/json."})
-            payload=json.loads(self.rfile.read(size))
+            raw = self.rfile.read(size)
+            if permission := SCIENTIFIC_PERMISSIONS.get((self.command, url.path)):
+                if denial := scientific_denial(self, permission):
+                    return self.respond(*denial)
+            payload=json.loads(raw)
             if not isinstance(payload,dict):
                 raise ValueError("Expected a JSON object.")
             if url.path == "/api/auth/register":
@@ -353,6 +369,23 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(503, {"error": "The student simulator is unavailable."})
                 inputs = validate_simulation_payload(payload, chatbot.store)
                 return self.respond(200, chatbot.simulator.run(inputs))
+            if self.path == SPEECH_ROUTE:
+                if self.headers.get("X-NVIP-Request") != "1":
+                    return self.respond(403, {"error": "Submit through the website."})
+                if not SPEECH_SLOT.acquire(blocking=False):
+                    return self.respond(429, {"error": "Speech synthesis is busy. Please retry."})
+                try:
+                    wav_bytes = synthesize_local_speech(payload.get("text"))
+                except SpeechUnavailable as error:
+                    return self.respond(501, {"error": str(error)})
+                except ValueError as error:
+                    return self.respond(400, {"error": str(error)})
+                except Exception as error:
+                    self.log_error("Local speech synthesis failed: %s", type(error).__name__)
+                    return self.respond(503, {"error": "Local speech synthesis is unavailable."})
+                finally:
+                    SPEECH_SLOT.release()
+                return self.respond(200, wav_bytes, "audio/wav")
             if self.path in (RESEARCH_ROUTE, CONVERSATION):
                 question = conversation_query(payload) if self.path == CONVERSATION else validate_question(payload)
                 if not RESEARCH_SLOT.acquire(blocking=False):
@@ -451,7 +484,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.connection.settimeout(30)
             details = {}
-            images, geometry = prepare_comparison(read_upload(self.headers, self.rfile, details), register=model_id not in ("change-registered-v3", "change-registered-v3-1"))
+            images, geometry = prepare_comparison(read_upload(self.headers, self.rfile, details), register=not isinstance(predictor, ChangeModelCatalog))
             if isinstance(predictor, ChangeModelCatalog):
                 try:
                     predictor = predictor.select(model_id)
@@ -459,11 +492,16 @@ class Handler(BaseHTTPRequestHandler):
                     self.log_error("Satellite release unavailable: %s", type(error).__name__)
                     return self.respond(503, {"error": "The selected satellite model is unavailable."})
             result = predictor.predict(**images)
-            if urban and not result.get("inconclusive_reason"):
-                try:
-                    result["urban_vegetation"] = analyze_urban_pair(**images)
-                except UrbanModelUnavailable:
-                    return self.respond(503, {"error": "The urban vegetation model is unavailable."})
+            result["model_id"] = model_id
+            if urban:
+                # Older clients can request the vegetation overlay a second way.
+                # Return the same inference, including the comparable-cell mask.
+                result["urban_vegetation"] = {
+                    "model_id": "urban-vegetation-v3", "model_sha256": result["model_sha256"],
+                    "assessment": "insufficient_coverage" if result.get("inconclusive_reason") else "evaluated",
+                    "valid_pixels": result["valid_pixels"], "gain_pixels": result["changes"]["vegetation_gain"]["pixels"],
+                    "loss_pixels": result["changes"]["vegetation_loss"]["pixels"], "overlay_png": result["overlay_png"],
+                }
             result["input_geometry"] = geometry
             result["input_formats"] = details
             if previews:
@@ -495,7 +533,7 @@ class DemoServer(ThreadingHTTPServer):
         elif change_predictor is not None:
             self.satellite_default_model = change_predictor.manifest["model_id"]
             self.satellite_models = [{"id": self.satellite_default_model, "label": self.satellite_default_model}]
-        self.satellite_ids = {model["id"] for model in self.satellite_models}
+        self.satellite_ids = change_predictor.ids if isinstance(change_predictor, ChangeModelCatalog) else {model["id"] for model in self.satellite_models}
         super().__init__(address, Handler)
 
 

@@ -1,11 +1,28 @@
+import { isParquetName, parquetLimits } from '../../../utils/parquetReader.js';
+
 export const limits = Object.freeze({
-  bytes: 3 * 1024 * 1024, rows: 25_000, columns: 50, cells: 500_000, fieldBytes: 8 * 1024, preview: 100,
+  bytes: 3 * 1024 * 1024, parquetBytes: parquetLimits.maxFileBytes,
+  rows: 25_000, columns: 50, cells: 500_000, fieldBytes: 8 * 1024, preview: 100,
 });
 
 export function validateCsvFile(file) {
   if (!file || !/\.csv$/i.test(file.name)) throw new Error('Choose one file with a .csv extension.');
   if (!file.size) throw new Error('The file is empty. Include a header and at least one data record.');
   if (file.size > limits.bytes) throw new Error('The file exceeds 3 MiB. Reduce its size and try again.');
+}
+
+export function validateDatasetFile(file) {
+  if (!file) throw new Error('Choose one CSV or Parquet file.');
+  if (isParquetName(file.name)) {
+    if (!file.size) throw new Error('The file is empty. Include a valid Parquet dataset.');
+    if (file.size > limits.parquetBytes) throw new Error('The Parquet file exceeds 12 MiB. Reduce its size and try again.');
+    return 'parquet';
+  }
+  if (/\.csv$/i.test(file.name)) {
+    validateCsvFile(file);
+    return 'csv';
+  }
+  throw new Error('Choose one file with a .csv or .parquet extension.');
 }
 
 export function decodeCsv(bytes) {

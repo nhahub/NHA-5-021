@@ -1,0 +1,8 @@
+{
+  "purpose": "Supplementary change-enriched sensitivity diagnostic. Original central windows had zero real transitions. This is a new sample inside already examined regions, not a fresh regional holdout.",
+  "training": "Reuse Malung training and EMSR444 validation unchanged from flood-protocol.json, including optimizers, seeds and validation threshold rule. Preserve the original results.",
+  "test": "Same three original test events and date pairs, excluding the previously scored footprint. Other WorldFloods EMS activations did not supply two exact-day matching reference dates for one area of interest.",
+  "selection": "Search candidate 224x224 windows at stride 112 on the 30m grid of the two overlapping labels. Exclude intersection with the original central window. Rank by the smaller of clear gain and loss counts, then total reference changes, then upper-left row and column. Select one window per event with at least one change. No predictions used.",
+  "comparison": "Use both dates' common optical and reference validity. Compare six-band Prithvi heads with frozen v2 RGB water bits and per-date v3 RGB water logits using matched Sentinel-2 true color if available. Preserve unmeasurable denominators. Resample model labels nearest-neighbor. Geographic intervals use 2,000 paired event draws.",
+  "limits": "This enriched sample cannot estimate population precision or override the original stable-ground failures. No promotion or threshold tuning."
+}

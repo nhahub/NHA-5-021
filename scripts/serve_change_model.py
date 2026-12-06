@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nvip_imagery.change_prediction import ChangePredictor, DEFAULT_RELEASE
+from nvip_imagery.change_prediction import ChangeModelCatalog
 from nvip_imagery.change_upload import ChangeUploadError, ROUTE, prepare_comparison, read_parts, read_upload
 
 
@@ -41,12 +41,10 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--release", type=Path, default=DEFAULT_RELEASE)
+    parser.add_argument("--release", type=Path, help="Vegetation release directory")
     parser.add_argument("--port", type=int, default=8766)
     args = parser.parse_args()
-    import torch
-    torch.set_num_threads(4)
     with HTTPServer(("127.0.0.1", args.port), Handler) as server:
-        server.predictor = ChangePredictor(args.release)
+        server.predictor = ChangeModelCatalog(args.release)
         print(f"Change prediction endpoint: http://127.0.0.1:{server.server_port}{ROUTE}", flush=True)
         server.serve_forever()

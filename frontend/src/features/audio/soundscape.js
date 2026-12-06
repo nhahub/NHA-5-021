@@ -33,7 +33,7 @@ export function soundscapeScope(pathname) {
 
 const crossfadeSeconds = 1.4;
 const adjustmentSeconds = .12;
-const gainCeiling = .24;
+const gainCeiling = .12;
 
 export function createAtmosphere(fetchAudio = globalThis.fetch.bind(globalThis), reportFailure = () => {}) {
   const cache = new Map();
@@ -161,7 +161,8 @@ export function createAtmosphere(fetchAudio = globalThis.fetch.bind(globalThis),
   function sync(context, url, volume, ducked, retry) {
     if (!context || context.state !== 'running' || !volume) { stop(); return; }
 
-    const level = gainCeiling * volume * (ducked ? .08 : 1);
+    const multiplier = typeof ducked === 'number' ? ducked : (ducked ? .08 : 1);
+    const level = gainCeiling * volume * multiplier;
     if (targetLevel !== level) {
       targetLevel = level;
       const time = context.currentTime;

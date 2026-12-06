@@ -1,0 +1,114 @@
+{
+  "partition": "validation",
+  "signals": 53,
+  "stars": 37,
+  "common_with_shipped": 0,
+  "shipped_endpoint_decisions": {
+    "unavailable": 53
+  },
+  "note": "Continuous shipped image margins use the checked original renderer. Endpoint abstentions are reported separately. Validation runs do not qualify a release.",
+  "seeds": {
+    "41": {
+      "selected_epoch": 10,
+      "device": "cuda",
+      "all_metrics": {
+        "accuracy": {
+          "estimate": 0.7547169811320755,
+          "ci95": [
+            0.6274509803921569,
+            0.8703703703703703
+          ]
+        },
+        "balanced_accuracy": {
+          "estimate": 0.7684210526315789,
+          "ci95": [
+            0.6332344012576571,
+            0.8888131313131313
+          ]
+        },
+        "roc_auc": {
+          "estimate": 0.7719298245614036,
+          "ci95": [
+            0.5948784722222222,
+            0.9215507602862252
+          ]
+        },
+        "average_precision": {
+          "estimate": 0.855785485657833,
+          "ci95": [
+            0.6990322532030809,
+            0.9776150016342556
+          ]
+        }
+      }
+    },
+    "42": {
+      "selected_epoch": 10,
+      "device": "cuda",
+      "all_metrics": {
+        "accuracy": {
+          "estimate": 0.7358490566037735,
+          "ci95": [
+            0.6046390503875969,
+            0.845097508125677
+          ]
+        },
+        "balanced_accuracy": {
+          "estimate": 0.6947368421052631,
+          "ci95": [
+            0.5514658748114631,
+            0.8336539763931887
+          ]
+        },
+        "roc_auc": {
+          "estimate": 0.7508771929824563,
+          "ci95": [
+            0.5832754629629628,
+            0.9003460999784527
+          ]
+        },
+        "average_precision": {
+          "estimate": 0.8637557619814002,
+          "ci95": [
+            0.7106486105895413,
+            0.9686325512716473
+          ]
+        }
+      }
+    },
+    "43": {
+      "selected_epoch": 12,
+      "device": "cuda",
+      "all_metrics": {
+        "accuracy": {
+          "estimate": 0.7547169811320755,
+          "ci95": [
+            0.6136015769944342,
+            0.8656965174129352
+          ]
+        },
+        "balanced_accuracy": {
+          "estimate": 0.6675438596491228,
+          "ci95": [
+            0.5257342042548245,
+            0.8030922281728733
+          ]
+        },
+        "roc_auc": {
+          "estimate": 0.7666666666666666,
+          "ci95": [
+            0.5941166222586596,
+            0.9128205128205128
+          ]
+        },
+        "average_precision": {
+          "estimate": 0.8676956833059531,
+          "ci95": [
+            0.7208145367584898,
+            0.9725054552825549
+          ]
+        }
+      }
+    }
+  }
+}

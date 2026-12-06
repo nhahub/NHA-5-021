@@ -1,0 +1,44 @@
+{
+  "frozen_for": "2026-12-06 restoration and satellite evaluation",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "paired": true,
+    "units": {
+      "exoplanet": "mission and star",
+      "satellite": "independent geographic region"
+    }
+  },
+  "exoplanet": {
+    "test": "fixed by mission and star, include only resolved labels and verify candidate and shipped training overlap",
+    "minimum_target_test_signals": 2000,
+    "promotion": "lower paired 95% CI for balanced accuracy gain over shipped model > 0 on common eligible inputs; public contract unchanged"
+  },
+  "satellite": {
+    "primary": "all-pairs directional F1; abstentions are misses",
+    "requires": "positive lower paired 95% CI relative to v2 across independent regions",
+    "maximum_recall_loss_points_per_direction": 1,
+    "maximum_onnx_size_ratio": 1.5,
+    "maximum_cpu_latency_ratio": 1.5,
+    "controls": {
+      "original": 60,
+      "mixed": 80,
+      "real": 20,
+      "localized": 20,
+      "shifted": 80,
+      "shadow": "no worse"
+    },
+    "water": {
+      "precision_gt": 0.2103,
+      "recall_gt": 0.1828,
+      "dry_false_flag_rate_lt": 0.0122
+    },
+    "default_unless_all_pass": "v2",
+    "rennes": "previously scored; development diagnostic only",
+    "independent_regions": "two or more new independently labeled regions; no test-set tuning"
+  }
+}

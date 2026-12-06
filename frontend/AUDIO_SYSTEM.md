@@ -1,12 +1,14 @@
 # NVIP audio foundation
 
-NVIP sound starts off. Sound & Atmosphere in Account and Settings manages browser-local preferences. The small sound button in shared navigation controls master sound.
+NVIP sound starts enabled. Sound & Atmosphere in Account and Settings manages browser-local preferences. The shared header button toggles background music. Master sound in Settings controls all audio.
 
 | Preference | Default |
 | --- | --- |
-| Master sound | Off |
+| Master sound | On |
 | Play background music | On |
 | Interface effects | On |
+| Hover sounds | On |
+| Companion voice volume | 100% |
 | Ambient volume | 20% |
 | Effects volume | 30% |
 
@@ -16,7 +18,7 @@ Only these fields are saved under `nvip.audio.preferences.v1` using schema versi
 
 `src/features/audio/` contains the provider, context and `useAudio` hook, preferences, playback engine, tones, navigation handler, soundscape registry, global button, and settings. The provider stays mounted across route changes. The engine creates one native Web Audio context lazily during a supported gesture. Failed activation is handled without a blocking dialog. Start sound, preview, or re-enabling sound can retry it. Regular workflow events only play through an already activated engine.
 
-Master mute immediately stops and disconnects all active voices. Hiding the page does the same. Returning to a visible page requires another supported gesture. The engine reuses the existing context and closes it on provider teardown. Interface tones use soft gain envelopes with a capped peak, at most one voice, and a 160 ms cooldown. Mount, hover, text input, and chart manipulation emit no effects. Activated background music follows eligible routes without delaying navigation.
+Master mute stops all active voices. When the tab is hidden, the engine stops interface and scientific playback while music can continue. Interface tones use soft envelopes and short cooldowns. Mouse hover can play a quieter tone after activation.
 
 ## Events
 
@@ -49,15 +51,15 @@ Keep visual and accessible status feedback. Use the same completion tone for any
 
 ## Instrumental background music
 
-The toolbar speaker reflects playback activation. After a refresh or interruption, click it once to start saved sound preferences. If the background track failed to load, the same control retries. The master checkbox in Settings controls the stored preference.
+The header speaker reflects the saved music preference. Muting it leaves click and hover effects, narration and scientific playback available. When Master sound is off, use Settings to restore audio. Toggle music off and on to retry a failed track.
 
 NVIP uses four instrumental recordings by Kevin MacLeod (Incompetech). Landing, sign-in, registration, and the Hub share **Almost New**. Exoplanet Explorer uses **Clean Soul**, Earth Observation uses **Friday Morning**, and Research and Analytics share **Backed Vibes (clean)**. The music is decorative. The [asset register](ASSET_ATTRIBUTION.md#instrumental-background-music) lists the publisher links, license, edits, durations, and compressed sizes. In-app music credits are available in the landing footer and Sound & Atmosphere settings.
 
-Master enable, **Start sound**, and explicit sound previews arm background music. Saved preferences alone leave it off after refresh. Existing navigation and menu gestures can activate interface effects independently. After arming, the engine fetches only the current route's local Opus file and decodes it through the shared Web Audio context. It retains up to two recently decoded tracks per active session. Routes sharing a track keep its current playback position. Behind the Science and Settings are silent.
+The first supported button or keyboard activation starts enabled music after a reload. Start sound and explicit previews can also activate playback. The engine fetches the current route’s local track and caches up to two decoded tracks. Routes that share a track keep its playback position.
 
 Each track repeats sample by sample in a buffer source. An available destination track crossfades with the prior track over 1.4 seconds. At most one current source and one fading source remain active. Navigation is immediate. If the new file takes longer than one second, the previous source begins fading while the request continues. Missing, corrupt, or unsupported files leave ambience quiet. An explicit sound activation can retry. Stale fetches are cancelled and late decode results discarded. No requests leave the site for atmospheric audio.
 
-Volume adjustments use short gain ramps with a capped output. Ambient disable or zero volume releases ambient sources and decoded buffers immediately. Master mute, page hiding, device suspension, or provider teardown stop sound, and resuming requires another appropriate gesture. Preferences retain their original keys and defaults.
+Volume adjustments use short gain ramps. The music gain ceiling is 0.12 and the interaction-tone ceiling is 0.075. The saved volume percentages scale these gains. Turning off music releases its sources independently of other audio.
 
 ## Scientific playback
 

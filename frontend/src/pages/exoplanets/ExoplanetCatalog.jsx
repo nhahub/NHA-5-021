@@ -1,5 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import WorkspaceBanner from '../../components/common/WorkspaceBanner.jsx';
 import { Button, EmptyState, FormField, LoadingState } from '../../components/common/primitives.jsx';
+import { imagery } from '../public/imagery.js';
 import { candidatePath, catalogLimit, catalogParams, fetchCatalog, missions, priorities, queryLimit } from './catalogApi.js';
 import { CatalogError, ScientificValue } from './ScientificValues.jsx';
 import { transitFields } from './science.js';
@@ -79,12 +81,15 @@ export default function ExoplanetCatalog() {
 
   return (
     <div className="exo-page exo-catalog" data-destination="exoplanets">
-      <header className="exo-heading">
-        <h1>Exoplanet Catalog</h1>
-        <p>{researcher
+      <WorkspaceBanner
+        eyebrow="Exoplanet Explorer · Candidate Catalog"
+        title="Exoplanet Catalog"
+        description={researcher
           ? 'Query Kepler and TESS release records by identifier, mission, and follow-up rubric category. Source dispositions are preserved verbatim.'
-          : 'Search Kepler and TESS records by identifier. The source disposition records how the mission catalog classified each signal. Research priority is a separate guide for follow-up.'}</p>
-      </header>
+          : 'Search Kepler and TESS records by identifier. Source dispositions reflect mission vetting, while research priority guides follow-up observations.'}
+        image={imagery.rockyExoplanet}
+        motif="orbital"
+      />
       <CatalogFilters key={query} filters={filters} apply={setParams} />
       <div className="exo-query-summary">
         <p className={data ? 'exo-count' : 'sr-only'} role="status" aria-atomic="true">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import ReferenceLink from '../../../components/common/ReferenceLink.jsx';
 import { Button } from '../../../components/common/primitives.jsx';
 import { bibliographicCitation, investigationPath, normalizeSource } from './literatureBoundary.js';
 
@@ -42,7 +42,7 @@ export function LiteratureSourceDetail({ source, researcher }) {
       </div>}
       {citation && <div><h4>Bibliographic citation</h4><p>{citation}</p></div>}
       {hasActions && <div className="actions">
-        {source.url && <a href={source.url}>Open original source <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {source.url && <ReferenceLink className="reference-note" href={source.url}>Open original source</ReferenceLink>}
         {citation && <Button variant="secondary" onClick={copyCitation}>Copy citation</Button>}
         {askPath && <Button to={askPath} variant="secondary">Start in Ask NVIP</Button>}
       </div>}

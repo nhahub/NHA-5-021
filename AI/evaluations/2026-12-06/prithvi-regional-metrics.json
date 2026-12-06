@@ -1,0 +1,450 @@
+{
+  "bitemporal": {
+    "eligible_events": [
+      "EMSR427_AOI03_DEL_PRODUCT",
+      "EMSR446_AOI01_DEL_MONIT04"
+    ],
+    "metrics": {
+      "gain_precision": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "gain_recall": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "gain_F1": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "gain_IoU": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "loss_precision": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "loss_recall": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "loss_F1": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "loss_IoU": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 1513
+      },
+      "stable_dry_false_flag": {
+        "estimate": 0.09353557240881184,
+        "ci95": [
+          0.0,
+          0.10528455284552846
+        ],
+        "defined_draws": 2000
+      },
+      "stable_water_false_flag": {
+        "estimate": 0.12772739763671337,
+        "ci95": [
+          0.001984126984126984,
+          0.1351021120614418
+        ],
+        "defined_draws": 2000
+      }
+    }
+  },
+  "per_date": {
+    "eligible_events": [
+      "EMSR427_AOI03_DEL_PRODUCT",
+      "EMSR446_AOI01_DEL_MONIT04"
+    ],
+    "metrics": {
+      "gain_precision": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "gain_recall": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "gain_F1": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "gain_IoU": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "loss_precision": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "loss_recall": {
+        "estimate": null,
+        "ci95": null,
+        "defined_draws": 0
+      },
+      "loss_F1": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "loss_IoU": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "defined_draws": 2000
+      },
+      "stable_dry_false_flag": {
+        "estimate": 0.05585650656073191,
+        "ci95": [
+          0.0481029810298103,
+          0.11758360302049624
+        ],
+        "defined_draws": 2000
+      },
+      "stable_water_false_flag": {
+        "estimate": 0.13374553448749657,
+        "ci95": [
+          0.03273809523809524,
+          0.13966951765869554
+        ],
+        "defined_draws": 2000
+      }
+    }
+  },
+  "inputs": [
+    {
+      "partition": "training",
+      "date_pair": [
+        {
+          "event": "EMSR280_01MALUNG_DEL_MONIT03_v1",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR280_01MALUNG_DEL_MONIT03_v1.tif",
+          "reference_sha256": "192ff886e412f0f0096b16029c13d8968fffe17567c047e85545414f3a9f4934",
+          "item": "S2A_33VVH_20180428_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/4/S2A_33VVH_20180428_0_L2A/SCL.tif"
+          },
+          "date": "2018-04-28"
+        },
+        {
+          "event": "EMSR280_01MALUNG_DEL_MONIT04_v1",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR280_01MALUNG_DEL_MONIT04_v1.tif",
+          "reference_sha256": "474ee6432219d1723d938c5d13600a1f99f2ceb64c22928731c946b4cf805798",
+          "item": "S2B_33VVH_20180510_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VH/2018/5/S2B_33VVH_20180510_0_L2A/SCL.tif"
+          },
+          "date": "2018-05-10"
+        }
+      ],
+      "crs": "EPSG:32633",
+      "transform": [
+        30.0,
+        0.0,
+        423720.0,
+        0.0,
+        -30.0,
+        6729090.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        13.665917701086528,
+        60.66064941450406
+      ],
+      "usable_cells": 16839,
+      "array_sha256": "0f6ef55362d3ff775f9cb1aae06ba106e745f073dee37a57e1fb5c7dfb99baf7"
+    },
+    {
+      "partition": "test",
+      "date_pair": [
+        {
+          "event": "EMSR347_07ZOMBA_DEL_v2",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/test/gt/EMSR347_07ZOMBA_DEL_v2.tif",
+          "reference_sha256": "c5366bbf64d0e9dfa2718398480b228f68c2e032a1670dcfc1597e0649921c26",
+          "item": "S2A_36LYH_20190310_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2A_36LYH_20190310_0_L2A/SCL.tif"
+          },
+          "date": "2019-03-10"
+        },
+        {
+          "event": "EMSR347_07ZOMBA_DEL_MONIT01_v1",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/test/gt/EMSR347_07ZOMBA_DEL_MONIT01_v1.tif",
+          "reference_sha256": "87cc2e9d1ea514574de1b91ed2650eeb2626e2e57fa613c98311285fd27620cf",
+          "item": "S2B_36LYH_20190312_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/36/L/YH/2019/3/S2B_36LYH_20190312_0_L2A/SCL.tif"
+          },
+          "date": "2019-03-12"
+        }
+      ],
+      "crs": "EPSG:32736",
+      "transform": [
+        30.0,
+        0.0,
+        753900.0,
+        0.0,
+        -30.0,
+        8285730.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        35.398277357381744,
+        -15.52313546120412
+      ],
+      "usable_cells": 0,
+      "array_sha256": "ca30f1f54313aa780564187697d47d6ef769ca5da3df6793d634b1295dab9575"
+    },
+    {
+      "partition": "test",
+      "date_pair": [
+        {
+          "event": "EMSR427_AOI03_DEL_PRODUCT",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR427_AOI03_DEL_PRODUCT.tif",
+          "reference_sha256": "c9982c42dd7be1721fed16b9555ddf4ef7fa094b52faadd7018e9f038fd249df",
+          "item": "S2B_33VVE_20200219_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2B_33VVE_20200219_0_L2A/SCL.tif"
+          },
+          "date": "2020-02-19"
+        },
+        {
+          "event": "EMSR427_AOI03_DEL_MONIT01",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR427_AOI03_DEL_MONIT01.tif",
+          "reference_sha256": "1ce3bf01fcc74e379aa68ad81a65c5b02beea7beee5a3ac76c6abf014ab44ccd",
+          "item": "S2A_33VVE_20200221_0_L2A",
+          "collection": "sentinel-2-l2a",
+          "assets": {
+            "blue": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B02.tif",
+            "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B03.tif",
+            "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B04.tif",
+            "nir08": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B8A.tif",
+            "swir16": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B11.tif",
+            "swir22": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/B12.tif",
+            "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/33/V/VE/2020/2/S2A_33VVE_20200221_0_L2A/SCL.tif"
+          },
+          "date": "2020-02-21"
+        }
+      ],
+      "crs": "EPSG:32633",
+      "transform": [
+        30.0,
+        0.0,
+        414960.0,
+        0.0,
+        -30.0,
+        6473580.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        13.603845592671973,
+        58.365222102851206
+      ],
+      "usable_cells": 981,
+      "array_sha256": "52c77d6369cabb7f676f9dbc91d52d17874c6adfd736b6fcf8ca68d8a5e8148a"
+    },
+    {
+      "partition": "validation",
+      "date_pair": [
+        {
+          "event": "EMSR444_AOI03_FEP_PRODUCT",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR444_AOI03_FEP_PRODUCT.tif",
+          "reference_sha256": "118ef70655f655baf833b1bb03cb6a7bd8c06134b07b35a7d082e59a7ff49bc1",
+          "item": "HLS.S30.T34UFU.2020177T093041.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/25/HLS.S30.T34UFU.2020177T093041.v2.0/HLS.S30.T34UFU.2020177T093041.v2.0.Fmask.tif"
+          },
+          "date": "2020-06-25"
+        },
+        {
+          "event": "EMSR444_AOI03_DEL_PRODUCT",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR444_AOI03_DEL_PRODUCT.tif",
+          "reference_sha256": "a9cd3eabddda1ca642047f8eb13d4a0badc0d4dd502729ec0fffbc795300b54a",
+          "item": "HLS.S30.T34UFU.2020179T092029.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/34/U/FU/2020/06/27/HLS.S30.T34UFU.2020179T092029.v2.0/HLS.S30.T34UFU.2020179T092029.v2.0.Fmask.tif"
+          },
+          "date": "2020-06-27"
+        }
+      ],
+      "crs": "EPSG:32634",
+      "transform": [
+        30.0,
+        0.0,
+        676620.0,
+        0.0,
+        -30.0,
+        5340150.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        23.420263936973175,
+        48.15886115792451
+      ],
+      "usable_cells": 15588,
+      "array_sha256": "42a186b3bd420b5888b6306c45107ba4ff434e1a0c4938fc0aebd7dc08e5294d"
+    },
+    {
+      "partition": "test",
+      "date_pair": [
+        {
+          "event": "EMSR446_AOI01_DEL_MONIT04",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR446_AOI01_DEL_MONIT04.tif",
+          "reference_sha256": "bfb6c4e981509c1a5a8ab00f20d58c547b16960ffe2bb2351b3e5b040fc12fb5",
+          "item": "HLS.S30.T36NVG.2020230T075621.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/17/HLS.S30.T36NVG.2020230T075621.v2.0/HLS.S30.T36NVG.2020230T075621.v2.0.Fmask.tif"
+          },
+          "date": "2020-08-17"
+        },
+        {
+          "event": "EMSR446_AOI01_DEL_MONIT05",
+          "reference_url": "https://huggingface.co/datasets/isp-uv-es/WorldFloodsv2/resolve/1f3faa2989e69930ac31d5c0a79fd224461123f8/train/gt/EMSR446_AOI01_DEL_MONIT05.tif",
+          "reference_sha256": "6ac770608f251d0624870cb68b629ceed511d9547e9277448ce668f14ab47674",
+          "item": "HLS.S30.T36NVG.2020235T075609.v2.0",
+          "collection": "hls2-s30",
+          "assets": {
+            "B02": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B02.tif",
+            "B03": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B03.tif",
+            "B04": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B04.tif",
+            "B8A": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B8A.tif",
+            "B11": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B11.tif",
+            "B12": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.B12.tif",
+            "Fmask": "https://hls2euwest.blob.core.windows.net/hls2/S30/36/N/VG/2020/08/22/HLS.S30.T36NVG.2020235T075609.v2.0/HLS.S30.T36NVG.2020235T075609.v2.0.Fmask.tif"
+          },
+          "date": "2020-08-22"
+        }
+      ],
+      "crs": "EPSG:32636",
+      "transform": [
+        30.0,
+        0.0,
+        448950.0,
+        0.0,
+        -30.0,
+        163020.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ref_version": "1f3faa2989e69930ac31d5c0a79fd224461123f8",
+      "center_lonlat": [
+        32.5712907131788,
+        1.4444503413116736
+      ],
+      "usable_cells": 13918,
+      "array_sha256": "02250a080e5769ff218b960ed8aaaaf21ce156b77f0505da63fdbcc575cef071"
+    }
+  ],
+  "units": "Fractions. Paired geographic bootstrap, seed 20261206; point estimates averaged over three fitted seeds. No jointly valid transition in either scored event. Undefined denominators stay null."
+}

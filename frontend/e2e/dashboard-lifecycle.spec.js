@@ -19,7 +19,7 @@ test('10 replacement, clear and navigation dispose of the dashboard workspace', 
   await expect(manager(page)).not.toContainText('Before replacement');
   await cohort(page, 5, 5, null);
   await button(page, 'Clear dataset').click();
-  await expect(page.getByLabel('Choose or drop a CSV file')).toBeFocused();
+  await expect(page.getByLabel('Choose or drop a CSV or Parquet file')).toBeFocused();
   await expect(button(page, 'Generate dashboard')).toBeDisabled();
   await expect(manager(page)).toHaveCount(0);
   await upload(page);
@@ -35,7 +35,7 @@ test('10 replacement, clear and navigation dispose of the dashboard workspace', 
 test('10 leaving for a pending route immediately releases the uploaded dataset', async ({ page }) => {
   let release;
   const pending = new Promise((resolve) => { release = resolve; });
-  await page.route('**/ScientificAnalytics.jsx*', async (route) => {
+  await page.route('**/ExplorationPages.jsx*', async (route) => {
     await pending;
     await route.continue();
   });
@@ -43,10 +43,11 @@ test('10 leaving for a pending route immediately releases the uploaded dataset',
   await upload(page);
   await generate(page);
   try {
-    const lazyRequest = page.waitForRequest('**/ScientificAnalytics.jsx*');
-    await workspaceLink(page, 'Scientific Analytics');
+    const lazyRequest = page.waitForRequest('**/ExplorationPages.jsx*');
+    await workspaceLink(page, 'Behind the Science');
     await lazyRequest;
-    await expect(page).toHaveURL(/\/analytics\/scientific$/);
+    await expect(page).toHaveURL(/\/methodology$/);
+    await workspaceLink(page, 'Analytics & Insights');
     await workspaceLink(page, 'Dashboard Builder');
     await expect(page.getByRole('heading', { name: 'Intelligent Dashboard Builder' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Source dataset overview' })).toHaveCount(0);
@@ -72,10 +73,10 @@ test('10 an obsolete real worker reply cannot overwrite a replacement dataset', 
   await stat(page, 'period', { Valid: 4, Mean: 30 });
 });
 
-test('10 Explorer and Researcher previews have the same analytical results and exports', async ({ page }, info) => {
+test('10 Researcher analytics and exports are reproducible across route visits', async ({ page }, info) => {
   const exports = {};
-  for (const role of ['Explorer', 'Researcher']) {
-    await openBuilder(page, role);
+  for (const visit of ['first', 'second']) {
+    await openBuilder(page);
     await upload(page);
     await generate(page);
     await kepler(page);
@@ -83,14 +84,14 @@ test('10 Explorer and Researcher previews have the same analytical results and e
     await stat(page, 'orbital_period', { Mean: 30, Median: 30, 'Sample variance': 400, 'Sample SD': 20 });
     await stat(page, 'planet_radius', { Mean: 4, 'Sample variance': 4 });
     await correlation(page, 'orbital_period', 'planet_radius', 3, 1);
-    await expect(page.getByText(/Quartiles interpolate/)).toHaveCount(role === 'Researcher' ? 1 : 0);
-    const csv = await download(page, button(page, 'Download selected CSV'), info, role + '.csv');
-    const json = await download(page, button(page, 'Download configuration JSON'), info, role + '.json');
-    const png = await download(page, button(page, 'Download chart PNG').first(), info, role + '.png');
+    await expect(page.getByText(/Quartiles interpolate/)).toHaveCount(1);
+    const csv = await download(page, button(page, 'Download selected CSV'), info, visit + '.csv');
+    const json = await download(page, button(page, 'Download configuration JSON'), info, visit + '.json');
+    const png = await download(page, button(page, 'Download chart PNG').first(), info, visit + '.png');
     expect(png.bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
-    exports[role] = [csv.bytes.toString('utf8'), JSON.parse(json.bytes.toString('utf8'))];
+    exports[visit] = [csv.bytes.toString('utf8'), JSON.parse(json.bytes.toString('utf8'))];
   }
-  expect(exports.Explorer).toEqual(exports.Researcher);
+  expect(exports.first).toEqual(exports.second);
 });
 
 test('dashboard data stays off the network and out of persistent browser storage', async ({ page, context }, info) => {

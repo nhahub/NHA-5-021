@@ -123,3 +123,9 @@ output/
 !/models/rgb-change-v3.1/
 /models/rgb-change-v3.1/*
 !/models/rgb-change-v3.1/manifest.json
+
+# Restored stellar time series and local Gold arrays
+!/data/lightcurves/restoration-manifest/*.parquet
+/data/lightcurves/restored-gold/
+/data/lightcurves/mast-restoration/
+!/AI/models/vegetation-change/model.onnx

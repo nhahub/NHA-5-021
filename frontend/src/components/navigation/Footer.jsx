@@ -4,6 +4,8 @@ import { useAudio } from '../../features/audio/context.js';
 import MusicCredits from '../../features/audio/MusicCredits.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { imagery } from '../../pages/public/imagery.js';
+import ReferenceLink from '../common/ReferenceLink.jsx';
+import { ReferenceInfo } from '../common/ImageCredits.jsx';
 
 export default function Footer({ landing = false }) {
   const { onNavigationClick } = useAudio();
@@ -14,7 +16,7 @@ export default function Footer({ landing = false }) {
         {landing ? (
           <>
             <div>
-              <Link to="/" onClick={onNavigationClick}><Logo variant="primary" size={46} /></Link>
+              <Link to="/" className="brand-link" onClick={onNavigationClick}><Logo variant="primary" size={46} alt="NVIP — NASA Visual Intelligence Platform home" /></Link>
               <p className="footer-description">An academic platform for exploring space observations, Earth imagery, and scientific research.</p>
             </div>
             <nav aria-label="Footer navigation">
@@ -24,21 +26,20 @@ export default function Footer({ landing = false }) {
               <Link to="/accessibility" onClick={onNavigationClick}>Accessibility and sound</Link>
             </nav>
             <div>
-              <details>
-                <summary>Scientific imagery and credits</summary>
-                <ul>
+              <ReferenceInfo label="Scientific imagery and credits">
+                <ul className="reference-note reference-list">
                   {Object.values(imagery).map((image) => (
-                    <li key={image.src}><a href={image.source}>{image.title}</a> · {image.kind} · {image.credit}</li>
+                    <li key={image.src}><ReferenceLink href={image.source}>{image.title}</ReferenceLink> · {image.kind} · {image.credit}</li>
                   ))}
                 </ul>
-              </details>
+              </ReferenceInfo>
               <MusicCredits />
             </div>
             <p className="footer-disclaimer">NVIP is an independent academic project with no official NASA affiliation.</p>
           </>
         ) : (
           <>
-            <Link to="/" onClick={onNavigationClick}><Logo variant="primary" size={38} /></Link>
+            <Link to="/" className="brand-link" onClick={onNavigationClick}><Logo variant="primary" size={38} alt="NVIP — NASA Visual Intelligence Platform home" /></Link>
             <p>Independent academic project</p>
             <nav className="footer-links" aria-label="Footer navigation">
               <Link to="/methodology" onClick={onNavigationClick}>Behind the Science</Link>

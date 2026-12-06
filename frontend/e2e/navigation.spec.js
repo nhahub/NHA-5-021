@@ -71,10 +71,10 @@ test('settings activate native audio and suppress playback while muted', async (
       window.oscillatorsStarted++;
     };
   });
-  await preview(page);
-  await workspaceLink(page, 'Account and Settings');
+  await preview(page, 'Researcher');
+  await workspaceLink(page, 'Accessibility and sound');
   const master = page.getByRole('checkbox', { name: 'Master sound' });
-  const toggle = button(page, 'NVIP sound');
+  const toggle = button(page, 'Background music');
   const tone = button(page, 'Preview tone');
   const started = () => page.evaluate(() => window.oscillatorsStarted);
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
@@ -88,17 +88,19 @@ test('settings activate native audio and suppress playback while muted', async (
   // Re-enable sound without playing a tone so the intentional navigation starts outside the cooldown.
   await master.uncheck();
   await master.check();
-  await workspaceLink(page, 'Analytics & Insights');
+  await workspaceLink(page, 'Exploration Hub');
   await expect.poll(started).toBeGreaterThan(earlier);
-  await workspaceLink(page, 'Account and Settings');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Accessibility' }).click();
   await toggle.click();
-  await expect(master).not.toBeChecked();
-  await expect(tone).toBeDisabled();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(master).toBeChecked();
+  await expect(tone).toBeEnabled();
   const muted = await started();
   await workspaceLink(page, 'Analytics & Insights');
-  await workspaceLink(page, 'Scientific Analytics');
   await expect(page.getByRole('heading', { name: 'Scientific Analytics' })).toBeVisible();
-  expect(await started()).toBe(muted);
+  await expect.poll(started).toBeGreaterThan(muted);
+  await page.reload();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('desktop keyboard access reaches navigation, upload, filters and chart settings', async ({ page }) => {
@@ -107,14 +109,14 @@ test('desktop keyboard access reaches navigation, upload, filters and chart sett
   await tabTo(page, skip);
   await verifyFocusIndicator(skip);
   await page.keyboard.press('Enter');
-  await preview(page);
+  await preview(page, 'Researcher');
   const analytics = page.locator('main').getByRole('link', { name: 'Analytics & Insights', exact: true });
   await tabTo(page, analytics);
   await page.keyboard.press('Enter');
   const builder = page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name: 'Dashboard Builder' });
   await tabTo(page, builder);
   await page.keyboard.press('Enter');
-  const file = page.getByLabel('Choose or drop a CSV file');
+  const file = page.getByLabel('Choose or drop a CSV or Parquet file');
   await tabTo(page, file);
   await verifyFocusIndicator(file);
   const chooserPending = page.waitForEvent('filechooser');
@@ -164,7 +166,7 @@ test.describe('mobile viewport 390 × 844', () => {
     const sidebar = button(page, 'Analytics & Insights tools');
     await sidebar.focus();
     await page.keyboard.press('Enter');
-    await tabTo(page, page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name: 'Overview' }));
+    await tabTo(page, page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name: 'Scientific Analytics' }));
     await page.keyboard.press('Escape');
     await expect(sidebar).toBeFocused();
     await expect(sidebar).toHaveAttribute('aria-expanded', 'false');

@@ -45,7 +45,7 @@ export async function openMainMenu(page) {
   await expect(navigation).toBeVisible();
 }
 
-export async function openBuilder(page, role) {
+export async function openBuilder(page, role = 'Researcher') {
   await preview(page, role);
   await page.locator('main').getByRole('link', { name: 'Analytics & Insights', exact: true }).click();
   await workspaceLink(page, 'Dashboard Builder');

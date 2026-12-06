@@ -93,9 +93,13 @@ test('The NASA accretion disk accompanies both account routes, with role carryov
   await page.goto('/login');
   const video = page.getByLabel('Glowing gas orbiting a black hole in a NASA simulation');
   const assertImage = async () => {
+    await expect(page.locator('[data-route-transition]')).toHaveCount(0);
     await expect(video).toHaveAttribute('poster', '/imagery/accretion-disk.webp');
     await expect(video).toHaveAttribute('src', '/imagery/accretion-disk.webm');
-    await expect(page.getByRole('link',{ name: 'NASA Goddard / Jeremy Schnittman' })).toHaveAttribute('href','https://svs.gsfc.nasa.gov/13326/');
+    const credit = page.getByRole('link', { name: 'NASA Goddard / Jeremy Schnittman' });
+    await expect(credit).toBeHidden();
+    await page.getByRole('button', { name: 'Image information and credits for Black hole accretion disk' }).press('Enter');
+    await expect(credit).toHaveAttribute('href', 'https://svs.gsfc.nasa.gov/13326/');
   };
   await assertImage();
   const back = page.getByRole('link', { name: 'Back to NVIP' });
@@ -106,12 +110,12 @@ test('The NASA accretion disk accompanies both account routes, with role carryov
   await page.getByRole('link', { name: 'Sign in', exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await back.click();
-  await page.getByRole('button', { name: 'Explore Researcher' }).click();
+  await page.getByRole('button', { name: 'Learn more about the Researcher role' }).click();
   await page.getByRole('link', { name: 'Begin investigating' }).click();
   await expect(page.getByRole('radio', { name: 'Researcher' })).toBeChecked();
+  await expect(page.locator('[data-route-transition]')).toHaveCount(0);
   await page.getByRole('radio', { name: 'Researcher' }).press('ArrowLeft');
-  const details = page.getByRole('dialog', {name:'Explorer'});
-  if (await details.isVisible()) await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', {name:'Explorer'})).toBeHidden();
   await expect(page.getByRole('radio', { name: 'Explorer' })).toBeFocused();
   await expect(page.getByRole('radio', { name: 'Explorer' })).toBeChecked();
   await preview(page);

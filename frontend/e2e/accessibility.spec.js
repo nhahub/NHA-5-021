@@ -64,7 +64,7 @@ test('public transit demo at 320px with high contrast, reduced motion and 200% t
     high_contrast: true, reduced_motion: true, text_scale: 200,
   })), preferenceKey);
   await preview(page);
-  await page.goto('/exoplanets');
+  await page.goto('/#overview');
   const slider = page.getByRole('slider', { name: 'Position along the transit path' });
   await slider.press('End');
   await expect(slider).toHaveValue('150');
@@ -122,17 +122,15 @@ for (const role of ['Explorer', 'Researcher']) {
 }
 
 for (const [title, destination, child, heading] of [
-  ['Exoplanet Explorer', 'Exoplanet Explorer', null, /Beyond our solar system/],
+  ['Exoplanet Explorer default catalog', 'Exoplanet Explorer', null, 'Exoplanet Catalog'],
   ['Light Curve Lab', 'Exoplanet Explorer', 'Light Curve Lab', 'Light Curve Lab'],
-  ['Earth Observation', 'Earth Observation', null, /One planet/],
-  ['Satellite Gallery', 'Earth Observation', 'Satellite Gallery', 'Satellite Gallery'],
-  ['Research Center', 'Research Center', null, /Every discovery begins/],
-  ['Ask NVIP availability', 'Research Center', 'Ask NVIP', /What would you like to investigate/],
+  ['Earth Observation default gallery', 'Earth Observation', null, 'Satellite Gallery'],
+  ['Research Center default assistant', 'Research Center', null, /What would you like to investigate/],
   ['Scientific Literature availability', 'Research Center', 'Scientific Literature', 'Scientific Literature'],
-  ['Analytics Discovery', 'Analytics & Insights', null, /Beyond the numbers/],
+  ['Analytics default view', 'Analytics & Insights', null, 'Scientific Analytics'],
 ]) {
   test(title, async ({ page }, info) => {
-    await preview(page);
+    await preview(page, ['Light Curve Lab', 'Analytics default view'].includes(title) ? 'Researcher' : 'Explorer');
     await enterDestination(page, destination);
     if (child) await workspaceLink(page, child);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
@@ -141,7 +139,7 @@ for (const [title, destination, child, heading] of [
 }
 
 test('Scientific Analytics with rendered scientific plots', async ({ page }, info) => {
-  await preview(page);
+  await preview(page, 'Researcher');
   await enterDestination(page, 'Analytics & Insights');
   await workspaceLink(page, 'Scientific Analytics');
   await expect(page.getByRole('heading', { name: 'Scientific Analytics', exact: true })).toBeVisible();
@@ -243,12 +241,41 @@ for (const state of ['before upload', 'profiled', 'generated', 'filters and char
 test('Account settings and enabled sound controls', async ({ page }, info) => {
   await preview(page, 'Researcher');
   await workspaceLink(page, 'Account and Settings');
+  await expect(page.getByRole('heading', { level: 1, name: 'Account & Settings' })).toBeVisible();
+  await workspaceLink(page, 'Accessibility and sound');
   await page.getByRole('checkbox', { name: 'Master sound' }).check();
   await expect(button(page, 'Preview tone')).toBeEnabled();
   await page.getByText('Music credits', { exact: true }).press('Enter');
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible();
   await audit(page, info);
 });
+
+for (const scheme of ['light', 'dark']) {
+  test(`Account forms and errors pass Axe in ${scheme}`, async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    if (scheme === 'light') await page.setViewportSize({ width: 390, height: 850 });
+    let release;
+    const pending = new Promise((resolve) => { release = resolve; });
+    await page.route('**/api/web/auth/profile', async (route) => {
+      expect(route.request().method()).toBe('PATCH');
+      expect(route.request().postDataJSON()).toEqual({ name: 'Test account' });
+      await pending;
+      return route.fulfill({ status: 503, json: { error: 'Unavailable' } });
+    });
+    await preview(page, 'Researcher');
+    await workspaceLink(page, 'Account and Settings');
+    await expect(page.getByRole('heading', { name: 'Profile information' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Email address' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Save profile changes' }).press('Enter');
+    await expect(page.getByRole('button', { name: 'Update password' })).toBeDisabled();
+    release();
+    await expect(page.getByText('Account updates are temporarily unavailable. Try again later.')).toBeVisible();
+    await page.getByRole('button', { name: 'Update password' }).press('Space');
+    await expect(page.getByText('Enter your current password.', { exact: true })).toBeVisible();
+    const results = await audit(page, info, 'Fixture-backed account session and unavailable profile API');
+    expect(results.violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual([]);
+  });
+}
 
 test.describe('Mobile baseline', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

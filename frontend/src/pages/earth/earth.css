@@ -1,5 +1,6 @@
 .earth-page, .earth-stack, .earth-panel { display: grid; gap: var(--space-4); min-width: 0; }
 .earth-page { gap: var(--space-8); }
+.comparison-source { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .earth-heading { display: grid; gap: var(--space-2); }
 .earth-heading nav, .earth-note, .earth-credit { font-size: .875rem; color: var(--cosmic-dust); }
 .earth-heading h1 { font-size: clamp(2.35rem, 6vw, 4.15rem); letter-spacing: -.055em; }
@@ -30,7 +31,8 @@
 .earth-hero h1 { font-size: clamp(2.6rem, 6vw, 5.65rem); letter-spacing: -.065em; line-height: .96; margin-block: var(--space-3); }
 .earth-hero > div > p:not(.earth-label) { max-width: 42ch; color: var(--starlight); }
 .earth-hero .actions { margin-top: var(--space-6); }
-.earth-credit { margin-top: var(--space-6); }
+.earth-credit { justify-self: end; margin-top: var(--space-3); }
+.earth-page .earth-note.reference-note { font-size: .8125rem; }
 .earth-steps, .earth-pair, .earth-net { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 .earth-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .earth-steps > div { padding-top: var(--space-4); border-top: var(--border) solid var(--orbital-border); }

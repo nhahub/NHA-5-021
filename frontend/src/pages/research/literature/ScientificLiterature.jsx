@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookCopy, FileSearch, Search } from 'lucide-react';
+import { ArrowUpRight, BookCopy, FileSearch, ListFilter, MessageSquareText, Search, Telescope } from 'lucide-react';
+import WorkspaceBanner from '../../../components/common/WorkspaceBanner.jsx';
 import { Button, FormField } from '../../../components/common/primitives.jsx';
+import { imagery } from '../../public/imagery.js';
 import { useAuth } from '../../../hooks/useAuth.js';
+import AccessLink, { LockMark } from '../../../features/access/AccessLink.jsx';
+import { useAccess } from '../../../features/access/context.js';
 import { literatureModes, queryLimit } from './literatureBoundary.js';
 import LiteratureResults from './LiteratureResults.jsx';
 import { apiFetch } from '../../../services/api.js';
@@ -33,10 +37,12 @@ function LibraryDiagram() {
 export default function ScientificLiterature() {
   const { session } = useAuth();
   const researcher = (session?.role) === 'researcher';
+  const { isLocked, showRestriction } = useAccess();
   const [mode, setMode] = useState('reference');
+  const activeMode = researcher ? mode : 'reference';
   const [draft, setDraft] = useState('');
   const field = useRef(null);
-  const selection = literatureModes[mode];
+  const selection = literatureModes[activeMode];
   const [result, setResult] = useState({ status: 'initial' });
   const request = useRef(null);
   useEffect(() => () => request.current?.abort(), []);
@@ -69,24 +75,31 @@ export default function ScientificLiterature() {
 
   return (
     <div className="literature-workspace" data-destination="research">
-      <header className="literature-intro">
-        <div>
-          <h1>Scientific Literature</h1>
-          <p>{researcher
-            ? 'Search scientific papers and project references. Inspect publication details and the evidence behind a result.'
-            : 'Discover the evidence behind scientific understanding. Start with a topic and learn how to read sources and their citations.'}</p>
-        </div>
-        <LibraryDiagram />
-      </header>
+      <WorkspaceBanner
+        eyebrow="Research Center · Knowledge & Sources"
+        title="Scientific Literature"
+        description={researcher
+          ? 'Search NVIP’s curated reference passages and Crossref publications. Inspect citation provenance, locators, and corpus coverage.'
+          : 'Discover the scientific evidence behind space and Earth observations through the curated Student reference library.'}
+        image={imagery.einsteinRing}
+        motif="cosmos"
+        actions={<LibraryDiagram />}
+      />
 
       <section className="literature-modes" aria-label="Literature discovery mode">
         {Object.entries(literatureModes).map(([key, { title, description }]) => {
           const Icon = key === 'reference' ? BookCopy : FileSearch;
+          const locked = key === 'publication' && isLocked('researcher-literature');
           return (
-            <button className="literature-mode" key={key} type="button" aria-pressed={mode === key}
-              aria-controls="literature-search" onClick={() => { if (mode !== key) { reset(); setMode(key); } }}>
+            <button className="literature-mode" key={key} type="button" aria-pressed={activeMode === key}
+              data-researcher-locked={locked || undefined} aria-haspopup={locked ? 'dialog' : undefined}
+              aria-describedby={locked ? 'researcher-only-hint' : undefined}
+              aria-controls={locked ? undefined : 'literature-search'} onClick={() => {
+                if (locked) showRestriction('researcher-literature');
+                else if (activeMode !== key) { reset(); setMode(key); }
+              }}>
               <Icon size={22} aria-hidden="true" />
-              <span><strong>{title}</strong><span>{description}</span></span>
+              <span><strong>{key === 'reference' ? 'Student mode' : 'Researcher mode'} · {title}{locked && <LockMark />}</strong><span>{description}</span></span>
             </button>
           );
         })}
@@ -107,7 +120,7 @@ export default function ScientificLiterature() {
               <p className="literature-note">Your draft stays here when you change modes. Leaving or refreshing clears it.</p>
             </form>
           </section>
-          <LiteratureResults {...result} researcher={researcher} onCancel={reset}
+          <LiteratureResults {...(mode === activeMode ? result : { status: 'initial' })} researcher={researcher} onCancel={reset}
             onRetry={() => search(result.query, result.offset)} onPage={(offset) => search(result.query, offset)} />
         </div>
 
@@ -119,29 +132,37 @@ export default function ScientificLiterature() {
               <li key={topic}><button type="button" onClick={() => fillDraft(topic)}>{topic}<ArrowUpRight size={15} aria-hidden="true" /></button></li>)}</ul>
           </section>
 
-          {mode === 'reference' && <section className="literature-panel literature-snapshot" aria-labelledby="literature-snapshot-title">
-            <h2 id="literature-snapshot-title">Audited collection</h2>
-            <time dateTime="2026-10-25">25 October 2026</time>
+          {activeMode === 'reference' && <section className="literature-panel literature-snapshot" aria-labelledby="literature-snapshot-title">
+            <h2 id="literature-snapshot-title">NVIP curated corpus</h2>
+            <p className="literature-note">Verified NASA, W3C, and platform reference snapshot</p>
             <dl>
-              <div><dt>Downloaded reference files</dt><dd>23</dd></div>
-              <div><dt>Knowledge records</dt><dd>711</dd></div>
+              <div><dt>Indexed reference documents</dt><dd>23</dd></div>
+              <div><dt>Curated knowledge records</dt><dd>711</dd></div>
+              <div><dt>Curated research passages</dt><dd>669</dd></div>
+              <div><dt>Retrieval-eligible passages</dt><dd>567</dd></div>
+              <div><dt>Indexed search windows</dt><dd>1,640</dd></div>
             </dl>
-            <p>Records include source excerpts, project passages, and learning material. These counts describe a curated snapshot.</p>
+            <p>Passages preserve source lineage, retrieval dates, locators, and SHA-256 integrity checks. Always inspect the quoted evidence before relying on an answer.</p>
           </section>}
           <details className="literature-panel literature-guide">
-            <summary>{researcher ? 'Assessing provenance and evidence' : 'Reading scientific sources'}</summary>
+            <summary>{researcher ? 'Research methodology, provenance, and limits' : 'From question to scientific evidence'}</summary>
+            <ol className="literature-workflow-steps">
+              <li><MessageSquareText size={16} aria-hidden="true" /> <strong>Question:</strong> Define the observation or scientific claim you want to examine.</li>
+              <li><Search size={16} aria-hidden="true" /> <strong>Retrieve evidence:</strong> {researcher ? 'Search the curated reference collection or published literature via Crossref.' : 'Search the curated reference collection.'}</li>
+              <li><ListFilter size={16} aria-hidden="true" /> <strong>Examine sources:</strong> Check the citation, study method, publication date, and supporting passage.</li>
+              <li><Telescope size={16} aria-hidden="true" /> <strong>Interpret findings:</strong> Distinguish what the cited evidence supports from what remains uncertain.</li>
+            </ol>
             <p>{researcher
-              ? 'Check the study design, source version, and passage locator. Dataset integrity checks describe corpus quality. Retrieval effectiveness requires separate evaluation.'
-              : 'A citation identifies a source. A supporting passage shows what that source says about a claim. Check how the evidence was gathered and what it can establish.'}</p>
-            <p>Search relevance describes how closely a result matches a query. Assess scientific reliability using the source and its methods.</p>
+              ? 'Dataset integrity checks describe corpus quality. When evidence is insufficient, Ask NVIP reports that limit explicitly.'
+              : 'A citation identifies a source. A supporting passage shows what that source says about a claim. Search relevance reflects query overlap rather than scientific proof.'}</p>
           </details>
         </aside>
       </div>
 
       <nav className="literature-related actions" aria-label="Related workspaces">
-        <Link to="/research">Research Center overview</Link>
         <Link to="/research/assistant">Ask NVIP</Link>
-        <Link to="/exoplanets/light-curves">Light Curve Lab</Link>
+        <AccessLink to="/research/workspaces">Research Workspaces</AccessLink>
+        <AccessLink to="/exoplanets/light-curves">Light Curve Lab</AccessLink>
         <Link to="/earth/gallery">Satellite Gallery</Link>
       </nav>
     </div>

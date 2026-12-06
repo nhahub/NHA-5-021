@@ -7,10 +7,32 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from AI.app import CATALOG, MANIFEST, DemoServer
-from AI.sql_catalog import CatalogUnavailable
+from AI.sql_catalog import CatalogUnavailable, catalog_connection, sql_state
 
 
 class AzureCatalogTests(unittest.TestCase):
+    def test_transient_login_retries_without_replaying_queries(self):
+        class Driver:
+            class Error(Exception):
+                pass
+
+        success = object()
+        with patch("AI.sql_catalog.connect", side_effect=[Driver.Error("HYT00"), success]) as connect, \
+                patch("AI.sql_catalog.time.sleep") as delay:
+            self.assertIs(catalog_connection("host", Driver), success)
+            self.assertEqual(connect.call_count, 2)
+            delay.assert_called_once_with(1)
+        with patch("AI.sql_catalog.connect", side_effect=Driver.Error("28000", "login denied")) as connect:
+            with self.assertRaises(Driver.Error):
+                catalog_connection("host", Driver)
+            connect.assert_called_once()
+        with patch("AI.sql_catalog.connect", side_effect=Driver.Error("42000", "(40613)")) as connect, \
+                patch("AI.sql_catalog.time.sleep"):
+            with self.assertRaises(Driver.Error):
+                catalog_connection("host", Driver)
+            self.assertEqual(connect.call_count, 3)
+        self.assertEqual(sql_state(Driver.Error("private diagnostic text")), "unknown")
+
     def test_configured_endpoint_uses_sql_and_surfaces_failure(self):
         row = CATALOG[0]
         with patch.dict(os.environ, {"NVIP_SQL_SERVER": "test.database.windows.net"}), \

@@ -1,0 +1,1083 @@
+{
+  "panels": {
+    "incumbent/gated": {
+      "Rennes": {
+        "n": 24,
+        "answered": 3,
+        "all_pairs": {
+          "f1": 18.300131986862702,
+          "localization": 11.91934457524658,
+          "stable": 2.588298418326879
+        },
+        "answered_only": {
+          "f1": 40.313405965532105,
+          "localization": 40.75263882514915,
+          "stable": 25.76955180547995
+        },
+        "flags": 59480,
+        "interior_flags": 53251
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 21.19976446805362,
+          "localization": 27.356987803163992,
+          "stable": 13.061977552183478
+        },
+        "answered_only": {
+          "f1": 21.19976446805362,
+          "localization": 27.356987803163992,
+          "stable": 13.061977552183478
+        },
+        "flags": 189513,
+        "interior_flags": 166733
+      },
+      "dim": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 51479,
+        "interior_flags": 46731
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "half": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 1,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 3717,
+        "interior_flags": 3495
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 178244,
+        "interior_flags": 154049
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 580009,
+        "interior_flags": 500861
+      },
+      "tint": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      }
+    },
+    "incumbent/open": {
+      "Rennes": {
+        "n": 24,
+        "answered": 24,
+        "all_pairs": {
+          "f1": 19.436340410158714,
+          "localization": 40.41570553611199,
+          "stable": 35.50730765641767
+        },
+        "answered_only": {
+          "f1": 19.436340410158714,
+          "localization": 40.41570553611199,
+          "stable": 35.50730765641767
+        },
+        "flags": 568355,
+        "interior_flags": 505232
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 21.19976446805362,
+          "localization": 27.356987803163992,
+          "stable": 13.061977552183478
+        },
+        "answered_only": {
+          "f1": 21.19976446805362,
+          "localization": 27.356987803163992,
+          "stable": 13.061977552183478
+        },
+        "flags": 189513,
+        "interior_flags": 166733
+      },
+      "dim": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 78148,
+        "interior_flags": 69990
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 51479,
+        "interior_flags": 46731
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 58728,
+        "interior_flags": 52360
+      },
+      "half": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 36525,
+        "interior_flags": 31777
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 91291,
+        "interior_flags": 79156
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 115227,
+        "interior_flags": 100359
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 56363,
+        "interior_flags": 50037
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 178244,
+        "interior_flags": 154049
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 580009,
+        "interior_flags": 500861
+      },
+      "tint": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 70881,
+        "interior_flags": 61631
+      }
+    },
+    "registered incumbent/gated": {
+      "Rennes": {
+        "n": 24,
+        "answered": 3,
+        "all_pairs": {
+          "f1": 18.21434102524392,
+          "localization": 11.7885976773783,
+          "stable": 2.43600697522512
+        },
+        "answered_only": {
+          "f1": 40.56881192814826,
+          "localization": 40.30561079666174,
+          "stable": 24.25331155870078
+        },
+        "flags": 57128,
+        "interior_flags": 52159
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 20.924234453955652,
+          "localization": 26.719035497321695,
+          "stable": 12.800108907592584
+        },
+        "answered_only": {
+          "f1": 20.924234453955652,
+          "localization": 26.719035497321695,
+          "stable": 12.800108907592584
+        },
+        "flags": 185599,
+        "interior_flags": 163367
+      },
+      "dim": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 51479,
+        "interior_flags": 46731
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "half": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 1,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 3717,
+        "interior_flags": 3495
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "tint": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      }
+    },
+    "registered incumbent/open": {
+      "Rennes": {
+        "n": 24,
+        "answered": 24,
+        "all_pairs": {
+          "f1": 19.41094042273074,
+          "localization": 40.284958638243715,
+          "stable": 35.35501621331591
+        },
+        "answered_only": {
+          "f1": 19.41094042273074,
+          "localization": 40.284958638243715,
+          "stable": 35.35501621331591
+        },
+        "flags": 566003,
+        "interior_flags": 504140
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 20.924234453955652,
+          "localization": 26.719035497321695,
+          "stable": 12.800108907592584
+        },
+        "answered_only": {
+          "f1": 20.924234453955652,
+          "localization": 26.719035497321695,
+          "stable": 12.800108907592584
+        },
+        "flags": 185599,
+        "interior_flags": 163367
+      },
+      "dim": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 78148,
+        "interior_flags": 69990
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 51479,
+        "interior_flags": 46731
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 58728,
+        "interior_flags": 52360
+      },
+      "half": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 36525,
+        "interior_flags": 31777
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 98450,
+        "interior_flags": 84409
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 113879,
+        "interior_flags": 98258
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 56363,
+        "interior_flags": 50037
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "tint": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 70881,
+        "interior_flags": 61631
+      }
+    },
+    "registration/gated": {
+      "Rennes": {
+        "n": 24,
+        "answered": 3,
+        "all_pairs": {
+          "f1": 13.666875165294634,
+          "localization": 8.139615812917596,
+          "stable": 1.50804250454906
+        },
+        "answered_only": {
+          "f1": 33.950694531347764,
+          "localization": 27.829619431271567,
+          "stable": 15.014334966430775
+        },
+        "flags": 37059,
+        "interior_flags": 33855
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "answered_only": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "flags": 111711,
+        "interior_flags": 98404
+      },
+      "dim": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 24755,
+        "interior_flags": 22562
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "half": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 48357,
+        "interior_flags": 42786
+      },
+      "shift": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 21331,
+        "interior_flags": 17845
+      },
+      "tint": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      }
+    },
+    "registration/open": {
+      "Rennes": {
+        "n": 24,
+        "answered": 24,
+        "all_pairs": {
+          "f1": 17.272300020379557,
+          "localization": 22.17576757874642,
+          "stable": 17.140259762982318
+        },
+        "answered_only": {
+          "f1": 17.272300020379557,
+          "localization": 22.17576757874642,
+          "stable": 17.140259762982318
+        },
+        "flags": 279722,
+        "interior_flags": 244138
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "answered_only": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "flags": 111711,
+        "interior_flags": 98404
+      },
+      "dim": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 64099,
+        "interior_flags": 57117
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 24755,
+        "interior_flags": 22562
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 44445,
+        "interior_flags": 39039
+      },
+      "half": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 13160,
+        "interior_flags": 10967
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 49342,
+        "interior_flags": 42313
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 59948,
+        "interior_flags": 51565
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 48357,
+        "interior_flags": 42786
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 3303,
+        "interior_flags": 2197
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 31955,
+        "interior_flags": 24786
+      },
+      "tint": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 26749,
+        "interior_flags": 22735
+      }
+    },
+    "translation/gated": {
+      "Rennes": {
+        "n": 24,
+        "answered": 3,
+        "all_pairs": {
+          "f1": 13.666875165294634,
+          "localization": 8.139615812917596,
+          "stable": 1.50804250454906
+        },
+        "answered_only": {
+          "f1": 33.950694531347764,
+          "localization": 27.829619431271567,
+          "stable": 15.014334966430775
+        },
+        "flags": 37059,
+        "interior_flags": 33855
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "answered_only": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "flags": 111711,
+        "interior_flags": 98404
+      },
+      "dim": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 24755,
+        "interior_flags": 22562
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "half": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 1,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 3288,
+        "interior_flags": 3095
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "tint": {
+        "n": 20,
+        "answered": 0,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      }
+    },
+    "translation/open": {
+      "Rennes": {
+        "n": 24,
+        "answered": 24,
+        "all_pairs": {
+          "f1": 17.272300020379557,
+          "localization": 22.17576757874642,
+          "stable": 17.140259762982318
+        },
+        "answered_only": {
+          "f1": 17.272300020379557,
+          "localization": 22.17576757874642,
+          "stable": 17.140259762982318
+        },
+        "flags": 279722,
+        "interior_flags": 244138
+      },
+      "city": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "answered_only": {
+          "f1": 22.89043569650133,
+          "localization": 22.146393265972232,
+          "stable": 7.0476233961919545
+        },
+        "flags": 111711,
+        "interior_flags": 98404
+      },
+      "dim": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 64099,
+        "interior_flags": 57117
+      },
+      "edit": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 24755,
+        "interior_flags": 22562
+      },
+      "gradient": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 44445,
+        "interior_flags": 39039
+      },
+      "half": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 13160,
+        "interior_flags": 10967
+      },
+      "identity": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "local": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 49342,
+        "interior_flags": 42313
+      },
+      "mixed": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 59948,
+        "interior_flags": 51565
+      },
+      "shadow": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 48357,
+        "interior_flags": 42786
+      },
+      "shift": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "shifted": {
+        "n": 80,
+        "answered": 80,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 0,
+        "interior_flags": 0
+      },
+      "tint": {
+        "n": 20,
+        "answered": 20,
+        "all_pairs": null,
+        "answered_only": null,
+        "flags": 26749,
+        "interior_flags": 22735
+      }
+    }
+  },
+  "graph_parity": {
+    "panels": {
+      "Rennes": 24,
+      "city": 20,
+      "dim": 20,
+      "tint": 20,
+      "shift": 20,
+      "half": 20,
+      "local": 20,
+      "mixed": 20,
+      "gradient": 20,
+      "edit": 20,
+      "identity": 20,
+      "shadow": 20,
+      "shifted": 80
+    },
+    "pairs": 324,
+    "differing_cells": 0,
+    "cells": 21233664
+  },
+  "runtime": [
+    {
+      "name": "incumbent",
+      "cold": 1.3119986000019708,
+      "peak_mib": 251.65625,
+      "samples": [
+        0.20002459999886923,
+        0.2150255999986257,
+        0.20770419999826117,
+        0.1975534000011976,
+        0.19880259999990813,
+        0.20208710000224528,
+        0.21437340000193217,
+        0.21270999999978812,
+        0.24894249999852036,
+        0.24792140000135987,
+        0.24393490000147722,
+        0.26183149999997113,
+        0.2540781000025163,
+        0.25452690000020084,
+        0.23421640000015032
+      ],
+      "median": 0.2150255999986257,
+      "p95": 0.2567182800001319
+    },
+    {
+      "name": "selected",
+      "cold": 1.0757033999980194,
+      "peak_mib": 255.06640625,
+      "samples": [
+        0.2944212999973388,
+        0.2922924000013154,
+        0.25517600000239327,
+        0.258459300002869,
+        0.26749390000259154,
+        0.2670837000005122,
+        0.2875610000010056,
+        0.26606530000208295,
+        0.259533399999782,
+        0.26480960000117193,
+        0.2689060000011523,
+        0.2656567999983963,
+        0.25688159999845084,
+        0.2606341999999131,
+        0.259623099998862
+      ],
+      "median": 0.2656567999983963,
+      "p95": 0.2929310700001224
+    }
+  ],
+  "per_date_archived": {
+    "previous gate": {
+      "pairs": 24,
+      "answered": 3,
+      "abstention": 0.875,
+      "all_pairs": {
+        "f1": 15.86349153799901,
+        "localization": 14.932157439813343,
+        "stable": 1.9889500614317484
+      },
+      "answered_only": {
+        "f1": 35.36952192703394,
+        "localization": 51.053547045592325,
+        "stable": 19.802334724490414
+      }
+    },
+    "revised gate": {
+      "pairs": 24,
+      "answered": 5,
+      "abstention": 0.7916666666666666,
+      "all_pairs": {
+        "f1": 15.373402356267496,
+        "localization": 18.84213596351681,
+        "stable": 4.378397214575655
+      },
+      "answered_only": {
+        "f1": 26.730961273932536,
+        "localization": 51.168923510325676,
+        "stable": 23.681730537954095
+      }
+    }
+  },
+  "timings": "Local CPU, one fresh Python process per candidate, application import through first comparison including previews and JSON encoding, then 15 warm requests, no network."
+}
