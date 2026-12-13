@@ -53,7 +53,8 @@ test('posts only the trimmed question and handles busy, invalid and unavailable 
   const [path, options] = fetch.mock.calls[0].arguments;
   assert.equal(path, '/api/research/ask');
   assert.equal(options.method, 'POST');
-  assert.equal(options.credentials, 'omit');
+  assert.equal(options.credentials, 'same-origin');
+  assert.equal(options.headers.get('X-NVIP-Request'), '1');
   assert.deepEqual(JSON.parse(options.body), { question: 'A question?' });
   for (const [status, pattern] of [[429, /another research question/i], [400, /rejected/], [503, /unavailable/]]) {
     next = new Response('{}', { status });

@@ -24,9 +24,18 @@
   text-decoration: none;
 }
 .navigation-home {
-  min-inline-size: 44px;
-  justify-content: center;
-  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  color: var(--starlight);
+  background: var(--midnight);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+  line-height: 1;
 }
 .navigation-header .navbar .primary-navigation > .button {
   border: 1px solid color-mix(in srgb, var(--starlight) 38%, transparent);
@@ -35,13 +44,35 @@
   color: var(--starlight);
 }
 .navigation-header .navbar .primary-navigation > .button:hover { border-color: var(--accent); color: var(--accent); }
-.navigation-header .sound-nav-actions button {
-  border-color: transparent;
-  border-radius: 50%;
-  background: transparent;
-}
-.navigation-header .sound-nav-actions button:hover {
+.navigation-header .sound-nav-actions :is(button:not(.menu-toggle), a.navigation-home) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--midnight);
   color: var(--starlight);
+}
+.navigation-header .sound-nav-actions .menu-toggle {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--midnight);
+  color: var(--starlight);
+}
+.navigation-header .sound-nav-actions :is(button, a.navigation-home):hover,
+.navigation-header .sound-nav-actions a.navigation-home[aria-current="page"] {
+  color: var(--accent);
+  border-color: var(--accent);
   background: var(--observatory);
 }
 [data-high-contrast="true"] .navigation-header .sound-nav-actions button {
@@ -125,11 +156,12 @@
 
 @media (max-width: 63rem) {
   .navigation-header .navbar { flex-wrap: wrap; padding-block: .45rem; }
-  .navigation-header .menu-toggle { display: grid; }
+  .navigation-header .menu-toggle { display: inline-grid; }
   .navigation-header .navbar .primary-navigation:not(.is-open) { display: none; }
   .navigation-header .navbar .primary-navigation.is-open {
     position: absolute;
     inset: 100% 0 auto;
+    z-index: 30;
     display: grid;
     align-items: start;
     width: 100%;
@@ -150,8 +182,19 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .workspace-full.worksp
 @media (max-width: 42rem) {
   html:is([data-text-scale="150"], [data-text-scale="200"]) .navigation-header .navbar { padding-inline: 12px; }
   html:is([data-text-scale="150"], [data-text-scale="200"]) .navigation-header .brand-text strong { font-size: 1.05rem; }
-  .navigation-header .sound-nav-actions { gap: 4px; }
-  .navigation-header .sound-nav-actions button { inline-size: 44px; block-size: 44px; min-inline-size: 44px; min-block-size: 44px; padding: 0; }
+  .navigation-header .sound-nav-actions {
+    --action-size: clamp(44px, 15vw, 2.75rem);
+    max-inline-size: 100%;
+    flex-wrap: wrap;
+    gap: min(var(--space-2), 2vw);
+  }
+  .navigation-header .sound-nav-actions :is(button, a.navigation-home) {
+    inline-size: var(--action-size);
+    block-size: var(--action-size);
+    min-inline-size: var(--action-size);
+    min-block-size: var(--action-size);
+    padding: 0;
+  }
 }
 
 @media (max-width: 24rem) {

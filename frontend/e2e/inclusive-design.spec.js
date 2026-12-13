@@ -82,12 +82,12 @@ test('landing and Hub links expose their visible names and credit targets', asyn
   await expect(portals.getByRole('navigation')).toHaveCount(0);
   const media = page.locator('.landing :is(.landing-portal-media, .landing-account-media, .encounter-picture) img');
   const images = await media.evaluateAll(nodes => nodes.map(node => new URL(node.src).pathname));
-  expect(new Set(images).size).toBe(7);
-  const exoplanet = portals.locator('#destination-exoplanets');
-  await exoplanet.getByRole('button', { name: /Image information and credits/ }).press('Enter');
-  await expect(exoplanet.getByRole('link', { name: 'NASA, ESA, CSA, L. Hustak (STScI)' }))
-    .toHaveAttribute('href', 'https://esawebb.org/images/weic2302b/');
-  await page.keyboard.press('Escape');
+  expect(new Set(images).size).toBe(5);
+  for (const [key, name] of [['earth', 'Earth'], ['exoplanets', 'exoplanet']]) {
+    const portal = portals.locator(`#destination-${key}`);
+    await expect(portal.getByRole('img', { name: `Interactive 3D rotating ${name} globe` })).toBeVisible();
+    await expect(portal.getByText('Procedural 3D globe · NVIP WebGL Visualizer')).toBeVisible();
+  }
   const explorer = page.locator('.landing-account[data-destination="exoplanets"]');
   await explorer.getByRole('button', { name: /Image information and credits/ }).press('Enter');
   await expect(explorer.getByRole('link', { name: 'NASA, ESA, CSA, and STScI' }))
@@ -131,6 +131,7 @@ test('320px and 200% text keep public navigation, sign-in, and workspace setting
   await menu.press('Enter');
   await accessibility.press('Enter');
   await expect(page).toHaveURL('/accessibility');
+  await expect(page.locator('#main-content')).toBeFocused();
   await menu.press('Enter');
   await expect(accessibility).toHaveAttribute('aria-current', 'page');
   await preview(page);
@@ -139,6 +140,7 @@ test('320px and 200% text keep public navigation, sign-in, and workspace setting
   expect(await page.locator('.hub-hero-credit').evaluate((node) => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(hubBottom);
   await enterDestination(page, 'Exoplanet Explorer');
   const disclosure = page.getByText('Accessibility settings', { exact: true });
+  await expect(page.locator('#main-content')).toBeFocused();
   await disclosure.press('Enter');
   const picker = settings(page).getByRole('combobox', { name: 'Text size' });
   await expect(picker).toHaveValue('200');

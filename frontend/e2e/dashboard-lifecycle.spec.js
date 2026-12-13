@@ -47,8 +47,10 @@ test('10 leaving for a pending route immediately releases the uploaded dataset',
     await workspaceLink(page, 'Behind the Science');
     await lazyRequest;
     await expect(page).toHaveURL(/\/methodology$/);
-    await workspaceLink(page, 'Analytics & Insights');
-    await workspaceLink(page, 'Dashboard Builder');
+    // The pending page deliberately covers its controls. Browser Back stays
+    // available during that wait and must open a fresh, empty builder.
+    await page.goBack();
+    await expect(page).toHaveURL(/\/analytics\/builder$/);
     await expect(page.getByRole('heading', { name: 'Intelligent Dashboard Builder' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Source dataset overview' })).toHaveCount(0);
     await expect(button(page, 'Generate dashboard')).toBeDisabled();

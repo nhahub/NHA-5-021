@@ -13,7 +13,7 @@ function Status({ id }) {
 
 function NodeButton({ id, selected, onChoose }) {
   const [label, status] = nodes[id];
-  return <button type="button" className="methods-node" aria-pressed={selected === id}
+  return <button data-own-audio="" type="button" className="methods-node" aria-pressed={selected === id}
     aria-controls="methods-component-detail" onClick={() => onChoose(id)}>
     <strong>{label}</strong><Status id={status} />
   </button>;
@@ -77,7 +77,7 @@ export function Pipeline({ researcher }) {
 
   return <>
     <label className="methods-field methods-domain">Pipeline domain
-      <select value={domain} onChange={(event) => {
+      <select data-own-audio="" value={domain} onChange={(event) => {
         setDomain(Number(event.target.value));
         setStage(0);
         void select();
@@ -87,7 +87,7 @@ export function Pipeline({ researcher }) {
     </label>
     <ol className="methods-flow methods-stages" aria-label={name + ' stages'}>
       {stages.map(([item, state], index) => <li key={item}>
-        <button type="button" className="methods-node" aria-pressed={stage === index} aria-controls="methods-stage-detail" onClick={() => {
+        <button data-own-audio="" type="button" className="methods-node" aria-pressed={stage === index} aria-controls="methods-stage-detail" onClick={() => {
           if (stage === index) return;
           setStage(index);
           void select();
@@ -129,16 +129,16 @@ export function DataCatalog({ researcher }) {
     <div className="methods-filter">
       <label className="methods-field">Search datasets <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       <label className="methods-field">Dataset domain
-        <select value={domain} onChange={(event) => { setDomain(event.target.value); void select(); }}>
+        <select data-own-audio="" value={domain} onChange={(event) => { setDomain(event.target.value); void select(); }}>
           <option value="">All domains</option>{domains.map((item) => <option key={item}>{item}</option>)}
         </select>
       </label>
       <label className="methods-field">File format
-        <select value={format} onChange={(event) => { setFormat(event.target.value); void select(); }}>
+        <select data-own-audio="" value={format} onChange={(event) => { setFormat(event.target.value); void select(); }}>
           <option value="">All formats</option>{formats.map((item) => <option key={item}>{item}</option>)}
         </select>
       </label>
-      <button className="button button--secondary" type="button" onClick={reset} disabled={!(query || domain || format)}>Clear dataset filters</button>
+      <button data-own-audio="" className="button button--secondary" type="button" onClick={reset} disabled={!(query || domain || format)}>Clear dataset filters</button>
     </div>
     <p role="status">{results.length ? number(results.length) + ' of ' + number(datasets.length) + ' datasets' : 'No datasets match the current filters.'}</p>
     <ul className="methods-catalog-list">{results.map((entry) => <li key={entry.name}>

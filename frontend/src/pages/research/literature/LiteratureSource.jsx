@@ -6,14 +6,14 @@ import { bibliographicCitation, investigationPath, normalizeSource } from './lit
 export function LiteratureSourceDetail({ source, researcher }) {
   const [copyStatus, setCopyStatus] = useState('');
   const citation = bibliographicCitation(source);
-  const askPath = investigationPath(source.context);
+  const askPath = researcher ? investigationPath(source.context) : null;
   const metadata = [
     ['Authors', source.authors.join(', ')], ['Institution', source.institution],
     ['Published', source.publicationDate], ['Updated', source.updatedDate], ['Source type', source.sourceType],
     ['Journal or repository', source.venue], ['Scientific domain', source.domain],
     ['DOI', source.doi], ['Identifier', source.identifier],
     ['Open access', source.openAccess === null ? '' : source.openAccess ? 'Yes' : 'No'],
-    ['Provenance', source.provenance], ['Document ID', researcher ? source.documentId : ''],
+    ['Reuse terms', source.rights], ['Provenance', source.provenance], ['Document ID', researcher ? source.documentId : ''],
   ].filter(([, value]) => value);
   const hasActions = source.url || citation || askPath;
 
@@ -59,6 +59,10 @@ export default function LiteratureSource({ record, researcher }) {
       <h3>{source.title || 'Source title unavailable'}</h3>
       {source.authors.length > 0 && <p className="literature-source-authors">{source.authors.join(', ')}</p>}
       {description && <p className="literature-source-meta">{description}</p>}
+      {source.notices.length > 0 && <ul aria-label="Publication notices">
+        {source.notices.map(n => <li key={n.type + n.doi}>
+          <ReferenceLink href={'https://doi.org/' + n.doi}>Publication {n.type} · {n.doi}</ReferenceLink>
+        </li>)}</ul>}
       <LiteratureSourceDetail key={bibliographicCitation(source)} source={source} researcher={researcher} />
     </article>
   );

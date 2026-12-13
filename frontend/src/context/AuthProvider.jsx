@@ -11,6 +11,19 @@ export default function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(true);
   const restore = useRef(null);
+  const [capabilities, setCapabilities] = useState(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    apiFetch('/pilot/capabilities', { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(8000)]) })
+      .then(data => {
+        if (!controller.signal.aborted) setCapabilities({
+          recovery: data?.recovery === true, paperFeed: data?.paper_feed === true,
+          verificationMode: ['link', 'code'].includes(data?.verification_mode) ? data.verification_mode : null,
+        });
+      })
+      .catch(() => { if (!controller.signal.aborted) setCapabilities({ recovery: false, paperFeed: false }); });
+    return () => controller.abort();
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     restore.current = controller;
@@ -21,24 +34,28 @@ export default function AuthProvider({ children }) {
     return () => controller.abort();
   }, []);
   async function authenticate(action, fields) {
-    const { user } = await submitWorkspace('/web/auth/' + action, fields);
+    const { user, verification_required } = await submitWorkspace('/web/auth/' + action, fields);
+    if (verification_required === true && user === null) return { verificationRequired: true };
     if (!verifiedUser(user)) throw new Error('The account service returned an invalid session.');
     restore.current?.abort();
     setChecking(false);
     setSession(user);
-    return user;
+    return { user };
   }
-  async function signOut() {
-    await submitWorkspace('/web/auth/logout', {});
+  function clearSession() {
     restore.current?.abort();
     setChecking(false);
     setSession(null);
+  }
+  async function signOut() {
+    await submitWorkspace('/web/auth/logout', {});
+    clearSession();
   }
   function updateSessionUser(user) {
     setSession((current) => current && verifiedUser(user) && user.role === current.role ? user : current);
   }
   return (
-    <AuthContext.Provider value={{ session, checking, authenticate, signOut, updateSessionUser }}>
+    <AuthContext.Provider value={{ session, checking, capabilities, authenticate, signOut, clearSession, updateSessionUser }}>
       {children}
     </AuthContext.Provider>
   );

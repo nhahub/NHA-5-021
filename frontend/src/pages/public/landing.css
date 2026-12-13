@@ -3,7 +3,7 @@
 .landing-layout > main { margin-top: calc(-1 * var(--landing-header-height)); }
 .landing-header {
   position: sticky;
-  z-index: 4;
+  z-index: 25;
   top: 0;
   background: var(--deep-space);
   border-color: var(--orbital-border);
@@ -65,7 +65,6 @@
 .landing .hero-content > .actions { --hero-delay: 130ms; --entrance-offset: 0px; --entrance-opacity: .96; }
 .landing .hero-content > .actions:focus-within { animation-duration: 1ms; animation-delay: 0ms; }
 .landing .eyebrow { display: flex; align-items: center; gap: var(--space-3); }
-.landing .eyebrow::before { content: ''; width: 1.75rem; flex: none; border-block-start: 1px solid currentColor; }
 .landing .hero--landing h1 {
   font-size: clamp(2.55rem, 5.65vw, 5.85rem);
   line-height: 1.03;
@@ -348,7 +347,6 @@
       color-mix(in srgb, var(--deep-space) 90%, transparent) 15rem, var(--deep-space) 29rem);
   }
   .landing .hero--landing h1 { max-width: none; font-size: clamp(2.2rem, 8vw, 3.8rem); }
-  html[data-text-scale]:not([data-text-scale="100"]) .landing .eyebrow::before { display: none; }
   .landing-portal-copy { padding-inline: var(--space-4); }
   .landing-portal-arrow { inset-block: var(--space-3) auto; background: var(--midnight); }
   .landing .hero .actions { margin-top: var(--space-6); }

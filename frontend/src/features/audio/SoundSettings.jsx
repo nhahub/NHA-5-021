@@ -25,7 +25,9 @@ export default function SoundSettings() {
     waiting: 'Sound starts with your first action. You can also use Start sound.',
     ready: 'Interface effects are ready.',
     blocked: 'The browser could not start interface effects. Select Preview tone to retry.',
-    unsupported: 'This browser does not support synthesized interface effects.',
+    unsupported: typeof globalThis.Audio === 'function'
+      ? 'Music and interface sounds use native browser audio.'
+      : 'This browser does not support synthesized interface effects.',
   };
 
   return (
@@ -60,7 +62,7 @@ export default function SoundSettings() {
         })}
         <fieldset>
           <legend>Companion voice</legend>
-          <p>Controls Ask NVIP spoken response volume independently of interface tones and site audio.</p>
+          <p>Controls robot companion, Student Tutor, and NVIP assistant spoken response volume independently of interface tones and site audio.</p>
           <label className="sound-volume">
             <span>Voice volume<span aria-hidden="true">{preferences.speechVolume}%</span></span>
             <input type="range" min="0" max="100" step="1" value={preferences.speechVolume}
@@ -81,8 +83,8 @@ export default function SoundSettings() {
           </select>
         </label>
         <Button data-own-audio="" variant="secondary" disabled={!preferences.enabled || !preferences.effects || !preferences.effectsVolume ||
-          status === 'unsupported'} onClick={() => { void preview(tone); }}>Preview tone</Button>
-        <Button variant="secondary" onClick={restoreDefaults}>Restore defaults</Button>
+          (status === 'unsupported' && typeof globalThis.Audio !== 'function')} onClick={() => { void preview(tone); }}>Preview tone</Button>
+        <Button data-own-audio="" variant="secondary" onClick={restoreDefaults}>Restore defaults</Button>
       </div>
       <MusicCredits />
     </Card>

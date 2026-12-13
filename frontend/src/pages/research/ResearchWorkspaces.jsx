@@ -311,7 +311,7 @@ function RestrictedObservatory({ session, location }) {
         {signedInExplorer ? (
           <div className="workspaces-access-box">
             <p className="workspaces-role-status">
-              Signed in as <strong>{session.name}</strong> (Explorer). Private collaboration rooms require a Researcher account.
+              Signed in as <strong>{session.name}</strong> (Student). Private collaboration rooms require a Researcher account.
             </p>
             <div className="actions">
               <Button to="/research/assistant">Ask NVIP</Button>

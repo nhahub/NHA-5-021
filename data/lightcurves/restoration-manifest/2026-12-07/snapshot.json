@@ -1,0 +1,20 @@
+{
+  "missions": {
+    "Kepler": {
+      "stars": 8214,
+      "complete": 1260,
+      "products": 127902,
+      "verified": 19418
+    },
+    "TESS": {
+      "stars": 7731,
+      "complete": 653,
+      "products": 46619,
+      "verified": 2910
+    }
+  },
+  "sha256": {
+    "coverage.csv.gz": "497f0cfc17d526f9d7d1f2e8b59800aab0001e88b4d54567a247f50e77724b1a",
+    "products.csv.gz": "fa9d52ae73f6acde5ea522f7aef66681f8387c7161cb17bf736d7d935aeecc08"
+  }
+}

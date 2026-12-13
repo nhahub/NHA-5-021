@@ -1,0 +1,14 @@
+{
+  "evidence_sha256": "4abb6b16a283a12a3063f6d006ca82dd258f00c40204a98a0336504ac0a1a233",
+  "models": {
+    "gemma": "@cf/google/gemma-4-26b-a4b-it",
+    "qwen": "@cf/qwen/qwen3.8-27b",
+    "gptoss": "@cf/openai/gpt-oss-120b"
+  },
+  "requests": 96,
+  "language_cases": 32,
+  "completed": 0,
+  "human_reviews": 0,
+  "release_decision": "await hosted bilingual evaluation",
+  "scored_metrics": null
+}

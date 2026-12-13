@@ -1,0 +1,32 @@
+{
+  "development_manifest_sha256": "7de92672bb6d049d308db8aa5bdfb38e3093cf59c0d800296d92feddffadab8a",
+  "tess_training_counts": {
+    "TESS-2min": {
+      "signals": 105,
+      "positives": 100
+    },
+    "TESS-FFI": {
+      "signals": 96,
+      "positives": 3
+    },
+    "TESS-QLP": {
+      "signals": 26,
+      "positives": 1
+    }
+  },
+  "seed_results": {
+    "41": {
+      "tess_average_precision": 0.9218754667981304,
+      "tess_balanced_accuracy": 0.9604440275171983
+    },
+    "42": {
+      "tess_average_precision": 0.9056119294614169,
+      "tess_balanced_accuracy": 0.9604440275171983
+    },
+    "43": {
+      "tess_average_precision": 0.9113138765268632,
+      "tess_balanced_accuracy": 0.9604440275171983
+    }
+  },
+  "holdout_predictions": 0
+}

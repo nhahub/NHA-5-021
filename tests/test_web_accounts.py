@@ -3,7 +3,7 @@ from hashlib import pbkdf2_hmac
 from io import BytesIO
 from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 
 from AI.web_accounts import (
     COOKIE,
@@ -51,6 +51,36 @@ class WebAccountTests(TestCase):
         request.rfile = BytesIO(b"{}")
         handle_account(request, "/api/web/auth/logout")
         self.assertEqual(request.respond.call_args.args[0], 403)
+
+    def test_one_login_request_recovers_from_a_resuming_database(self):
+        body = b'{"email":"pilot@example.test","password":"fixture"}'
+        headers = Message()
+        headers["X-NVIP-Request"] = "1"
+        headers["Content-Type"] = "application/json"
+        headers["Content-Length"] = str(len(body))
+        request = Mock(command="POST", headers=headers, rfile=BytesIO(body))
+        db = MagicMock()
+        salt = bytes(16)
+        verifier = pbkdf2_hmac("sha256", b"fixture", salt, 600000).hex()
+        user = SimpleNamespace(user_id="1", full_name="Pilot", role="Explorer")
+        cursor = FakeCursor([SimpleNamespace(user_id="1", salt=salt, password_hash=verifier), user])
+        cursor.close = Mock()
+        db.cursor.return_value = cursor
+
+        class DriverError(Exception):
+            pass
+
+        with patch.dict("os.environ", {"NVIP_SQL_SERVER": "test.database.windows.net"}), \
+             patch.dict("sys.modules", {"pyodbc": SimpleNamespace(Error=DriverError)}), \
+             patch("AI.sql_catalog.connect", side_effect=[DriverError("42000", "(40613)"), db]) as connect, \
+             patch("AI.sql_catalog.time.sleep"):
+            handle_account(request, "/api/web/auth/login")
+
+        self.assertEqual(connect.call_count, 2)
+        self.assertEqual(request.respond.call_args.args, (200, {"user": profile(user)}))
+        self.assertIn(COOKIE + "=", request.respond.call_args.kwargs["cookie"])
+        self.assertEqual([stmt for stmt, _ in cursor.calls],
+                         ["EXEC auth.BeginWebLogin ?", "EXEC auth.OpenWebSession ?,?,?"])
 
     def test_registration_limits(self):
         for password in ["short", "a" * 129]:

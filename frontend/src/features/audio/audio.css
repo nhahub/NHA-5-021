@@ -1,4 +1,10 @@
-.sound-nav-actions { display: flex; align-items: center; gap: var(--space-2); }
+.sound-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex: none;
+}
 .navbar > .sound-nav-actions { margin-inline-start: auto; }
 .sound-toggle {
   display: inline-grid;
@@ -6,16 +12,19 @@
   flex: none;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border: var(--border) solid transparent;
-  border-radius: var(--radius-input);
-  background: transparent;
-  color: var(--cosmic-dust);
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  border: var(--border) solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--midnight);
+  color: var(--starlight);
   transition: background-color var(--selection-motion) var(--ease-interaction),
     border-color var(--selection-motion) var(--ease-interaction), color var(--selection-motion) var(--ease-interaction);
 }
 .sound-toggle:hover, .sound-toggle[aria-pressed="true"] {
-  border-color: var(--orbital-border);
-  color: var(--starlight);
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--observatory);
 }
 .sound-settings { display: grid; gap: var(--space-4); }

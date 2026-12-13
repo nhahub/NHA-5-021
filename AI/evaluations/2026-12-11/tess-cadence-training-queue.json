@@ -1,0 +1,255 @@
+{
+  "mission": "TESS",
+  "split": "train",
+  "seed": 41,
+  "product_limit": 40,
+  "selected_products": 34,
+  "pending_eligible_stars": {
+    "TESS-QLP|planet": 2,
+    "TESS-2min|not_planet": 680
+  },
+  "stars": [
+    {
+      "star_id": 459323923,
+      "label": "planet",
+      "physical_group": "TESS:459323923",
+      "product_family": "TESS-QLP",
+      "products": [
+        "hlsp_qlp_tess_ffi_s0051-0000000459323923_tess_v01_llc.fits",
+        "hlsp_qlp_tess_ffi_s0052-0000000459323923_tess_v01_llc.fits",
+        "hlsp_qlp_tess_ffi_s0078-0000000459323923_tess_v02_llc.fits",
+        "hlsp_qlp_tess_ffi_s0079-0000000459323923_tess_v02_llc.fits"
+      ]
+    },
+    {
+      "star_id": 275717567,
+      "label": "planet",
+      "physical_group": "TESS:275717567",
+      "product_family": "TESS-QLP",
+      "products": [
+        "hlsp_qlp_tess_ffi_s0055-0000000275717567_tess_v01_llc.fits",
+        "hlsp_qlp_tess_ffi_s0056-0000000275717567_tess_v01_llc.fits",
+        "hlsp_qlp_tess_ffi_s0075-0000000275717567_tess_v02_llc.fits",
+        "hlsp_qlp_tess_ffi_s0076-0000000275717567_tess_v02_llc.fits",
+        "hlsp_qlp_tess_ffi_s0082-0000000275717567_tess_v01_llc.fits",
+        "hlsp_qlp_tess_ffi_s0083-0000000275717567_tess_v01_llc.fits"
+      ]
+    },
+    {
+      "star_id": 132534906,
+      "label": "not_planet",
+      "physical_group": "TESS:132534906",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2023018032328-s0061-0000000132534906-0250-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 343442463,
+      "label": "not_planet",
+      "physical_group": "TESS:343442463",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2024085201119-s0077-0000000343442463-0272-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 22020459,
+      "label": "not_planet",
+      "physical_group": "TESS:22020459",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2023043185947-s0062-0000000022020459-0254-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 382331352,
+      "label": "not_planet",
+      "physical_group": "TESS:382331352",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2021118034608-s0038-0000000382331352-0209-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 309133240,
+      "label": "not_planet",
+      "physical_group": "TESS:309133240",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2019306063752-s0018-0000000309133240-0162-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 103865797,
+      "label": "not_planet",
+      "physical_group": "TESS:103865797",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2024114025118-s0078-0000000103865797-0273-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 156115721,
+      "label": "not_planet",
+      "physical_group": "TESS:156115721",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2021014023720-s0034-0000000156115721-0204-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 403136413,
+      "label": "not_planet",
+      "physical_group": "TESS:403136413",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020212050318-s0028-0000000403136413-0190-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 237808867,
+      "label": "not_planet",
+      "physical_group": "TESS:237808867",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020351194500-s0033-0000000237808867-0203-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 229384040,
+      "label": "not_planet",
+      "physical_group": "TESS:229384040",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020351194500-s0033-0000000229384040-0203-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 93594834,
+      "label": "not_planet",
+      "physical_group": "TESS:93594834",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2021014023720-s0034-0000000093594834-0204-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 167031605,
+      "label": "not_planet",
+      "physical_group": "TESS:167031605",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020351194500-s0033-0000000167031605-0203-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 1405997635,
+      "label": "not_planet",
+      "physical_group": "TESS:1405997635",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2025154050500-s0093-0000001405997635-0290-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 129107501,
+      "label": "not_planet",
+      "physical_group": "TESS:129107501",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2024249191853-s0083-0000000129107501-0280-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 350044062,
+      "label": "not_planet",
+      "physical_group": "TESS:350044062",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2023315124025-s0072-0000000350044062-0267-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 327663613,
+      "label": "not_planet",
+      "physical_group": "TESS:327663613",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2021118034608-s0038-0000000327663613-0209-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 271581073,
+      "label": "not_planet",
+      "physical_group": "TESS:271581073",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020186164531-s0027-0000000271581073-0189-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 449050247,
+      "label": "not_planet",
+      "physical_group": "TESS:449050247",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2020324010417-s0032-0000000449050247-0200-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 453230066,
+      "label": "not_planet",
+      "physical_group": "TESS:453230066",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2022302161335-s0058-0000000453230066-0247-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 229536616,
+      "label": "not_planet",
+      "physical_group": "TESS:229536616",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2021204101404-s0041-0000000229536616-0212-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 131581531,
+      "label": "not_planet",
+      "physical_group": "TESS:131581531",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2025014115807-s0088-0000000131581531-0285-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 456305193,
+      "label": "not_planet",
+      "physical_group": "TESS:456305193",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2024003055635-s0074-0000000456305193-0269-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 422159302,
+      "label": "not_planet",
+      "physical_group": "TESS:422159302",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2024274222008-s0084-0000000422159302-0281-s_lc.fits"
+      ]
+    },
+    {
+      "star_id": 429414530,
+      "label": "not_planet",
+      "physical_group": "TESS:429414530",
+      "product_family": "TESS-2min",
+      "products": [
+        "tess2022217014003-s0055-0000000429414530-0242-s_lc.fits"
+      ]
+    }
+  ]
+}

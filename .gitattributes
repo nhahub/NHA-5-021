@@ -33,3 +33,10 @@
 # Preserve the exact pre-evaluation gate bytes used by the frozen model policy.
 /AI/evaluations/2026-12-05/gates.json -text whitespace=cr-at-eol
 /AI/models/vegetation-change/model.onnx binary
+
+# Preserve published cohort checksums across Windows and Linux checkouts.
+/AI/evaluations/2026-12-07/*.csv -text
+/AI/evaluations/2026-12-07/lightcurves/*.csv -text
+/AI/evaluations/2026-12-07/*protocol.json -text
+/AI/evaluations/2026-12-07/bilingual-questions.json -text
+/data/lightcurves/restoration-manifest/2026-12-07/snapshot.json whitespace=cr-at-eol

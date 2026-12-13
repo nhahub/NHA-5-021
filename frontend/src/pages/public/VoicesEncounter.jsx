@@ -120,12 +120,12 @@ export default function VoicesEncounter() {
 
   function start(index, resume = false) {
     const player = audio.current;
+    if (!resume) player.src = `${import.meta.env.BASE_URL}audio/narration/starlight-${index + 1}.mp3`;
     if (!startNarration(owner.current, () => end('paused'), player)) return;
     const request = { index };
     session.current = request;
     activeTrack.current = index;
     setStatus('playing');
-    if (!resume) player.src = `${import.meta.env.BASE_URL}audio/narration/starlight-${index + 1}.mp3`;
     void player.play().catch(() => { if (session.current === request) end('error'); });
   }
 

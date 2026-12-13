@@ -1,0 +1,17 @@
+.guide-launch { position: fixed; inset-inline-end: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 45; display: grid; place-items: center; inline-size: 3.25rem; block-size: 3.25rem; border-radius: var(--radius-button); background: var(--celestial-blue); color: var(--deep-space); border: 1px solid var(--control-border); box-shadow: 0 .3rem 1rem #0004; }
+.guide-dialog { margin: auto 1rem 1rem auto; width: min(30rem, calc(100vw - 2rem)); max-height: min(46rem, 86dvh); overflow-y: auto; border: 1px solid var(--control-border); border-radius: var(--radius-card); background: var(--midnight); color: var(--starlight); padding: 0; }
+.guide-dialog::backdrop { background: #050a136b; }
+.guide-content { padding: var(--space-4); display: grid; gap: var(--space-4); }
+.guide-content header, .guide-tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.guide-content header { justify-content: space-between; }
+.guide-content header h2 { margin: 0; }
+.guide-content button, .guide-content select, .guide-content textarea { color: var(--starlight); background: var(--observatory); border: 1px solid var(--control-border); padding: .45rem .75rem; }
+.guide-content button { border-radius: var(--radius-button); }
+.guide-content button[aria-pressed="true"], .guide-content button[type="submit"] { background: var(--celestial-blue); color: var(--deep-space); }
+.guide-content :focus-visible, .guide-launch:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.guide-content form, .guide-speech[open] { display: grid; gap: var(--space-2); }
+.guide-content textarea { display: block; width: 100%; box-sizing: border-box; resize: vertical; }
+.guide-content a { color: var(--celestial-blue); }
+.guide-turn { border-bottom: 1px solid var(--orbital-border); padding-bottom: var(--space-3); overflow-wrap: anywhere; }
+.guide-content blockquote { margin: .5rem 0; }
+@media (max-width: 32rem) { .guide-dialog { margin: auto .5rem max(.5rem,env(safe-area-inset-bottom)); width: calc(100vw - 1rem); } }

@@ -1,0 +1,561 @@
+{
+  "legacy_training_revision": "432553881dc61155fa6183f5cd85b26dc4ad13f2",
+  "model_manifest_sha256": "cb71d19514a4d24a82fe98643f7c2c0e47ba0349fb9dc6740269e752b25fe383",
+  "source_targets_sha256": "a502ee0795b51e9a21abe858e115a236230d269ac414b1f46b556ce74bec1dcb",
+  "ledger_sha256": "9489752c4d6911032b62ad0a72831067cf71cffbdb748e2ec181e19a2d8da465",
+  "tic_identifiers_sha256": "639e970da9a0a5551a037ea89c61324fe5d9cfca9975c870db6926167e40f0e7",
+  "physical_identity": {
+    "tic_queries": 7731,
+    "tic_found": 7731,
+    "direct_kic_links": 110,
+    "sky_pairs_within_5_arcsec": 111,
+    "conflicting_physical_groups": 61
+  },
+  "protected_gold": {
+    "validation": {
+      "signals": 289,
+      "sha256": "cbc305a0348aa8ddbbe2c0cae6149096f225a6909f8925a7f0449f5343d9aec5"
+    },
+    "test": {
+      "signals": 269,
+      "sha256": "410331ea53a7292f13dca8ade1daa7fc3bec501e61f225c85e71195598871f55"
+    }
+  },
+  "historical_membership": {
+    "tabular": {
+      "artifact_sha256": "cce7b6f3e859ab9d59ef5da68f760ea2d5d86a57f0588aa077bbdd37060b1466",
+      "partitions": {
+        "test": {
+          "signals": 2018,
+          "stars": 1816,
+          "positives": 817
+        },
+        "train": {
+          "signals": 6071,
+          "stars": 5450,
+          "positives": 2494
+        },
+        "validation": {
+          "signals": 2039,
+          "stars": 1813,
+          "positives": 837
+        }
+      },
+      "sorted_id_sha256": {
+        "test": "d5394b57e56cd10afba81d14679b5b33b69e7f6d73b0b630aef0b030c03f5380",
+        "train": "900c10eea6894fe63ca40e49c7e7c7db7474cc7b99218bbf5fda5475e70b8c7b",
+        "validation": "e3911b02b8dcc86b23b125c8bb72af456bd5f225c78b2c34aae3fa83550983e1"
+      },
+      "training_scaler_verified": true
+    },
+    "visual": {
+      "artifact_sha256": "88761c9e81ac964baa7384efb203c30c49c4e54b0e933062b00cca4024042460",
+      "partitions": {
+        "test": {
+          "signals": 40,
+          "stars": 34,
+          "positives": 19
+        },
+        "train": {
+          "signals": 160,
+          "stars": 124,
+          "positives": 87
+        },
+        "validation": {
+          "signals": 53,
+          "stars": 37,
+          "positives": 38
+        }
+      },
+      "sorted_id_sha256": {
+        "test": "6a7c56de527123c70e7addc665b4b7aa53fa2fa3aaf4a394d57c87acf5d2488f",
+        "train": "913e11dff5ee87f106774193849cd6975df01dae4b5cf4994b5e92a5167f7cf1",
+        "validation": "879a34c4f67c375f766ee589289ce2e44a386ae7177dbe26b4d6255de196c513"
+      },
+      "training_scaler_verified": true
+    }
+  },
+  "prediction_calls": 0,
+  "panels": {
+    "Kepler_test_all_resolved_before_quarantine": {
+      "signals": 220,
+      "stars": 201,
+      "positives": 67,
+      "sorted_id_sha256": "0d9b8fd9d1e69d6e85d727411756779d77e1dc6fa7745f891c0dcab521c139b2",
+      "tabular": {
+        "test": {
+          "signals": 214,
+          "stars": 195,
+          "identical_signal_ids": 214
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 1,
+          "stars": 1,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 8,
+          "stars": 8,
+          "identical_signal_ids": 8
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "Kepler_test_resolved_after_quarantine": {
+      "signals": 219,
+      "stars": 200,
+      "positives": 66,
+      "sorted_id_sha256": "0f7fe42bb9f0fab0e5699f3357bfea7651c99998c4067ecc5cb57dfc9cf3c75f",
+      "tabular": {
+        "test": {
+          "signals": 213,
+          "stars": 194,
+          "identical_signal_ids": 213
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 7,
+          "stars": 7,
+          "identical_signal_ids": 7
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "Kepler_test_eligible_paired": {
+      "signals": 213,
+      "stars": 194,
+      "positives": 66,
+      "sorted_id_sha256": "bb68a42c605f7b783478bb0cc1f136d724d9b5443f9a58ab40f1ff29dab421fd",
+      "tabular": {
+        "test": {
+          "signals": 213,
+          "stars": 194,
+          "identical_signal_ids": 213
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 6,
+          "stars": 6,
+          "identical_signal_ids": 6
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "Kepler_validation_all_resolved_before_quarantine": {
+      "signals": 236,
+      "stars": 216,
+      "positives": 64,
+      "sorted_id_sha256": "5805160dc69914682b4ec76068014736ccaf8419530db0ce33a73e5a7a91d8c9",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 1,
+          "stars": 1,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 227,
+          "stars": 207,
+          "identical_signal_ids": 227
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 9,
+          "stars": 9,
+          "identical_signal_ids": 9
+        }
+      }
+    },
+    "Kepler_validation_resolved_after_quarantine": {
+      "signals": 235,
+      "stars": 215,
+      "positives": 63,
+      "sorted_id_sha256": "a871b91850107b0f031322028efcd1cdc59f7a656dd264cb6455716c6768ef41",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 226,
+          "stars": 206,
+          "identical_signal_ids": 226
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 9,
+          "stars": 9,
+          "identical_signal_ids": 9
+        }
+      }
+    },
+    "Kepler_validation_eligible_paired": {
+      "signals": 226,
+      "stars": 206,
+      "positives": 63,
+      "sorted_id_sha256": "e6c08f1594bc72cdd666c3abc4fb91225446f71d81208ced6ae9383406760dc3",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 226,
+          "stars": 206,
+          "identical_signal_ids": 226
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 9,
+          "stars": 9,
+          "identical_signal_ids": 9
+        }
+      }
+    },
+    "TESS_test_all_resolved_before_quarantine": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 3,
+      "sorted_id_sha256": "55ceb753f71228d9eaf3339ac87057400b01b5f5abc7b02d65ce275b17f7fddc",
+      "tabular": {
+        "test": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "TESS_test_resolved_after_quarantine": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 3,
+      "sorted_id_sha256": "55ceb753f71228d9eaf3339ac87057400b01b5f5abc7b02d65ce275b17f7fddc",
+      "tabular": {
+        "test": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "TESS_test_eligible_paired": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 3,
+      "sorted_id_sha256": "55ceb753f71228d9eaf3339ac87057400b01b5f5abc7b02d65ce275b17f7fddc",
+      "tabular": {
+        "test": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "TESS_validation_all_resolved_before_quarantine": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 1,
+      "sorted_id_sha256": "5d6e1adc8471de9ad91e7c25b26744846b71bceb9ff31c20d9f33a9260834684",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "TESS_validation_resolved_after_quarantine": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 1,
+      "sorted_id_sha256": "5d6e1adc8471de9ad91e7c25b26744846b71bceb9ff31c20d9f33a9260834684",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    },
+    "TESS_validation_eligible_paired": {
+      "signals": 39,
+      "stars": 39,
+      "positives": 1,
+      "sorted_id_sha256": "5d6e1adc8471de9ad91e7c25b26744846b71bceb9ff31c20d9f33a9260834684",
+      "tabular": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 39,
+          "stars": 39,
+          "identical_signal_ids": 39
+        }
+      },
+      "visual": {
+        "test": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "train": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        },
+        "validation": {
+          "signals": 0,
+          "stars": 0,
+          "identical_signal_ids": 0
+        }
+      }
+    }
+  }
+}

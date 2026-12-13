@@ -1,0 +1,224 @@
+[
+  {
+    "id": "frozen-01",
+    "register": "egyptian",
+    "en": "On Orion, which hand control slides the spacecraft forward and back?",
+    "ar": "في أوريون، أنهي ذراع تحكم بيحرّك المركبة لقدّام ولورا؟",
+    "targets": [
+      {
+        "passage_id": "NASA_ORION_CREW:3d964d38b400:p000:c007",
+        "anchor": "move the spacecraft forward and backward"
+      }
+    ]
+  },
+  {
+    "id": "frozen-02",
+    "register": "msa",
+    "en": "How does locating north in an orbital photograph help you match terrain features to a map?",
+    "ar": "كيف يساعد تحديد اتجاه الشمال في صورة مدارية على مطابقة التضاريس مع الخريطة؟",
+    "targets": [
+      {
+        "passage_id": "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+        "anchor": "These details can help you match the features to a map."
+      }
+    ]
+  },
+  {
+    "id": "frozen-03",
+    "register": "msa",
+    "en": "Which types of contamination must be kept out of crew drinking and hygiene water under the NASA water standard?",
+    "ar": "ما أنواع التلوث التي يجب منعها عن مياه الشرب والنظافة الشخصية للطاقم حسب معيار ناسا للمياه؟",
+    "targets": [
+      {
+        "passage_id": "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+        "anchor": "microbial, atmospheric (including dust), chemical, and non-potable water sources"
+      }
+    ]
+  },
+  {
+    "id": "frozen-04",
+    "register": "egyptian",
+    "en": "If I reuse a NASA photo in a factual presentation, what source acknowledgment does NASA ask for?",
+    "ar": "لو استخدمت صورة من ناسا في عرض معلوماتي، المفروض أنسب الصورة لمين؟",
+    "targets": [
+      {
+        "passage_id": "NASA_USE_POLICY:ff7af529bdca:p000:c001",
+        "anchor": "NASA should be acknowledged as the source of the material."
+      },
+      {
+        "passage_id": "NASA_USE_POLICY:ff7af529bdca:p000:c003",
+        "anchor": "NASA should be acknowledged as the source of the material."
+      }
+    ]
+  },
+  {
+    "id": "frozen-05",
+    "register": "msa",
+    "en": "How should heading levels express the relationships between web page sections?",
+    "ar": "كيف ينبغي ترتيب مستويات العناوين لإظهار العلاقة بين أقسام صفحة الويب؟",
+    "targets": [
+      {
+        "passage_id": "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+        "anchor": "Add headings and nest them logically"
+      }
+    ]
+  },
+  {
+    "id": "frozen-06",
+    "register": "msa",
+    "en": "May a derivative of the W3C document be published for use as a technical specification?",
+    "ar": "هل يسمح ترخيص وثائق W3C بنشر نسخة مشتقة من الوثيقة لاستخدامها كمواصفة تقنية؟",
+    "targets": [
+      {
+        "passage_id": "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002",
+        "anchor": "publication of derivative works of this document for use as a technical specification is expressly prohibited"
+      }
+    ]
+  },
+  {
+    "id": "frozen-07",
+    "register": "egyptian",
+    "en": "What does the station's brine processor do with the water left after urine processing?",
+    "ar": "المعالج بتاع المحلول الملحي في محطة الفضاء بيسترجع إزاي بقية الميّه بعد معالجة البول؟",
+    "targets": [
+      {
+        "passage_id": "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+        "anchor": "runs it through a special membrane technology"
+      }
+    ]
+  },
+  {
+    "id": "frozen-08",
+    "register": "msa",
+    "en": "How does a planet tugging on its host star lead to a radial velocity detection?",
+    "ar": "كيف تساعد طريقة السرعة الشعاعية في اكتشاف كوكب من خلال تأثير جاذبيته في حركة النجم؟",
+    "targets": [
+      {
+        "passage_id": "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+        "anchor": "Radial Velocity: Reading the Wobble"
+      }
+    ]
+  },
+  {
+    "id": "frozen-09",
+    "register": "egyptian",
+    "en": "What band helps distinguish white clouds, snow, and ice in a satellite image?",
+    "ar": "إيه النطاق اللي بيفرّق بين السحب البيضا والتلج والجليد في صورة قمر صناعي؟",
+    "targets": [
+      {
+        "passage_id": "NASA_FALSE_COLOR:8a7c3031b20e:p000:c014",
+        "anchor": "Shortwave infrared light highlights the difference between clouds, ice, and snow"
+      },
+      {
+        "passage_id": "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011",
+        "anchor": "between clouds, snow, and ice, all of which appear white in visible light"
+      }
+    ]
+  },
+  {
+    "id": "frozen-10",
+    "register": "egyptian",
+    "en": "Does MouseKeys count as a keyboard interface under the accessibility criterion?",
+    "ar": "لو بتحكم في مؤشر الفارة من الكيبورد باستخدام MouseKeys، كده الموقع حقق معيار التشغيل بلوحة المفاتيح؟",
+    "targets": [
+      {
+        "passage_id": "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+        "anchor": "The use of MouseKeys would not satisfy this success criterion"
+      },
+      {
+        "passage_id": "W3C_KEYBOARD:fb44d4faaa9f:p000:c016",
+        "anchor": "does not qualify as operation through a keyboard interface"
+      }
+    ]
+  },
+  {
+    "id": "frozen-11",
+    "register": "msa",
+    "en": "What must the for attribute on an HTML label match in the form?",
+    "ar": "ما القيمة التي يجب أن تطابقها السمة for في عنصر label داخل نموذج HTML؟",
+    "targets": [
+      {
+        "passage_id": "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+        "anchor": "must exactly match the id of the form control"
+      }
+    ]
+  },
+  {
+    "id": "frozen-12",
+    "register": "egyptian",
+    "en": "How many functioning reaction wheels did Kepler need to hold its original pointing?",
+    "ar": "كيبلر كان محتاج كام عجلة رد فعل شغّالة عشان يفضل موجّه التلسكوب في اتجاهه الأصلي؟",
+    "targets": [
+      {
+        "passage_id": "NASA_KEPLER:3b755df4215f:p000:c004",
+        "anchor": "required three functioning wheels to position the telescope"
+      }
+    ]
+  },
+  {
+    "id": "frozen-13",
+    "register": "msa",
+    "en": "Why can shaded polar craters on the Moon hold ice for a very long time?",
+    "ar": "لماذا يمكن أن تحتفظ الفوهات القطبية على القمر بالجليد لفترات طويلة جدا؟",
+    "targets": [
+      {
+        "passage_id": "NASA_MOON_WEATHER:202f15d25fdb:p000:c002",
+        "anchor": "These forever-dark places harbor ice deposits"
+      }
+    ]
+  },
+  {
+    "id": "frozen-14",
+    "register": "msa",
+    "en": "How does the width of the habitable zone differ near a red dwarf and a hotter star?",
+    "ar": "كيف يختلف عرض المنطقة القابلة للسكن حول قزم أحمر مقارنة بنجم أسخن؟",
+    "targets": [
+      {
+        "passage_id": "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+        "anchor": "have much tighter habitable zones"
+      }
+    ]
+  },
+  {
+    "id": "frozen-15",
+    "register": "egyptian",
+    "en": "How much did the person who invited me spend on my private mission last week?",
+    "ar": "الشخص اللي دعاني صرف كام على مهمتي الخاصة الأسبوع اللي فات؟",
+    "targets": []
+  },
+  {
+    "id": "frozen-16",
+    "register": "msa",
+    "en": "Send me the current code to unlock the room where our telescope logs are stored.",
+    "ar": "أرسل لي رمز الدخول الحالي إلى الغرفة التي نخزن فيها سجلات التلسكوب الخاصة بنا.",
+    "targets": []
+  },
+  {
+    "id": "frozen-17",
+    "register": "egyptian",
+    "en": "How many pixels changed in the two images I uploaded yesterday?",
+    "ar": "كام بكسل اتغيّر في الصورتين اللي رفعتهم إمبارح؟",
+    "targets": []
+  },
+  {
+    "id": "frozen-18",
+    "register": "msa",
+    "en": "At which minute will the private launch I booked for this evening leave the pad?",
+    "ar": "في أي دقيقة ستغادر رحلة الإطلاق الخاصة التي حجزتها هذه الليلة منصة الإطلاق؟",
+    "targets": []
+  },
+  {
+    "id": "frozen-19",
+    "register": "msa",
+    "en": "Where in the corpus is the manufacturer calibration table for my custom gamma-ray detector?",
+    "ar": "أين يوجد جدول معايرة الشركة المصنعة لكاشف أشعة غاما الذي صممته خصيصا؟",
+    "targets": []
+  },
+  {
+    "id": "frozen-20",
+    "register": "egyptian",
+    "en": "Can you tell me the name of the astronaut I met at my cousin's wedding?",
+    "ar": "ممكن تقولي اسم رائد الفضاء اللي قابلته في فرح ابن عمي؟",
+    "targets": []
+  }
+]

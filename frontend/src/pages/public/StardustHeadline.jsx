@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSceneActivity } from '../../features/ambient/useSceneActivity.js';
 import { useAccessibility } from '../../features/accessibility/context.js';
 
 const phrases = [['NVIP'], ['Beyond', 'observation.'], ['Into', 'discovery.']];
-const hold = 3000;
+const hold = 3200;
 const flight = 1450;
 const cycle = hold + flight * 2;
-const particleBudget = 1050;
 const pixelBudget = 1_350_000;
 const dustColors = ['#c7d9f6', '#9ebbe5', '#efd0ab'];
+const blueDustColors = ['#7cc4ff', '#a8daff', '#4b9fff'];
 const displayFont = '"Space Grotesk Variable", sans-serif';
 
 function measureLetters(ctx, width, height) {
@@ -30,7 +30,7 @@ function makeMasks(width, height, size, stageWidth, stageHeight, originX, origin
   sample.height = height;
   const ctx = sample.getContext('2d', { willReadFrequently: true });
   if (!ctx) return [];
-  return phrases.map((phrase) => {
+  return phrases.map((phrase, phraseIndex) => {
     ctx.clearRect(0, 0, width, height);
     letterforms(ctx, phrase, size, height);
     const pixels = ctx.getImageData(0, 0, width, height).data;
@@ -42,12 +42,16 @@ function makeMasks(width, height, size, stageWidth, stageHeight, originX, origin
         points.push({ x: x + originX, y: y + originY });
       }
     }
-    const count = Math.min(points.length, particleBudget);
-    return Array.from({ length: count }, (_, index) => {
+    const palette = phraseIndex === 0 ? blueDustColors : dustColors;
+    const budget = stageWidth < 640 ? 520 : 820;
+    const count = Math.min(points.length, budget);
+    const groups = palette.map((color) => ({ color, particles: [] }));
+    for (let index = 0; index < count; index++) {
       const { x, y } = points[Math.floor(index * points.length / count)];
       const depth = Math.random();
       const reach = depth < .52 ? .28 + depth * .6 : .72 + depth * .28;
-      return {
+      const bucket = groups[Math.floor(Math.random() * groups.length)];
+      bucket.particles.push({
         x, y,
         dx: (stageWidth * (.04 + Math.random() * .92) - x) * reach,
         dy: (stageHeight * (.05 + Math.random() * .90) - y) * reach,
@@ -55,16 +59,18 @@ function makeMasks(width, height, size, stageWidth, stageHeight, originX, origin
         pace: .68 + Math.random() * 1.08,
         size: .85 + depth * 1.65,
         brightness: .34 + depth * .54,
-        color: dustColors[Math.floor(Math.random() * dustColors.length)],
-      };
-    });
+      });
+    }
+    return groups;
   });
 }
 
 export default function StardustHeadline() {
   const canvas = useRef(null);
   const activity = useRef(false);
+  const hovered = useRef(false);
   const play = useRef(null);
+  const [nvipBox, setNvipBox] = useState(null);
   const { preferences } = useAccessibility();
   const showMotion = !preferences.high_contrast && preferences.text_scale < 150;
   const sync = useCallback((active) => {
@@ -88,6 +94,7 @@ export default function StardustHeadline() {
     let letterSize = 0;
     let alignment = null;
     let heldPhrase = -1;
+    let overlayShown = false;
     let cancelPrepare;
     let fontReady = !document.fonts;
     let disposed = false;
@@ -95,17 +102,29 @@ export default function StardustHeadline() {
     function tick(now) {
       frame = requestAnimationFrame(tick);
       if (last !== null && now - last < 26) return;
-      time += last === null ? 0 : Math.min(125, now - last);
+      const dt = last === null ? 0 : Math.min(125, now - last);
       last = now;
+      if (!hovered.current) {
+        time += dt;
+      }
       const index = Math.floor(time / cycle) % phrases.length;
       const within = time % cycle;
       const spread = within < flight ? 1 - within / flight : Math.max(0, (within - flight - hold) / flight);
+      const showOverlayNow = index === 0 && spread < 0.08;
+      if (showOverlayNow !== overlayShown) {
+        overlayShown = showOverlayNow;
+        setNvipBox(
+          showOverlayNow && alignment
+            ? { left: alignment.x, top: alignment.y, width: alignment.width, height: alignment.height, size: letterSize }
+            : null,
+        );
+      }
       if (spread === 0 && heldPhrase === index) return;
       heldPhrase = spread === 0 ? index : -1;
       ctx.clearRect(0, 0, width, height);
-      if (spread < .22) {
+      if (spread < .22 && !showOverlayNow) {
         ctx.globalAlpha = 1 - spread / .22;
-        ctx.fillStyle = '#f3f6ff';
+        ctx.fillStyle = index === 0 ? '#7cc4ff' : '#f3f6ff';
         ctx.save();
         ctx.translate(alignment.x, alignment.y);
         letterforms(ctx, phrases[index], letterSize, alignment.height);
@@ -113,11 +132,13 @@ export default function StardustHeadline() {
       }
       if (spread > 0) {
         const presence = Math.min(1, spread * 10) * (1 - spread) ** .56;
-        for (const { x, y, dx, dy, arc, pace, size, brightness, color } of masks[index]) {
-          const drift = spread ** pace;
-          ctx.globalAlpha = brightness * presence;
-          ctx.fillStyle = color;
-          ctx.fillRect(x + dx * drift, y + dy * drift + Math.sin(Math.PI * drift) * arc, size, size);
+        for (const group of masks[index]) {
+          ctx.fillStyle = group.color;
+          for (const { x, y, dx, dy, arc, pace, size, brightness } of group.particles) {
+            const drift = spread ** pace;
+            ctx.globalAlpha = brightness * presence;
+            ctx.fillRect(x + dx * drift, y + dy * drift + Math.sin(Math.PI * drift) * arc, size, size);
+          }
         }
       }
       ctx.globalAlpha = 1;
@@ -135,6 +156,8 @@ export default function StardustHeadline() {
         cancelAnimationFrame(frame);
         frame = 0;
         last = null;
+        overlayShown = false;
+        setNvipBox(null);
       }
     }
 
@@ -166,6 +189,9 @@ export default function StardustHeadline() {
       masks = makeMasks(anchor.width, anchor.height, letterSize, width, height, anchor.x, anchor.y);
       if (!masks.length) return;
       heldPhrase = -1;
+      if (overlayShown) {
+        setNvipBox({ left: anchor.x, top: anchor.y, width: anchor.width, height: anchor.height, size: letterSize });
+      }
       if (masks.length && !frame) frame = requestAnimationFrame(tick);
     }
 
@@ -200,5 +226,29 @@ export default function StardustHeadline() {
     };
   }, []);
 
-  return <canvas className="stardust-headline" ref={canvas} aria-hidden="true" />;
+  return (
+    <>
+      <canvas className="stardust-headline" ref={canvas} aria-hidden="true" />
+      {nvipBox && showMotion && (
+        <div
+          className="nvip-hero-overlay"
+          aria-hidden="true"
+          style={{
+            left: `${nvipBox.left}px`,
+            top: `${nvipBox.top}px`,
+            height: `${nvipBox.height}px`,
+            fontSize: `${nvipBox.size}px`,
+          }}
+          onPointerEnter={() => { hovered.current = true; }}
+          onPointerLeave={() => { hovered.current = false; }}
+        >
+          <span className="nvip-split-stage" data-text="NVIP">
+            <span>NVIP</span>
+            <span>NVIP</span>
+            <span>NASA VISUAL INTELLIGENCE PLATFORM</span>
+          </span>
+        </div>
+      )}
+    </>
+  );
 }

@@ -1,0 +1,13 @@
+{
+  "environment": "Worker route and loopback Python server, real model artifacts, local identity fixture",
+  "tabular": "planet-like transit",
+  "visual": "planet-like transit",
+  "navigation": "catalog",
+  "satellite": {
+    "hash": "23d2bcb3216d91ebed4cf2ec6051a79f15fa46a36e6ffce63c9f2fcc3df09407",
+    "valid_pixels": 65536,
+    "gain": 3435,
+    "loss": 2900,
+    "inconclusive_reason": null
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "original": {
+    "accepted": 2088,
+    "arrays_rehashed": 2088,
+    "scaler_training_signals": 835,
+    "physical_training_stars": 754,
+    "quarantined_signals": 6,
+    "group_overlaps": 0,
+    "scaler_sha256": "d7f06d74502ae4df6fa1f4801eb891074df16f45fa9ca7d2016a50fdf3b4b33d",
+    "observed_training_rows": {
+      "period_days": 835,
+      "duration_hr": 835,
+      "depth_ppm": 810,
+      "catalog_snr": 677,
+      "temperature_k": 806,
+      "stellar_radius_solar": 801,
+      "log_g": 790,
+      "magnitude": 835
+    },
+    "protected": {
+      "validation": {
+        "signals": 289,
+        "sha256": "cbc305a0348aa8ddbbe2c0cae6149096f225a6909f8925a7f0449f5343d9aec5"
+      },
+      "test": {
+        "signals": 269,
+        "sha256": "410331ea53a7292f13dca8ade1daa7fc3bec501e61f225c85e71195598871f55"
+      }
+    }
+  },
+  "expanded": {
+    "accepted": 2182,
+    "arrays_rehashed": 2182,
+    "scaler_training_signals": 929,
+    "physical_training_stars": 846,
+    "quarantined_signals": 6,
+    "group_overlaps": 0,
+    "scaler_sha256": "31800e1a01aa4ff3d02757b1ce094197129258e238b8444a9652bde44fbfb2d8",
+    "observed_training_rows": {
+      "period_days": 929,
+      "duration_hr": 929,
+      "depth_ppm": 904,
+      "catalog_snr": 677,
+      "temperature_k": 900,
+      "stellar_radius_solar": 894,
+      "log_g": 884,
+      "magnitude": 929
+    },
+    "protected": {
+      "validation": {
+        "signals": 289,
+        "sha256": "cbc305a0348aa8ddbbe2c0cae6149096f225a6909f8925a7f0449f5343d9aec5"
+      },
+      "test": {
+        "signals": 269,
+        "sha256": "410331ea53a7292f13dca8ade1daa7fc3bec501e61f225c85e71195598871f55"
+      }
+    }
+  }
+}

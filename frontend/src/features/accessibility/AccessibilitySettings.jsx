@@ -1,10 +1,12 @@
 import { useId, useState } from 'react';
 import { Button, Card } from '../../components/common/primitives.jsx';
+import { useNarrator } from './useNarrator.js';
 import { useAccessibility } from './context.js';
 import { chartPalettes, textScales } from './preferences.js';
 
 export default function AccessibilitySettings() {
   const { preferences, update, restoreDefaults } = useAccessibility();
+  const [narrator, setNarrator] = useNarrator();
   const id = useId();
   const [message, setMessage] = useState('');
   function change(patch) {
@@ -23,6 +25,12 @@ export default function AccessibilitySettings() {
           aria-describedby={id + '-motion'}
           onChange={(event) => change({ reduced_motion: event.target.checked })} />Reduce motion</label>
         <p id={id + '-motion'}>Pause decorative animations and simplify page transitions on this website.</p>
+        <label className="accessibility-check"><input type="checkbox" checked={narrator}
+          aria-describedby={id + '-narrator'} onChange={(event) => {
+            setNarrator(event.target.checked);
+            setMessage(event.target.checked ? 'Narrator’s on.' : 'Narrator’s off.');
+          }} />Read new assistant answers aloud</label>
+        <p id={id + '-narrator'}>Applies to Ask NVIP and the Student Chatbot. Adjust speech with Voice volume below.</p>
         <label className="field">Text size
           <select value={preferences.text_scale} onChange={(event) => change({ text_scale: Number(event.target.value) })}>
             {textScales.map((size) => <option key={size} value={size}>{size}%</option>)}
@@ -39,7 +47,7 @@ export default function AccessibilitySettings() {
       <div className="accessibility-palette" aria-hidden="true">
         <span>Series 1</span><span>Series 2</span><span>Series 3</span>
       </div>
-      <Button variant="secondary" onClick={() => { restoreDefaults(); setMessage('Accessibility defaults restored.'); }}>
+      <Button variant="secondary" onClick={() => { restoreDefaults(); setNarrator(false); setMessage('Accessibility defaults restored.'); }}>
         Restore accessibility defaults
       </Button>
       <p role="status">{message}</p>

@@ -6,7 +6,8 @@ import sys
 import numpy as np
 import pandas as pd
 
-from build_restored_lightcurves import inputs
+from build_restored_lightcurves import inputs, targets
+from lightcurve_identity import IDENTIFIERS, attach_identity, physical_stars
 from lightcurve_views import VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,9 @@ from AI.inference import Classifier
 def pack(args):
     gold = args.gold.resolve()
     rows = pd.read_parquet(gold / "signals.parquet").sort_values("signal_id")
-    rows = rows[rows.label.ne("to_score")].copy()
+    identity, _ = physical_stars(targets(), IDENTIFIERS)
+    rows = attach_identity(rows, identity)
+    rows = rows[rows.label.ne("to_score") & ~rows.split_conflict].copy()
     keep = []
     for row in rows.itertuples():
         try:

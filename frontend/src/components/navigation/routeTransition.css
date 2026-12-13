@@ -21,7 +21,7 @@
 }
 
 .route-overlay:not([data-route-transition="covered"]) .route-veil {
-  will-change: clip-path;
+  will-change: clip-path, opacity;
 }
 
 .route-warp {
@@ -29,6 +29,56 @@
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+}
+
+/* Huge live 3D black hole blended behind all emerging UI elements */
+.route-auth-portal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(124vw, 72rem);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  background: transparent;
+  mask-image: radial-gradient(ellipse 46% 56% at center, black 34%, transparent 82%);
+  filter: drop-shadow(0 0 42px rgb(100 180 255 / 32%));
+  will-change: transform, opacity;
+}
+
+.route-auth-portal[data-transition-phase="covered"] {
+  z-index: 101;
+}
+
+:root[data-theme="light"] .route-auth-portal {
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(ellipse 44% 52% at center, black 28%, transparent 76%);
+}
+
+.route-auth-disk {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Keep page shells transparent during active portal animation so elements visibly jump out in front of the black hole */
+html[data-portal-underlay="true"] :is(.landing, .site-layout, .workspace-full, .workspace-content, .workspace-main, .hub) {
+  background: transparent !important;
+}
+
+html[data-portal-underlay="true"] .route-content main,
+html[data-portal-underlay="true"] .route-content footer {
+  position: relative;
+  z-index: 2;
+}
+
+html[data-portal-underlay="true"] .route-content .site-header:not(.landing-header) {
+  position: relative;
+  z-index: 20;
 }
 
 .route-warp-arc {

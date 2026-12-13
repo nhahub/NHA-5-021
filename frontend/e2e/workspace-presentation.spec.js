@@ -19,6 +19,7 @@ test('catalog shows submitted filters and keyboard navigation keeps the exact ca
   await page.getByRole('link', { name: syntheticCandidate + ', Kepler' }).press('Enter');
   await expect(page).toHaveURL(/mission=Kepler$/);
   const sections = page.getByRole('navigation', { name: 'Candidate measurements' });
+  await expect(page.locator('[data-route-transition]')).toHaveCount(0);
   await sections.getByRole('link', { name: 'Transit measurements' }).press('Enter');
   await expect(page.getByRole('region', { name: 'Transit measurements' })).toBeFocused();
   await page.getByRole('link', { name: 'Back to Catalog' }).click();

@@ -66,6 +66,9 @@ class RoleAccessTests(TestCase):
                 ("/api/research/papers?q=transit", None, "researcher-literature"),
                 ("/api/science/signals?mission=TESS", None, "light-curves"),
             ]
+            for path in ("/api/research/ask", "/api/research/conversations"):
+                self.assertEqual(request(path, data={"question":"What is a transit?"})[0], 401)
+                self.assertEqual(request(path, explorer, {"question":"What is a transit?"})[0], 403)
             for path, data, permission in restricted:
                 with self.subTest(path=path):
                     self.assertEqual(request(path, {"X-Role": "researcher"}, data)[0], 401)

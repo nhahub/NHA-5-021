@@ -6,10 +6,12 @@ test('the NVIP logo is shared across lockups and the favicon serves at small siz
   await page.addInitScript((key) => localStorage.setItem(key, JSON.stringify({ high_contrast: true })), preferenceKey);
   await page.goto('/');
   const compact = page.getByRole('banner').getByRole('link', { name: 'NVIP home', exact: true });
-  const compactImg = compact.locator('.brand-image--compact');
   await expect(compact).toBeVisible();
-  await expect(compactImg).toHaveAttribute('src', /nvip-wordmark\.webp$/);
-  expect(await compactImg.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const compactMark = compact.locator('.brand-mark');
+  await expect(compactMark).toBeVisible();
+  await expect(compact.getByRole('img', { name: 'NVIP home' })).toBeVisible();
+  const monogram = await compactMark.locator('.brand-monogram').getAttribute('d');
+  expect(monogram).toBeTruthy();
 
   const favicon = await page.locator('link[rel="icon"]').getAttribute('href');
   const asset = await page.request.get(favicon);
@@ -26,9 +28,9 @@ test('the NVIP logo is shared across lockups and the favicon serves at small siz
   await page.goto('/login');
   const primary = page.getByRole('banner').getByRole('link', { name: 'NVIP — NASA Visual Intelligence Platform home' });
   await expect(primary).toBeVisible();
-  const primaryImg = primary.locator('.brand-image--primary');
-  await expect(primaryImg).toHaveAttribute('src', /nvip-lockup\.webp$/);
-  expect(await primaryImg.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(primary.locator('.brand-mark')).toBeVisible();
+  await expect(primary.locator('.brand-monogram')).toHaveAttribute('d', monogram);
+  await expect(primary.getByText('NASA Visual Intelligence Platform')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeEnabled();
 });
 
@@ -39,11 +41,12 @@ test('contextual navigation keeps a distinct active state and credit links stay 
     const style = getComputedStyle(node);
     return { line: style.textDecorationLine, indicator: style.boxShadow };
   });
-  const card = page.locator('.landing-portal').first();
+  const card = page.locator('#destination-exoplanets');
   await expect(card.getByRole('link', { name: 'Exoplanet Explorer' })).toHaveCSS('text-decoration-line', 'none');
   await expect(card.locator('.image-credit')).toHaveCSS('text-decoration-line', 'none');
-  await card.getByRole('button', { name: /Image information and credits/ }).press('Enter');
-  await expect(card.getByRole('link', { name: 'NASA, ESA, CSA, L. Hustak (STScI)' })).toHaveCSS('text-decoration-line', 'underline');
+  const researchImage = page.locator('#destination-research');
+  await researchImage.getByRole('button', { name: /Image information and credits/ }).press('Enter');
+  await expect(researchImage.getByRole('link', { name: /G\. Mahler/ })).toHaveCSS('text-decoration-line', 'underline');
   await page.keyboard.press('Escape');
   const entry = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'About' });
   await entry.press('Enter');
@@ -55,6 +58,7 @@ test('contextual navigation keeps a distinct active state and credit links stay 
   const discovery = page.getByRole('navigation', { name: 'Workspace navigation' }).getByRole('link', { name: 'Exoplanet Catalog', exact: true });
   await expect(discovery).toHaveAttribute('aria-current', 'page');
   expect(await activeStyle(discovery)).toMatchObject({ line: 'none', indicator: expect.stringContaining('inset') });
+  await expect(page.locator('#main-content')).toBeFocused();
   await discovery.press('Tab');
   await page.keyboard.press('Shift+Tab');
   await expect(discovery).toBeFocused();
@@ -65,6 +69,7 @@ test('both landing role paths use their own primary accent and open the correct 
   await page.emulateMedia({colorScheme:'dark'});
   await page.goto('/#accounts');
   const section = page.getByRole('region', { name: 'Find your place in the universe.' });
+  await expect(section.getByRole('heading', { name: 'Find your place in the universe.' })).toBeVisible();
   const centers = await section.locator('.section-heading h2, .section-heading p, .landing-account-note')
     .evaluateAll((nodes) => nodes.map((node) => {
       const rect = node.getBoundingClientRect();
@@ -76,7 +81,7 @@ test('both landing role paths use their own primary accent and open the correct 
     expect(item.midpoint).toBeCloseTo(centers[0].midpoint, 0);
   }
   const paths = [
-    ['Begin exploring', 'Explorer', 'rgb(169, 215, 250)'],
+    ['Begin exploring', 'Student', 'rgb(169, 215, 250)'],
     ['Begin investigating', 'Researcher', 'rgb(212, 193, 250)'],
   ];
   for (const [label, role, color] of paths) {
@@ -85,8 +90,7 @@ test('both landing role paths use their own primary accent and open the correct 
     await expect(button).toHaveCSS('background-color', color);
     await button.click();
     await expect(page.getByRole('radio', { name: role, exact: true })).toBeChecked();
-    await page.emulateMedia({colorScheme:'dark'});
-  await page.goto('/#accounts');
+    await page.goto('/#accounts');
   }
 });
 
@@ -100,7 +104,9 @@ for (const scheme of ['light', 'dark']) {
     await expect(logo).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(logo).toHaveCSS('box-shadow', 'none');
     await expect(logo).toHaveCSS('border-top-width', '0px');
-    await expect(logo.locator('img')).toHaveCSS('filter', scheme === 'light' ? /brightness\(0\.43\)/ : 'none');
+    const foreground = await logo.evaluate(node => getComputedStyle(node).color);
+    await expect(logo.locator('.brand-mark')).toBeVisible();
+    await expect(logo.locator('.brand-monogram')).toHaveCSS('stroke', foreground);
     const hero = page.locator('.landing-hero-credit');
     await expect(hero.getByRole('link')).toHaveCount(0);
     await expect(hero.getByRole('button')).toHaveCount(1);
@@ -108,28 +114,34 @@ for (const scheme of ['light', 'dark']) {
     await expect(hero.getByRole('link', { name: scheme === 'light' ? /Goddard/ : /Cornell/ })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(hero.getByRole('link')).toHaveCount(0);
-    for (const portal of await page.locator('.landing-portal').all()) {
+    for (const key of ['earth', 'exoplanets']) {
+      const portal = page.locator('#destination-' + key);
       await expect(portal.getByRole('link')).toHaveCount(1);
-      await expect(portal.getByRole('button')).toHaveCount(1);
+      await expect(portal.locator('.image-credit')).toHaveText('Procedural 3D globe · NVIP WebGL Visualizer');
     }
-    const card = page.locator('#destination-earth');
+    for (const key of ['research', 'analytics']) {
+      const portal = page.locator('#destination-' + key);
+      await expect(portal.getByRole('link')).toHaveCount(1);
+      await expect(portal.getByRole('button', { name: /Image information and credits/ })).toHaveCount(1);
+    }
+    const card = page.locator('#destination-research');
     const opener = card.getByRole('button', { name: /Image information and credits/ });
-    const credit = card.getByRole('link', { name: /NASA Earth Observatory/ });
+    const credit = card.getByRole('link', { name: /G\. Mahler/ });
     await expect(credit).toBeHidden();
     await opener.press('Enter');
     await expect(credit).toBeVisible();
-    await expect(credit).toHaveAttribute('href', 'https://science.nasa.gov/earth/earth-observatory/yukon-delta-alaska-72762/');
+    await expect(credit).toHaveAttribute('href', 'https://esawebb.org/images/potm2503a/');
     await page.keyboard.press('Tab');
     await expect(credit).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(credit).toBeHidden();
-    const source = 'https://science.nasa.gov/earth/earth-observatory/yukon-delta-alaska-72762/';
+    const source = 'https://esawebb.org/images/potm2503a/';
     await page.route(source, (route) => route.fulfill({ contentType: 'text/html', body: '<h1>Referenced observation</h1>' }));
     await opener.press('Enter');
     await credit.click();
     await expect(page).toHaveURL(source);
     await page.goBack();
-    await card.getByRole('link', { name: 'Earth Observation' }).click();
+    await page.locator('#destination-earth').getByRole('link', { name: 'Earth Observation' }).click();
     await expect(page).toHaveURL('/earth/gallery');
   });
 }

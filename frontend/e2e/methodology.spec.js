@@ -9,6 +9,7 @@ for (const [role, width] of [['Explorer', 390], ['Researcher', 1440]]) {
     await workspaceLink(page, 'Behind the Science');
     await expect(page).toHaveURL(/\/methodology$/);
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByText('Behind the Science')).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('[data-route-transition]')).toHaveCount(0);
     await page.getByRole('link', { name: 'Data Engineering Pipeline', exact: true }).press('Enter');
     await expect(page.getByRole('region', { name: 'Data Engineering Pipeline' })).toBeFocused();
     await page.goBack();

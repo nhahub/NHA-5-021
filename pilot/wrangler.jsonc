@@ -1,0 +1,50 @@
+{
+  "name": "nvip-staging",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "17 2 * * *",
+      "22 2 * * *",
+      "27 2 * * *",
+      "32 2 * * *"
+    ]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "ACCOUNT_LIMIT",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "SCIENCE_LIMIT",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    }
+  ],
+  "build": {
+    "command": "node prepare-assets.mjs"
+  }
+}

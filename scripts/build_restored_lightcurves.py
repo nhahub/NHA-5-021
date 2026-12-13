@@ -12,7 +12,8 @@ import sqlite3
 import numpy as np
 import pandas as pd
 
-from restore_lightcurve_archive import flux_column
+from restore_lightcurve_archive import FFI_ID, KEPLER, QLP_ID, TESS, flux_column
+from lightcurve_identity import IDENTIFIERS, attach_identity, physical_stars
 from lightcurve_views import VERSION, VIEWS, clean, partitions, views
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,7 +70,67 @@ def raw_curve(cache, products, mission, star):
     return pd.concat(parts, ignore_index=True)
 
 
-def inputs(legacy, cache):
+PRODUCT_COLUMNS = ["mission", "star", "id", "segment", "sha256", "status", "url"]
+
+
+def matches_product_target(row):
+    """Only the expected MAST basename can name a cached FITS file."""
+    if row.mission == "Kepler":
+        match = KEPLER.fullmatch(row.id)
+        return match is not None and int(match[1]) == row.star and row.segment >= 0
+    if row.mission == "TESS":
+        if match := TESS.fullmatch(row.id):
+            return (int(match[3]), int(match[2])) == (row.star, row.segment)
+        if match := FFI_ID.fullmatch(row.id):
+            return (int(match[1]), int(match[2])) == (row.star, row.segment)
+        if match := QLP_ID.fullmatch(row.id):
+            return (int(match[2]), int(match[1])) == (row.star, row.segment)
+    return False
+
+
+def frozen_products(base, training_file=None, expected_digest=None, cohort=None):
+    def read(path):
+        frame = pd.read_csv(path, dtype={"sha256": str, "star": "Int64", "segment": "Int64"})
+        required = PRODUCT_COLUMNS[:-1]  # Older manifests may omit the URL.
+        if frame.empty or not set(required).issubset(frame) or frame[required].isna().any().any():
+            raise ValueError("Missing verified product fields in frozen manifest")
+        if not frame.status.eq("ok").all() or not frame.sha256.str.fullmatch("[0-9a-f]{64}").all():
+            raise ValueError("Expected verified product status and FITS SHA-256")
+        if not all(isinstance(row.id, str) and matches_product_target(row) for row in frame.itertuples()):
+            raise ValueError("Invalid FITS product basename, mission, star or sector")
+        return frame
+
+    rows = read(base)
+    if training_file is not None:
+        extra = read(training_file)
+        if cohort is None:
+            raise ValueError("The training supplement requires a partitioned Bronze cohort")
+        eligible = cohort.loc[
+            cohort.mission.eq("TESS") & cohort.label.eq("planet") & cohort.split.eq("train") & ~cohort.split_conflict,
+            "star_id",
+        ]
+        if not (extra.mission.eq("TESS") & extra.star.isin(eligible)).all():
+            raise ValueError("Supplement includes a star outside the eligible TESS training cohort")
+        if extra.star.isin(rows.loc[rows.mission.eq("TESS"), "star"]).any():
+            raise ValueError("Supplement overlaps a star already present in the frozen manifest")
+        rows = pd.concat([rows, extra], ignore_index=True)
+    if rows.id.duplicated().any():
+        raise ValueError("Duplicate FITS product in frozen manifests")
+    if cohort is not None:
+        known = set(zip(cohort.mission, cohort.star_id))
+        if not set(zip(rows.mission, rows.star)).issubset(known):
+            raise ValueError("Frozen manifest contains a star absent from Bronze")
+    rows = rows.sort_values(["mission", "star", "id"]).reset_index(drop=True)
+    if expected_digest is not None:
+        if "url" not in rows or rows.url.isna().any():
+            raise ValueError("Expected source URLs for the product checksum")
+        canonical = rows[PRODUCT_COLUMNS].to_csv(index=False, lineterminator="\n").encode("utf-8")
+        if hashlib.sha256(canonical).hexdigest() != expected_digest:
+            raise ValueError("Frozen product manifest SHA-256 mismatch")
+    return rows
+
+
+def inputs(legacy, cache, products_file=None, *, training_file=None, expected_digest=None, cohort=None):
     if legacy:
         for mission, seg in [("Kepler", "quarter"), ("TESS", "sector")]:
             for path in sorted((DATA / "legacy_sample" / mission.lower()).glob("*.parquet")):
@@ -77,12 +138,15 @@ def inputs(legacy, cache):
                 provenance = [{"id": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}]
                 yield mission, star, provenance, lambda: pd.read_parquet(path).rename(columns={seg: "segment"})
     else:
-        db = sqlite3.connect((cache / "manifest.sqlite").resolve().as_uri() + "?mode=ro", uri=True, timeout=60)
-        db.execute("BEGIN")
-        if db.execute("SELECT COUNT(*) FROM inventory WHERE status != 'done'").fetchone()[0]:
-            raise ValueError("Finish inventory before processing stars")
-        rows = pd.read_sql_query("SELECT mission,star,id,segment,sha256,status FROM product ORDER BY mission,star,id", db)
-        db.close()
+        if products_file is None:
+            db = sqlite3.connect((cache / "manifest.sqlite").resolve().as_uri() + "?mode=ro", uri=True, timeout=60)
+            db.execute("BEGIN")
+            if db.execute("SELECT COUNT(*) FROM inventory WHERE status != 'done'").fetchone()[0]:
+                raise ValueError("Finish inventory before processing stars")
+            rows = pd.read_sql_query("SELECT mission,star,id,segment,sha256,status FROM product ORDER BY mission,star,id", db)
+            db.close()
+        else:
+            rows = frozen_products(products_file, training_file, expected_digest, cohort)
         for (mission, star), group in rows.groupby(["mission", "star"]):
             if group.status.eq("ok").all():
                 yield mission, star, group[["id","sha256"]].to_dict("records"), lambda: raw_curve(cache, group, mission, star)
@@ -95,8 +159,14 @@ def build(args):
     output.mkdir(parents=True, exist_ok=True)
     t = targets()
     groups = t.groupby(["mission","star_id"])
+    ids, identity = physical_stars(t, IDENTIFIERS)
+    products = getattr(args, "products", None)
+    cohort = attach_identity(t[["signal_id", "mission", "star_id", "label", "split"]], ids) if products else None
     status, all_rows = [], []
-    for mission, star, provenance, read_curve in inputs(args.legacy, args.cache):
+    archive_inputs = inputs(args.legacy, args.cache, products, cohort=cohort,
+                            training_file=getattr(args, "training_products", None),
+                            expected_digest=getattr(args, "products_sha256", None))
+    for mission, star, provenance, read_curve in archive_inputs:
         if (mission, star) not in groups.groups:
             continue
         rows = groups.get_group((mission, star))
@@ -156,7 +226,8 @@ def build(args):
     meta = pd.DataFrame(all_rows)
     if meta.signal_id.duplicated().any() or meta.groupby(["mission","star_id"]).split.nunique().max() != 1:
         raise ValueError("Dataset identity or partition violation")
-    train = meta[meta.split.eq("train") & meta.label.ne("to_score")]
+    meta = attach_identity(meta, ids)
+    train = meta[meta.split.eq("train") & meta.label.ne("to_score") & ~meta.split_conflict]
     scaler = {}
     for name in SCALARS:
         values = pd.to_numeric(train[name], errors="coerce").dropna()
@@ -171,7 +242,8 @@ def build(args):
     (output/"scalers.json").write_text(json.dumps(scaler, indent=2))
     report = dict(version=VERSION, source="legacy parquet" if args.legacy else "complete MAST stars at build time",
                   accepted=len(meta), evaluated=len(status), stars=len(meta[["mission","star_id"]].drop_duplicates()),
-                  cross_split_stars=0, dropped=dict(Counter(r["drop"] for r in status if "drop" in r)),
+                  cross_split_stars=0, physical_identity=identity, quarantined_signals=int(meta.split_conflict.sum()),
+                  scaler_training_signals=len(train), dropped=dict(Counter(r["drop"] for r in status if "drop" in r)),
                   product_families=meta.groupby("product_family").size().to_dict(),
                   mission_labels=meta.groupby(["mission","label"]).size().unstack(fill_value=0).to_dict("index"),
                   partitions=meta.groupby(["split","label"]).size().unstack(fill_value=0).to_dict("index"),
@@ -189,4 +261,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--cache", type=Path)
     mode.add_argument("--legacy", action="store_true")
-    build(parser.parse_args())
+    parser.add_argument("--products", type=Path, help="Frozen complete-star product manifest for --cache")
+    parser.add_argument("--training-products", type=Path, help="Additional verified products for new TESS training stars")
+    parser.add_argument("--products-sha256", help="SHA-256 of the merged, sorted UTF-8 product CSV with LF endings")
+    args = parser.parse_args()
+    if (args.training_products or args.products_sha256) and not args.products:
+        parser.error("--training-products and --products-sha256 require --products")
+    if args.products and args.legacy:
+        parser.error("--products requires --cache")
+    build(args)

@@ -1,0 +1,171 @@
+{
+  "before": {
+    "version": "lc-2026-12-06.1",
+    "source": "complete MAST stars at build time",
+    "accepted": 2088,
+    "evaluated": 2098,
+    "stars": 1903,
+    "cross_split_stars": 0,
+    "dropped": {
+      "insufficient local transit coverage": 6,
+      "global bin coverage below 20 percent": 4
+    },
+    "product_families": {
+      "Kepler-LC": 1441,
+      "TESS-2min": 47,
+      "TESS-FFI": 342,
+      "TESS-QLP": 258
+    },
+    "mission_labels": {
+      "Kepler": {
+        "not_planet": 818,
+        "planet": 344,
+        "to_score": 279
+      },
+      "TESS": {
+        "not_planet": 197,
+        "planet": 14,
+        "to_score": 436
+      }
+    },
+    "partitions": {
+      "test": {
+        "not_planet": 189,
+        "planet": 70,
+        "to_score": 10
+      },
+      "train": {
+        "not_planet": 616,
+        "planet": 223,
+        "to_score": 27
+      },
+      "unscored": {
+        "not_planet": 0,
+        "planet": 0,
+        "to_score": 664
+      },
+      "validation": {
+        "not_planet": 210,
+        "planet": 65,
+        "to_score": 14
+      }
+    },
+    "mean_observed_bin_fraction": {
+      "global": 0.9755665749500728,
+      "local": 0.9630415928022722,
+      "odd": 0.9175959284039573,
+      "even": 0.9300075294027945,
+      "secondary": 0.9559887344884772
+    },
+    "libraries": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyarrow": "26.0.0",
+      "astropy": "8.0.3"
+    }
+  },
+  "after": {
+    "version": "lc-2026-12-06.1",
+    "source": "complete MAST stars at build time",
+    "accepted": 2182,
+    "evaluated": 2195,
+    "stars": 1995,
+    "cross_split_stars": 0,
+    "dropped": {
+      "insufficient local transit coverage": 8,
+      "global bin coverage below 20 percent": 5
+    },
+    "product_families": {
+      "Kepler-LC": 1441,
+      "TESS-2min": 140,
+      "TESS-FFI": 343,
+      "TESS-QLP": 258
+    },
+    "mission_labels": {
+      "Kepler": {
+        "not_planet": 818,
+        "planet": 344,
+        "to_score": 279
+      },
+      "TESS": {
+        "not_planet": 197,
+        "planet": 108,
+        "to_score": 436
+      }
+    },
+    "partitions": {
+      "test": {
+        "not_planet": 189,
+        "planet": 70,
+        "to_score": 10
+      },
+      "train": {
+        "not_planet": 616,
+        "planet": 317,
+        "to_score": 27
+      },
+      "unscored": {
+        "not_planet": 0,
+        "planet": 0,
+        "to_score": 664
+      },
+      "validation": {
+        "not_planet": 210,
+        "planet": 65,
+        "to_score": 14
+      }
+    },
+    "mean_observed_bin_fraction": {
+      "global": 0.9760898652415313,
+      "local": 0.9643441819317708,
+      "odd": 0.919707147124141,
+      "even": 0.9320263941520628,
+      "secondary": 0.9569134164192785
+    },
+    "libraries": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.0",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "pyarrow": "26.0.0",
+      "astropy": "8.0.3"
+    }
+  },
+  "snapshot": {
+    "missions": {
+      "Kepler": {
+        "stars": 8214,
+        "complete": 1260,
+        "products": 127902,
+        "verified": 19418
+      },
+      "TESS": {
+        "stars": 7731,
+        "complete": 747,
+        "products": 46619,
+        "verified": 3038
+      }
+    },
+    "sha256": {
+      "coverage.csv.gz": "0e7cf2918ac9a71e2e28ee01053442b702cb11734e048b916f679c5d5864db0f",
+      "products.csv.gz": "818572e03a052b35a95301f66c26a32eeb930e593831f3197b434f694d365be1"
+    }
+  },
+  "protected": {
+    "validation": {
+      "signals": 289,
+      "sha256": "cbc305a0348aa8ddbbe2c0cae6149096f225a6909f8925a7f0449f5343d9aec5"
+    },
+    "test": {
+      "signals": 269,
+      "sha256": "410331ea53a7292f13dca8ade1daa7fc3bec501e61f225c85e71195598871f55"
+    }
+  },
+  "added_positive_TESS_training": 94,
+  "completed_stars_products_delta": 128,
+  "array_checksums_verified": 94,
+  "added_stars": 92,
+  "tested_predictions": false
+}

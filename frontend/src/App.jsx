@@ -1,27 +1,40 @@
-import { scrollSection } from './hooks/scrollSection.js';
+import { scrollSection, scrollToHeader } from './hooks/scrollSection.js';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { createBrowserRouter, createRoutesFromElements, matchPath, Navigate, Outlet, Route, RouterProvider, useLocation, useNavigationType } from 'react-router-dom';
 import AuthProvider from './context/AuthProvider.jsx';
+import { useAuth } from './hooks/useAuth.js';
 import AudioProvider from './features/audio/AudioProvider.jsx';
 import AccessibilityProvider from './features/accessibility/AccessibilityProvider.jsx';
 import { destinations } from './destinations.js';
 import { ExplorationLayout, MethodologyLayout, PublicLayout, WorkspaceLayout } from './layouts/Layouts.jsx';
-import AuthLayout from './layouts/AuthLayout.jsx';
 import RequireAccess from './layouts/RequireAccess.jsx';
-import AuthPage from './pages/account/AuthPage.jsx';
-import RegistrationEntry from './pages/account/RegistrationEntry.jsx';
 import AccessProvider from './features/access/AccessProvider.jsx';
 import RequirePermission from './layouts/RequirePermission.jsx';
 import { permissionForPath } from './features/access/policy.js';
-import './pages/exoplanets/exoplanets.css';
-import Landing from './pages/public/Landing.jsx';
-import NotFound from './pages/public/NotFound.jsx';
+import GuideLauncher from './features/guide/GuideLauncher.jsx';
 
 import { LoadingState } from './components/common/primitives.jsx';
 import RouteTransition from './components/navigation/RouteTransition.jsx';
+import SpaceChrome from './features/ambient/SpaceChrome.jsx';
+
+const RecoveryPage = lazy(() => import('./pages/account/RecoveryPage.jsx'));
+const VerificationPage = lazy(() => import('./pages/account/VerificationPage.jsx'));
+const loadAuthEntry = () => import('./pages/account/AuthEntry.jsx');
+const AuthLayout = lazy(() => loadAuthEntry().then((m) => ({ default: m.AuthLayout })));
+const AuthPage = lazy(() => loadAuthEntry().then((m) => ({ default: m.AuthPage })));
+const RegistrationEntry = lazy(() => loadAuthEntry().then((m) => ({ default: m.RegistrationEntry })));
+const Landing = lazy(() => import('./pages/public/Landing.jsx'));
+const NotFound = lazy(() => import('./pages/public/NotFound.jsx'));
 
 function RoutePending(props) {
   return <div data-route-pending><LoadingState {...props} /></div>;
+}
+
+function StudentEntry() {
+  const { session } = useAuth();
+  const { search } = useLocation();
+  if (session.role === 'researcher') return <Navigate replace to={{ pathname: '/research/assistant', search }} />;
+  return <Suspense fallback={<RoutePending />}><StudentChatbot /></Suspense>;
 }
 
 function workspaceAccess(path, element) {
@@ -42,6 +55,8 @@ const AIAnalysisLab = lazy(() => import('./pages/exoplanets/aiLab/AIAnalysisLab.
 const SatelliteGallery = lazy(() => import('./pages/earth/SatelliteGallery.jsx'));
 const ChangeDetectionLab = lazy(() => import('./pages/earth/ChangeDetectionLab.jsx'));
 
+const ResearchDiscovery = lazy(() => import('./pages/research/ResearchDiscovery.jsx'));
+const StudentChatbot = lazy(() => import('./pages/research/student/StudentChatbot.jsx'));
 const ResearchWorkspaces = lazy(() => import('./pages/research/ResearchWorkspaces.jsx'));
 const AskNvip = lazy(() => import('./pages/research/assistant/AskNvip.jsx'));
 const ScientificLiterature = lazy(() => import('./pages/research/literature/ScientificLiterature.jsx'));
@@ -50,7 +65,7 @@ const DashboardBuilder = lazy(() => import('./pages/analytics/DashboardBuilder.j
 const Methodology = lazy(() => import('./pages/exploration/ExplorationPages.jsx'));
 const pageTitles = [
   ['/', 'NASA Visual Intelligence Platform'], ['/accessibility', 'Accessibility and sound'],
-  ['/login', 'Sign in'], ['/register', 'Create an account'], ['/hub', 'Exploration Hub'],
+  ['/login', 'Sign in'], ['/register', 'Create an account'], ['/account/recover', 'Reset password'], ['/account/verify', 'Verify email'], ['/hub', 'Exploration Hub'],
   ['/methodology', 'Behind the Science'], ['/account', 'Account and Settings'],
   ...destinations.flatMap(({ path, name, tools }) => [[path, name], ...tools.map((tool) => [path + '/' + tool.path, tool.name])]),
 ];
@@ -84,28 +99,38 @@ function AppFrame() {
     const changedPage = previousRoute.current.pathname !== pathname;
     const selectedHome = pathname === '/' && previousRoute.current.key !== key;
     if (!hash && (changedPage || selectedHome)) {
-      if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' });
+      if (navigationType !== 'POP') {
+        if (changedPage) window.scrollTo({ top: 0, behavior: 'instant' });
+        else scrollToHeader();
+      }
       document.getElementById('main-content')?.focus({ preventScroll: true });
     }
     previousRoute.current = { pathname, key };
   }, [pathname, hash, key, navigationType]);
 
-  return <RouteTransition><AccessProvider><Outlet /></AccessProvider></RouteTransition>;
+  return (
+    <RouteTransition>
+      <SpaceChrome />
+      <AccessProvider><Outlet /><GuideLauncher /></AccessProvider>
+    </RouteTransition>
+  );
 }
 
 const router = createBrowserRouter(createRoutesFromElements(
     <Route element={<AccessibilityProvider><AudioProvider><AuthProvider><AppFrame /></AuthProvider></AudioProvider></AccessibilityProvider>}>
       <Route element={<PublicLayout />}>
-        <Route index element={<Landing />} />
+        <Route index element={<Suspense fallback={<RoutePending />}><Landing /></Suspense>} />
         <Route path="accessibility" element={<Suspense fallback={<RoutePending />}><PreferencesPage /></Suspense>} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<Suspense fallback={<RoutePending />}><NotFound /></Suspense>} />
       </Route>
       <Route element={<MethodologyLayout />}>
         <Route path="methodology" element={<Suspense fallback={<RoutePending />}><Methodology /></Suspense>} />
       </Route>
-      <Route element={<AuthLayout />}>
-        <Route path="login" element={<AuthPage key="login" />} />
-        <Route path="register" element={<RegistrationEntry />} />
+      <Route element={<Suspense fallback={<RoutePending />}><AuthLayout /></Suspense>}>
+        <Route path="login" element={<Suspense fallback={<RoutePending />}><AuthPage key="login" /></Suspense>} />
+        <Route path="register" element={<Suspense fallback={<RoutePending />}><RegistrationEntry /></Suspense>} />
+        <Route path="account/recover" element={<Suspense fallback={<RoutePending />}><RecoveryPage /></Suspense>} />
+        <Route path="account/verify" element={<Suspense fallback={<RoutePending />}><VerificationPage /></Suspense>} />
       </Route>
       <Route element={<RequireAccess />}>
         <Route element={<ExplorationLayout />}>
@@ -114,9 +139,9 @@ const router = createBrowserRouter(createRoutesFromElements(
         <Route element={<WorkspaceLayout />}>
           <Route path="exoplanets" element={<Navigate to="/exoplanets/catalog" replace />} />
           <Route path="earth" element={<Navigate to="/earth/gallery" replace />} />
-          <Route path="research" element={<Navigate to="/research/assistant" replace />} />
+          <Route path="research" element={<Suspense fallback={<RoutePending />}><ResearchDiscovery /></Suspense>} />
           <Route path="analytics" element={workspaceAccess('/analytics', <Navigate to="/analytics/scientific" replace />)} />
-          <Route path="analytics/*" element={workspaceAccess('/analytics', <NotFound />)} />
+          <Route path="analytics/*" element={workspaceAccess('/analytics', <Suspense fallback={<RoutePending />}><NotFound /></Suspense>)} />
           {destinations.flatMap((destination) => (destination.tools ?? []).map((tool) => {
             const path = `${destination.path}/${tool.path}`;
             if (path === '/exoplanets/catalog') return <Route key={path} path={path} element={<Suspense fallback={<RoutePending />}><ExoplanetCatalog /></Suspense>} />;
@@ -133,6 +158,7 @@ const router = createBrowserRouter(createRoutesFromElements(
             }
             if (path === '/earth/gallery') return <Route key={path} path={path} element={<Suspense fallback={<RoutePending />}><SatelliteGallery /></Suspense>} />;
             if (path === '/earth/change-detection') return <Route key={path} path={path} element={<Suspense fallback={<RoutePending />}><ChangeDetectionLab /></Suspense>} />;
+            if (path === '/research/student') return <Route key={path} path={path} element={<StudentEntry />} />;
             if (path === '/research/assistant') return <Route key={path} path={path} element={<Suspense fallback={<RoutePending />}><AskNvip /></Suspense>} />;
             if (path === '/research/workspaces') return <Route key={path} path={path} element={workspaceAccess(path, <Suspense fallback={<RoutePending />}><ResearchWorkspaces /></Suspense>)} />;
             if (path === '/research/literature') return <Route key={path} path={path} element={<Suspense fallback={<RoutePending />}><ScientificLiterature /></Suspense>} />;

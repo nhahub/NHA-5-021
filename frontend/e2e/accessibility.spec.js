@@ -130,11 +130,13 @@ for (const [title, destination, child, heading] of [
   ['Analytics default view', 'Analytics & Insights', null, 'Scientific Analytics'],
 ]) {
   test(title, async ({ page }, info) => {
-    await preview(page, ['Light Curve Lab', 'Analytics default view'].includes(title) ? 'Researcher' : 'Explorer');
+    if (destination === 'Earth Observation') await page.emulateMedia({ colorScheme: 'light' });
+    await preview(page, ['Light Curve Lab', 'Analytics default view', 'Research Center default assistant'].includes(title) ? 'Researcher' : 'Explorer');
     await enterDestination(page, destination);
     if (child) await workspaceLink(page, child);
     await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
-    await audit(page, info);
+    const findings = await audit(page, info);
+    if (destination === 'Earth Observation') expect(findings.violations.map(({ id }) => id)).toEqual([]);
   });
 }
 
@@ -213,11 +215,13 @@ test('AI Analysis Lab with services unavailable', async ({ page }, info) => {
 });
 
 test('Change Detection Lab shell', async ({ page }, info) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await preview(page);
   await enterDestination(page, 'Earth Observation');
   await workspaceLink(page, 'Compare images');
   await expect(page.getByRole('heading', { name: 'Compare images' })).toBeVisible();
-  await audit(page, info, 'Local controls; the suite did not invoke live satellite analysis');
+  const findings = await audit(page, info, 'Local controls; the suite did not invoke live satellite analysis');
+  expect(findings.violations.map(({ id }) => id)).toEqual([]);
 });
 
 for (const state of ['before upload', 'profiled', 'generated', 'filters and chart controls']) {
@@ -243,9 +247,14 @@ test('Account settings and enabled sound controls', async ({ page }, info) => {
   await workspaceLink(page, 'Account and Settings');
   await expect(page.getByRole('heading', { level: 1, name: 'Account & Settings' })).toBeVisible();
   await workspaceLink(page, 'Accessibility and sound');
+  await expect(page).toHaveURL('/accessibility');
+  await expect(page.getByRole('main')).toBeFocused();
   await page.getByRole('checkbox', { name: 'Master sound' }).check();
   await expect(button(page, 'Preview tone')).toBeEnabled();
-  await page.getByText('Music credits', { exact: true }).press('Enter');
+  const credits = page.getByText('Music credits', { exact: true });
+  await credits.focus();
+  await expect(credits).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('link', { name: 'CC BY 4.0' })).toBeVisible();
   await audit(page, info);
 });

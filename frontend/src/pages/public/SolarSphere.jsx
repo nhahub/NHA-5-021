@@ -91,6 +91,8 @@ function compileShader(gl, type, source) {
   return shader;
 }
 
+const FRAME_INTERVAL_MS = 32;
+
 export default function SolarSphere({ src, active }) {
   const canvasRef = useRef(null);
   const [ready, setReady] = useState(false);
@@ -99,7 +101,7 @@ export default function SolarSphere({ src, active }) {
     if (!active) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
     if (!gl) return;
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
@@ -113,60 +115,90 @@ export default function SolarSphere({ src, active }) {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
     const buffer = gl.createBuffer();
+    gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
     const posLoc = gl.getAttribLocation(program, 'a_pos');
     const timeLoc = gl.getUniformLocation(program, 'u_time');
     const texLoc = gl.getUniformLocation(program, 'u_tex');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
     const texture = gl.createTexture();
     let frameId = 0;
     let disposed = false;
     let texLoaded = false;
+    let markedReady = false;
+    let lastFrame = 0;
     const startTime = performance.now();
+
+    function syncSize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const size = Math.min(640, Math.max(256, Math.round((rect.width || 480) * dpr)));
+      if (canvas.width !== size || canvas.height !== size) {
+        canvas.width = size;
+        canvas.height = size;
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    function render(now) {
+      if (disposed || !texLoaded || document.hidden) {
+        frameId = 0;
+        return;
+      }
+      frameId = requestAnimationFrame(render);
+      if (lastFrame && now - lastFrame < FRAME_INTERVAL_MS) return;
+      lastFrame = now;
+      gl.uniform1f(timeLoc, (now - startTime) * 0.001);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!markedReady) {
+        markedReady = true;
+        setReady(true);
+      }
+    }
+
+    function syncVisibility() {
+      if (disposed || !texLoaded) return;
+      if (document.hidden) {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      } else if (!frameId) {
+        lastFrame = 0;
+        frameId = requestAnimationFrame(render);
+      }
+    }
+
+    syncSize();
+    const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(syncSize) : null;
+    resizeObserver?.observe(canvas);
+    document.addEventListener('visibilitychange', syncVisibility);
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.src = src;
     img.onload = () => {
       if (disposed) return;
+      gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      texLoaded = true;
-      frameId = requestAnimationFrame(render);
-    };
-
-    function render(now) {
-      if (disposed || !texLoaded) return;
-      const rect = canvas.getBoundingClientRect();
-      const size = Math.min(1024, Math.max(320, Math.round((rect.width || 640) * Math.min(window.devicePixelRatio || 1, 2))));
-      if (canvas.width !== size || canvas.height !== size) {
-        canvas.width = size;
-        canvas.height = size;
-      }
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.useProgram(program);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.enableVertexAttribArray(posLoc);
-      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.uniform1i(texLoc, 0);
-      gl.uniform1f(timeLoc, (now - startTime) * 0.001);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      setReady(true);
-      frameId = requestAnimationFrame(render);
-    }
+      texLoaded = true;
+      if (!document.hidden) frameId = requestAnimationFrame(render);
+    };
 
     return () => {
       disposed = true;
       setReady(false);
       cancelAnimationFrame(frameId);
+      resizeObserver?.disconnect();
+      document.removeEventListener('visibilitychange', syncVisibility);
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
@@ -178,4 +210,3 @@ export default function SolarSphere({ src, active }) {
   if (!active) return null;
   return <canvas ref={canvasRef} className="hero-sun-sphere" data-ready={ready} aria-hidden="true" />;
 }
-

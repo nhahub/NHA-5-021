@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "purpose": "Pilot evaluation before changing any production model",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "transit": {
+    "development_partition": "train and validation only; group all signals and repeated observations by physical star wherever cross-identification exists",
+    "candidate_selection": "Validation macro average precision across missions; compare on the same eligible signals",
+    "promotion": "A separate untouched cohort, audited cross-mission matches, paired 95% star-bootstrap balanced-accuracy gain lower bound > 0, and per-mission recall interval half-width <= 0.10 in both classes",
+    "insufficient_support": "Report estimates and cohort sizes; leave default in place"
+  },
+  "imagery": {
+    "decision": "Separate RGB from multispectral inference. On fresh geographic groups require a positive paired lower 95% interval for all-pairs directional F1 versus production, no directional recall loss above 1 point, stable/shift/shadow controls no worse, and CPU latency and memory within 1.5x of production.",
+    "water": "Keep inconclusive unless held-out water precision >21.03%, recall >18.28%, and dry false-flag rate <1.22%."
+  },
+  "assistant": {
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "citation_support_min": 0.95,
+    "unsupported_abstention_min": 0.9,
+    "fabricated_references_max": 0,
+    "selection": "Score independently by language on fixed passages, plus a separate retrieval evaluation and latency/quota report. No deployment on model name alone."
+  }
+}

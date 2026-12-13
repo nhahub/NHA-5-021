@@ -34,8 +34,8 @@ class ScienceResearchApiTests(unittest.TestCase):
                     get("/api/research/papers?id=invalid", {"Authorization": "Bearer test-token"})
                 self.assertEqual(error.exception.code, 400)
                 error.exception.close()
-                req = Request(url + "/api/research/conversations", data=b'{"history":[]}', headers={"Content-Type":"application/json"})
-                with self.assertRaises(HTTPError) as error:
+                req = Request(url + "/api/research/conversations", data=b'{"history":[]}', headers={"Content-Type":"application/json","Authorization":"Bearer test-token"})
+                with patch("AI.request_access.get_user_for_token", return_value={"role":"Researcher"}), self.assertRaises(HTTPError) as error:
                     urlopen(req, timeout=5)
                 self.assertEqual(error.exception.code, 400)
                 error.exception.close()

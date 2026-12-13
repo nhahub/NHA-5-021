@@ -109,7 +109,7 @@ export default function Methodology() {
               </article>
             </div>
             <DataCatalog researcher={researcher} />
-            <div className="methods-links">
+            <div className="methods-links" data-own-audio="">
               <AccessLink to="/analytics/scientific" onClick={onNavigationClick}>Explore Scientific Analytics <ArrowUpRight aria-hidden="true" size={16} /></AccessLink>
               <Link to="/exoplanets/catalog" onClick={onNavigationClick}>Open Exoplanet Catalog <ArrowUpRight aria-hidden="true" size={16} /></Link>
             </div>
@@ -119,7 +119,7 @@ export default function Methodology() {
             <h2 id="ai-methods-heading">AI &amp; Scientific Methodology</h2>
             <p>Each model evaluation applies to a documented cohort and input contract. Priority scoring, browser profiling, and statistical summaries follow deterministic rules.</p>
             <MethodologyMethods researcher={researcher} />
-            <div className="methods-links">
+            <div className="methods-links" data-own-audio="">
               <Link to="/exoplanets/ai-lab" onClick={onNavigationClick}>Open AI Analysis Lab <ArrowUpRight aria-hidden="true" size={16} /></Link>
               <Link to="/earth/change-detection" onClick={onNavigationClick}>Open Change Detection Lab <ArrowUpRight aria-hidden="true" size={16} /></Link>
               <Link to="/research/literature" onClick={onNavigationClick}>Open Scientific Literature <ArrowUpRight aria-hidden="true" size={16} /></Link>

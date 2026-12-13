@@ -33,7 +33,7 @@ test('sign-in validates locally, reports rejected credentials generically, and c
   await expect(address).not.toHaveAttribute('aria-invalid', 'true');
   await submit.click();
   const alert = page.getByRole('alert');
-  await expect(alert).toHaveText('Incorrect email or password. Please try again.');
+  await expect(alert).toHaveText('Username or password is incorrect');
   await expect(page.locator('.auth-recovery').getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/register');
   await expect(address).not.toHaveAttribute('aria-invalid', 'true');
   expect(requests).toEqual([{ email, password }]);
@@ -41,7 +41,7 @@ test('sign-in validates locally, reports rejected credentials generically, and c
   await expect(alert).toHaveCount(0);
 });
 
-for (const [routeName, submitLabel] of [['login', 'Sign in'], ['register', 'Create Explorer account']]) {
+for (const [routeName, submitLabel] of [['login', 'Sign in'], ['register', 'Create Student account']]) {
   test(`${routeName} distinguishes connection failures and service unavailability and allows retry`, async ({ page }) => {
     let unavailable = false;
     await page.route(`**/api/web/auth/${routeName}`, route => unavailable
@@ -241,7 +241,7 @@ for (const [theme, width] of [['dark', 1440], ['light', 390]]) {
       await address.fill(email);
       await page.getByLabel('Password', { exact: true }).fill(password);
       await page.getByLabel('Confirm password', { exact: true }).fill(password);
-      await page.getByRole('button', { name: 'Create Explorer account' }).click();
+      await page.getByRole('button', { name: 'Create Student account' }).click();
 
       const alert = page.getByRole('alert');
       const recovery = page.locator('.auth-recovery');

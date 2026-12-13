@@ -1,0 +1,226 @@
+{
+  "archive": {
+    "missions": {
+      "Kepler": {
+        "stars": 8214,
+        "complete": 1260,
+        "products": 127902,
+        "verified": 19418
+      },
+      "TESS": {
+        "stars": 7731,
+        "complete": 653,
+        "products": 46619,
+        "verified": 2910
+      }
+    },
+    "sha256": {
+      "coverage.csv.gz": "497f0cfc17d526f9d7d1f2e8b59800aab0001e88b4d54567a247f50e77724b1a",
+      "products.csv.gz": "fa9d52ae73f6acde5ea522f7aef66681f8387c7161cb17bf736d7d935aeecc08"
+    }
+  },
+  "bronze_signals": 17594,
+  "gold_signals": 2088,
+  "gold_stars": 1903,
+  "outcomes": {
+    "star downloads incomplete": 15496,
+    "accepted": 2088,
+    "insufficient local transit coverage": 6,
+    "global bin coverage below 20 percent": 4
+  },
+  "identity": {
+    "tic_queries": 7731,
+    "tic_found": 7731,
+    "direct_kic_links": 110,
+    "sky_pairs_within_5_arcsec": 111,
+    "conflicting_physical_groups": 61
+  },
+  "gold_signals_quarantined": 6,
+  "verified_arrays": 2088,
+  "headers": [
+    {
+      "family": "Kepler-LC",
+      "flux_column": "PDCSAP_FLUX",
+      "flux_unit": "e-/s",
+      "time_unit": "d",
+      "cadence_seconds": 1765,
+      "time_system": "TDB",
+      "bjd_origin": 2454833,
+      "products": 19405
+    },
+    {
+      "family": "TESS-2min",
+      "flux_column": "PDCSAP_FLUX",
+      "flux_unit": "e-/s",
+      "time_unit": "d",
+      "cadence_seconds": 120,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 152
+    },
+    {
+      "family": "TESS-FFI",
+      "flux_column": "PDCSAP_FLUX",
+      "flux_unit": "e-/s",
+      "time_unit": "d",
+      "cadence_seconds": 200,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 424
+    },
+    {
+      "family": "TESS-FFI",
+      "flux_column": "PDCSAP_FLUX",
+      "flux_unit": "e-/s",
+      "time_unit": "d",
+      "cadence_seconds": 600,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 403
+    },
+    {
+      "family": "TESS-FFI",
+      "flux_column": "PDCSAP_FLUX",
+      "flux_unit": "e-/s",
+      "time_unit": "d",
+      "cadence_seconds": 1800,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 511
+    },
+    {
+      "family": "TESS-QLP",
+      "flux_column": "SAP_FLUX",
+      "flux_unit": "unspecified",
+      "time_unit": "d",
+      "cadence_seconds": 200,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 707
+    },
+    {
+      "family": "TESS-QLP",
+      "flux_column": "SAP_FLUX",
+      "flux_unit": "unspecified",
+      "time_unit": "d",
+      "cadence_seconds": 600,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 393
+    },
+    {
+      "family": "TESS-QLP",
+      "flux_column": "SAP_FLUX",
+      "flux_unit": "unspecified",
+      "time_unit": "d",
+      "cadence_seconds": 1800,
+      "time_system": "TDB",
+      "bjd_origin": 2457000,
+      "products": 312
+    }
+  ],
+  "depth_injection_checks": [
+    {
+      "family": "Kepler-LC",
+      "mission": "Kepler",
+      "star": 2437209,
+      "samples": 2833,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000023
+    },
+    {
+      "family": "Kepler-LC",
+      "mission": "Kepler",
+      "star": 4571536,
+      "samples": 2050,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000004
+    },
+    {
+      "family": "Kepler-LC",
+      "mission": "Kepler",
+      "star": 2576224,
+      "samples": 3120,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.009999999999999997
+    },
+    {
+      "family": "TESS-2min",
+      "mission": "TESS",
+      "star": 4616072,
+      "samples": 4606,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.009999999999999974
+    },
+    {
+      "family": "TESS-2min",
+      "mission": "TESS",
+      "star": 4610830,
+      "samples": 1104,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000024
+    },
+    {
+      "family": "TESS-2min",
+      "mission": "TESS",
+      "star": 1003831,
+      "samples": 3798,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000023
+    },
+    {
+      "family": "TESS-FFI",
+      "mission": "TESS",
+      "star": 354400186,
+      "samples": 1030,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000042
+    },
+    {
+      "family": "TESS-FFI",
+      "mission": "TESS",
+      "star": 98494121,
+      "samples": 213,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.009999999999999945
+    },
+    {
+      "family": "TESS-FFI",
+      "mission": "TESS",
+      "star": 368536386,
+      "samples": 873,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.00999999999999996
+    },
+    {
+      "family": "TESS-QLP",
+      "mission": "TESS",
+      "star": 41875043,
+      "samples": 2271,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000014
+    },
+    {
+      "family": "TESS-QLP",
+      "mission": "TESS",
+      "star": 114103136,
+      "samples": 51,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000071
+    },
+    {
+      "family": "TESS-QLP",
+      "mission": "TESS",
+      "star": 18885659,
+      "samples": 448,
+      "injected_fraction": 0.01,
+      "recovered_fraction": 0.010000000000000023
+    }
+  ],
+  "sha256": {
+    "tic-identifiers.csv": "639e970da9a0a5551a037ea89c61324fe5d9cfca9975c870db6926167e40f0e7",
+    "signal-ledger.csv.gz": "9489752c4d6911032b62ad0a72831067cf71cffbdb748e2ec181e19a2d8da465",
+    "class-balance.csv": "359d28025f1173554c02425ddd5e9e3637286a5e3a2daeb0ddbcca05ad49e74e"
+  },
+  "training_only_tess_queue_stars": 734
+}

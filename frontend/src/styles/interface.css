@@ -349,7 +349,20 @@ input[type="file"]::file-selector-button {
 
 button:not([role="tab"]), a.button, input:is([type=submit],[type=button]), button[role="tab"] { border-radius:var(--radius-button) !important; }
 
-.theme-toggle { display:inline-grid; place-items:center; min-width:2.75rem; height:2.75rem; color:var(--accent); background:var(--midnight); border:1px solid var(--control-border); }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--midnight);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-button);
+}
 html[data-theme="light"] :is([data-surface="dark-media"], .auth-editorial, .hub-hero, .earth-hero, .research-hero, .workspace-banner) {
   --starlight: #f5f8ff;
   --cosmic-dust: #dbe7f6;

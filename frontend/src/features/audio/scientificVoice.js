@@ -7,7 +7,7 @@ export function playScientificSequence(context, { frames, duration, offset, volu
   const envelope = context.createGain();
   const start = context.currentTime;
   const step = duration / frames.length;
-  const peak = .075 * volume;
+  const peak = .038 * volume;
   const end = start + duration - offset;
   let stopped = false;
 

@@ -9,7 +9,7 @@ import { useSectionReveal } from '../../hooks/useSectionReveal.js';
 import { useAudio } from '../../features/audio/context.js';
 import AmbientSky from '../../features/ambient/AmbientSky.jsx';
 import ImageCredits from '../../components/common/ImageCredits.jsx';
-import { imagery } from '../public/imagery.js';
+import Planet3D from '../../components/common/Planet3D.jsx';
 import { hubContent, hubDestinationCopy } from './hubContent.js';
 import './hub.css';
 
@@ -20,22 +20,11 @@ const horizon = {
   source: 'https://science.nasa.gov/earth/earth-observatory/the-galaxy-next-door/',
 };
 
-const destinationArt = {
-  exoplanets: {
-    file: 'hub-rocky-world',
-  },
-  earth: {
-    file: 'hub-blue-marble',
-    title: 'Blue Marble',
-    source: 'https://science.nasa.gov/svs/npp-blue-marble-2/',
-    credit: 'Norman Kuring (NASA/GSFC), Suomi NPP/VIIRS',
-  },
-  research: {
-    file: 'hub-lunar-mosaic',
-    title: 'LRO Moon Mosaic',
-    source: 'https://svs.gsfc.nasa.gov/5001/',
-    credit: 'NASA’s Scientific Visualization Studio',
-  },
+const orbPresets = {
+  exoplanets: 'exoplanet',
+  earth: 'earth',
+  research: 'moon',
+  analytics: 'amber',
 };
 
 function OrbitalNavigation() {
@@ -47,10 +36,9 @@ function OrbitalNavigation() {
     <>
       <div className="hub-orbital" data-destination={key}>
         <div className="hub-orbital-path" aria-hidden="true" />
-        <nav aria-label="Orbital workspace navigation">
-          <ul>{destinations.map(({ key: destinationKey, path, defaultPath, name }) => {
-            const art = destinationArt[destinationKey];
-            return <li key={destinationKey} data-destination={destinationKey}>
+        <nav aria-label="Orbital workspace navigation" data-own-audio="">
+          <ul>{destinations.map(({ key: destinationKey, path, defaultPath, name }) => (
+            <li key={destinationKey} data-destination={destinationKey}>
               <AccessLink to={defaultPath ?? path} aria-description={hubDestinationCopy[destinationKey]}
                 data-preview={destinationKey === key} onClick={onNavigationClick}
                 onFocus={() => setKey(destinationKey)} onPointerEnter={(event) => {
@@ -59,15 +47,14 @@ function OrbitalNavigation() {
                 {(lock) => <>
                   <span className="hub-node-orb" aria-hidden="true">
                     <span className="hub-node-surface">
-                      {art && <img src={`${import.meta.env.BASE_URL}imagery/${art.file}.webp`}
-                        alt="" width={360} height={360} loading="lazy" decoding="async" />}
+                      <Planet3D orb preset={orbPresets[destinationKey] ?? 'exoplanet'} />
                     </span>
                   </span>
                   <span className="hub-node-label">{name}{lock ?? <ArrowUpRight size="1em" aria-hidden="true" />}</span>
                 </>}
               </AccessLink>
-            </li>;
-          })}</ul>
+            </li>
+          ))}</ul>
         </nav>
         <div className="hub-orbital-preview" aria-hidden="true">
           <current.Icon size={22} />
@@ -78,9 +65,7 @@ function OrbitalNavigation() {
         </div>
       </div>
       <div className="hub-orbital-credits reference-note">
-        <ImageCredits images={[imagery.rockyExoplanet, destinationArt.earth, destinationArt.research]} label="orbital destinations">
-          <li>Analytics &amp; Insights · NVIP illustration</li>
-        </ImageCredits>
+        <p className="image-credit">Interactive 3D rotating orbital planets · NVIP WebGL Visualizer</p>
       </div>
     </>
   );

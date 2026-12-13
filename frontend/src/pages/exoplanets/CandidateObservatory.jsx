@@ -7,6 +7,7 @@ import { candidatePath, catalogParams, lookupCandidate, missions, validIdentifie
 import { CatalogError, ScientificValue } from './ScientificValues.jsx';
 import { propertyFields, transitFields } from './science.js';
 import { useCatalogRequest } from './useCatalogRequest.js';
+import './exoplanets.css';
 
 const rubricComponents = [
   ['small_radius', 'Small radius'],

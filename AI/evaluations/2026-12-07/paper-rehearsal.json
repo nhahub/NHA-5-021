@@ -1,0 +1,85 @@
+{
+  "ran": "2026-12-07T23:23:56.230Z",
+  "http": [
+    [
+      "oaipmh.arxiv.org",
+      200
+    ],
+    [
+      "oaipmh.arxiv.org",
+      200
+    ],
+    [
+      "ntrs.nasa.gov",
+      200
+    ],
+    [
+      "api.crossref.org",
+      200
+    ],
+    [
+      "api.crossref.org",
+      200
+    ],
+    [
+      "api.crossref.org",
+      200
+    ],
+    [
+      "api.crossref.org",
+      200
+    ]
+  ],
+  "pages": [
+    {
+      "source": "arxiv-astronomy",
+      "day": "2025-03-12",
+      "accepted": 14,
+      "attributed_excerpts": 6,
+      "more": false,
+      "first_sample": "https://arxiv.org/abs/2407.21671",
+      "retrieved": "10.1051/0004-6361/202451733"
+    },
+    {
+      "source": "arxiv-imagery",
+      "day": "2025-03-12",
+      "accepted": 2,
+      "attributed_excerpts": 1,
+      "more": false,
+      "first_sample": "https://arxiv.org/abs/2411.15922",
+      "retrieved": "arxiv:2411.15922"
+    },
+    {
+      "source": "ntrs",
+      "day": "2026-12-02",
+      "accepted": 1,
+      "attributed_excerpts": 0,
+      "more": true,
+      "first_sample": "https://ntrs.nasa.gov/citations/20030110578",
+      "retrieved": "ntrs:20030110578"
+    }
+  ],
+  "corrections": {
+    "doi": "10.1007/s10569-023-10141-8",
+    "title": "Secular orbital dynamics of the innermost exoplanet of the $$\\upsilon $$-Andromedæ system",
+    "observed": [
+      {
+        "doi": "10.1007/s10569-023-10150-7",
+        "type": "correction"
+      }
+    ],
+    "expected": "10.1007/s10569-023-10150-7",
+    "verified": true,
+    "updates_checkpoint": [
+      {
+        "day": "2026-12-07",
+        "last_success": "2026-12-07 23:24:06.026+00",
+        "last_error": null,
+        "more": false
+      }
+    ]
+  },
+  "searchable": 17,
+  "environment": "Public API reads and in-memory PostgreSQL through PGlite. Each archive provided its first page. No production or cloud database was written.",
+  "test_command": "cd pilot && node --test tests/papers.test.mjs"
+}

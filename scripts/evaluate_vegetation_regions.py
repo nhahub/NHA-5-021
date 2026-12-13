@@ -30,8 +30,8 @@ def counts(pred, truth, valid, support):
                 "stable":[int(np.sum((p!=0)&(t==0))),int(np.sum(t==0))]}
 
 
-def districts(cache):
-    protocol=read(ROOT/"AI/evaluations/2026-12-06/vegetation-region-protocol.json")
+def districts(cache, protocol_path=ROOT/"AI/evaluations/2026-12-06/vegetation-region-protocol.json"):
+    protocol=read(protocol_path)
     for region in protocol["areas"]:
         p=cache/(region["id"]+".npz")
         record=read(p.with_suffix(".json"))

@@ -114,7 +114,7 @@ class AuthApiTests(unittest.TestCase):
                 {"email": "researcher@example.org", "password": "wrong"},
             )
         self.assertEqual(status, 401)
-        self.assertEqual(payload["error"], "Invalid email or password.")
+        self.assertEqual(payload["error"], "Username or password is incorrect")
 
     def test_logout_requires_session_and_revokes_valid_session(self):
         status, payload = self.request("POST", "/api/auth/logout", {})

@@ -1,5 +1,9 @@
 # Restored light curves
 
+The December production-readiness build verified **2,182 signals from 1,995 stars**. It includes the training-only TESS supplement, physical-star quarantine, array checksums and training-fitted scalers. [Rebuild and per-mission evidence](../../AI/evaluations/2026-12-07/lightcurves.md)
+
+The 7 December rebuild contains 2,088 signals with verified array checksums. Cross-mission identity checks quarantined six signals. The [current data and classifier report](../../AI/evaluations/2026-12-07/lightcurves.md) includes the full Bronze reconciliation, per-mission class counts, FITS units and cadence, and a separate TESS training acquisition queue.
+
 The archive inventory covers 15,945 mission-specific stars. The standard long-cadence Kepler and two-minute SPOC TESS collections contain 127,902 quarter products and 40,620 sector products respectively. No standard two-minute product matched 1,096 TESS stars in the 110 indexed sectors. A second MAST query found 1,440 full-frame SPOC products for 377 of these stars. QLP supplies 4,559 products for the final 719. All 15,945 Bronze mission-stars have at least one listed light curve across the three TESS sources and Kepler. This is product availability. Verified and accepted counts come from the manifest and Gold builds respectively. The Kepler inventory reports 55.29 GB before local compression. TESS products vary by sector and cadence count. At 2 MB per file its contribution would be about 81 GB, an estimate.
 
 Run from the repository root. Choose private local paths outside the checkout for CACHE and GOLD. The archive uses MAST's public mission indexes and public cloud mirror; an astroquery download is used to verify ambiguous files. Install numpy, pandas, scipy, scikit-learn, pyarrow, requests, astroquery and astropy. The sample route needs no archive account.

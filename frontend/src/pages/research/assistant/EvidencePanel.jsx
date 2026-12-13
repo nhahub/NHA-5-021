@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { BookOpen } from 'lucide-react';
 import ReferenceLink from '../../../components/common/ReferenceLink.jsx';
 import { ReferenceInfo } from '../../../components/common/ImageCredits.jsx';
@@ -7,7 +8,7 @@ const labels = {
   institution: 'Institution', locator: 'Source locator', documentId: 'Document ID', passageId: 'Passage ID',
 };
 
-export default function EvidencePanel({ evidence, researcher }) {
+export default memo(function EvidencePanel({ evidence, researcher }) {
   return (
     <aside className="ask-panel ask-evidence" aria-labelledby="ask-evidence-title">
       <div className="ask-panel-title"><BookOpen size={20} aria-hidden="true" /><h2 id="ask-evidence-title">Supporting evidence</h2></div>
@@ -43,4 +44,4 @@ export default function EvidencePanel({ evidence, researcher }) {
       </details>
     </aside>
   );
-}
+});

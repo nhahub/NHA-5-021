@@ -51,6 +51,8 @@ test('Explorer sees consistent locks on destination cards, navigation and sideba
   await expectRestriction(page, 'Light Curve Lab');
   await expect(page).toHaveURL('/exoplanets/catalog');
   await page.goto('/research/assistant');
+  await expect(page).toHaveURL('/research/student');
+  await expect(page.locator('[data-route-transition]')).toHaveCount(0);
   await workspaceLink(page, 'Research workspaces');
   await expectRestriction(page, 'Research Workspaces');
 });

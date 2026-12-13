@@ -1,0 +1,46 @@
+{
+  "training_signals": 835,
+  "physical_stars": 754,
+  "scalars": {
+    "period_days": {
+      "median": 5.3913891,
+      "iqr": 24.113335243500003,
+      "train_observations": 835
+    },
+    "duration_hr": {
+      "median": 3.5734,
+      "iqr": 3.502630000000001,
+      "train_observations": 835
+    },
+    "depth_ppm": {
+      "median": 730.0,
+      "iqr": 4537.950000000001,
+      "train_observations": 810
+    },
+    "catalog_snr": {
+      "median": 31.5,
+      "iqr": 97.8,
+      "train_observations": 677
+    },
+    "temperature_k": {
+      "median": 5780.0,
+      "iqr": 843.5,
+      "train_observations": 806
+    },
+    "stellar_radius_solar": {
+      "median": 1.04,
+      "iqr": 0.7510000000000001,
+      "train_observations": 801
+    },
+    "log_g": {
+      "median": 4.408,
+      "iqr": 0.41075000000000017,
+      "train_observations": 790
+    },
+    "magnitude": {
+      "median": 14.002,
+      "iqr": 2.352499999999999,
+      "train_observations": 835
+    }
+  }
+}

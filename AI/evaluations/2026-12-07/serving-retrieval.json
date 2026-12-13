@@ -1,0 +1,249 @@
+{
+  "en": {
+    "top3": 12,
+    "answerable": 12,
+    "rows": [
+      {
+        "id": "pair-1",
+        "answerable": true,
+        "returned": [
+          "NASA_TRANSITS",
+          "NASA_EXOPLANETS"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-2",
+        "answerable": true,
+        "returned": [
+          "NASA_HABITABLE_ZONE",
+          "NASA_HABITABLE_ZONE",
+          "NASA_HABITABLE_ZONE"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-3",
+        "answerable": true,
+        "returned": [
+          "NASA_KEPLER",
+          "NASA_KEPLER",
+          "NASA_KEPLER"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-4",
+        "answerable": true,
+        "returned": [
+          "NASA_TESS",
+          "NASA_EXOPLANET_METHODS",
+          "NASA_TRANSITS"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-5",
+        "answerable": true,
+        "returned": [
+          "NASA_FALSE_COLOR",
+          "NASA_FALSE_COLOR",
+          "NASA_FALSE_COLOR"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-6",
+        "answerable": true,
+        "returned": [
+          "NASA_MOON_WEATHER",
+          "NASA_MOON_FACTS",
+          "NASA_MOON_WEATHER"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-7",
+        "answerable": true,
+        "returned": [
+          "NASA_WATER_RECOVERY_2023",
+          "NASA_WATER_RECOVERY_2023",
+          "NASA_WATER_RECOVERY_2023"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-8",
+        "answerable": true,
+        "returned": [
+          "NASA_TRANSITS"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-9",
+        "answerable": true,
+        "returned": [
+          "W3C_ACCESSIBILITY_INTRO",
+          "W3C_KEYBOARD"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-10",
+        "answerable": true,
+        "returned": [
+          "W3C_FORMS_LABELS",
+          "W3C_FORMS_LABELS",
+          "W3C_FORMS_LABELS"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-11",
+        "answerable": true,
+        "returned": [
+          "NASA_FISSION_POWER",
+          "NASA_BVAD_2022",
+          "NASA_BVAD_2022"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-12",
+        "answerable": true,
+        "returned": [
+          "NASA_REMOTE_SENSING",
+          "NASA_REMOTE_SENSING"
+        ],
+        "hit": true
+      },
+      {
+        "id": "pair-13",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-14",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-15",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-16",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      }
+    ]
+  },
+  "ar": {
+    "top3": 0,
+    "answerable": 12,
+    "rows": [
+      {
+        "id": "pair-1",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-2",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-3",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-4",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-5",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-6",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-7",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-8",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-9",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-10",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-11",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-12",
+        "answerable": true,
+        "returned": [],
+        "hit": false
+      },
+      {
+        "id": "pair-13",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-14",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-15",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      },
+      {
+        "id": "pair-16",
+        "answerable": false,
+        "returned": [],
+        "hit": null
+      }
+    ]
+  }
+}

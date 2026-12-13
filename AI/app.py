@@ -27,7 +27,7 @@ from AI.auth import (
 from AI.inference import Classifier, ROOT, research_priority
 from AI.rag.assistant import ROUTE as RESEARCH_ROUTE, get_assistant, validate_question
 from AI.rag.discovery import CONVERSATION, KNOWLEDGE, PAPERS, conversation_query, serve_discovery
-from AI.speech import SPEECH_ROUTE, SPEECH_SLOT, SpeechUnavailable, synthesize_local_speech
+from AI.speech import SPEECH_ROUTE, SPEECH_SLOT, SpeechUnavailable, synthesize_local_speech, validate_speech_style
 from AI.studentchatbot import (
     get_student_chatbot,
     validate_chat_payload,
@@ -37,8 +37,10 @@ from AI.sql_catalog import CatalogUnavailable, search_sql_catalog
 from AI.science_api import pagination, parameters, serve_science
 from AI.workspace_messages import MESSAGE_ROUTE, handle_messages
 from AI.web_accounts import ACCOUNT_PATHS, RequestError, handle_account
-from AI.permissions import SCIENTIFIC_PERMISSIONS
-from AI.request_access import scientific_denial
+from AI.permissions import SCIENTIFIC_PERMISSIONS, researcher_denial
+from AI.pilot_identity import edge_role
+from AI.request_access import scientific_denial, verified_role
+from AI import guide
 from AI.transit import numeric_features, screen_plot
 from src.nvip_imagery.change_prediction import ChangeModelCatalog
 from src.nvip_imagery.change_upload import (
@@ -115,7 +117,7 @@ def satellite_preview(image):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def respond(self, code, body, kind="application/json", *, cookie=None):
+    def respond(self, code, body, kind="application/json", *, cookie=None, headers=None):
         if kind=="application/json":
             body=json.dumps(body,allow_nan=False).encode("utf-8")
         self.send_response(code)
@@ -123,10 +125,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length",str(len(body)))
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Cache-Control","no-store")
+        if headers:
+            for name, value in headers.items():
+                self.send_header(name, value)
         if cookie:
             self.send_header("Set-Cookie",cookie)
         self.end_headers()
         self.wfile.write(body)
+
+    def log_request(self, code="-", size="-"):
+        # Query strings may contain research questions or account recovery information.
+        self.log_message("%s %s %s %s", self.command, urlsplit(self.path).path, code, size)
 
     def do_GET(self):
         url=urlsplit(self.path)
@@ -162,6 +171,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(503, {"error": "Preferences are temporarily unavailable."})
         if url.path.startswith("/api/science/"):
             return serve_science(self, url)
+        if url.path == "/api/pilot/capabilities":
+            return self.respond(200, {"recovery": False, "paper_feed": False})
         if url.path in (KNOWLEDGE, PAPERS):
             return serve_discovery(self, url, RESEARCH_SLOT)
         if url.path == STUDENT_OVERVIEW_ROUTE:
@@ -228,7 +239,7 @@ class Handler(BaseHTTPRequestHandler):
                 response.update(limit=limit, offset=offset, next_offset=offset+limit if len(results)>limit else None)
             return self.respond(200,response)
         if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(
-            ("/assets/", "/imagery/", "/audio/music/", "/audio/narration/")
+            ("/assets/", "/imagery/", "/audio/music/", "/audio/narration/", "/audio/effects/")
         )):
             relative_path = url.path.lstrip("/")
             asset = (FRONTEND / relative_path).resolve()
@@ -284,11 +295,13 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == ROUTE:
             return self.handle_satellite_upload(parse_qs(url.query, keep_blank_values=True))
         if self.path not in ("/api/classify/tabular", "/api/classify/image", "/api/priority", RESEARCH_ROUTE, CONVERSATION,
-                             SPEECH_ROUTE, STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE,
+                             SPEECH_ROUTE, STUDENT_CHAT_ROUTE, STUDENT_SIMULATE_ROUTE, guide.ROUTE, guide.EVIDENCE_ROUTE,
                              "/api/auth/register", "/api/auth/login", "/api/auth/logout"):
             return self.respond(404,{"error":"Unknown endpoint."})
         try:
             size=int(self.headers.get("Content-Length","0"))
+            if self.path in (guide.ROUTE, guide.EVIDENCE_ROUTE) and size > 32768:
+                return self.respond(413, {"error":"Assistant request exceeds 32 KiB."})
             if self.path == SPEECH_ROUTE and size > 8_192:
                 return self.respond(413, {"error":"Speech request exceeds 8 KiB."})
             if self.path == RESEARCH_ROUTE and size > 32_768:
@@ -300,12 +313,44 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get_content_type()!="application/json":
                 return self.respond(415,{"error":"Use application/json."})
             raw = self.rfile.read(size)
+            try:
+                edge = edge_role(self.headers, self.command, url.path, raw)
+            except PermissionError:
+                return self.respond(403, {"error": "Staging identity verification failed."})
             if permission := SCIENTIFIC_PERMISSIONS.get((self.command, url.path)):
-                if denial := scientific_denial(self, permission):
+                denial = researcher_denial(edge, permission) if edge else scientific_denial(self, permission)
+                if denial:
                     return self.respond(*denial)
+            if url.path == guide.EVIDENCE_ROUTE and edge != "researcher":
+                return self.respond(403, {"error": "A verified staging Researcher session is required."})
             payload=json.loads(raw)
             if not isinstance(payload,dict):
                 raise ValueError("Expected a JSON object.")
+            if url.path in (guide.ROUTE, guide.EVIDENCE_ROUTE):
+                if self.headers.get("X-NVIP-Request") != "1" or self.headers.get("Sec-Fetch-Site") in ("cross-site", "same-site"):
+                    return self.respond(403, {"error":"Submit through the website."})
+                try:
+                    role = edge or verified_role(self.headers)
+                    role = role.casefold() if isinstance(role, str) else None
+                except Exception as error:
+                    self.log_error("Assistant authorization unavailable: %s", type(error).__name__)
+                    return self.respond(503, {"error":"Account verification is unavailable."})
+                if role not in ("explorer", "student", "researcher"):
+                    return self.respond(401, {"error":"Sign in to use the assistant."})
+                if not RESEARCH_SLOT.acquire(blocking=False):
+                    return self.respond(429, {"error":"Another question is running. Try again shortly."})
+                try:
+                    if url.path == guide.EVIDENCE_ROUTE:
+                        return self.respond(200, {"citations": guide.evidence(payload)})
+                    status, result = guide.answer(role, payload)
+                    return self.respond(status, result)
+                except (ValueError, TypeError) as error:
+                    return self.respond(400, {"error":str(error)[:220]})
+                except Exception as error:
+                    self.log_error("Assistant tool unavailable: %s", type(error).__name__)
+                    return self.respond(503, {"error":"This assistant tool is temporarily unavailable."})
+                finally:
+                    RESEARCH_SLOT.release()
             if url.path == "/api/auth/register":
                 try:
                     user = register_user(payload.get("full_name"), payload.get("email"), payload.get("password"))
@@ -332,7 +377,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(503, {"error": "Login is temporarily unavailable."})
                 if result is None:
                     record_login_failure(client_ip)
-                    return self.respond(401, {"error": "Invalid email or password."})
+                    return self.respond(401, {"error": "Username or password is incorrect"})
                 clear_login_failures(client_ip)
                 return self.respond(200, result)
             if url.path == "/api/auth/logout":
@@ -374,18 +419,28 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(403, {"error": "Submit through the website."})
                 if not SPEECH_SLOT.acquire(blocking=False):
                     return self.respond(429, {"error": "Speech synthesis is busy. Please retry."})
+                extra_headers = None
                 try:
-                    wav_bytes = synthesize_local_speech(payload.get("text"))
+                    resolved_style = validate_speech_style(payload.get("style"))
+                    wav_bytes = synthesize_local_speech(
+                        payload.get("text"),
+                        rate=payload.get("rate"),
+                        style=resolved_style,
+                        language=payload.get("language"),
+                    )
                 except SpeechUnavailable as error:
-                    return self.respond(501, {"error": str(error)})
+                    reply = (501, {"error": str(error)})
                 except ValueError as error:
-                    return self.respond(400, {"error": str(error)})
+                    reply = (400, {"error": str(error)})
                 except Exception as error:
                     self.log_error("Local speech synthesis failed: %s", type(error).__name__)
-                    return self.respond(503, {"error": "Local speech synthesis is unavailable."})
+                    reply = (503, {"error": "Local speech synthesis is unavailable."})
+                else:
+                    reply = (200, wav_bytes, "audio/wav")
+                    extra_headers = {"X-NVIP-Voice-Style": resolved_style}
                 finally:
                     SPEECH_SLOT.release()
-                return self.respond(200, wav_bytes, "audio/wav")
+                return self.respond(*reply, headers=extra_headers)
             if self.path in (RESEARCH_ROUTE, CONVERSATION):
                 question = conversation_query(payload) if self.path == CONVERSATION else validate_question(payload)
                 if not RESEARCH_SLOT.acquire(blocking=False):

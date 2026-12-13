@@ -12,6 +12,7 @@ import UploadPhotometry from './UploadPhotometry.jsx';
 import Sonification from './Sonification.jsx';
 import SignalMetadata from './SignalMetadata.jsx';
 import { useAudio } from '../../../features/audio/context.js';
+import '../exoplanets.css';
 import './lightCurves.css';
 
 const modes = [
@@ -50,7 +51,7 @@ export default function LightCurveLab() {
         </ScientificNotice>
       )}
       {hasContext && !validContext && <ScientificNotice>The candidate context was ignored because it requires one valid identifier and one supported mission.</ScientificNotice>}
-      <div className="lc-modes workspace-tool-switch" role="group" aria-label="Laboratory mode">
+      <div className="lc-modes workspace-tool-switch" role="group" aria-label="Laboratory mode" data-own-audio="">
         {modes.map(([key, label]) => <Button key={key} variant="secondary" aria-pressed={mode === key}
           onClick={() => { if (mode !== key) { setMode(key); void select(); } }}>{label}</Button>)}
       </div>

@@ -1,0 +1,182 @@
+{
+  "source_split": "train",
+  "holdout_predictions": 0,
+  "input_sha256": {
+    "development.csv": "7de92672bb6d049d308db8aa5bdfb38e3093cf59c0d800296d92feddffadab8a",
+    "transit-development-protocol.json": "99a398553697642a241562aace9d0ae8b2cf17a64e7a1b160630e1b4233ffb23",
+    "tess-cadence-training-queue.json": "ec61a8ce82ceafd48f06750a28a80322542e2b319172935742d84e44aecdfa0e",
+    "training-supplement-signals.csv": "79d39febee98ec27f3050d86939b4d981fa0a9e38ca1ef7c96de80ce9c87b748",
+    "results.json": "ffd727fef56288a0994e46ee4ecc810c6b6d6dc0ff8c09ab105de2da7c4a8f45",
+    "development-predictions.csv": "91b01ec79ddf0e9f59969e5f9ce11ce8dea35e6e11d44c83e2b8a9e4bb5087d9"
+  },
+  "planned_products": 34,
+  "supplement_stars": 26,
+  "eligible_supplement_stars": 26,
+  "excluded_signal_ids": [],
+  "baseline_tess_counts": {
+    "TESS-2min": {
+      "planet": 100,
+      "not_planet": 5
+    },
+    "TESS-FFI": {
+      "planet": 3,
+      "not_planet": 93
+    },
+    "TESS-QLP": {
+      "planet": 1,
+      "not_planet": 25
+    }
+  },
+  "acquired_tess_counts": {
+    "TESS-2min": {
+      "planet": 0,
+      "not_planet": 24
+    },
+    "TESS-QLP": {
+      "planet": 2,
+      "not_planet": 0
+    }
+  },
+  "eligible_supplement_counts": {
+    "TESS-2min": {
+      "planet": 0,
+      "not_planet": 24
+    },
+    "TESS-QLP": {
+      "planet": 2,
+      "not_planet": 0
+    }
+  },
+  "combined_eligible_tess_counts": {
+    "TESS-2min": {
+      "planet": 100,
+      "not_planet": 29
+    },
+    "TESS-FFI": {
+      "planet": 3,
+      "not_planet": 93
+    },
+    "TESS-QLP": {
+      "planet": 3,
+      "not_planet": 25
+    }
+  },
+  "frozen_family_rate_supplement": {
+    "average_precision": 0.07692307692307693,
+    "balanced_accuracy": 0.0,
+    "true_positive": 0,
+    "false_negative": 2,
+    "true_negative": 0,
+    "false_positive": 24
+  },
+  "seeds": {
+    "41": {
+      "combined_tess_family_oof": {
+        "average_precision": 0.7478835457646074,
+        "balanced_accuracy": 0.8730586574252343,
+        "true_positive": 100,
+        "false_negative": 6,
+        "true_negative": 118,
+        "false_positive": 29
+      },
+      "supplement_models": {
+        "catalog_svm": {
+          "average_precision": 0.5833333333333333,
+          "balanced_accuracy": 0.7916666666666667,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 14,
+          "false_positive": 10
+        },
+        "shape_boosting": {
+          "average_precision": 0.5,
+          "balanced_accuracy": 0.8958333333333333,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 19,
+          "false_positive": 5
+        },
+        "morphology_boosting": {
+          "average_precision": 0.5833333333333333,
+          "balanced_accuracy": 0.8958333333333333,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 19,
+          "false_positive": 5
+        }
+      }
+    },
+    "42": {
+      "combined_tess_family_oof": {
+        "average_precision": 0.7460452148809431,
+        "balanced_accuracy": 0.8730586574252343,
+        "true_positive": 100,
+        "false_negative": 6,
+        "true_negative": 118,
+        "false_positive": 29
+      },
+      "supplement_models": {
+        "catalog_svm": {
+          "average_precision": 0.7,
+          "balanced_accuracy": 0.7916666666666667,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 14,
+          "false_positive": 10
+        },
+        "shape_boosting": {
+          "average_precision": 0.45,
+          "balanced_accuracy": 0.8958333333333333,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 19,
+          "false_positive": 5
+        },
+        "morphology_boosting": {
+          "average_precision": 0.5833333333333333,
+          "balanced_accuracy": 0.9166666666666667,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 20,
+          "false_positive": 4
+        }
+      }
+    },
+    "43": {
+      "combined_tess_family_oof": {
+        "average_precision": 0.7228540562672607,
+        "balanced_accuracy": 0.8730586574252343,
+        "true_positive": 100,
+        "false_negative": 6,
+        "true_negative": 118,
+        "false_positive": 29
+      },
+      "supplement_models": {
+        "catalog_svm": {
+          "average_precision": 0.45,
+          "balanced_accuracy": 0.7916666666666667,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 14,
+          "false_positive": 10
+        },
+        "shape_boosting": {
+          "average_precision": 0.5,
+          "balanced_accuracy": 0.8958333333333333,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 19,
+          "false_positive": 5
+        },
+        "morphology_boosting": {
+          "average_precision": 0.41666666666666663,
+          "balanced_accuracy": 0.8958333333333333,
+          "true_positive": 2,
+          "false_negative": 0,
+          "true_negative": 19,
+          "false_positive": 5
+        }
+      }
+    }
+  }
+}

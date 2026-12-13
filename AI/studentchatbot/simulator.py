@@ -33,6 +33,7 @@ def validate_simulation_payload(payload, store):
         "eva_crewmember_hours",
         "reserve_fraction",
         "selected_elements",
+        "supplies",
     }
     extra = set(payload) - allowed
     if extra:
@@ -86,7 +87,20 @@ def validate_simulation_payload(payload, store):
         # Deduplicate while preserving student selection order.
         selected = list(dict.fromkeys(selected))
 
+    supplies = payload.get("supplies", {})
+    if not isinstance(supplies, dict) or len(supplies) > len(store.params_by_id):
+        raise SimulationError("Send resource quantities keyed by parameter identifier.")
+    for key, item in supplies.items():
+        if key not in store.params_by_id or not isinstance(item, dict) or set(item) != {"amount", "unit"}:
+            raise SimulationError("Each supply requires a known parameter, amount, and unit.")
+        amount = item["amount"]
+        if type(amount) not in (int, float) or not 0 <= amount <= 1e12:
+            raise SimulationError("Supply amounts must be finite and between zero and one trillion.")
+        if item["unit"] != store.params_by_id[key]["unit"].split("/")[0]:
+            raise SimulationError("The supply unit must match the selected reference.")
+
     return {
+        "supplies": supplies,
         "scenario_id": scenario_id,
         "crewmembers": crew,
         "duration_days": days,
@@ -96,6 +110,53 @@ def validate_simulation_payload(payload, store):
         "reserve_fraction": reserve,
         "selected_elements": selected,
     }
+
+
+# Component water rates partition planetary_total_water. Only the total represents a supply.
+WATER_COMPONENTS = {"planetary_drinking_water", "planetary_food_rehydration", "planetary_hygiene_water"}
+
+
+def resource_readiness(lines, inputs, selected, required, store):
+    available = inputs.get("supplies", {})
+    assessed = []
+    owners = {p: eid for eid, el in store.elements_by_id.items() for p in el["parameter_ids"]}
+    used = set()
+    for line in lines:
+        key = line["parameter_id"]
+        if key in WATER_COMPONENTS or owners[key] not in required:
+            continue
+        used.add(key)
+        goal = line["total_with_reserve"]
+        low, high = (goal["min"], goal["max"]) if isinstance(goal, dict) else (goal, goal)
+        amount = available.get(key, {}).get("amount") if owners[key] in selected else 0
+        if amount is None:
+            state = "unknown"
+        elif amount < low:
+            state = "shortage"
+        elif amount < high:
+            state = "depends_on_profile_range"
+        else:
+            state = "covered"
+        assessed.append(dict(parameter_id=key, label=line["label"], unit=line["unit"],
+                             baseline=line["baseline_amount"], required_with_reserve=goal,
+                             available=amount, packed=owners[key] in selected, state=state,
+                             coverage_percent=None if amount is None or high <= 0 else
+                             min(100., round(100 * amount / high, 2))))
+    if set(available) - used:
+        raise SimulationError("A supply does not belong to this scenario and profile.")
+    represented = {owners[key] for key in used}
+    unknown = sorted(required - represented)
+    shortages = [line for line in assessed if line["state"] == "shortage"]
+    limiting = min(shortages, key=lambda line: line["coverage_percent"]) if shortages else None
+    state = "covered"
+    if not required:
+        state = "not_applicable"
+    elif unknown or any(line["state"] in ("unknown", "depends_on_profile_range") for line in assessed):
+        state = "undetermined"
+    elif shortages:
+        state = "shortage"
+    return dict(state=state, resources=assessed, unquantified_elements=unknown,
+                limiting_resource=limiting["parameter_id"] if limiting else None)
 
 
 class MissionSimulator:
@@ -293,6 +354,7 @@ class MissionSimulator:
                 "selected_elements": selected,
             },
             "calculations": lines,
+            "readiness": resource_readiness(lines, inputs, selected_set, set(required_ids), self.store),
             "packed_elements": packed_elements,
             "missing_elements": missing_details,
             "warnings": warnings,

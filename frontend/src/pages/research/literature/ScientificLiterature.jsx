@@ -9,6 +9,7 @@ import AccessLink, { LockMark } from '../../../features/access/AccessLink.jsx';
 import { useAccess } from '../../../features/access/context.js';
 import { literatureModes, queryLimit } from './literatureBoundary.js';
 import LiteratureResults from './LiteratureResults.jsx';
+import PaperSync from './PaperSync.jsx';
 import { apiFetch } from '../../../services/api.js';
 import './literature.css';
 
@@ -35,7 +36,7 @@ function LibraryDiagram() {
 }
 
 export default function ScientificLiterature() {
-  const { session } = useAuth();
+  const { session, capabilities } = useAuth();
   const researcher = (session?.role) === 'researcher';
   const { isLocked, showRestriction } = useAccess();
   const [mode, setMode] = useState('reference');
@@ -79,7 +80,7 @@ export default function ScientificLiterature() {
         eyebrow="Research Center · Knowledge & Sources"
         title="Scientific Literature"
         description={researcher
-          ? 'Search NVIP’s curated reference passages and Crossref publications. Inspect citation provenance, locators, and corpus coverage.'
+          ? 'Search NVIP’s curated reference passages and scientific publications. Inspect evidence and follow each paper back to its source.'
           : 'Discover the scientific evidence behind space and Earth observations through the curated Student reference library.'}
         image={imagery.einsteinRing}
         motif="cosmos"
@@ -125,6 +126,7 @@ export default function ScientificLiterature() {
         </div>
 
         <aside className="literature-aside" aria-label="Search guidance">
+          {researcher && session.email_verified !== false && capabilities?.paperFeed && <PaperSync />}
           <section className="literature-panel literature-topics" aria-labelledby="literature-topics-title">
             <h2 id="literature-topics-title">{researcher ? 'Research topics' : 'Topics to explore'}</h2>
             <p>Choose a topic to add it to your draft.</p>
@@ -148,7 +150,7 @@ export default function ScientificLiterature() {
             <summary>{researcher ? 'Research methodology, provenance, and limits' : 'From question to scientific evidence'}</summary>
             <ol className="literature-workflow-steps">
               <li><MessageSquareText size={16} aria-hidden="true" /> <strong>Question:</strong> Define the observation or scientific claim you want to examine.</li>
-              <li><Search size={16} aria-hidden="true" /> <strong>Retrieve evidence:</strong> {researcher ? 'Search the curated reference collection or published literature via Crossref.' : 'Search the curated reference collection.'}</li>
+              <li><Search size={16} aria-hidden="true" /> <strong>Retrieve evidence:</strong> {researcher ? 'Search the curated reference collection or published literature.' : 'Search the curated reference collection.'}</li>
               <li><ListFilter size={16} aria-hidden="true" /> <strong>Examine sources:</strong> Check the citation, study method, publication date, and supporting passage.</li>
               <li><Telescope size={16} aria-hidden="true" /> <strong>Interpret findings:</strong> Distinguish what the cited evidence supports from what remains uncertain.</li>
             </ol>

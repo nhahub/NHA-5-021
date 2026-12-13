@@ -15,6 +15,90 @@
 .landing .hero--landing:has(> .stardust-headline[data-ready]) .static-headline { opacity: 0; }
 .landing .hero-content > h1 { animation: none; }
 
+.nvip-hero-overlay {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  padding-left: 3px;
+  font-family: "Space Grotesk Variable", var(--font-display), sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: auto;
+  cursor: default;
+}
+
+.nvip-hero-overlay .nvip-split-stage {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  line-height: 1;
+  user-select: none;
+}
+
+.nvip-hero-overlay .nvip-split-stage::before {
+  content: attr(data-text);
+  color: transparent;
+  visibility: hidden;
+  display: block;
+}
+
+.nvip-hero-overlay .nvip-split-stage > span:nth-child(1),
+.nvip-hero-overlay .nvip-split-stage > span:nth-child(2) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #7cc4ff;
+  text-shadow: 0 0 20px rgb(100 180 255 / 55%);
+  transition: transform 0.5s cubic-bezier(.22, .8, .3, 1);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nvip-hero-overlay .nvip-split-stage > span:nth-child(1) {
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+}
+
+.nvip-hero-overlay .nvip-split-stage > span:nth-child(2) {
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+}
+
+.nvip-hero-overlay .nvip-split-stage > span:nth-child(3) {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%) scaleY(0);
+  width: max-content;
+  min-width: 91%;
+  color: #f8fbff;
+  background: linear-gradient(90deg, #1b52d1 0%, #2563eb 50%, #1b52d1 100%);
+  border-block: 1px solid rgb(147 197 253 / 58%);
+  font-family: Consolas, var(--font-mono), monospace;
+  font-size: 0.25em;
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  text-align: center;
+  padding: 0.16em 0.7em 0.16em 0.95em;
+  margin-left: 4px;
+  border-radius: 2px;
+  white-space: nowrap;
+  box-shadow: 0 0 22px rgb(37 99 235 / 62%), 0 4px 16px rgb(0 0 0 / 42%);
+  transition: transform 0.5s cubic-bezier(.22, .8, .3, 1);
+  z-index: 3;
+}
+
+.nvip-hero-overlay:hover .nvip-split-stage > span:nth-child(1) {
+  transform: translateY(-18px);
+}
+
+.nvip-hero-overlay:hover .nvip-split-stage > span:nth-child(2) {
+  transform: translateY(18px);
+}
+
+.nvip-hero-overlay:hover .nvip-split-stage > span:nth-child(3) {
+  transform: translateY(-50%) scaleY(1);
+}
+
 .landing-hero-media { isolation: isolate; pointer-events: none; }
 .landing-hero-media::after {
   z-index: 3;

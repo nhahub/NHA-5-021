@@ -119,6 +119,7 @@ export default function AnimatedPipeline() {
                 key={id}
                 type="button"
                 role="tab"
+                data-own-audio=""
                 aria-selected={selected}
                 className={`pipeline-domain-tab${selected ? ' is-active' : ''}`}
                 onClick={() => {
@@ -144,6 +145,7 @@ export default function AnimatedPipeline() {
             <div key={stage.title} role="listitem" className="pipeline-step-wrap">
               <button
                 type="button"
+                data-own-audio=""
                 className={`pipeline-stage-card${isCurrent ? ' is-current' : ''}`}
                 data-stage-state={stage.state}
                 aria-pressed={isCurrent}

@@ -10,7 +10,7 @@ import secrets
 from threading import BoundedSemaphore
 from uuid import UUID
 
-from AI.sql_catalog import connect
+from AI.sql_catalog import catalog_connection, connect, sql_state
 from AI.permissions import researcher_denial
 
 COOKIE = "__Host-nvip-session"
@@ -90,8 +90,16 @@ def validate_name(name):
 
 
 def credential_form(body, register):
-    email = validate_email(body.get("email"))
     password = body.get("password")
+    if not register:
+        try:
+            email = validate_email(body.get("email"))
+        except RequestError:
+            raise RequestError(401, "Username or password is incorrect") from None
+        if not isinstance(password, str) or not 1 <= len(password) <= 128:
+            raise RequestError(401, "Username or password is incorrect")
+        return email, password.encode("utf-8")
+    email = validate_email(body.get("email"))
     if not isinstance(password, str) or not 1 <= len(password) <= 128 or (register and len(password) < 12):
         raise RequestError(400, "Use a password of 12 to 128 characters.")
     return email, password.encode("utf-8")
@@ -131,7 +139,7 @@ def authenticate(cursor, body, register, *, browser=True):
             verifier = pbkdf2_hmac("sha256", password, bytes(row.salt) if row else bytes(16), 600000).hex()
         if row is None or not compare_digest(row.password_hash, verifier):
             # Caller commits the attempt counter even when verification fails.
-            return 401, {"error": "Unable to sign in with these credentials."}, None
+            return 401, {"error": "Username or password is incorrect"}, None
         token = secrets.token_urlsafe(32)
         current = cursor.execute("EXEC auth.OpenWebSession ?,?,?", row.user_id, verifier, digest(token)).fetchone()
         if not browser:
@@ -251,7 +259,8 @@ def handle_account(handler, path):
             raise RequestError(503, EDIT_UNAVAILABLE if path in ACCOUNT_EDITS else "Account services are unavailable.")
         import pyodbc
         try:
-            with closing(connect(server)) as db, db, closing(db.cursor()) as cursor:
+            db = catalog_connection(server, pyodbc) if path == "/api/web/auth/login" else connect(server)
+            with closing(db), db, closing(db.cursor()) as cursor:
                 db.timeout = 12
                 status, data, cookie = run_action(cursor, path, method, body, token)
         except pyodbc.Error as exc:
@@ -270,6 +279,8 @@ def handle_account(handler, path):
                 code = next((n for n in (2812, 229, 8144, 201, 1205) if f"({n})" in str(exc)), "unknown")
                 handler.log_error("Account edit failed: %s SQL code %s", path, code)
                 raise RequestError(503, EDIT_UNAVAILABLE) from exc
+            if path == "/api/web/auth/login":
+                handler.log_error("Sign-in database unavailable (SQLSTATE %s)", sql_state(exc))
             raise RequestError(503, "Account services are unavailable.") from exc
     except RequestError as e:
         return handler.respond(e.status, {"error": str(e)})

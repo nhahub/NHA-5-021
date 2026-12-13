@@ -223,6 +223,21 @@ def database(cache):
     return db
 
 
+def training_candidates(targets, queue_path):
+    """Only fetch positive TESS training stars approved by the cross-match audit."""
+    from lightcurve_views import partitions
+    queue = pd.read_csv(queue_path)
+    if list(queue) != ["mission", "star_id"] or queue.duplicated().any() or queue.empty:
+        raise ValueError("Expected the audited training acquisition queue")
+    groups = targets.split_group.map(partitions(targets))
+    eligible = targets[(targets.mission == "TESS") & targets.label.eq("planet") & groups.eq("train")]
+    allowed = set(eligible[["mission", "star_id"]].itertuples(index=False, name=None))
+    requested = set(queue.itertuples(index=False, name=None))
+    if not requested <= allowed:
+        raise ValueError("The queue contains a target outside positive TESS training stars")
+    return requested
+
+
 def run(args):
     cache = args.cache.resolve()
     if cache.is_relative_to(ROOT):
@@ -230,6 +245,10 @@ def run(args):
     cache.mkdir(parents=True, exist_ok=True)
     db = database(cache)
     t = pd.read_parquet(ROOT / "data/lightcurves/bronze/targets.parquet")
+    queue = getattr(args, "training_queue", None)
+    if queue is not None and args.mode != "fetch":
+        raise ValueError("Use --training-queue with --mode fetch")
+    selected = training_candidates(t, queue) if queue is not None else None
     stars = set(t.loc[t.mission == "TESS", "star_id"])
     db.executemany("INSERT OR IGNORE INTO target VALUES (?,?)",
                    t[["mission", "star_id"]].drop_duplicates().itertuples(index=False, name=None))
@@ -259,23 +278,34 @@ def run(args):
         inventory_ffi(db,args.rate,qlp=True)
     if args.mode in {"fetch", "all", "ffi", "qlp"}:
         pending = db.execute("SELECT mission,star,segment,id,url,bytes FROM product WHERE status!='ok' ORDER BY star,id").fetchall()
+        if selected is not None:
+            pending = [row for row in pending if (row[0], row[1]) in selected]
+            from collections import Counter
+            missing = Counter((row[0], row[1]) for row in pending)
+            pending.sort(key=lambda row: (missing[row[0], row[1]], row[1], row[3]))
+            print(f"Selected {len(missing)} positive TESS training stars with {len(pending)} pending products", flush=True)
         if args.mode in {"ffi","qlp"}:
             prefix = "hlsp_tess-spoc" if args.mode=="ffi" else "hlsp_qlp"
             pending = [row for row in pending if row[3].startswith(prefix)]
-        def fetch(row):
-            if shutil.disk_usage(cache).free < args.reserve_gib * 2**30:
-                raise OSError("Disk reserve reached; resume on a larger volume")
-            return retrieve(archive, cache, row)
-        for row, result, error in jobs(fetch, pending, args):
-            if error:
-                db.execute("UPDATE product SET status='failed',error=? WHERE id=?", (error, row[3]))
-            else:
-                db.execute("UPDATE product SET segment=?,sha256=?,bytes=?,header_warning=?,status='ok',error=NULL WHERE id=?", (*result, row[3]))
-            db.commit()
-            if error and "Disk reserve reached" in error:
-                raise OSError(error)
+        download_products(archive, cache, db, pending, args)
     print("Inventory", db.execute("SELECT status,count(*) FROM inventory GROUP BY status").fetchall())
     print("Products", db.execute("SELECT status,count(*),sum(bytes) FROM product GROUP BY status").fetchall())
+
+
+def download_products(archive, cache, db, pending, args):
+    """Fetch planned products with the same archive verification and status updates."""
+    def fetch(row):
+        if shutil.disk_usage(cache).free < args.reserve_gib * 2**30:
+            raise OSError("Disk reserve reached; resume on a larger volume")
+        return retrieve(archive, cache, row)
+    for row, result, error in jobs(fetch, pending, args):
+        if error:
+            db.execute("UPDATE product SET status='failed',error=? WHERE id=?", (error, row[3]))
+        else:
+            db.execute("UPDATE product SET segment=?,sha256=?,bytes=?,header_warning=?,status='ok',error=NULL WHERE id=?", (*result, row[3]))
+        db.commit()
+        if error and "Disk reserve reached" in error:
+            raise OSError(error)
 
 
 def jobs(function, items, args):
@@ -309,4 +339,5 @@ if __name__ == "__main__":
     parser.add_argument("--rate", type=float, default=4)
     parser.add_argument("--reserve-gib", type=int, default=12)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--training-queue", type=Path, help="Training-only CSV from the frozen identity and coverage audit")
     run(parser.parse_args())

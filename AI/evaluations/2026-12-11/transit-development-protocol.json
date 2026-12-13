@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-11",
+  "purpose": "Estimate development performance on Gold training stars before evaluating any new independent cohort",
+  "source_split": "train",
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "physical_star_grouping": "Use the archived KIC/TIC/Gaia identity mapping, quarantine split conflicts and use the same groups across all candidates",
+  "eligibility": "Resolved labels, verified Gold array, no split conflict and valid inputs for the legacy tabular contract",
+  "inner_selection": "Mean of average precision across Kepler and TESS, computed from inner-fold predictions",
+  "outcome": "Report by mission and seed, with paired physical-star bootstrap confidence intervals relative to the refitted catalog SVM",
+  "morphology": "Use only one Gold local view at a time. Compare the center, shoulders and background using measured bins. Do not compare absolute amplitude across separately scaled views.",
+  "parameter_grids": {
+    "catalog_svm": {
+      "C": [
+        0.5,
+        2,
+        8
+      ]
+    },
+    "shape_boosting": {
+      "max_leaf_nodes": [
+        7,
+        15
+      ],
+      "max_iter": [
+        60,
+        120
+      ]
+    },
+    "morphology_boosting": {
+      "max_leaf_nodes": [
+        7,
+        15
+      ],
+      "max_iter": [
+        60,
+        120
+      ]
+    }
+  },
+  "release_gates": "../2026-12-07/gates.json"
+}

@@ -75,4 +75,9 @@ def research_priority(mission, planet_radius, insolation, depth_ppm, magnitude):
         "high priority" if value >= POLICY["high_priority_threshold"] else "low priority")
     return {"method": POLICY["version"], "score": round(value, 2), "priority": label,
             "evidence_coverage": round(coverage, 2), "components": {k:None if v is None else round(v*100, 2) for k,v in scores.items()},
+            "objective": "Prioritize candidates for follow-up observation to confirm their planetary nature.",
+            "weights": dict(weights),
+            "missing_evidence": [key for key, component in scores.items() if component is None],
+            "reasons": [{"measurement": key, "points": round(100 * weights[key] * score, 2)}
+                        for key, score in scores.items() if score is not None],
             "interpretation": "Follow-up heuristic using radius, irradiation and observability; no measured habitability or confirmed life."}

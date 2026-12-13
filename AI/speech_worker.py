@@ -14,14 +14,21 @@ def main():
     lib.espeak_Initialize.argtypes = [ct.c_int, ct.c_int, ct.c_char_p, ct.c_int]
     lib.espeak_SetSynthCallback.argtypes = [callback_type]
     lib.espeak_SetVoiceByName.argtypes = [ct.c_char_p]
+    lib.espeak_SetParameter.argtypes = [ct.c_int, ct.c_int, ct.c_int]
     lib.espeak_Synth.argtypes = [
         ct.c_char_p, ct.c_size_t, ct.c_uint, ct.c_int, ct.c_uint, ct.c_uint,
         ct.POINTER(ct.c_uint), ct.c_void_p,
     ]
     # AUDIO_OUTPUT_SYNCHRONOUS delivers every sample before espeak_Synth returns.
     rate = lib.espeak_Initialize(2, 0, os.fsencode(Path(get_data_path()).parent), 0)
-    if rate <= 0 or lib.espeak_SetVoiceByName(b"en") != 0:
-        raise RuntimeError("English speech data could not be loaded")
+    lang = os.environ.get("NVIP_SPEECH_LANG", "en").encode("ascii", "ignore") or b"en"
+    if rate <= 0 or lib.espeak_SetVoiceByName(lang) != 0:
+        raise RuntimeError(f"Speech data could not be loaded for language {lang!r}")
+    try:
+        wpm = max(105, min(230, int(os.environ.get("NVIP_SPEECH_WPM", "162"))))
+    except ValueError:
+        wpm = 162
+    lib.espeak_SetParameter(1, wpm, 0)  # espeakRATE = 1
     samples = bytearray()
 
     @callback_type

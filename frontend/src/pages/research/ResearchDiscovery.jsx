@@ -6,20 +6,37 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { imagery } from '../public/imagery.js';
 import './research.css';
 
-const tools = [
-  { key: 'workspaces', title: 'Research workspaces', Icon: MessageSquareText, status: 'Private discussions',
-    copy: 'Create a workspace, invite a colleague and share observations and links.', action: 'Open research workspaces' },
+const researcherTools = [
   {
-    key: 'assistant', title: 'Ask NVIP', Icon: MessageSquareText,
-    status: 'Curated corpus question answering',
-    copy: 'Ask a question or follow up on a topic. The assistant cites the public reference collection and identifies questions with insufficient evidence.',
-    action: 'Open Ask NVIP',
+    key: 'assistant', title: 'Ask NVIP (Researcher RAG)', Icon: MessageSquareText,
+    status: 'Curated RAG & source paper viewer',
+    copy: 'Ask research questions over the curated reference corpus, inspect insufficient-evidence limits, and click source buttons to open cited papers.',
+    action: 'Open Researcher RAG',
   },
   {
     key: 'literature', title: 'Scientific Literature', Icon: BookOpen,
     status: 'Reference passages and paper search',
     copy: 'Search the project’s scientific reference passages or discover journal articles through Crossref and open their publication records.',
     action: 'Open Scientific Literature',
+  },
+  {
+    key: 'workspaces', title: 'Research workspaces', Icon: Telescope, status: 'Private discussions',
+    copy: 'Create a workspace, invite a colleague and share observations and links.', action: 'Open research workspaces',
+  },
+];
+
+const studentTools = [
+  {
+    key: 'student', title: 'Student Learning Cards & Mission Sim', Icon: BookOpen,
+    status: 'Learning cards & space mission app',
+    copy: 'Explore Student Learning Cards and enter a simulated space mission to decide which elements astronauts bring and use.',
+    action: 'Open Student Cards & Mission',
+  },
+  {
+    key: 'literature', title: 'Reference library', Icon: Search,
+    status: 'Curated scientific references',
+    copy: 'Read the original sources for space and Earth science concepts.',
+    action: 'Browse references',
   },
 ];
 
@@ -66,6 +83,7 @@ const questions = {
 export default function ResearchDiscovery() {
   const { session } = useAuth();
   const researcher = (session?.role) === 'researcher';
+  const activeTools = researcher ? researcherTools : studentTools;
   const image = imagery.research;
 
   return (
@@ -76,21 +94,30 @@ export default function ResearchDiscovery() {
           <p className="research-label">Research Center</p>
           <h1 id="research-title">Every discovery begins with a question.</h1>
           <p>{researcher
-            ? 'Investigate scientific questions, examine source evidence, and explore the relationships between observations, scientific literature, and analytical results.'
-            : 'Start by asking a question about Earth or space. Ask NVIP draws on a public reference collection. Use Scientific Literature to find sources and open the original publications.'}</p>
+            ? 'Investigate scientific questions with RAG source paper drawers, search peer-reviewed literature, and collaborate inside private workspaces.'
+            : 'Learn through interactive Student Learning Cards and space mission applications, or ask guided scientific questions.'}</p>
           <div className="actions">
-            <Button to="/research/assistant">Ask NVIP</Button>
-            <Button to="/research/literature" variant="secondary">Explore scientific literature</Button>
-            {researcher && <Button to="/research/workspaces" variant="secondary">Open research workspaces</Button>}
+            {researcher ? (
+              <>
+                <Button to="/research/assistant">Ask NVIP (RAG)</Button>
+                <Button to="/research/literature" variant="secondary">Explore scientific literature</Button>
+                <Button to="/research/workspaces" variant="secondary">Open research workspaces</Button>
+              </>
+            ) : (
+              <>
+                <Button to="/research/student">Learning Cards &amp; Mission App</Button>
+                <Button to="/research/literature" variant="secondary">Browse references</Button>
+              </>
+            )}
           </div>
         </div>
         <p className="research-credit">{image.title} · {image.kind}<br /><ReferenceLink href={image.source}>{image.credit}</ReferenceLink></p>
       </section>
 
       <section aria-labelledby="research-tools-title">
-        <SectionHeading id="research-tools-title" title="Research tools" />
+        <SectionHeading id="research-tools-title" title={researcher ? 'Researcher tools & RAG' : 'Student cards, apps & exploration'} />
         <div className="research-tools">
-          {tools.map(({ key, title, Icon, status, copy, action }) => (
+          {activeTools.map(({ key, title, Icon, status, copy, action }) => (
             <article key={key} className={'research-tool research-tool--' + key}>
               <Icon size={27} strokeWidth={1.5} aria-hidden="true" />
               <p className="research-label">{status}</p>
@@ -109,7 +136,7 @@ export default function ResearchDiscovery() {
           <aside className="research-questions" aria-labelledby="research-questions-title">
             <h3 id="research-questions-title">{researcher ? 'Investigation prompts' : 'Questions to explore'}</h3>
             <ul>{questions[researcher ? 'researcher' : 'explorer'].map((question) => <li key={question}>
-              <Link to={{ pathname: '/research/assistant', search: new URLSearchParams({ question }).toString() }}>{question}</Link>
+              <Link to={{ pathname: researcher ? '/research/assistant' : '/research/student', search: new URLSearchParams({ question }).toString() }}>{question}</Link>
             </li>)}</ul>
           </aside>
         </div>

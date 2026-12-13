@@ -10,21 +10,33 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  padding: var(--space-6) clamp(1.25rem, 4vw, 4rem);
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-5) clamp(1.25rem, 4vw, 4rem);
   background: var(--deep-space);
   border-bottom: var(--border) solid var(--orbital-border);
+}
+.auth-header .sound-nav-actions {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
 }
 .auth-brand, .auth-back { text-decoration: none; }
 .auth-back {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  min-height: 2.75rem;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding-inline: var(--space-3);
+  border: var(--border) solid var(--control-border);
+  border-radius: var(--radius-button);
+  background: var(--midnight);
   font-size: .875rem;
-  color: var(--cosmic-dust);
+  color: var(--starlight);
+  overflow-wrap: anywhere;
+  text-align: center;
 }
-.auth-back:hover { color: var(--starlight); }
+.auth-back:hover { color: var(--accent); border-color: var(--accent); background: var(--observatory); }
 .auth-main {
   display: grid;
   align-items: center;
@@ -338,11 +350,18 @@
   left: 50%;
   top: 42%;
   translate: -50% -50%;
-  width: min(70vw, 24rem);
+  width: min(98vw, 42rem);
   aspect-ratio: 16 / 9;
   pointer-events: none;
-  background: url('/imagery/accretion-disk.webp') center / contain no-repeat;
-  mask-image: radial-gradient(ellipse 57% 65%, black 57%, transparent);
+  mix-blend-mode: screen;
+  background: transparent;
+  mask-image: radial-gradient(ellipse 46% 56% at center, black 34%, transparent 82%);
+}
+.auth-exit-portal-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .auth-image[data-active="false"] .auth-orbits { animation-play-state: paused; }

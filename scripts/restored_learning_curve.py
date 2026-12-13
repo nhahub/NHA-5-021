@@ -11,6 +11,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
+from lightcurve_identity import IDENTIFIERS, attach_identity, physical_stars
 from lightcurve_views import partitions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,7 +74,10 @@ def run(gold, output):
         raise FileExistsError(f"Frozen result exists: {output}")
     t = pd.read_parquet(ROOT / "data/lightcurves/bronze/targets.parquet")
     t["split"] = t.split_group.map(partitions(t))
-    t = t[t.label.isin(["planet","not_planet"])]
+    identity, _ = physical_stars(t, IDENTIFIERS)
+    t = attach_identity(t, identity)
+    t = t[t.label.isin(["planet","not_planet"]) & ~t.split_conflict].copy()
+    t["split_group"] = t.physical_group
     if gold:
         meta = pd.read_parquet(gold/"signals.parquet")
         t = t.merge(meta[["signal_id","array"]], on="signal_id", validate="one_to_one")

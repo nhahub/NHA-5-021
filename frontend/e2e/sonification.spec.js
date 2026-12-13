@@ -5,18 +5,29 @@ import { enterDestination, preview, test, workspaceLink } from './helpers/naviga
 async function monitorAudio(page, saved = false) {
   await page.addInitScript(([key, enabled]) => {
     if (enabled && !localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify({ version: 1, preferences: { enabled } }));
-    const create = AudioContext.prototype.createOscillator;
-    const createBufferSource = AudioContext.prototype.createBufferSource;
     window.nvipVoices = [];
     window.nvipLoops = [];
-    AudioContext.prototype.createBufferSource = function () {
+    window.nvipMedia = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this instanceof HTMLAudioElement) {
+        window.nvipMedia.push(this);
+        this.addEventListener('ended', () => { this.nvipFinished = true; }, { once: true });
+      }
+      return play.call(this);
+    };
+    const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext;
+    if (!Context) return;
+    const create = Context.prototype.createOscillator;
+    const createBufferSource = Context.prototype.createBufferSource;
+    Context.prototype.createBufferSource = function () {
       const source = createBufferSource.call(this);
       const probe = { context: this, source, ended: false };
       source.addEventListener('ended', () => { probe.ended = true; });
       window.nvipLoops.push(probe);
       return source;
     };
-    AudioContext.prototype.createOscillator = function () {
+    Context.prototype.createOscillator = function () {
       const oscillator = create.call(this);
       const schedule = oscillator.frequency.setValueAtTime.bind(oscillator.frequency);
       const voice = { context: this, oscillator, pitches: [], ended: false };
@@ -61,7 +72,7 @@ test('saved music stays silent until activation and keeps playing across public 
   await page.getByLabel('Email address').fill('audio@example.test');
   await page.getByLabel('Password',{exact:true}).fill('Audio-password-927!');
   await page.getByLabel('Confirm password', { exact: true }).fill('Audio-password-927!');
-  await page.getByRole('button',{name:'Create Explorer account'}).click();
+  await page.getByRole('button',{name:'Create Student account'}).click();
   await expect(page).toHaveURL(/\/hub$/);
   expect(loads).toEqual(['almost-new.ogg']);
   expect(await page.evaluate(() => window.nvipLoops.length === 1 && !window.nvipLoops[0].ended)).toBe(true);
@@ -103,6 +114,32 @@ test('workspace music loads on demand, crossfades across tracks and continues ac
   await workspaceLink(page, 'Behind the Science');
   await expect(page).toHaveURL(/\/methodology$/);
   expect(await page.evaluate(() => window.nvipLoops.at(-1).ended)).toBe(false);
+});
+
+test('plays the MP3 fallback after a gesture when Opus is unavailable', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLMediaElement.prototype.canPlayType;
+    HTMLMediaElement.prototype.canPlayType = function (type) {
+      return type.includes('audio/ogg') ? '' : original.call(this, type);
+    };
+  });
+  const loads = musicRequests(page);
+  await monitorAudio(page);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Dark theme' }).click();
+  await expect.poll(() => page.evaluate(() => window.nvipLoops.some(({ source, context }) => {
+    if (!source.loop || context.state !== 'running' || !source.buffer) return false;
+    const { sampleRate, duration } = source.buffer;
+    const firstSecond = source.buffer.getChannelData(0).subarray(0, sampleRate);
+    return duration > 60 && firstSecond.some(sample => Math.abs(sample) > .001);
+  }) || window.nvipMedia.some(audio => audio.loop && !audio.paused && audio.volume > 0 &&
+    audio.currentSrc.endsWith('/almost-new.mp3') && audio.duration > 60 && audio.currentTime > .05))).toBe(true);
+  const mediaPaths = await page.evaluate(() => window.nvipMedia
+    .filter(audio => audio.loop && audio.currentSrc).map(audio => new URL(audio.currentSrc).pathname.split('/').at(-1)));
+  expect([...new Set([...loads, ...mediaPaths])]).toEqual(['almost-new.mp3']);
+  await expect.poll(() => page.evaluate(() => window.nvipVoices.length > 0 ||
+    window.nvipMedia.some(audio => !audio.loop && audio.src.includes('/audio/effects/') &&
+      audio.volume > 0 && (audio.currentTime > 0 || audio.nvipFinished)))).toBe(true);
 });
 
 test('a failed music asset is silent and an explicit retry can recover', async ({ page }) => {
@@ -187,4 +224,22 @@ test('uploaded flux synchronizes with the chart and playback continues when only
   await workspaceLink(page, 'AI Analysis Lab');
   await expect(player).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => window.nvipVoices.filter((v) => v.pitches.length > 2).every((v) => v.ended))).toBe(true);
+});
+
+test('muting background music on first click stays silent and does not fetch music', async ({ page }) => {
+  const loads = musicRequests(page);
+  await monitorAudio(page, true);
+  await page.goto('/');
+  const sound = page.getByRole('button', { name: 'Background music' });
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'false');
+  expect(loads).toEqual([]);
+  expect(await page.evaluate(() => window.nvipVoices.length)).toBe(0);
+  expect(await page.evaluate(() => window.nvipLoops.length)).toBe(0);
+  // Turning music back on starts playback cleanly without an extra click tone.
+  await sound.click();
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => window.nvipLoops.length)).toBe(1);
+  expect(await page.evaluate(() => window.nvipVoices.length)).toBe(0);
 });

@@ -1,0 +1,1018 @@
+{
+  "protocol": "Document hit at ranks 1 and 3 on aligned English/Arabic questions. Related documents do not establish claim support.",
+  "corpus_sha256": "0dc8d86107a20f077a9a06a647997c58d43067a8d87b55f99c62c87572578aab",
+  "questions_sha256": "404a84a666604506cbb4a8963a68fcc09d9aa1c20612e54514aa208c2dd31f2a",
+  "fixed_evidence_sha256": "4abb6b16a283a12a3063f6d006ca82dd258f00c40204a98a0336504ac0a1a233",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "model_files": {
+    "model_qint8_avx512_vnni.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+  },
+  "passages": 567,
+  "windows": 1640,
+  "summary": [
+    {
+      "language": "en",
+      "arm": "lexical",
+      "answerable": 12,
+      "top1": 10,
+      "top3": 12,
+      "median_ms": 1.5350000000000001
+    },
+    {
+      "language": "en",
+      "arm": "multilingual",
+      "answerable": 12,
+      "top1": 10,
+      "top3": 10,
+      "median_ms": 7.765000000000001
+    },
+    {
+      "language": "ar",
+      "arm": "lexical",
+      "answerable": 12,
+      "top1": 1,
+      "top3": 1,
+      "median_ms": 1.23
+    },
+    {
+      "language": "ar",
+      "arm": "multilingual",
+      "answerable": 12,
+      "top1": 4,
+      "top3": 7,
+      "median_ms": 9.440000000000001
+    }
+  ],
+  "rows": [
+    {
+      "id": "pair-1",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 14.61,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANETS",
+        "NASA_EXOPLANET_METHODS"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-1",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 38.4,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_EXOPLANET_METHODS"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-1",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.35,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-1",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 10.54,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_EXOPLANETS",
+        "NASA_BVAD_2022",
+        "NASA_EXOPLANET_METHODS"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "id": "pair-2",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.54,
+      "expected": [
+        "NASA_EXOPLANETS",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "documents": [
+        "NASA_HABITABLE_ZONE",
+        "NASA_HABITABLE_ZONE",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-2",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.74,
+      "expected": [
+        "NASA_EXOPLANETS",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "documents": [
+        "NASA_HABITABLE_ZONE",
+        "NASA_HABITABLE_ZONE",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-2",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.08,
+      "expected": [
+        "NASA_EXOPLANETS",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-2",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 10.21,
+      "expected": [
+        "NASA_EXOPLANETS",
+        "NASA_HABITABLE_ZONE"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-3",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.46,
+      "expected": [
+        "NASA_KEPLER"
+      ],
+      "documents": [
+        "NASA_KEPLER",
+        "NASA_KEPLER",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-3",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 8.68,
+      "expected": [
+        "NASA_KEPLER"
+      ],
+      "documents": [
+        "NASA_KEPLER",
+        "NASA_KEPLER",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-3",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.27,
+      "expected": [
+        "NASA_KEPLER"
+      ],
+      "documents": [
+        "NASA_KEPLER",
+        "NASA_KEPLER",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-3",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 9.24,
+      "expected": [
+        "NASA_KEPLER"
+      ],
+      "documents": [
+        "NASA_KEPLER",
+        "NASA_KEPLER",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-4",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.47,
+      "expected": [
+        "NASA_TESS"
+      ],
+      "documents": [
+        "NASA_TESS",
+        "NASA_EXOPLANETS",
+        "NASA_FALSE_COLOR"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-4",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 8.83,
+      "expected": [
+        "NASA_TESS"
+      ],
+      "documents": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-4",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 0.84,
+      "expected": [
+        "NASA_TESS"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-4",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 10.47,
+      "expected": [
+        "NASA_TESS"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_EXOPLANETS",
+        "NASA_TESS"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "id": "pair-5",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.5,
+      "expected": [
+        "NASA_FALSE_COLOR"
+      ],
+      "documents": [
+        "NASA_FALSE_COLOR",
+        "NASA_FALSE_COLOR",
+        "NASA_FALSE_COLOR"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-5",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.64,
+      "expected": [
+        "NASA_FALSE_COLOR"
+      ],
+      "documents": [
+        "NASA_REMOTE_SENSING",
+        "NASA_REMOTE_SENSING",
+        "NASA_REMOTE_SENSING"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-5",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.1,
+      "expected": [
+        "NASA_FALSE_COLOR"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-5",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 9.06,
+      "expected": [
+        "NASA_FALSE_COLOR"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_REMOTE_SENSING"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-6",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.59,
+      "expected": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_WEATHER"
+      ],
+      "documents": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_FACTS",
+        "NASA_BVAD_2022"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-6",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 8.43,
+      "expected": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_WEATHER"
+      ],
+      "documents": [
+        "NASA_MOON_FACTS",
+        "NASA_FISSION_POWER",
+        "NASA_MOON_FACTS"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-6",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.43,
+      "expected": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_WEATHER"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-6",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 8.05,
+      "expected": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_WEATHER"
+      ],
+      "documents": [
+        "NASA_MOON_FACTS",
+        "NASA_MOON_WEATHER",
+        "NASA_MOON_FACTS"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-7",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.53,
+      "expected": [
+        "NASA_BVAD_2022",
+        "NASA_ECLSS",
+        "NASA_WATER_RECOVERY_2023"
+      ],
+      "documents": [
+        "NASA_WATER_RECOVERY_2023",
+        "NASA_BVAD_2022",
+        "NASA_WATER_RECOVERY_2023"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-7",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.73,
+      "expected": [
+        "NASA_BVAD_2022",
+        "NASA_ECLSS",
+        "NASA_WATER_RECOVERY_2023"
+      ],
+      "documents": [
+        "NASA_WATER_RECOVERY_2023",
+        "NASA_WATER_RECOVERY_2023",
+        "NASA_ORION_CREW"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-7",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.04,
+      "expected": [
+        "NASA_BVAD_2022",
+        "NASA_ECLSS",
+        "NASA_WATER_RECOVERY_2023"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-7",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 8.28,
+      "expected": [
+        "NASA_BVAD_2022",
+        "NASA_ECLSS",
+        "NASA_WATER_RECOVERY_2023"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-8",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.19,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER",
+        "NASA_TESS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_TRANSITS",
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-8",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 5.87,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER",
+        "NASA_TESS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_TRANSITS",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-8",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 0.85,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER",
+        "NASA_TESS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-8",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 6.76,
+      "expected": [
+        "NASA_EXOPLANET_METHODS",
+        "NASA_KEPLER",
+        "NASA_TESS",
+        "NASA_TRANSITS"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "W3C_KEYBOARD"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-9",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.65,
+      "expected": [
+        "W3C_ACCESSIBILITY_INTRO",
+        "W3C_KEYBOARD"
+      ],
+      "documents": [
+        "W3C_FORMS_LABELS",
+        "W3C_KEYBOARD",
+        "W3C_ACCESSIBILITY_INTRO"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "id": "pair-9",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.94,
+      "expected": [
+        "W3C_ACCESSIBILITY_INTRO",
+        "W3C_KEYBOARD"
+      ],
+      "documents": [
+        "W3C_KEYBOARD",
+        "W3C_ACCESSIBILITY_INTRO",
+        "W3C_KEYBOARD"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-9",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.26,
+      "expected": [
+        "W3C_ACCESSIBILITY_INTRO",
+        "W3C_KEYBOARD"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-9",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 7.23,
+      "expected": [
+        "W3C_ACCESSIBILITY_INTRO",
+        "W3C_KEYBOARD"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "W3C_ACCESSIBILITY_INTRO"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "id": "pair-10",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.85,
+      "expected": [
+        "W3C_FORMS_LABELS"
+      ],
+      "documents": [
+        "W3C_FORMS_LABELS",
+        "W3C_FORMS_LABELS",
+        "W3C_FORMS_LABELS"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-10",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 6.14,
+      "expected": [
+        "W3C_FORMS_LABELS"
+      ],
+      "documents": [
+        "W3C_FORMS_LABELS",
+        "W3C_FORMS_LABELS",
+        "W3C_KEYBOARD"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-10",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.24,
+      "expected": [
+        "W3C_FORMS_LABELS"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-10",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 9.74,
+      "expected": [
+        "W3C_FORMS_LABELS"
+      ],
+      "documents": [
+        "W3C_PAGE_STRUCTURE",
+        "NASA_BVAD_2022",
+        "W3C_KEYBOARD"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-11",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.47,
+      "expected": [
+        "NASA_FISSION_POWER"
+      ],
+      "documents": [
+        "NASA_FISSION_POWER",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-11",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.79,
+      "expected": [
+        "NASA_FISSION_POWER"
+      ],
+      "documents": [
+        "NASA_FISSION_POWER",
+        "NASA_REMOTE_SENSING",
+        "NASA_KEPLER"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-11",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.3,
+      "expected": [
+        "NASA_FISSION_POWER"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-11",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 9.64,
+      "expected": [
+        "NASA_FISSION_POWER"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-12",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.71,
+      "expected": [
+        "NASA_REMOTE_SENSING"
+      ],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_REMOTE_SENSING",
+        "NASA_REMOTE_SENSING"
+      ],
+      "top1": false,
+      "top3": true
+    },
+    {
+      "id": "pair-12",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 7.36,
+      "expected": [
+        "NASA_REMOTE_SENSING"
+      ],
+      "documents": [
+        "NASA_REMOTE_SENSING",
+        "NASA_REMOTE_SENSING",
+        "NASA_REMOTE_SENSING"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-12",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.22,
+      "expected": [
+        "NASA_REMOTE_SENSING"
+      ],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-12",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 9.99,
+      "expected": [
+        "NASA_REMOTE_SENSING"
+      ],
+      "documents": [
+        "NASA_REMOTE_SENSING",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": true,
+      "top3": true
+    },
+    {
+      "id": "pair-13",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.56,
+      "expected": [],
+      "documents": [
+        "NASA_SATELLITE_INTERPRETATION",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-13",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 6.94,
+      "expected": [],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-13",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.02,
+      "expected": [],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-13",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 5.62,
+      "expected": [],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-14",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.65,
+      "expected": [],
+      "documents": [
+        "NASA_SATELLITE_INTERPRETATION",
+        "NASA_BVAD_2022",
+        "NASA_ORION_CREW"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-14",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 6.48,
+      "expected": [],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-14",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.25,
+      "expected": [],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-14",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 11.13,
+      "expected": [],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-15",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.89,
+      "expected": [],
+      "documents": [
+        "NASA_ORION_CREW",
+        "NASA_ORION_CREW",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-15",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 10.31,
+      "expected": [],
+      "documents": [
+        "NASA_HABITABLE_ZONE",
+        "NASA_ORION_CREW",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-15",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.11,
+      "expected": [],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-15",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 12.16,
+      "expected": [],
+      "documents": [
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022",
+        "NASA_BVAD_2022"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-16",
+      "language": "en",
+      "arm": "lexical",
+      "ms": 1.19,
+      "expected": [],
+      "documents": [
+        "NASA_TESS",
+        "NASA_BVAD_2022",
+        "NASA_EXOPLANETS"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-16",
+      "language": "en",
+      "arm": "multilingual",
+      "ms": 6.23,
+      "expected": [],
+      "documents": [
+        "NASA_EXOPLANETS",
+        "NASA_EXOPLANETS",
+        "NASA_TESS"
+      ],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-16",
+      "language": "ar",
+      "arm": "lexical",
+      "ms": 1.06,
+      "expected": [],
+      "documents": [],
+      "top1": false,
+      "top3": false
+    },
+    {
+      "id": "pair-16",
+      "language": "ar",
+      "arm": "multilingual",
+      "ms": 7.99,
+      "expected": [],
+      "documents": [
+        "NASA_TESS",
+        "NASA_TESS",
+        "NASA_KEPLER"
+      ],
+      "top1": false,
+      "top3": false
+    }
+  ]
+}

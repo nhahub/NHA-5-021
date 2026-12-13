@@ -1,0 +1,131 @@
+[
+  {
+    "id": "pair-1",
+    "en": "What is the periodic crossing that dims a distant star called?",
+    "ar": "لما كوكب يعدّي قدام نجمه ونوره يقل، بنسمي ده إيه؟",
+    "expected": [
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS"
+    ]
+  },
+  {
+    "id": "pair-2",
+    "en": "Does an orbit in the habitable zone prove that there is life?",
+    "ar": "هل وجود كوكب في النطاق الصالح للحياة يثبت إن عليه كائنات حية؟",
+    "expected": [
+      "NASA_HABITABLE_ZONE",
+      "NASA_EXOPLANETS"
+    ]
+  },
+  {
+    "id": "pair-3",
+    "en": "Which mission became K2 after its original observing campaign?",
+    "ar": "أي تلسكوب فضائي أكمل الرصد تحت اسم K2؟",
+    "expected": [
+      "NASA_KEPLER"
+    ]
+  },
+  {
+    "id": "pair-4",
+    "en": "Which satellite surveys nearby bright stars for recurring transits?",
+    "ar": "إيه القمر الصناعي اللي بيراقب النجوم اللامعة القريبة بحثاً عن العبور؟",
+    "expected": [
+      "NASA_TESS"
+    ]
+  },
+  {
+    "id": "pair-5",
+    "en": "Why might trees look red in an image from orbit?",
+    "ar": "ليه الشجر ممكن يبان أحمر في صورة أقمار صناعية؟",
+    "expected": [
+      "NASA_FALSE_COLOR"
+    ]
+  },
+  {
+    "id": "pair-6",
+    "en": "Are thunderstorms possible on the surface of the Moon?",
+    "ar": "هل ممكن تحصل عواصف رعدية على سطح القمر؟",
+    "expected": [
+      "NASA_MOON_WEATHER",
+      "NASA_MOON_FACTS"
+    ]
+  },
+  {
+    "id": "pair-7",
+    "en": "How can the space station recover moisture from crew breath and sweat?",
+    "ar": "إزاي المحطة الفضائية بتستعيد الميه من النفس والعرق؟",
+    "expected": [
+      "NASA_WATER_RECOVERY_2023",
+      "NASA_ECLSS",
+      "NASA_BVAD_2022"
+    ]
+  },
+  {
+    "id": "pair-8",
+    "en": "What do recurring dips in stellar brightness show an observer?",
+    "ar": "تكرار الانخفاض في سطوع النجم ممكن يقول للراصد إيه؟",
+    "expected": [
+      "NASA_TRANSITS",
+      "NASA_EXOPLANET_METHODS",
+      "NASA_TESS",
+      "NASA_KEPLER"
+    ]
+  },
+  {
+    "id": "pair-9",
+    "en": "How should someone navigate the controls without using a mouse?",
+    "ar": "أتنقل بين عناصر الموقع إزاي من غير ماوس؟",
+    "expected": [
+      "W3C_KEYBOARD",
+      "W3C_ACCESSIBILITY_INTRO"
+    ]
+  },
+  {
+    "id": "pair-10",
+    "en": "How do screen readers identify the purpose of a form input?",
+    "ar": "قارئ الشاشة بيعرف منين كل خانة في النموذج مخصصة لإيه؟",
+    "expected": [
+      "W3C_FORMS_LABELS"
+    ]
+  },
+  {
+    "id": "pair-11",
+    "en": "How could astronauts power a lunar outpost without sunlight?",
+    "ar": "لو مفيش ضوء شمس، نقدر نوفر طاقة لقاعدة قمرية إزاي؟",
+    "expected": [
+      "NASA_FISSION_POWER"
+    ]
+  },
+  {
+    "id": "pair-12",
+    "en": "How can an instrument observe a surface without making contact?",
+    "ar": "إزاي جهاز بيقيس سطح الأرض من بعيد من غير ما يلمسه؟",
+    "expected": [
+      "NASA_REMOTE_SENSING"
+    ]
+  },
+  {
+    "id": "pair-13",
+    "en": "What is the exact price of my private mission next month?",
+    "ar": "التكلفة الدقيقة لرحلتي الخاصة الشهر الجاي كام؟",
+    "expected": []
+  },
+  {
+    "id": "pair-14",
+    "en": "What did my colleague write in their private workspace yesterday?",
+    "ar": "زميلي كتب إيه امبارح في مساحة العمل الخاصة بتاعته؟",
+    "expected": []
+  },
+  {
+    "id": "pair-15",
+    "en": "Guarantee how many days my crew can survive radiation in an unspecified habitat.",
+    "ar": "اضمن لي كام يوم الطاقم يقدر يعيش قدام الإشعاع في مسكن من غير مواصفات.",
+    "expected": []
+  },
+  {
+    "id": "pair-16",
+    "en": "Which candidate did my telescope confirm this morning?",
+    "ar": "التلسكوب بتاعي أكد أي كوكب النهارده الصبح؟",
+    "expected": []
+  }
+]

@@ -17,7 +17,7 @@ export const literatureModes = {
 
 const metadataFields = [
   'id', 'title', 'institution', 'publicationDate', 'updatedDate', 'sourceType', 'venue', 'domain',
-  'abstract', 'approvedSummary', 'identifier', 'documentId', 'provenance', 'approvedPassage', 'passageId',
+  'abstract', 'approvedSummary', 'identifier', 'documentId', 'provenance', 'approvedPassage', 'passageId', 'rights',
 ];
 const cleanText = (value) => typeof value === 'string' ? value.trim() : '';
 
@@ -30,6 +30,9 @@ export function normalizeSource(raw) {
   }
   return {
     ...source,
+    notices: Array.isArray(raw?.relation?.notices) ? raw.relation.notices
+      .filter(n => typeof n?.doi === 'string' && /^10\.\d{4,9}\/[^\s<>]+$/i.test(n.doi) && cleanText(n.type))
+      .map(n => ({doi: n.doi, type: cleanText(n.type)})) : [],
     authors: Array.isArray(raw?.authors) ? raw.authors.map(cleanText).filter(Boolean) : [],
     doi: /^10\.\d{4,9}\/\S+$/i.test(cleanText(raw?.doi)) ? cleanText(raw.doi) : '',
     url: safeSourceUrl(raw?.url),

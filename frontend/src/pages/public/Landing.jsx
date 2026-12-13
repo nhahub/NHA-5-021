@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Telescope } from 'lucide-react';
 import HeroSection from '../../components/common/HeroSection.jsx';
+import Planet3D from '../../components/common/Planet3D.jsx';
 import ImageCredits from '../../components/common/ImageCredits.jsx';
 import { Button, SectionHeading } from '../../components/common/primitives.jsx';
 import { roles } from '../../context/auth.js';
@@ -51,25 +52,43 @@ const accountPaths = [
 
 function DestinationPortal({ destination }) {
   const image = portalImages[destination.key];
+  const isPlanet = destination.key === 'exoplanets' || destination.key === 'earth';
+  const lightFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(lightFrame.current), []);
   return (
     <article id={`destination-${destination.key}`} className="landing-portal" data-destination={destination.key} onPointerMove={(event) => {
       if (event.pointerType !== 'mouse') return;
-      const bounds = event.currentTarget.getBoundingClientRect();
-      event.currentTarget.style.setProperty('--portal-light', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
+      const el = event.currentTarget;
+      const { clientX } = event;
+      if (lightFrame.current) cancelAnimationFrame(lightFrame.current);
+      lightFrame.current = requestAnimationFrame(() => {
+        lightFrame.current = 0;
+        const bounds = el.getBoundingClientRect();
+        if (!bounds.width) return;
+        el.style.setProperty('--portal-light', `${(clientX - bounds.left) / bounds.width * 100}%`);
+      });
     }}>
       <div className="landing-portal-link" data-surface="dark-media">
         <div className="landing-portal-media">
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"
-            srcSet={image.smallSrc ? `${image.smallSrc} 800w, ${image.src} ${image.width}w` : undefined}
-            sizes={image.smallSrc ? '(max-width: 42rem) calc(100vw - 2rem), (max-width: 80rem) 57vw, 46rem' : undefined} />
+          {isPlanet ? (
+            <Planet3D
+              portal
+              preset={destination.key === 'earth' ? 'earth' : 'exoplanet'}
+              label={destination.key === 'earth' ? 'Interactive 3D rotating Earth globe' : 'Interactive 3D rotating exoplanet globe'}
+            />
+          ) : (
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async"
+              srcSet={image.smallSrc ? `${image.smallSrc} 800w, ${image.src} ${image.width}w` : undefined}
+              sizes={image.smallSrc ? '(max-width: 42rem) calc(100vw - 2rem), (max-width: 80rem) 57vw, 46rem' : undefined} />
+          )}
         </div>
         <div className="landing-portal-copy">
-          <p className="landing-label">{image.title} · {image.kind}</p>
+          <p className="landing-label">{isPlanet ? 'Interactive 3D planet view' : `${image.title} · ${image.kind}`}</p>
           <h3 id={`destination-${destination.key}-title`} tabIndex={-1}><AccessLink className="card-target" to={destination.path} aria-describedby={`portal-${destination.key}-description`}>
             {destination.name}
           </AccessLink></h3>
           <p id={`portal-${destination.key}-description`}>{destinationCopy[destination.key]}</p>
-          <ImageCredits className="landing-portal-credit" images={[image]} />
+          {isPlanet ? <span className="image-credit">Procedural 3D globe · NVIP WebGL Visualizer</span> : <ImageCredits className="landing-portal-credit" images={[image]} />}
         </div>
         <span className="landing-portal-arrow"><ArrowUpRight size={22} aria-hidden="true" /></span>
       </div>
@@ -93,11 +112,11 @@ function HeroEnvironment({ dark }) {
   useEffect(() => {
     const saturn = rotation.current;
     if (!saturn) return;
-    if (dark && active) {
+    if (dark && active && !reduced) {
       saturn.playbackRate = .45;
       void saturn.play().catch(() => {});
     } else saturn.pause();
-  }, [active, dark, loadRotation]);
+  }, [active, dark, loadRotation, reduced]);
 
   return (
     <div className="landing-hero-media" data-theme-scene={visibleBody} data-active={active} ref={media}>
@@ -166,7 +185,8 @@ export default function Landing() {
 
   return (
     <div className="landing" ref={page}>
-      <HeroSection eyebrow="NASA Visual Intelligence Platform"
+      <HeroSection
+        eyebrow="NASA Visual Intelligence Platform"
         title={<span className="static-headline">Beyond observation.<br /><span>Into discovery.</span></span>}
         decoration={<StardustHeadline />}
         description="NVIP connects astronomical observations, Earth imagery, scientific research, and artificial intelligence in one place to explore."
@@ -205,7 +225,7 @@ export default function Landing() {
       </section> : <section id="accounts" className="frame landing-section landing-accounts" aria-labelledby="accounts-title" data-reveal>
         <SectionHeading id="accounts-title" title="Find your place in the universe."
           description="Two paths. One universe of discovery." tabIndex={-1} />
-        <p className="landing-account-note">Choose Explorer for guided discovery or Researcher for detailed investigations and private collaboration.</p>
+        <p className="landing-account-note">Choose Student for guided discovery or Researcher for detailed investigations and private collaboration.</p>
         <div className="landing-account-grid">
           {accountPaths.map((path) => <AccountPath key={path.role} path={path} />)}
         </div>

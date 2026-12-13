@@ -48,3 +48,12 @@ test('handoff permits only explicitly designated public source identifiers', () 
     assert.equal(readSourceContext(new URLSearchParams(query)), null);
   }
 });
+
+test('a Crossref notice appears only with a well-formed DOI and a notice type', () => {
+  const source = normalizeSource({relation:{notices:[
+    {type:'correction', doi:'10.1234/publication'},
+    {type:'correction', doi:'invalid link'},
+    {doi:'10.1234/missing-type'},
+  ]}});
+  assert.deepEqual(source.notices,[{type:'correction',doi:'10.1234/publication'}]);
+});

@@ -22,6 +22,31 @@ class StudentChatbotUnitTests(unittest.TestCase):
         cls.simulator = MissionSimulator(cls.store)
         cls.chatbot = StudentChatbot(cls.store)
 
+    def test_resource_inventory_is_measured_against_one_profile(self):
+        payload = {"crewmembers": 4, "duration_days": 30, "reserve_fraction": .25,
+                   "water_profile": "early_planetary_water",
+                   "supplies": {"planetary_total_water": {"amount": 336, "unit": "kg"}}}
+        result = self.simulator.run(validate_simulation_payload(payload, self.store))
+        rows = {r["parameter_id"]: r for r in result["readiness"]["resources"]}
+        water = rows["planetary_total_water"]
+        self.assertEqual((water["baseline"],water["required_with_reserve"],water["coverage_percent"]),
+                         (537.6,672,50))
+        self.assertEqual(water["state"], "shortage")
+        self.assertEqual(result["readiness"]["limiting_resource"], "planetary_total_water")
+        self.assertEqual(result["readiness"]["state"], "undetermined")
+        self.assertNotIn("planetary_drinking_water", rows)
+        self.assertIsNone(rows["iva_oxygen_consumed"]["coverage_percent"])
+        for amount, unit in [(3,"L"), (-1,"kg"), (True,"kg"), (float("nan"),"kg")]:
+            with self.subTest(amount=amount, unit=unit), self.assertRaises(ValueError):
+                validate_simulation_payload({**payload, "supplies": {"planetary_total_water": {"amount":amount,"unit":unit}}},self.store)
+        with self.assertRaises(ValueError):
+            self.simulator.run(validate_simulation_payload({**payload,"water_profile":"water_brief_reference"},self.store))
+        payload["supplies"] = {"iss_packaged_food": {"amount": 300, "unit": "kg"}}
+        payload["food_profile"] = "iss_packaged_food_reference"
+        result = self.simulator.run(validate_simulation_payload(payload,self.store))
+        ration = next(r for r in result["readiness"]["resources"] if r["parameter_id"]=="iss_packaged_food")
+        self.assertEqual(ration["state"],"depends_on_profile_range")
+
     def test_store_loads_cards_simulator_and_evidence(self):
         overview = self.store.overview_payload()
         self.assertEqual(overview["scope"], "student_cards_and_simulation")

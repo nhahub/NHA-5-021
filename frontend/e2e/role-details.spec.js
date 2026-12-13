@@ -6,7 +6,7 @@ import { preferenceKey } from '../src/features/accessibility/preferences.js';
 test('both landing role dialogs keep drifting, trap focus and release the scene on dismissal', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference', colorScheme: 'dark' });
   await page.goto('/#accounts');
-  for (const role of ['Explorer', 'Researcher']) {
+  for (const role of ['Student', 'Researcher']) {
     const trigger = page.getByRole('button', { name: `Learn more about the ${role} role` });
     await trigger.press('Enter');
     const dialog = page.getByRole('dialog', { name: role });
@@ -62,14 +62,21 @@ test('registration separates role details from selection and preserves entered f
   await password.fill('example-passphrase');
 
   const researcher = page.getByRole('radio', { name: 'Researcher' });
-  const explorer = page.getByRole('radio', { name: 'Explorer' });
-  await explorer.press('ArrowRight');
-  await expect(researcher).toBeChecked();
+  const explorer = page.getByRole('radio', { name: 'Student' });
+  await explorer.focus();
+  for (const [key, choice] of [
+    ['ArrowLeft', researcher], ['ArrowDown', explorer], ['ArrowUp', researcher],
+    ['ArrowLeft', explorer], ['ArrowRight', researcher],
+  ]) {
+    await page.keyboard.press(key);
+    await expect(choice).toBeChecked();
+    await expect(choice).toBeFocused();
+  }
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.locator('.role-choice').filter({ has: researcher }).locator('.auth-role')).toHaveCSS('box-shadow', 'none');
-  const trigger = page.getByRole('button', { name: 'Learn more about the Explorer role' });
+  const trigger = page.getByRole('button', { name: 'Learn more about the Student role' });
   await trigger.press('Enter');
-  const dialog = page.getByRole('dialog', { name: 'Explorer' });
+  const dialog = page.getByRole('dialog', { name: 'Student' });
   await expect(dialog.locator('canvas')).toHaveAttribute('data-motion', 'paused');
   const results = await new AxeBuilder({ page }).include('dialog[open]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -77,7 +84,7 @@ test('registration separates role details from selection and preserves entered f
   await dialog.getByRole('button', { name: 'Back to registration' }).click();
   await expect(researcher).toBeChecked();
   await trigger.press('Enter');
-  await dialog.getByRole('button', { name: 'Choose Explorer' }).click();
+  await dialog.getByRole('button', { name: 'Choose Student' }).click();
   await expect(explorer).toBeChecked();
   await expect(page).toHaveURL('/register?role=explorer');
   await expect(name).toHaveValue('Example Explorer');

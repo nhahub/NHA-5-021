@@ -48,9 +48,9 @@ def crop(item,key,bands,crs,tr,continuous):
     return dest
 
 
-def main(cache):
+def main(cache, protocol=PROTOCOL):
     cache.mkdir(parents=True,exist_ok=True)
-    for area in json.loads(PROTOCOL.read_bytes())["areas"]:
+    for area in json.loads(protocol.read_bytes())["areas"]:
         lon,lat=area["lon"],area["lat"]
         p=cache/(area["id"]+".npz")
         if p.exists() and p.with_suffix(".json").exists():continue
@@ -59,7 +59,7 @@ def main(cache):
         tr=Affine(10,0,round(x/10)*10-3840,0,-10,round(y/10)*10+3840)
         data={}; items=[]
         for i,year in enumerate([2020,2023]):
-            start,end=("06-01","08-31") if lat<0 else ("01-01","03-31")
+            start,end=area.get("window", ("06-01","08-31") if lat<0 else ("01-01","03-31"))
             item=search("https://earth-search.aws.element84.com/v1/search","sentinel-2-l2a",lon,lat,
                         f"{year}-{start}",f"{year}-{end}")
             data[f"rgb{i}"]=crop(item,"visual",[1,2,3],crs,tr,True).transpose(1,2,0)
@@ -84,5 +84,7 @@ def main(cache):
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("cache",type=Path)
+    parser.add_argument("--protocol",type=Path,default=PROTOCOL)
+    args=parser.parse_args()
     with rio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",GDAL_HTTP_MAX_RETRY="3",GDAL_HTTP_TIMEOUT="40"):
-        main(parser.parse_args().cache)
+        main(args.cache,args.protocol)

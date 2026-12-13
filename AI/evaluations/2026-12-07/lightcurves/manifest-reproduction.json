@@ -1,0 +1,24 @@
+{
+  "base_products": 22307,
+  "supplement_products": 128,
+  "merged_products": 22435,
+  "complete_stars": 2007,
+  "canonical_csv_sha256": "5de521e95f10f7329a70101f2c1d1f6cbbe4d9d12fc8361c28a281db9ce40844",
+  "source_gzip_sha256": {
+    "base": "fa9d52ae73f6acde5ea522f7aef66681f8387c7161cb17bf736d7d935aeecc08",
+    "supplement": "c6b6ba37f1c87f67f80ca84d8b924bd658832bcba0c40277a9c59796bccb78cb",
+    "expanded_snapshot": "818572e03a052b35a95301f66c26a32eeb930e593831f3197b434f694d365be1"
+  },
+  "canonical_csv_matches_expanded_snapshot": true,
+  "independent_rebuild": {
+    "arrays_rehashed_per_build": 2182,
+    "identical_array_paths_and_sha256": true,
+    "identical_file_bytes": {
+      "signals.parquet": true,
+      "outcomes.parquet": true,
+      "scalers.json": true,
+      "validation.json": true
+    },
+    "array_inventory_sha256": "239cc829a86c5d73cb73e9828ef0ffdb0a396978f6d2a2699de139af26a1a28e"
+  }
+}

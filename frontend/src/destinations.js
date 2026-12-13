@@ -21,9 +21,10 @@ export const destinations = [
   },
   {
     key: 'research', path: '/research', defaultPath: '/research/assistant', name: 'Research Center', Icon: Telescope,
-    description: 'Ask questions about space or Earth and find the scientific sources behind the answers.',
+    description: 'Explore Student Learning Cards and space mission apps, or investigate with Researcher RAG and citations.',
     tools: [
-      { path: 'assistant', name: 'Ask NVIP', description: 'Ask questions about the curated reference collection and inspect cited passages.' },
+      { path: 'student', role: 'explorer', name: 'Student Cards & Mission', description: 'Explore Student Learning Cards and run interactive space mission applications.' },
+      { path: 'assistant', name: 'Ask NVIP', description: 'Ask questions about the curated reference collection and inspect cited source papers.' },
       { path: 'literature', name: 'Scientific Literature', description: 'Search reference passages, look up published articles, and inspect corpus coverage.' },
       { path: 'workspaces', name: 'Research workspaces', description: 'Discuss findings and share links with invited colleagues.' },
     ],

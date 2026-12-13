@@ -24,7 +24,7 @@
 
 **Contents** · [I. Discover](#chapter-i--discover-nvip) · [II. Data](#chapter-ii--behind-the-data) · [III. Intelligence](#chapter-iii--behind-the-intelligence) · [IV. Platform](#chapter-iv--behind-the-platform) · [V. Engineering](#chapter-v--engineering-reference)
 
-[Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md)
+[Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md) · [Production-readiness results](AI/evaluations/2026-12-07/README.md) · [Cloudflare and Neon pilot](pilot/README.md)
 
 ## Chapter I — Discover NVIP
 
@@ -43,7 +43,7 @@ The infographic below summarizes the end-to-end journey of NVIP—from raw astro
 | **Research Center** | Ask questions about the supported references, inspect quoted evidence, search curated passages or Crossref records, and use private research rooms with invitations and messages. |
 | **Analytics & Insights** | Explore prepared scientific summaries or upload a CSV to build charts. Review profiling results, adjust column interpretations, filter cohorts, and export selected data and charts. |
 
-**Explorer** presents guided explanations and entry points. **Researcher** brings methods and detailed evidence forward. Sensitive operations require a Researcher session. Private rooms also enforce membership and ownership. The header controls background music, and Accessibility controls motion and master sound.
+**Student** presents guided explanations and entry points in the pilot. The migration maps existing Explorer accounts to Student and preserves their IDs and data. **Researcher** brings methods and detailed evidence forward. Sensitive operations require a Researcher session. Private rooms also enforce membership and ownership. The header controls background music, and Accessibility controls motion and master sound.
 
 The public experience uses astronomical observations, a transit story, cinematic motion and an orbital Exploration Hub. **Voices of the Universe** pairs narration with a transcript and captions. **Light Curve Lab** maps observations to sound with synchronized chart position and explicit gaps for unusable observations. Motion and sound can be controlled independently. [Frontend routes](frontend/src/App.jsx) · [Audio system](frontend/AUDIO_SYSTEM.md) · [Light Curve Lab](frontend/LIGHT_CURVE_LAB.md)
 
@@ -60,7 +60,7 @@ We preserve supplied observations and provenance in **Bronze**, validate and sta
 | --- | --- | --- |
 | Kepler and TESS | 9,564 Kepler and 8,148 TESS catalog rows | 7,397 + 6,893 = **14,290** cleaned rows. The **11,457**-row priority release is built from a separate eligibility screen on the original catalogs. |
 | Confirmed planets and stellar context | Planet archive exports and mission host-star measurements | **6,425** cleaned planetary records. Mission identifiers and host properties remain part of catalog context. |
-| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. The [partial Gold build](AI/evaluations/2026-12-06/partial-gold-validation.json) accepted 732 signals from 645 stars with no star overlap between partitions. |
+| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. The [expanded Gold build](AI/evaluations/2026-12-07/lightcurves.md) verified 2,182 arrays from 1,995 stars. The scalers exclude six cross-mission conflict signals. |
 | Near-Earth objects and solar flares | Ten supplied NeoWs rows and ten supplied DONKI rows | NeoWs expands to **34** close-approach rows. DONKI yields **10** processed flare rows. These are bounded samples. |
 | Earth observation | **900** DynamicEarthNet pairs and **2,385** original Landsat-SCD pairs | Spatial split, pair and quality manifests support reproduction. Bulk imagery and intermediate training data have separate acquisition instructions. |
 | Research and education | **72** Bronze input files and **23** extracted documents | **727** Silver passages, **669** cited Gold passages, **567** retrieval-eligible passages and **1,640** indexed windows. Student materials, tutor cases and simulator packages are separately curated. |

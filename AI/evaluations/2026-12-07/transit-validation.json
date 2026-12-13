@@ -1,0 +1,725 @@
+{
+  "cohort_sha256": "7a90a828dc5f6656597aadccaa344c374bcc62a98f6113fe6eb0870916390ff9",
+  "selection_partition": "validation",
+  "train": 809,
+  "validation": 265,
+  "results": {
+    "shipped_catalog_svm": {
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5490196078431373,
+            "ci95": [
+              0.4433937949815211,
+              0.6516976062530533
+            ]
+          },
+          "recall": {
+            "value": 0.8888888888888888,
+            "ci95": [
+              0.8094911937377691,
+              0.9600196078431372
+            ]
+          },
+          "average_precision": {
+            "value": 0.6677984065103186,
+            "ci95": [
+              0.5418934898301538,
+              0.801738636351053
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.8033401499659168,
+            "ci95": [
+              0.7512525506472292,
+              0.8571214848609277
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.043478260869565216,
+            "ci95": [
+              0.03571428571428571,
+              0.15
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.05,
+            "ci95": [
+              0.04,
+              0.18181818181818182
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.7105263157894737,
+            "ci95": [
+              0.6318456614509246,
+              0.791502192982456
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ms_per_signal": 0.39891886792830983
+    },
+    "logistic_catalog": {
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.4649122807017544,
+            "ci95": [
+              0.35833333333333334,
+              0.5609756097560976
+            ]
+          },
+          "recall": {
+            "value": 0.8412698412698413,
+            "ci95": [
+              0.7368172790466733,
+              0.9295836422041018
+            ]
+          },
+          "average_precision": {
+            "value": 0.4048380966362799,
+            "ci95": [
+              0.3150889213034044,
+              0.5139098151640246
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.7335183562177428,
+            "ci95": [
+              0.6671078663433009,
+              0.7914071691003186
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.0698217937481741,
+            "ci95": [
+              -0.12469658774595382,
+              -0.017062730873994132
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.07692307692307693,
+            "ci95": [
+              0.05555555555555555,
+              0.2727272727272727
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.5,
+            "ci95": [
+              0.5,
+              0.5
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.21052631578947367,
+            "ci95": [
+              -0.2915021929824561,
+              -0.13184566145092474
+            ]
+          }
+        }
+      },
+      "params": {
+        "logisticregression__C": 0.1
+      },
+      "training_seconds": 0.44290490000093996,
+      "batch_ms_per_signal": 0.0036075471692832784
+    },
+    "logistic_shapes": {
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5533980582524272,
+            "ci95": [
+              0.44334073251942285,
+              0.6548844641101278
+            ]
+          },
+          "recall": {
+            "value": 0.9047619047619048,
+            "ci95": [
+              0.8305084745762712,
+              0.9722317351598173
+            ]
+          },
+          "average_precision": {
+            "value": 0.6474891062227415,
+            "ci95": [
+              0.5149652193868256,
+              0.78164683186139
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.8112766579024248,
+            "ci95": [
+              0.757993254530728,
+              0.8629113713843536
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.007936507936507908,
+            "ci95": [
+              -0.043246041097247875,
+              0.05781927563177574
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.25,
+            "ci95": [
+              0.14285714285714285,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.25,
+            "ci95": [
+              0.14285714285714285,
+              1.0
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9605263157894737,
+            "ci95": [
+              0.9168355855855855,
+              1.0
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.25,
+            "ci95": [
+              0.16666666666666674,
+              0.32894736842105265
+            ]
+          }
+        }
+      },
+      "params": {
+        "logisticregression__C": 10
+      },
+      "training_seconds": 0.17398299999877054,
+      "batch_ms_per_signal": 0.0039732075441312395
+    },
+    "pca_logistic_shapes": {
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5277777777777778,
+            "ci95": [
+              0.4210305174701459,
+              0.6262878787878788
+            ]
+          },
+          "recall": {
+            "value": 0.9047619047619048,
+            "ci95": [
+              0.8305084745762712,
+              0.9722317351598173
+            ]
+          },
+          "average_precision": {
+            "value": 0.632447729968853,
+            "ci95": [
+              0.4991625143702859,
+              0.763489954870577
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.7959392345895413,
+            "ci95": [
+              0.7438613801446626,
+              0.8452215989894032
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.00740091537637555,
+            "ci95": [
+              -0.0613179739209567,
+              0.045394673211789874
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.16666666666666666,
+            "ci95": [
+              0.10083333333333333,
+              0.5714285714285714
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.25,
+            "ci95": [
+              0.14285714285714285,
+              1.0
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9342105263157895,
+            "ci95": [
+              0.881578947368421,
+              0.9864864864864865
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.22368421052631582,
+            "ci95": [
+              0.13541666666666663,
+              0.3026315789473685
+            ]
+          }
+        }
+      },
+      "params": {
+        "logisticregression__C": 10,
+        "pca__n_components": 0.99
+      },
+      "training_seconds": 0.6448699000011402,
+      "batch_ms_per_signal": 0.006190943394409809
+    },
+    "boosted_shapes": {
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.7402597402597403,
+            "ci95": [
+              0.632297542304593,
+              0.8369785546415982
+            ]
+          },
+          "recall": {
+            "value": 0.9047619047619048,
+            "ci95": [
+              0.8305084745762712,
+              0.9682539682539683
+            ]
+          },
+          "average_precision": {
+            "value": 0.8602815414559123,
+            "ci95": [
+              0.7569863683321142,
+              0.9351696613381677
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.8910312591294186,
+            "ci95": [
+              0.8446962782065158,
+              0.9310626645728246
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.08769110916350176,
+            "ci95": [
+              0.03847803447174383,
+              0.13796600940043574
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.3333333333333333,
+            "ci95": [
+              0.16666666666666666,
+              1.0
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.5,
+            "ci95": [
+              0.25,
+              1.0
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9736842105263158,
+            "ci95": [
+              0.9342105263157895,
+              1.0
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.26315789473684215,
+            "ci95": [
+              0.17567567567567566,
+              0.33333333333333337
+            ]
+          }
+        }
+      },
+      "params": {
+        "histgradientboostingclassifier__max_iter": 120,
+        "histgradientboostingclassifier__max_leaf_nodes": 15
+      },
+      "training_seconds": 20.541148400001475,
+      "batch_ms_per_signal": 0.0164011320761484
+    },
+    "cnn_seed_41": {
+      "epoch": 12,
+      "device": "cuda",
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5520833333333334,
+            "ci95": [
+              0.4368505034160374,
+              0.6600094339622642
+            ]
+          },
+          "recall": {
+            "value": 0.8412698412698413,
+            "ci95": [
+              0.7428571428571429,
+              0.9272793148880105
+            ]
+          },
+          "average_precision": {
+            "value": 0.7989201049921342,
+            "ci95": [
+              0.7024035734401509,
+              0.8749509195943922
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.7887330801441231,
+            "ci95": [
+              0.727553876949101,
+              0.8422381532486432
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.014607069821793717,
+            "ci95": [
+              -0.08417036101928142,
+              0.056778286456360336
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.125,
+            "ci95": [
+              0.08333333333333333,
+              0.4444444444444444
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.25,
+            "ci95": [
+              0.14285714285714285,
+              1.0
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9078947368421053,
+            "ci95": [
+              0.8475319069069069,
+              0.9605263157894737
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.19736842105263164,
+            "ci95": [
+              0.11842105263157898,
+              0.2763157894736843
+            ]
+          }
+        }
+      }
+    },
+    "cnn_seed_42": {
+      "epoch": 12,
+      "device": "cuda",
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5377358490566038,
+            "ci95": [
+              0.42857142857142855,
+              0.6464668234064787
+            ]
+          },
+          "recall": {
+            "value": 0.9047619047619048,
+            "ci95": [
+              0.8244953136265321,
+              0.9722409909909909
+            ]
+          },
+          "average_precision": {
+            "value": 0.7970256336257164,
+            "ci95": [
+              0.6951704243250901,
+              0.8743328480786764
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.8020742039146946,
+            "ci95": [
+              0.7489050184729064,
+              0.8486842828288177
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.001265946051222211,
+            "ci95": [
+              -0.0706733072641442,
+              0.06490180231575382
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.16666666666666666,
+            "ci95": [
+              0.1,
+              0.6
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.2,
+            "ci95": [
+              0.125,
+              0.75
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9342105263157895,
+            "ci95": [
+              0.881578947368421,
+              0.9864864864864865
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.22368421052631582,
+            "ci95": [
+              0.13888888888888884,
+              0.3026315789473685
+            ]
+          }
+        }
+      }
+    },
+    "cnn_seed_43": {
+      "epoch": 12,
+      "device": "cuda",
+      "validation": {
+        "Kepler": {
+          "signals": 226,
+          "stars": 206,
+          "positives": 63,
+          "valid_bootstraps": 1000,
+          "precision": {
+            "value": 0.5531914893617021,
+            "ci95": [
+              0.44086021505376344,
+              0.6595744680851063
+            ]
+          },
+          "recall": {
+            "value": 0.8253968253968254,
+            "ci95": [
+              0.738421052631579,
+              0.9074494949494949
+            ]
+          },
+          "average_precision": {
+            "value": 0.7814264601164504,
+            "ci95": [
+              0.6775102367275039,
+              0.859407367551879
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.7838640568701918,
+            "ci95": [
+              0.7311055544957036,
+              0.8374987486634995
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": -0.019476093095725067,
+            "ci95": [
+              -0.08988250696172906,
+              0.051170471359120596
+            ]
+          }
+        },
+        "TESS": {
+          "signals": 39,
+          "stars": 39,
+          "positives": 1,
+          "valid_bootstraps": 644,
+          "precision": {
+            "value": 0.16666666666666666,
+            "ci95": [
+              0.1,
+              0.6
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "average_precision": {
+            "value": 0.2,
+            "ci95": [
+              0.125,
+              0.75
+            ]
+          },
+          "balanced_accuracy": {
+            "value": 0.9342105263157895,
+            "ci95": [
+              0.881578947368421,
+              0.9864864864864865
+            ]
+          },
+          "paired_balanced_gain": {
+            "value": 0.22368421052631582,
+            "ci95": [
+              0.13888888888888884,
+              0.3026315789473685
+            ]
+          }
+        }
+      }
+    }
+  }
+}

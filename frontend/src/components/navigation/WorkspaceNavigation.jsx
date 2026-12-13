@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useAudio } from '../../features/audio/context.js';
 import { workspaceTrail } from './workspaceRoutes.js';
+import { useAuth } from '../../hooks/useAuth.js';
 import AccessLink from '../../features/access/AccessLink.jsx';
 
 export function WorkspaceBreadcrumbs() {
@@ -25,6 +26,7 @@ export function WorkspaceBreadcrumbs() {
 }
 
 export default function WorkspaceNavigation({ workspace }) {
+  const { session } = useAuth();
   const location = useLocation();
   const [expandedOn, setExpandedOn] = useState(null);
   const trigger = useRef(null);
@@ -46,7 +48,7 @@ export default function WorkspaceNavigation({ workspace }) {
         <Icon size={19} aria-hidden="true" /><span>{workspace.name} tools</span><ChevronDown size={16} aria-hidden="true" />
       </button>
       <nav id="workspace-navigation" aria-label="Workspace navigation" className={open ? 'is-open' : undefined} data-own-audio>
-        {workspace.tools.filter(({ path }) => !path.includes(':')).map(({ path, name }) => {
+        {workspace.tools.filter(({ path, role }) => !path.includes(':') && (!role || role === session?.role)).map(({ path, name }) => {
           const to = `${workspace.path}/${path}`;
           const isCandidateDetail = path === 'catalog' && normalizedPath.startsWith(`${workspace.path}/catalog/`);
           return (

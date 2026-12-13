@@ -59,10 +59,18 @@ for (const [width, height, band] of [[1440, 960, 108], [390, 850, 76]]) {
       .toEqual({ width, y: 0 });
 
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await expect(sky).toHaveAttribute('data-motion','paused');
-    const firstReduced = await canvasFrame(sky);
+    await expect(sky).toHaveAttribute('data-motion', 'running');
+    const reducedFrame = await canvasFrame(sky);
+    await expect.poll(() => canvasFrame(sky)).not.toBe(reducedFrame);
+
+    await page.addInitScript((key) => {
+      localStorage.setItem(key, JSON.stringify({ reduced_motion: true }));
+    }, preferenceKey);
+    await page.reload();
+    await expect(sky).toHaveAttribute('data-motion', 'paused');
+    const pausedFrame = await canvasFrame(sky);
     await page.waitForTimeout(250);
-    expect(await canvasFrame(sky)).toBe(firstReduced);
+    expect(await canvasFrame(sky)).toBe(pausedFrame);
   });
 }
 
@@ -115,9 +123,9 @@ test('The NASA accretion disk accompanies both account routes, with role carryov
   await expect(page.getByRole('radio', { name: 'Researcher' })).toBeChecked();
   await expect(page.locator('[data-route-transition]')).toHaveCount(0);
   await page.getByRole('radio', { name: 'Researcher' }).press('ArrowLeft');
-  await expect(page.getByRole('dialog', {name:'Explorer'})).toBeHidden();
-  await expect(page.getByRole('radio', { name: 'Explorer' })).toBeFocused();
-  await expect(page.getByRole('radio', { name: 'Explorer' })).toBeChecked();
+  await expect(page.getByRole('dialog', {name:'Student'})).toBeHidden();
+  await expect(page.getByRole('radio', { name: 'Student' })).toBeFocused();
+  await expect(page.getByRole('radio', { name: 'Student' })).toBeChecked();
   await preview(page);
   await expect(page.locator('.ambient-sky--hub')).toHaveAttribute('data-motion', 'running');
   await enterDestination(page, 'Exoplanet Explorer');

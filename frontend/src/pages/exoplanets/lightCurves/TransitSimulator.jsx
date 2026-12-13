@@ -26,6 +26,7 @@ function transitPhaseLabel(radius, xSep, impact) {
 function TransitCanvas({ radius, separation, impact, playing, reduced }) {
   const canvasRef = useRef(null);
   const starImgRef = useRef(null);
+  const sizeRef = useRef({ width: 640, height: 282, dpr: 1 });
   const [imgReady, setImgReady] = useState(false);
 
   useEffect(() => {
@@ -39,20 +40,34 @@ function TransitCanvas({ radius, separation, impact, playing, reduced }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     let frameId = 0;
-    let start = performance.now();
+    let lastRender = 0;
+    const start = performance.now();
 
-    function draw(now) {
+    function syncSize() {
       const rect = canvas.getBoundingClientRect();
       const width = Math.max(320, Math.round(rect.width || 640));
       const height = Math.round(width * 0.44);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-        canvas.width = width * dpr;
-        canvas.height = height * dpr;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      sizeRef.current = { width, height, dpr };
+      const targetW = Math.round(width * dpr);
+      const targetH = Math.round(height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
       }
+    }
+
+    function draw(now) {
+      if (playing && !reduced && lastRender && now - lastRender < 32) {
+        frameId = requestAnimationFrame(draw);
+        return;
+      }
+      lastRender = now;
+      const { width, height, dpr } = sizeRef.current;
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       ctx.save();
       ctx.scale(dpr, dpr);
 
@@ -187,13 +202,26 @@ function TransitCanvas({ radius, separation, impact, playing, reduced }) {
       ctx.stroke();
 
       ctx.restore();
-      if (!reduced && (playing || imgReady)) {
+      if (!reduced && playing && !document.hidden) {
         frameId = requestAnimationFrame(draw);
+      } else {
+        frameId = 0;
       }
     }
 
+    syncSize();
+    const resizeObserver = typeof ResizeObserver === 'function'
+      ? new ResizeObserver(() => {
+          syncSize();
+          if (!frameId) draw(performance.now());
+        })
+      : null;
+    resizeObserver?.observe(canvas);
     frameId = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frameId);
+    return () => {
+      resizeObserver?.disconnect();
+      cancelAnimationFrame(frameId);
+    };
   }, [radius, separation, impact, imgReady, playing, reduced]);
 
   return (

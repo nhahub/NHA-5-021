@@ -1,0 +1,40 @@
+{
+  "source": "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv",
+  "sha256": "0e29eda239c68824a93afed0fc225aee74eb05c22389777cafa29ee7f0c87a56",
+  "records": 8183,
+  "distinct_toi": 8183,
+  "distinct_TIC": 7841,
+  "current_master_counts": {
+    "3": 4611,
+    "5": 2106,
+    "2": 723,
+    "1": 677,
+    "4": 66
+  },
+  "dated_alerts": 8183,
+  "parameters_updated_after_alert": 6443,
+  "record_modified_after_alert": 8175,
+  "local_catalogs": {
+    "Kepler": {
+      "rows": 9564,
+      "fields": [
+        "koi_disposition",
+        "koi_pdisposition",
+        "koi_vet_date",
+        "koi_disp_prov"
+      ],
+      "sha256": "3becbfdd7797406cad7e4ebd33586ff8753412b4261d827877e7f1653bf68481"
+    },
+    "Tess": {
+      "rows": 8148,
+      "fields": [
+        "toidisplay",
+        "tfopwg_disp",
+        "rowupdate",
+        "release_date"
+      ],
+      "sha256": "d2e82a7ae7539f98d37662eec19033b61de2ddc9049c5bb087dfa65d81bf3051"
+    }
+  },
+  "decision": "Current TFOP priorities can be revised. Historical nomination-time measurements paired to independently dated decisions were not established for either mission. Keep the documented rubric. Do not use absence of observation as a negative."
+}

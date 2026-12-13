@@ -11,6 +11,8 @@ import Logo from '../branding/Logo.jsx';
 import { Button } from '../common/primitives.jsx';
 import { workspaceForPath } from './workspaceRoutes.js';
 import AccessLink from '../../features/access/AccessLink.jsx';
+import { scrollToHeader } from '../../hooks/scrollSection.js';
+import { markHomeShowcaseTransition } from '../../pages/account/accretionExit.js';
 
 function NavigationDisclosure({ label, id, active, expanded, trigger, onToggle, children }) {
   return (
@@ -30,7 +32,7 @@ export default function PublicNavbar({ landing = false }) {
   const navigate = useNavigate();
   const { onNavigationClick } = useAudio();
   const [openMenu, setOpenMenu] = useState(null);
-  const [mobileKey, setMobileKey] = useState(null);
+  const [openOnPath, setOpenOnPath] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [error, setError] = useState('');
   const header = useRef(null);
@@ -39,17 +41,32 @@ export default function PublicNavbar({ landing = false }) {
   const profileTrigger = useRef(null);
   const exploreId = useId();
   const profileId = useId();
-  const mobileOpen = mobileKey === location.key;
+  const mobileOpen = openOnPath === location.pathname;
   const expanded = openMenu?.key === location.key ? openMenu.name : null;
 
   function close() {
     setOpenMenu(null);
-    setMobileKey(null);
+    setOpenOnPath(null);
   }
 
   function followLink(event) {
     onNavigationClick(event);
     close();
+  }
+
+  function followBrand(event) {
+    onNavigationClick(event);
+    close();
+    if (location.pathname === '/') {
+      event.preventDefault();
+      if (location.hash) {
+        navigate('/', { replace: true });
+      } else {
+        scrollToHeader();
+      }
+    } else {
+      markHomeShowcaseTransition();
+    }
   }
 
   function toggleMenu(name) {
@@ -70,7 +87,7 @@ export default function PublicNavbar({ landing = false }) {
     function dismiss(event) {
       if (!header.current?.contains(event.target) && !document.querySelector('dialog[open]')) {
         setOpenMenu(null);
-        setMobileKey(null);
+        setOpenOnPath(null);
       }
     }
     document.addEventListener('pointerdown', dismiss);
@@ -85,7 +102,7 @@ export default function PublicNavbar({ landing = false }) {
       (expanded === 'profile' ? profileTrigger : exploreTrigger).current?.focus();
     } else if (mobileOpen) {
       event.preventDefault();
-      setMobileKey(null);
+      setOpenOnPath(null);
       mobileTrigger.current?.focus();
     }
   }
@@ -105,19 +122,19 @@ export default function PublicNavbar({ landing = false }) {
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget) && !document.querySelector('dialog[open]')) close(); }}
       className={`site-header navigation-header${landing ? ' landing-header' : ''}${scrolled ? ' is-scrolled' : ''}`}>
       <div className="frame navbar">
-        <Link to="/" className="brand-link" onClick={followLink} data-own-audio><Logo alt="NVIP home" /></Link>
+        <Link to="/" className="brand-link" onClick={followBrand} data-own-audio><Logo alt="NVIP home" /></Link>
         <div className="sound-nav-actions">
+          <NavLink to="/" end className="navigation-home" aria-label="Home" title="Home" onClick={followBrand} data-own-audio>
+            <House size={19} aria-hidden="true" />
+          </NavLink>
           <ThemeToggle /><SoundToggle />
           <button ref={mobileTrigger} className="menu-toggle" type="button"
-            onClick={() => { if (mobileOpen) close(); else setMobileKey(location.key); }}
+            onClick={() => setOpenOnPath(mobileOpen ? null : location.pathname)}
             aria-expanded={mobileOpen} aria-controls="site-navigation" aria-label={mobileOpen ? 'Close menu' : 'Open menu'}>
             {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
         <nav id="site-navigation" aria-label="Main navigation" className={`primary-navigation${mobileOpen ? ' is-open' : ''}`}>
-          <NavLink to="/" end className="navigation-home" aria-label="Home" title="Home" onClick={followLink} data-own-audio>
-            <House size={19} aria-hidden="true" />
-          </NavLink>
           {session && <NavLink to="/hub" end onClick={followLink} data-own-audio>Exploration Hub</NavLink>}
           <NavigationDisclosure id={exploreId} label={session ? 'Workspaces' : 'Explore'} trigger={exploreTrigger}
             active={Boolean(workspaceForPath(location.pathname)) || (session && location.pathname === '/methodology')}
@@ -130,7 +147,7 @@ export default function PublicNavbar({ landing = false }) {
                       <Icon aria-hidden="true" size={19} />{name}
                     </AccessLink>
                   ) : (
-                    <Link to={`/#destination-${key}`} onClick={followLink} aria-describedby={`menu-description-${key}`} data-own-audio>
+                    <Link to={`/#destination-${key}`} onClick={close} aria-describedby={`menu-description-${key}`}>
                       <Icon aria-hidden="true" size={19} />{name}
                     </Link>
                   )}
@@ -149,7 +166,7 @@ export default function PublicNavbar({ landing = false }) {
                   </li>
                 </ul>
               </div>
-            ) : <Link className="navigation-panel-secondary" to="/#destinations" onClick={followLink} data-own-audio>Browse all destinations</Link>}
+            ) : <Link className="navigation-panel-secondary" to="/#destinations" onClick={close}>Browse all destinations</Link>}
           </NavigationDisclosure>
           {!session && <NavLink to="/methodology" onClick={followLink} data-own-audio>About</NavLink>}
           <NavLink to="/accessibility" onClick={followLink} data-own-audio>Accessibility</NavLink>
@@ -168,7 +185,7 @@ export default function PublicNavbar({ landing = false }) {
           ) : (
             <>
               <NavLink to="/login" onClick={followLink} data-own-audio>Sign in</NavLink>
-              <Button to="/#accounts" onClick={followLink} data-own-audio>Get started</Button>
+              <Button to="/#accounts" onClick={close}>Get started</Button>
             </>
           )}
         </nav>

@@ -4,7 +4,8 @@ export function createNavigationHandler(playNavigation) {
   const handled = new WeakSet();
 
   return function onNavigationClick(event) {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || (event.button !== 0 && event.button !== -1 && event.button !== undefined) ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const link = event.currentTarget;
     if (link?.tagName !== 'A' || !link.hasAttribute('href') || link.hasAttribute('download') ||

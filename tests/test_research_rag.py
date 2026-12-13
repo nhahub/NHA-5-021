@@ -21,10 +21,15 @@ class ResearchContractTests(unittest.TestCase):
         cls.thread.join()
         cls.server.server_close()
 
+    def setUp(self):
+        account = patch("AI.request_access.get_user_for_token", return_value={"role":"researcher"})
+        account.start()
+        self.addCleanup(account.stop)
+
     def ask(self, body, mime="application/json"):
         conn = HTTPConnection("127.0.0.1", self.server.server_port, timeout=60)
         try:
-            conn.request("POST", ROUTE, body=body, headers={"Content-Type":mime})
+            conn.request("POST", ROUTE, body=body, headers={"Content-Type":mime, "Authorization":"Bearer fixture-researcher"})
             response=conn.getresponse()
             return response.status, json.loads(response.read())
         finally:

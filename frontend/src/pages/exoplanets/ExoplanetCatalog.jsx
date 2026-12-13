@@ -7,6 +7,7 @@ import { CatalogError, ScientificValue } from './ScientificValues.jsx';
 import { transitFields } from './science.js';
 import { useCatalogRequest } from './useCatalogRequest.js';
 import { useResearcherPresentation } from './useResearcherPresentation.js';
+import './exoplanets.css';
 
 function CatalogFilters({ filters, apply }) {
   function submit(event) {

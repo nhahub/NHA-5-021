@@ -23,11 +23,15 @@ export async function workspaceLink(page, name) {
   const sidebar = page.getByRole('navigation', { name: 'Workspace navigation', exact: true });
   const main = page.getByRole('navigation', { name: 'Main navigation' });
   const link = { name, exact: true };
+  if (name === 'Home') {
+    await page.getByRole('banner').getByRole('link', link).click();
+    return;
+  }
   if (['Exoplanet Explorer', 'Earth Observation', 'Research Center', 'Analytics & Insights', 'Behind the Science',
-    'Account and Settings', 'Accessibility and sound', 'Exploration Hub', 'Home'].includes(name)) {
+    'Account and Settings', 'Accessibility and sound', 'Exploration Hub'].includes(name)) {
     await openMainMenu(page);
     if (['Account and Settings', 'Accessibility and sound'].includes(name)) await main.getByRole('button', { name: 'Profile' }).click();
-    else if (!['Exploration Hub', 'Home'].includes(name)) await main.getByRole('button', { name: 'Workspaces' }).click();
+    else if (name !== 'Exploration Hub') await main.getByRole('button', { name: 'Workspaces' }).click();
     await main.getByRole('link', link).click();
   } else {
     const toolMenu = page.getByRole('button', { name: / tools$/, expanded: false });

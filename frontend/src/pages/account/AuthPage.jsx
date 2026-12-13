@@ -4,8 +4,12 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { AlertCircle, Compass, Eye, EyeOff, Telescope } from 'lucide-react';
 import { Button } from '../../components/common/primitives.jsx';
 import { roles } from '../../context/auth.js';
+import { useAuthPortal } from '../../context/authPortal.js';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useAudio } from '../../features/audio/context.js';
+import { audioEvents } from '../../features/audio/tones.js';
 import { ApiError } from '../../services/api.js';
+import { beginAuthVerificationPull } from './accretionExit.js';
 
 const registrationRejected = 'Could not create your account. Check your details and try again.';
 
@@ -21,6 +25,17 @@ const rolePresentation = {
 };
 
 function RoleChoice({ selectedRole, onChange }) {
+  function selectAdjacent(event) {
+    const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const radios = Array.from(event.currentTarget.form.elements.namedItem('role'));
+    const index = radios.indexOf(event.currentTarget);
+    const next = radios[(index + direction + radios.length) % radios.length];
+    event.preventDefault();
+    next.focus();
+    onChange(next.value);
+  }
+
   return (
     <fieldset className="auth-role-group">
       <legend>Choose an account type</legend>
@@ -32,7 +47,7 @@ function RoleChoice({ selectedRole, onChange }) {
               <label className="auth-role">
                 <input type="radio" name="role" value={key} checked={selectedRole === key}
                   aria-labelledby={`role-${key}-label`} aria-describedby={`role-${key}-description`}
-                  onChange={() => onChange(key)} />
+                  onKeyDown={selectAdjacent} onChange={() => onChange(key)} />
                 <span className="auth-role-icon"><Icon size={21} aria-hidden="true" /></span>
                 <span className="auth-role-label" id={`role-${key}-label`}>{label}</span>
                 <span className="auth-role-description" id={`role-${key}-description`}>{description}</span>
@@ -95,10 +110,12 @@ function validateCredentials(form, register) {
   return errors;
 }
 
-const credentialsRejected = 'Incorrect email or password. Please try again.';
+const credentialsRejected = 'Username or password is incorrect';
 
 function accountError(reason, register) {
-  if (reason instanceof ApiError && reason.status === undefined) return 'Could not connect. Check your internet connection and try again.';
+  if (reason instanceof ApiError && reason.status === undefined) {
+    return 'Could not connect. Check your internet connection and try again.';
+  }
   if (reason?.status === 429) return 'Too many attempts. Try again shortly.';
   if (!register && reason?.status === 401) return credentialsRejected;
   if (register && reason?.status === 409) return registrationRejected;
@@ -111,11 +128,14 @@ export default function AuthPage({ register = false }) {
   const [params, setParams] = useSearchParams();
   const { state } = useLocation();
   const navigate = useNavigate();
-  const { authenticate } = useAuth();
+  const { authenticate, capabilities } = useAuth();
+  const authPortal = useAuthPortal();
+  const audio = useAudio();
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState('');
   const [recoveryEmail, setRecoveryEmail] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
+  const [verificationEmail, setVerificationEmail] = useState('');
   const focusError = useRef(null);
   const roleKey = params.get('role');
   const selectedRole = Object.hasOwn(roles, roleKey) ? roleKey : 'explorer';
@@ -133,6 +153,7 @@ export default function AuthPage({ register = false }) {
 
   function editCredentials(event) {
     if (formError) setFormError('');
+    if (verificationEmail) setVerificationEmail('');
     if (recoveryEmail) setRecoveryEmail('');
     if (Object.keys(fieldErrors).length) setFieldErrors(validateCredentials(event.currentTarget.form, register));
   }
@@ -151,12 +172,26 @@ export default function AuthPage({ register = false }) {
     }
     const fields = Object.fromEntries(new FormData(form));
     setBusy(true);
+    const pull = beginAuthVerificationPull(authPortal?.layoutRef?.current, authPortal?.diskRef?.current);
+    const minPullDelay = new Promise((resolve) => window.setTimeout(resolve, 1300));
     try {
-      await authenticate(register ? 'register' : 'login', register
-        ? { name: fields.name, role: selectedRole, email: fields.email, password: fields.password }
-        : { email: fields.email, password: fields.password });
-      navigate(state?.from || '/hub', { replace: true });
+      const [result] = await Promise.all([
+        authenticate(register ? 'register' : 'login', register
+          ? { name: fields.name, role: selectedRole, email: fields.email, password: fields.password }
+          : { email: fields.email, password: fields.password }),
+        minPullDelay,
+      ]);
+      if (result.verificationRequired) {
+        await pull.revert();
+        setVerificationEmail(fields.email.trim());
+        return;
+      }
+      await pull.suckIn();
+      navigate(state?.from || '/hub', { replace: true, state: { openGuide: state?.openGuide === true } });
     } catch (reason) {
+      await minPullDelay;
+      await pull.revert();
+      audio?.play?.(audioEvents.warning);
       if (register && reason?.status === 409) setRecoveryEmail(fields.email.trim());
       setFormError(accountError(reason, register));
     } finally { setBusy(false); }
@@ -199,6 +234,13 @@ export default function AuthPage({ register = false }) {
             {showLoginRecovery && <p className="auth-recovery">{createAccount}</p>}
           </div>
         </div>}
+        {verificationEmail && <div className="auth-recovery">
+          <p role="status">{capabilities?.verificationMode === 'code' ? 'Check your email for a verification code.' : 'Check your email for a verification link, then sign in.'}</p>
+          {capabilities?.verificationMode === 'code' && <Link to="/account/verify" state={{ ...state, verificationEmail }}>Enter verification code</Link>}
+        </div>}
+        {!register && !verificationEmail && capabilities?.verificationMode === 'code' &&
+          <p className="auth-recovery"><Link to="/account/verify" state={state}>Enter verification code</Link></p>}
+        {!register && capabilities?.recovery && <p className="auth-recovery"><Link to="/account/recover" state={state}>Forgot password?</Link></p>}
         <Button className="auth-submit" type="submit" disabled={busy}>
           {register ? `Create ${roles[selectedRole].label} account` : 'Sign in'}
         </Button>

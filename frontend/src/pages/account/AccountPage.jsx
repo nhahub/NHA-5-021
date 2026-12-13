@@ -22,6 +22,17 @@ function formatError(error, fallback) {
 
 function AccountWorkspace({ session, signOut, updateSessionUser }) {
   const { state } = useLocation();
+  const { capabilities } = useAuth();
+  const [verification, setVerification] = useState('idle');
+  const verificationMethod = capabilities?.verificationMode;
+  async function resendVerification() {
+    if (verification === 'sending') return;
+    setVerification('sending');
+    try {
+      await submitWorkspace('/web/auth/send-verification', {});
+      setVerification('sent');
+    } catch { setVerification('error'); }
+  }
   const navigate = useNavigate();
   const returnTo = accountReturnTo(state?.returnTo);
   const roleKey = session?.role === 'researcher' ? 'researcher' : 'explorer';
@@ -137,9 +148,22 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
             </div>
             <span className="account-role-pill" data-role={roleKey}>
               <RoleIcon size={15} aria-hidden="true" />
-              {roleMeta?.label ?? 'Explorer'}
+              {roleMeta?.label ?? 'Student'}
             </span>
           </div>
+          {verificationMethod && session?.email_verified === false && (
+            <div className="account-role-note">
+              <div>
+                <p>{roleKey === 'researcher' ? 'Verify your email to unlock researcher tools.' : 'Verify your account email.'}</p>
+                <Button variant="secondary" onClick={resendVerification} disabled={verification === 'sending'}>
+                  {verification === 'sending' ? 'Sending…' : verificationMethod === 'code' ? 'Send verification code' : 'Send verification link'}
+                </Button>
+                {verificationMethod === 'code' && <p><Link to="/account/verify" state={{ verificationEmail: session.email }}>Enter verification code</Link></p>}
+                <p role="status">{verification === 'sent' ? (verificationMethod === 'code' ? 'Check your email for a verification code.' : 'Check your email for a verification link.')
+                  : verification === 'error' ? 'Verification email is unavailable. Try again later.' : ''}</p>
+              </div>
+            </div>
+          )}
           <p className="account-role-note">
             <Shield size={15} aria-hidden="true" />
             {roleMeta.description} Account roles are fixed at registration.

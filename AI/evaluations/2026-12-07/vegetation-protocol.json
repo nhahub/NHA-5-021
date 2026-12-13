@@ -1,0 +1,44 @@
+{
+  "purpose": "Frozen satellite transfer and artifact-control experiment on three geographic clusters. Annual land-cover maps are proxy labels and cannot qualify a release without independent acquisition-date labels.",
+  "areas": [
+    {
+      "id": "Sinop-Brazil",
+      "lon": -55.48,
+      "lat": -11.82,
+      "window": [
+        "06-01",
+        "08-31"
+      ]
+    },
+    {
+      "id": "Lusaka-Zambia",
+      "lon": 28.43,
+      "lat": -15.42,
+      "window": [
+        "06-01",
+        "08-31"
+      ]
+    },
+    {
+      "id": "Kafr-El-Sheikh-Egypt",
+      "lon": 30.91,
+      "lat": 31.13,
+      "window": [
+        "06-01",
+        "08-31"
+      ]
+    }
+  ],
+  "years": [
+    2020,
+    2023
+  ],
+  "selection": "One 7.68 km window per center, split into nine adjacent tiles. Pick least-cloudy Sentinel-2 L2A observation in the fixed three-month window each year, independent of predictions. Keep all windows even if there are no positive labels. Annual map agreement, classes and quality as in the 6 December regional protocol.",
+  "arms": [
+    "shipped registered vegetation",
+    "per-date ExtraTrees followed by map comparison",
+    "paired ExtraTrees direct directional change"
+  ],
+  "training": "Published city-cover training tiles only. All 20 real city pairs excluded from training. Fixed preprocessing, common production registration and inconclusive gate, seeds 41,42,43. Official preregistered promotion gates apply; results on reused city pairs are development diagnostics.",
+  "metrics": "Directional gain/loss precision, recall, micro directional F1 and stable false-positive rate, counting withheld pixels as misses; also answered-only, abstention by region, wall time; paired bootstrap geographic clusters, seed 20261207. Replay 20 city pairs and all lighting, tint, shadow, alignment, stable and edit controls. Raw RGB only. No water training."
+}

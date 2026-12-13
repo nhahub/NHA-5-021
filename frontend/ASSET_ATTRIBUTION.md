@@ -40,7 +40,7 @@ SHA-256 for dynamic-earthnet-2018.jpg is a95bca696a4a57e5de9ec765d8a5e19ccf57d04
 
 Music and recordings by Kevin MacLeod (Incompetech). Each publisher page links the recording by ISRC and explicitly offers it under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/legalcode.en). This grant allows copying, redistribution, and adaptation, including in the repository and on the website, with the creator credit, license link, and modification notice. NVIP displays these credits in the landing footer and Sound & Atmosphere. The licensed files retain track, creator, license, source, and modification tags.
 
-NVIP used MP3 source bytes from Incompetech's own downloads and prepared stereo 80 kbps Ogg Opus excerpts with level matching, light peak limiting where needed, and blended boundaries. Source spans include the overlapping audio used at the loop boundary.
+NVIP used MP3 source bytes from Incompetech's own downloads and prepared stereo 80 kbps Ogg Opus excerpts with level matching, light peak limiting where needed, and blended boundaries, plus matching stereo 96 kbps MP3 siblings (`*.mp3`) for Safari, iOS WebKit, and other browsers without Ogg Opus decoding. Source spans include the overlapping audio used at the loop boundary.
 
 | Original track and preview | Workspace | Local file | Source span | Loop length | Compressed bytes |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -49,4 +49,4 @@ NVIP used MP3 source bytes from Incompetech's own downloads and prepared stereo 
 | [Friday Morning](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100224) | Earth Observation | `friday-morning.ogg` | 0–101.35 s | 100.50 s | 1,019,380 |
 | [Backed Vibes (clean)](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100479) | Research Center and Analytics & Insights | `backed-vibes-clean.ogg` | 4.22–92.94 s | 88.54 s | 898,092 |
 
-Total compressed music under `public/audio/music/` is 3,781,777 bytes, 428,178 bytes larger than the seven superseded soundscapes. Behind the Science and Settings have no music.
+The four Ogg excerpts total 3,781,777 bytes. The four MP3 alternatives total 4,477,938 bytes. The browser selects a compatible recording for the active section.

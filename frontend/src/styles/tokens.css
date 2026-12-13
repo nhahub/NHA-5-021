@@ -70,20 +70,21 @@
 @layer tokens {
   :root[data-theme="light"] {
     color-scheme: light;
-    --deep-space: #e7ebf0;
-    --midnight: #f5f7fa;
-    --observatory: #edf0f4;
-    --orbital-border: #cdd5e0;
-    --control-border: #64758a;
-    --starlight: #182333;
-    --cosmic-dust: #526176;
-    --celestial-blue: #17589e;
-    --earth: #166657;
-    --research: #66419b;
-    --analytics: #805710;
-    --methodology: #3e5c78;
-    --success: #136446;
-    --warning: #805200;
-    --error: #a22d38;
+    /* Daylight Observatory & Atmospheric Nebula space palette */
+    --deep-space: #d7e4f8;
+    --midnight: #ebf2ff;
+    --observatory: #c8dafb;
+    --orbital-border: #82a0cf;
+    --control-border: #3d5d8f;
+    --starlight: #09152c;
+    --cosmic-dust: #26416d;
+    --celestial-blue: #1253bd;
+    --earth: #0b6454;
+    --research: #5d36ad;
+    --analytics: #794a04;
+    --methodology: #265985;
+    --success: #0c6e4e;
+    --warning: #8f5700;
+    --error: #a52432;
   }
 }

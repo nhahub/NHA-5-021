@@ -3,7 +3,13 @@ import test from 'node:test';
 import { createAudioEngine } from '../src/features/audio/engine.js';
 import { createNavigationHandler } from '../src/features/audio/navigation.js';
 import { defaultPreferences, readPreferences, storageKey, validatePreferences, writePreferences } from '../src/features/audio/preferences.js';
-import { soundscapeScope, soundscapes } from '../src/features/audio/soundscape.js';
+import {
+  decodeAudio,
+  preferredMusicUrl,
+  soundscapeScope,
+  soundscapes,
+  supportsOggOpus,
+} from '../src/features/audio/soundscape.js';
 import { audioEvents } from '../src/features/audio/tones.js';
 
 const enabled = { ...defaultPreferences, enabled: true };
@@ -188,11 +194,11 @@ test('music fetches only after explicit activation, continues across shared rout
   const [landing] = calls.sources;
   assert.equal(landing.loop, true);
   assert.equal(landing.started, true);
-  assert.deepEqual(calls.gains[0].ramps[0], [.024, 3.4]);
+  assert.deepEqual(calls.gains[0].ramps[0], [.017, 3.4]);
   engine.setScope('landing');
   engine.setPreferences({ ...enabled, effects: false, ambientVolume: 55 });
   assert.equal(calls.sources.length, 1);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.066, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.085 * .55, 2.12]);
   engine.setScope('exoplanets');
   await flushAudio();
   assert.equal(calls.sources.length, 2);
@@ -269,7 +275,7 @@ test('volume, readiness, rate limits, visibility and cleanup gate tones', async 
   assert.equal(engine.play(audioEvents.analysisComplete), true);
   const [first] = calls.oscillators;
   assert.equal(first.type, 'sine');
-  assert.ok(Math.abs(calls.gains[0].ramps[0][0] - 0.0225) < 1e-10);
+  assert.ok(Math.abs(calls.gains[0].ramps[0][0] - 0.072) < 1e-10);
   assert.equal(calls.gains[0].ramps[1][0], 0);
   assert.equal(engine.play(audioEvents.navigation), false);
   first.onended();
@@ -281,7 +287,7 @@ test('volume, readiness, rate limits, visibility and cleanup gate tones', async 
   assert.equal(engine.play(audioEvents.navigation), false);
   engine.setPreferences({ ...enabled, effectsVolume: 100 });
   assert.equal(engine.play(audioEvents.navigation), true);
-  assert.equal(calls.gains[1].ramps[0][0], 0.075);
+  assert.equal(calls.gains[1].ramps[0][0], 0.24);
   engine.setVisible(false);
   assert.equal(calls.oscillators[1].onended, null);
   assert.equal(calls.oscillators[1].disconnected, true);
@@ -310,12 +316,12 @@ test('ambient and effects are independent and master mute stops both immediately
   const [first] = calls.sources;
   assert.equal(first.started, true);
   assert.equal(first.loop, true);
-  assert.deepEqual(calls.gains[0].ramps[0], [.12 * .64, 3.4]);
+  assert.deepEqual(calls.gains[0].ramps[0], [.085 * .64, 3.4]);
   assert.equal(calls.contexts.length, 1);
   engine.setPreferences({ ...enabled, ambientVolume: 45 });
   await engine.activate();
   await engine.preview(audioEvents.selection);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.12 * .45, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.085 * .45, 2.12]);
   assert.equal(calls.requests.length, 1);
   engine.setPreferences({ ...enabled, ambient: false });
   assert.equal(first.disconnected, true);
@@ -430,9 +436,9 @@ test('science ducks an active soundscape, including a retiring track, and restor
   const elapsed = await engine.startSonification(owner, { frames: [{ frequency: 330 }], duration: 8, offset: 0, volume: .25 }, () => {});
   assert.equal(elapsed(), 0);
   assert.deepEqual(calls.gains[0].ramps.at(-1), [0, 2.12]);
-  assert.deepEqual(calls.gains[1].ramps.at(-1), [.024 * .08, 2.12]);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [.017 * .08, 2.12]);
   engine.stopSonification(owner);
-  assert.deepEqual(calls.gains[1].ramps.at(-1), [.024, 2.12]);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [.017, 2.12]);
   engine.dispose();
 });
 
@@ -447,18 +453,18 @@ test('one narration ducks music, releases the mix and yields to mute or scientif
   let stops = 0;
   const interrupt = () => { stops++; };
   assert.equal(engine.startNarration(first, interrupt), true);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024 * .08, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.017 * .08, 2.12]);
   assert.equal(engine.startNarration(second, interrupt), true);
   assert.equal(stops, 1);
   engine.stopNarration(first);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024 * .08, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.017 * .08, 2.12]);
   engine.stopNarration(second);
-  assert.equal(calls.gains[0].ramps.at(-1)[0], .024);
+  assert.equal(calls.gains[0].ramps.at(-1)[0], .017);
   engine.setPreferences({ ...enabled, effectsVolume: 0, speechVolume: 100 });
   assert.equal(engine.startNarration(first, interrupt, undefined, { silenceAmbient: true }), true);
   assert.deepEqual(calls.gains[0].ramps.at(-1), [0, 2.12]);
   engine.stopNarration(first);
-  assert.deepEqual(calls.gains[0].ramps.at(-1), [.024, 2.12]);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [.017, 2.12]);
   engine.setPreferences(enabled);
   engine.startNarration(first, interrupt);
   await engine.startSonification(second, { frames: [{ frequency: 330 }], duration: 8, offset: 0, volume: .25 }, () => {});
@@ -470,4 +476,207 @@ test('one narration ducks music, releases the mix and yields to mute or scientif
   assert.equal(stops, 3);
   assert.equal(engine.startNarration(first, interrupt), false);
   engine.dispose();
+});
+
+test('directional theme transform cue plays rising or falling triangle chime', async () => {
+  const { engine, calls, advance } = mockAudio();
+  engine.setPreferences(enabled);
+  assert.equal(await engine.press(audioEvents.themeTransform, true), true);
+  assert.equal(calls.oscillators.at(-1).type, 'triangle');
+  assert.equal(calls.oscillators.at(-1).frequencies[0][0], 320);
+  advance(90);
+  assert.equal(await engine.press(audioEvents.themeTransform, 'to-dark'), true);
+  assert.equal(calls.oscillators.at(-1).frequencies[0][0], 880);
+  engine.dispose();
+});
+
+test('silenceAmbient (ducked = 0) silences retiring crossfading tracks and restores on stop', async () => {
+  const { engine, calls } = mockAudio();
+  engine.setScope('hub');
+  engine.setPreferences(enabled);
+  await engine.activate();
+  await flushAudio();
+  engine.setScope('exoplanets');
+  await flushAudio();
+  // gains[0] is the retiring hub track; gains[1] is the incoming exoplanets track.
+  const owner = Symbol('companion-speech');
+  assert.equal(engine.startNarration(owner, () => {}, undefined, { silenceAmbient: true }), true);
+  assert.deepEqual(calls.gains[0].ramps.at(-1), [0, 2.12]);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [0, 2.12]);
+  engine.stopNarration(owner);
+  assert.deepEqual(calls.gains[1].ramps.at(-1), [.017, 2.12]);
+  engine.dispose();
+});
+
+test('muting and unmuting background music reuses the decoded track cache without re-fetching', async () => {
+  const { engine, calls } = mockAudio({ registry: { hub: asset } });
+  engine.setScope('hub');
+  engine.setPreferences(enabled);
+  await engine.activate();
+  await flushAudio();
+  assert.equal(calls.requests.length, 1);
+  assert.equal(calls.sources.length, 1);
+  engine.setPreferences({ ...enabled, ambient: false });
+  assert.equal(calls.sources[0].disconnected, true);
+  engine.setPreferences(enabled);
+  assert.equal(calls.requests.length, 1);
+  assert.equal(calls.sources.length, 2);
+  assert.equal(calls.sources[1].started, true);
+  engine.dispose();
+});
+
+test('concurrent explicit activate during a pending unlock still retries a failed track', async () => {
+  let finishResume;
+  let attempts = 0;
+  const { engine, calls } = mockAudio({
+    registry: { hub: asset },
+    resume: (ctx) => new Promise((resolve) => {
+      finishResume = () => { ctx.state = 'running'; resolve(); };
+    }),
+    load: async (url) => ({ ok: ++attempts > 1, arrayBuffer: async () => url }),
+  });
+  engine.setScope('hub');
+  engine.setPreferences(enabled);
+  const first = engine.activate();
+  finishResume();
+  await first;
+  await flushAudio();
+  assert.equal(attempts, 1);
+  assert.equal(calls.sources.length, 0);
+  // Simulate device suspension, then a non-explicit unlock followed by an explicit activate before resume completes.
+  calls.contexts[0].state = 'suspended';
+  calls.contexts[0].listeners.get('statechange')();
+  const nav = engine.navigate();
+  const explicit = engine.activate();
+  finishResume();
+  await Promise.all([nav, explicit]);
+  await flushAudio();
+  assert.equal(attempts, 2);
+  assert.equal(calls.sources.length, 1);
+  engine.dispose();
+});
+
+test('narrationOutput degrades cleanly if AudioContext is closed and recreated for the same media element', async () => {
+  const { engine, calls } = mockAudio();
+  engine.setPreferences(enabled);
+  await engine.activate();
+  const media = { volume: 1 };
+  const [firstContext] = calls.contexts;
+  firstContext.createMediaElementSource = () => ({ connect(target) { return target; } });
+  const owner = Symbol('starlight');
+  assert.equal(engine.startNarration(owner, () => {}, media), true);
+  engine.stopNarration(owner);
+  engine.dispose();
+  // Recreate a new context; narrationOutput must not try connecting the stale GainNode across contexts.
+  await engine.activate();
+  const secondContext = calls.contexts[1];
+  secondContext.createMediaElementSource = () => { throw new Error('already captured'); };
+  assert.equal(engine.startNarration(owner, () => {}, media), true);
+  assert.equal(media.volume, 0.3);
+  engine.dispose();
+});
+
+test('preferredMusicUrl selects MP3 for Safari/WebKit without Ogg Opus and Ogg Opus where supported', () => {
+  assert.equal(supportsOggOpus(() => ({ canPlayType: () => '' })), false);
+  assert.equal(supportsOggOpus(() => ({ canPlayType: () => 'probably' })), true);
+  assert.equal(preferredMusicUrl(soundscapes.landing, false), '/audio/music/almost-new.mp3');
+  assert.equal(preferredMusicUrl(soundscapes.landing, true), '/audio/music/almost-new.ogg');
+  assert.equal(preferredMusicUrl('/custom-fixture.ogg', false), '/custom-fixture.ogg');
+});
+
+test('decodeAudio supports both Promise-based and legacy Safari callback-only decodeAudioData', async () => {
+  const promiseResult = await decodeAudio({ decodeAudioData: (b) => Promise.resolve(b) }, 'promise-buf');
+  assert.equal(promiseResult, 'promise-buf');
+  const callbackResult = await decodeAudio({
+    decodeAudioData(bytes, ok) {
+      queueMicrotask(() => ok('cb:' + bytes));
+      return undefined;
+    },
+  }, 'safari-buf');
+  assert.equal(callbackResult, 'cb:safari-buf');
+});
+
+test('music loader automatically falls back from Ogg Opus to MP3 when decodeAudioData rejects a built-in track', async () => {
+  const { engine, calls } = mockAudio({
+    decode: async (url) => {
+      if (url.endsWith('.ogg')) throw new Error('EncodingError');
+      return url;
+    },
+  });
+  engine.setScope('landing');
+  engine.setPreferences(enabled);
+  await engine.activate();
+  await flushAudio();
+  assert.deepEqual(calls.requests.map((r) => r.url), ['/audio/music/almost-new.ogg', '/audio/music/almost-new.mp3']);
+  assert.equal(calls.sources.length, 1);
+  assert.equal(calls.sources[0].buffer, '/audio/music/almost-new.mp3');
+  engine.dispose();
+});
+
+test('a hung AudioContext.resume() re-issues resume inside a later user gesture instead of deadlocking', async () => {
+  let resolveSecond;
+  let attempts = 0;
+  const { engine, calls, advance } = mockAudio({
+    resume: (ctx) => {
+      attempts++;
+      if (attempts === 1) return new Promise(() => {});
+      return new Promise((resolve) => {
+        resolveSecond = () => { ctx.state = 'running'; resolve(); };
+      });
+    },
+  });
+  engine.setPreferences(enabled);
+  const first = engine.activate();
+  assert.equal(calls.resumes, 1);
+  advance(300);
+  const second = engine.activate();
+  assert.equal(calls.resumes, 2);
+  resolveSecond();
+  await first;
+  await second;
+  engine.dispose();
+});
+
+test('navigation handler accepts keyboard PointerEvent button -1 while rejecting middle/right clicks', () => {
+  let plays = 0;
+  const handle = createNavigationHandler(() => { plays++; });
+  handle(navigationClick('/hub', {}, { button: -1 }));
+  handle(navigationClick('/hub', {}, { button: 2 }));
+  handle(navigationClick('/hub', {}, { button: 1 }));
+  assert.equal(plays, 1);
+});
+
+test('browsers without Web Audio fall back to native HTMLAudioElement MP3 playback for background music', async () => {
+  const created = [];
+  const originalAudio = globalThis.Audio;
+  globalThis.Audio = class MockHtmlAudio {
+    constructor(src) {
+      this.src = src;
+      this.loop = false;
+      this.volume = 1;
+      this.paused = true;
+      created.push(this);
+    }
+    play() { this.paused = false; return Promise.resolve(); }
+    pause() { this.paused = true; }
+    removeAttribute() { this.src = ''; }
+    load() {}
+  };
+  try {
+    const engine = createAudioEngine({ getContext: () => undefined });
+    engine.setScope('landing');
+    engine.setPreferences(enabled);
+    await engine.activate();
+    assert.equal(engine.getStatus(), 'unsupported');
+    assert.equal(created.length, 1);
+    assert.equal(created[0].src, '/audio/music/almost-new.mp3');
+    assert.equal(created[0].loop, true);
+    assert.equal(created[0].paused, false);
+    engine.setPreferences({ ...enabled, ambient: false });
+    assert.equal(created[0].paused, true);
+    engine.dispose();
+  } finally {
+    if (originalAudio === undefined) delete globalThis.Audio;
+    else globalThis.Audio = originalAudio;
+  }
 });

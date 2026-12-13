@@ -54,8 +54,8 @@ export async function askResearchQuestion(question, signal, history = []) {
   try {
     const reply = await apiFetch(history.length ? '/research/conversations' : '/research/ask', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'omit',
+      headers: { 'Content-Type': 'application/json', 'X-NVIP-Request': '1' },
+      credentials: 'same-origin',
       body: JSON.stringify(history.length ? { question: question.trim(), history: history.slice(-4) } : { question: question.trim() }),
       signal: AbortSignal.any([signal, timeout]),
     });
@@ -67,6 +67,8 @@ export async function askResearchQuestion(question, signal, history = []) {
     let message = invalidReply;
     if (!error.status || error.status >= 500 || error.status === 404) {
       message = 'The research assistant is unavailable. Check that the backend is running and its research model files are installed, then try again.';
+    } else if (error.status === 401 || error.status === 403) {
+      message = 'Sign in with a verified researcher account to ask a research question.';
     } else if (error.status === 429) {
       message = 'Another research question is running. Wait a moment, then try again.';
     } else if ([400, 413, 415].includes(error.status)) {

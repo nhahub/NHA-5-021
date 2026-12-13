@@ -1,31 +1,55 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   max-inline-size: 100%;
+  color: var(--starlight);
   vertical-align: middle;
   border-radius: 0.55rem;
-  transition: background-color var(--interaction) var(--ease-interaction), border-color var(--interaction) var(--ease-interaction);
+  transition: color var(--interaction) var(--ease-interaction), filter var(--interaction) var(--ease-interaction),
+    text-shadow var(--interaction) var(--ease-interaction);
 }
 
-.brand-image {
-  display: block;
-  width: auto;
-  max-inline-size: 100%;
-  height: var(--brand-height, 2.2rem);
-  object-fit: contain;
+.brand-mark { flex: none; overflow: visible; transition: filter var(--interaction) var(--ease-interaction); }
+.brand-orbit-back, .brand-orbit-front { fill: none; stroke-width: 11; stroke-linecap: round; }
+.brand-orbit-back { stroke: color-mix(in srgb, var(--starlight) 30%, transparent); }
+.brand-orbit-front { stroke: var(--accent); }
+.brand-monogram {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand-body { fill: var(--celestial-blue); }
+
+.brand-text { display: grid; min-inline-size: 0; line-height: 1.2; }
+.brand strong,
+.brand-nvip-wordmark {
+  font: 700 1.375rem/1.1 var(--font-display);
+  letter-spacing: .11em;
+  color: var(--celestial-blue);
+  transition: text-shadow var(--interaction), color var(--interaction);
+}
+.brand small { font-size: .8125rem; color: var(--cosmic-dust); }
+.brand--primary { gap: var(--space-3); }
+.brand--primary strong { font-size: clamp(1.375rem, 1.15rem + .8vw, 1.875rem); }
+.brand--monochrome .brand-orbit-back { stroke: currentColor; opacity: .35; }
+.brand--monochrome .brand-orbit-front, .brand--monochrome .brand-body { stroke: currentColor; fill: currentColor; }
+
+/* Luminous blue cosmic glow on navbar/header brand hover */
+:is(a.brand-link, a.auth-brand, .brand):is(:hover, :focus-visible) .brand-mark,
+:is(a.brand-link, a.auth-brand):is(:hover, :focus-visible) .brand-mark {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, #53a9ff 90%, white))
+    drop-shadow(0 0 20px color-mix(in srgb, #388bff 65%, transparent));
 }
 
-.brand-image--compact {
-  height: clamp(1.95rem, 2.5vw, 2.35rem);
-}
-
-.brand-image--primary {
-  height: clamp(2.65rem, 4.2vw, 3.25rem);
-}
-
-/* The same transparent artwork keeps its tonal depth and blue accents on light surfaces. */
-html[data-theme="light"]:not([data-high-contrast="true"]) .brand-image {
-  filter: saturate(1.75) brightness(.43);
+:is(a.brand-link, a.auth-brand):is(:hover, :focus-visible) .brand strong,
+.brand:hover strong {
+  color: #84c5ff;
+  text-shadow:
+    0 0 12px rgb(92 174 255 / 92%),
+    0 0 26px rgb(56 139 255 / 68%);
 }
 
 [data-high-contrast="true"] .brand {
@@ -35,7 +59,5 @@ html[data-theme="light"]:not([data-high-contrast="true"]) .brand-image {
 }
 
 @media (max-width: 24rem) {
-  .navigation-header .brand-image--compact {
-    height: 1.75rem;
-  }
+  .navigation-header .brand strong { font-size: 1.05rem; }
 }

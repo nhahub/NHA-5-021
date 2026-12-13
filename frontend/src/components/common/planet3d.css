@@ -1,0 +1,44 @@
+.planet3d-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(circle at 60% 45%, #12284e 0%, #071226 62%, #030713 100%);
+}
+
+.planet3d-stage--orb {
+  background: radial-gradient(circle at 35% 30%, #162e57 0%, #091326 70%, #040914 100%);
+}
+
+.planet3d-stage--portal {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+}
+
+.planet3d-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 26%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(1px 1px at 28% 72%, rgb(175 215 255 / 70%), transparent),
+    radial-gradient(1.6px 1.6px at 42% 20%, rgb(255 255 255 / 80%), transparent),
+    radial-gradient(1px 1px at 19% 56%, rgb(255 240 190 / 65%), transparent),
+    radial-gradient(1.4px 1.4px at 88% 24%, rgb(255 255 255 / 76%), transparent),
+    radial-gradient(1px 1px at 82% 76%, rgb(165 210 255 / 68%), transparent);
+}
+
+.planet3d-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--card-motion) var(--ease-enter);
+}
+
+@media (hover: hover) {
+  .landing-portal-link:hover .planet3d-canvas {
+    transform: scale(1.03);
+  }
+}

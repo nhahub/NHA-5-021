@@ -1,0 +1,238 @@
+{
+  "en": {
+    "correct": 14,
+    "cases": 14,
+    "rows": [
+      {
+        "role": "student",
+        "question": "Can I upload two satellite images?",
+        "expected": "compare",
+        "actual": "compare",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Show me the satellite gallery",
+        "expected": "gallery",
+        "actual": "gallery",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Browse planet candidates",
+        "expected": "catalog",
+        "actual": "catalog",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Open the lunar mission simulator",
+        "expected": "student",
+        "actual": "student",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "Where can I plot stellar brightness over time?",
+        "expected": "lightcurves",
+        "actual": "lightcurves",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "Message my colleague",
+        "expected": "workspace",
+        "actual": "workspace",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "How do I rank a candidate for follow-up?",
+        "expected": "priority",
+        "actual": "priority",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "Where can I compare research papers?",
+        "expected": "papers",
+        "actual": "papers",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "Open scientific analytics",
+        "expected": "analytics",
+        "actual": "analytics",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "I want to build a dashboard",
+        "expected": "builder",
+        "actual": "builder",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "Open the assistant for a cited answer",
+        "expected": "assistant",
+        "actual": "assistant",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Go to the home hub",
+        "expected": "hub",
+        "actual": "hub",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Can I open private workspaces?",
+        "expected": null,
+        "actual": null,
+        "status": "unavailable",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "Open the light curve lab",
+        "expected": null,
+        "actual": null,
+        "status": "unavailable",
+        "passed": true
+      }
+    ]
+  },
+  "ar": {
+    "correct": 14,
+    "cases": 14,
+    "rows": [
+      {
+        "role": "student",
+        "question": "فين أقارن صورتين للأرض؟",
+        "expected": "compare",
+        "actual": "compare",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "عايز معرض صور الأقمار الصناعية",
+        "expected": "gallery",
+        "actual": "gallery",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "فين فهرس الكواكب المرشحة؟",
+        "expected": "catalog",
+        "actual": "catalog",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "افتح محاكي المهمات القمرية",
+        "expected": "student",
+        "actual": "student",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "أين أفتح منحنى الضوء للنجم؟",
+        "expected": "lightcurves",
+        "actual": "lightcurves",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "عايز أبعت رسالة لزميلي",
+        "expected": "workspace",
+        "actual": "workspace",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "كيف أرتب المرشحين حسب الأولوية؟",
+        "expected": "priority",
+        "actual": "priority",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "فين أقارن أوراق البحث؟",
+        "expected": "papers",
+        "actual": "papers",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "اعرض التحليلات العلمية",
+        "expected": "analytics",
+        "actual": "analytics",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "عايز أبني لوحة معلومات",
+        "expected": "builder",
+        "actual": "builder",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "researcher",
+        "question": "أريد إجابة بمراجع من المساعد",
+        "expected": "assistant",
+        "actual": "assistant",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "ارجع للرئيسية",
+        "expected": "hub",
+        "actual": "hub",
+        "status": "answered",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "هل أقدر أفتح مساحة الباحثين؟",
+        "expected": null,
+        "actual": null,
+        "status": "unavailable",
+        "passed": true
+      },
+      {
+        "role": "student",
+        "question": "افتح مختبر منحنيات الضوء",
+        "expected": null,
+        "actual": null,
+        "status": "unavailable",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -10,7 +10,7 @@ export default function SoundToggle() {
     : 'Enable master sound in sound settings to play music';
 
   return (
-    <button className="sound-toggle" type="button" aria-label="Background music" aria-pressed={playing}
+    <button data-own-audio="" className="sound-toggle" type="button" aria-label="Background music" aria-pressed={playing}
       disabled={!preferences.enabled} title={title} onClick={() => update({ ambient: !preferences.ambient })}>
       <Icon size={19} aria-hidden="true" />
     </button>

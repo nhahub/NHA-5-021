@@ -11,7 +11,7 @@ test('pre-registration dialogs explicitly list Explorer inclusions, Researcher e
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' });
   await page.goto('/');
 
-  await page.getByRole('button', { name: 'Learn more about the Explorer role' }).click();
+  await page.getByRole('button', { name: 'Learn more about the Student role' }).click();
   const dialog = page.locator('dialog[open]');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading', { name: 'Your access' })).toBeVisible();
@@ -27,7 +27,7 @@ test('pre-registration dialogs explicitly list Explorer inclusions, Researcher e
   await page.getByRole('button', { name: 'Learn more about the Researcher role' }).click();
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('heading', { name: 'Included Researcher access' })).toBeVisible();
-  await expect(dialog.getByText('All Explorer capabilities')).toBeVisible();
+  await expect(dialog.getByText('All Student capabilities')).toBeVisible();
   await expect(dialog.getByText('Both Scientific Literature modes')).toBeVisible();
   await expect(dialog.getByText('Dashboard Builder and CSV/Parquet workflows')).toBeVisible();
   expect((await auditDialog(page)).violations.map(({ id }) => id)).toEqual([]);

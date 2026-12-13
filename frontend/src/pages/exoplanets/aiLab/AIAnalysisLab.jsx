@@ -12,6 +12,7 @@ import AccessLink, { LockMark } from '../../../features/access/AccessLink.jsx';
 import { analyzeError, loadCandidate } from './analysisApi.js';
 import MeasurementForm from './MeasurementForm.jsx';
 import ModelEvaluation from './ModelEvaluation.jsx';
+import '../exoplanets.css';
 import './aiLab.css';
 
 const ImageForm = lazy(() => import('./ImageForm.jsx'));
