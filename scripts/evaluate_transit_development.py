@@ -9,6 +9,8 @@ from time import perf_counter
 import numpy as np
 import pandas as pd
 import sklearn
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import average_precision_score
@@ -79,6 +81,13 @@ def macro_average_precision(missions, labels, scores):
 
 
 def estimator(kind, hyperparameters, seed):
+    if kind == "pca_logistic":
+        return make_pipeline(
+            SimpleImputer(strategy="median", add_indicator=True, keep_empty_features=True),
+            StandardScaler(),
+            PCA(n_components=hyperparameters["variance"], svd_solver="full"),
+            LogisticRegression(C=hyperparameters["C"], class_weight="balanced", max_iter=3000),
+        )
     if kind == "catalog_svm":
         model = SVC(gamma="scale", class_weight="balanced", **hyperparameters)
     elif kind in {"shape_boosting", "morphology_boosting"}:

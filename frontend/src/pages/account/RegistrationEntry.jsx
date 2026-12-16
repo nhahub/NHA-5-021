@@ -30,7 +30,7 @@ export default function RegistrationEntry() {
     <p>Registration requires an email address that isn’t already in use. Your existing account keeps its role.</p>
     {error && <p role="alert">{error}</p>}
     <div className="actions">
-      <Button onClick={confirmSignOut} disabled={busy}>{busy ? 'Signing out…' : 'Sign out and continue'}</Button>
+      <Button variant="secondary" className="sign-out" onClick={confirmSignOut} disabled={busy}>{busy ? 'Signing out…' : 'Sign out and continue'}</Button>
       <Button to={accountReturnTo(state?.returnTo)} variant="secondary">Keep my session</Button>
     </div>
   </section>;

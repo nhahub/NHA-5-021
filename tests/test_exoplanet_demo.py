@@ -1,3 +1,4 @@
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 from unittest.mock import patch
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 import numpy as np
 from PIL import Image
@@ -28,7 +29,10 @@ class ExoplanetDemoTests(unittest.TestCase):
             index = b"<title>NVIP React</title>"
             (frontend / "index.html").write_bytes(index)
             (frontend / "assets").mkdir()
-            (frontend / "assets" / "demo.js").write_text("export {};", encoding="utf-8")
+            script = b"export {};" * 100
+            asset = frontend / "assets" / "demo-123AbCd_.js"
+            asset.write_bytes(script)
+            asset.with_suffix(".js.gz").write_bytes(gzip.compress(script))
             music = frontend / "audio" / "music"
             music.mkdir(parents=True)
             (music / "track.ogg").write_bytes(b"OggS-test")
@@ -49,8 +53,16 @@ class ExoplanetDemoTests(unittest.TestCase):
                     for route in ("/", "/exoplanets/catalog", "/earth/change-detection"):
                         with urlopen(origin + route, timeout=5) as response:
                             self.assertEqual(response.read(), index)
-                    with urlopen(origin + "/assets/demo.js", timeout=5) as response:
-                        self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                            self.assertEqual(response.headers["Cache-Control"], "no-store")
+                    script_url = origin + "/assets/" + asset.name
+                    for accept, encoding in [("br, gzip", "gzip"), ("gzip;q=0, br", None), ("identity", None)]:
+                        with urlopen(Request(script_url, headers={"Accept-Encoding": accept}), timeout=5) as response:
+                            self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                            self.assertEqual(response.headers["Cache-Control"], "public, max-age=31536000, immutable")
+                            self.assertEqual(response.headers["Vary"], "Accept-Encoding")
+                            self.assertEqual(response.headers["Content-Encoding"], encoding)
+                            received = response.read()
+                            self.assertEqual(gzip.decompress(received) if encoding else received, script)
                     with urlopen(origin + "/audio/effects/selection.mp3", timeout=5) as response:
                         self.assertEqual(response.headers.get_content_type(), "audio/mpeg")
                         self.assertEqual(response.read(), click)
@@ -66,7 +78,7 @@ class ExoplanetDemoTests(unittest.TestCase):
                         rows = json.load(response)["results"]
                         self.assertTrue(rows)
                         self.assertTrue(all(row["mission"] == "TESS" for row in rows))
-                    for route in ("/api/unknown", "/audio/effects/missing.mp3", "/assets/missing.js", "/audio/music/missing.ogg",
+                    for route in ("/api/unknown", "/audio/effects/missing.mp3", "/assets/missing.js", "/assets/" + asset.name + ".gz", "/audio/music/missing.ogg",
                                   "/audio/narration/missing.mp3", "/audio/unlisted.mp3",
                                   "/audio/narration/../../../outside.mp3"):
                         with self.assertRaises(HTTPError) as error:

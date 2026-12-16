@@ -37,16 +37,16 @@ export function MethodologyMethods({ researcher }) {
     </div>
     <article className="methods-panel methods-satellite">
       <h3>Satellite change detection</h3>
-      <p>The service accepts ordered RGB images of the same footprint with matching dimensions and an optional valid-pixel mask. Alignment is the submitter’s responsibility. The models return directional vegetation and water masks. Water thresholds were chosen on validation locations.</p>
+      <p>Choose two images of the same area in date order. The service can resize images and check alignment. You can mask unusable pixels. The model estimates vegetation gain and loss. Water change remains inconclusive, and visible differences alone cannot establish construction or demolition.</p>
       <p>Low offline overlap limits interpretation to exploratory inspection. Predicted masks require human review and independent evidence for scientific confirmation.</p>
       <div className="methods-table-wrap" tabIndex={0} role="region" aria-label="Scrollable satellite evaluation table">
         <table className="methods-table">
-          <caption>Offline DynamicEarthNet test evidence by release</caption>
+          <caption>Historical DynamicEarthNet test results by release</caption>
           <thead><tr><th scope="col">Release</th><th scope="col">Test pairs</th><th scope="col">Mean change IoU</th><th scope="col">Water threshold</th></tr></thead>
           <tbody>
             <tr><th scope="row">{earth.benchmark.model} · historical</th><td>{earth.benchmark.pairs}</td><td>{percent(earth.benchmark.meanIou, 1)}</td><td>Original rule</td></tr>
             {earth.modelReleases.releases.map(({ id, evaluation }) => <tr key={id}>
-              <th scope="row">{id}{id === earth.modelReleases.default ? ' · repository default' : ''}</th>
+              <th scope="row">{id}{id === earth.modelReleases.default ? ' · historical default' : ''}</th>
               {evaluation ? <><td>{evaluation.pairs}</td><td>{percent(evaluation.meanIou, 1)}</td><td>{evaluation.waterThreshold}</td></>
                 : <td colSpan={3}>No verified evaluation available for this release.</td>}
             </tr>)}

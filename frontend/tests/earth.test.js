@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { classes, comparisonError, createBody, maxFiles, runChange, validateChange } from '../src/pages/earth/changeApi.js';
+import { assessedCover, classes, comparisonError, createBody, maxFiles, runChange, validateChange } from '../src/pages/earth/changeApi.js';
 import { resultCsv, resultExport } from '../src/pages/earth/exports.js';
 import { referencePair } from '../src/pages/earth/observations.js';
 import { fileFormat, inputError, inspectFile, revealClip, swapInputs } from '../src/pages/earth/uploads.js';
@@ -20,6 +20,20 @@ const fixture = {
   net: { vegetation: { percentage_points: -25, direction: 'loss' }, water: { percentage_points: 0, direction: 'stable' } },
   overlay_png: image('png'), mask_png: image('png'), previews: { before: image('jpeg'), after: image('jpeg') },
 };
+
+test('withheld water never appears as measured zero in the legend or downloads', () => {
+  const result = { ...fixture, water_assessment: 'inconclusive' };
+  const { layers, transitions } = assessedCover(result);
+  assert.deepEqual(layers, ['vegetation']);
+  assert.deepEqual(transitions.map(([key]) => key), ['vegetation_gain', 'vegetation_loss']);
+  const report = resultExport({ result });
+  assert.equal(report.water_assessment, 'inconclusive');
+  assert.equal(report.net.water, undefined);
+  assert.equal(report.changes.water_loss, undefined);
+  assert.match(resultCsv(result), /water_assessment,inconclusive/);
+  assert.doesNotMatch(resultCsv(result), /net_water|water_gain|water_loss/);
+  assert.equal(assessedCover(fixture).transitions.length, 4);
+});
 
 test('reference pair has exact original bytes and dates', async () => {
   for (const [role, year] of [['before', '2018'], ['after', '2019']]) {

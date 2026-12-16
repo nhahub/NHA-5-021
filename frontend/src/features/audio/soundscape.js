@@ -224,7 +224,9 @@ export function createAtmosphere(fetchAudio = globalThis.fetch.bind(globalThis),
     if (elementVoice?.url === url) {
       elementVoice.audio.volume = Math.max(0, Math.min(1, level));
       if (level > 0 && elementVoice.audio.paused) {
-        void Promise.resolve(elementVoice.audio.play()).catch(() => {
+        const resuming = elementVoice;
+        void Promise.resolve(resuming.audio.play()).catch(() => {
+          if (resuming !== elementVoice) return;
           failed.add(url);
           reportFailure(url);
           releaseElement();
@@ -292,10 +294,10 @@ export function createAtmosphere(fetchAudio = globalThis.fetch.bind(globalThis),
     pending = request;
     const primaryUrl = preferredMusicUrl(url);
     try {
-      const primaryBytes = await fetchBytes(primaryUrl, controller.signal);
-      if (pending !== request || controller.signal.aborted) return;
       let buffer;
       try {
+        const primaryBytes = await fetchBytes(primaryUrl, controller.signal);
+        if (pending !== request || controller.signal.aborted) return;
         buffer = await decodeAudio(context, primaryBytes);
       } catch (decodeError) {
         const altUrl = primaryUrl === url ? fallbackMusicUrl(url) : null;

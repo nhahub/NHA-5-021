@@ -1,0 +1,15 @@
+{
+  "signals_sha256": "7d0fb09c3ac8083a7d599968cf4cb19b6ca890716ac60110e105362d12a495c1",
+  "verified_arrays": 2208,
+  "quarantined": 6,
+  "unresolved": 715,
+  "scored_star_overlap": 0,
+  "scored_array_overlap": 0,
+  "development_sha256": "afdaf3efa54e789663f1385f05374a673610b6e5dbcc3f9add3a95a55452940b",
+  "protocol_sha256": "fba94d3972a34f0c42ab8c315ce088a296e041b5fdd388c8ee2b95897ed7d60b",
+  "identity_sha256": "639e970da9a0a5551a037ea89c61324fe5d9cfca9975c870db6926167e40f0e7",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "folds_sha256": "cfb0daab2f7d1f3cc0371a34faf3c650efb2ef6c860dff23f85f506f482e2e54",
+  "views_sha256": "7df6ab58083aba19fe6a8803da3aa0c00798f003be6ea5add000117f5df2ca74"
+}

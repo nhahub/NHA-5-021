@@ -1,0 +1,48 @@
+{
+  "archive": "1YAUrUp3QtZ6VMM1nSuqOjveIVO9ADOY1",
+  "bytes": 10959772884,
+  "groups": {
+    "S2Looking/val/label1": {
+      "count": 500,
+      "start": 10431034143,
+      "end_exclusive": 10431883509,
+      "sha256": "52f3ea1eb39e115cf4852f0621b9fdf42be80fb3023c27db5c4b3cc7f9952e77",
+      "files_digest": "22f00e2744e8546b9ecb60a759ea26910821e57cad311f808412c92d7237d1e8"
+    },
+    "S2Looking/val/label2": {
+      "count": 500,
+      "start": 10956362338,
+      "end_exclusive": 10956847807,
+      "sha256": "277d4855f10fabdd5ba4259342effe13fb868f0c3a661b65c27b7bf60105e14a",
+      "files_digest": "be00f01e71ebd95f4ff5ac27a09b19fb5fc010714e070d984f0e8ee890663964"
+    },
+    "S2Looking/val/label": {
+      "count": 500,
+      "start": 10430091552,
+      "end_exclusive": 10431034143,
+      "sha256": "e802d65f679e275189252e0a5adaccf89bec634faad94d1426168095760dbed8",
+      "files_digest": "807cce63ede464347b7d44ee1095d94231fabec6b79aa3203bc7cf2302e54125"
+    },
+    "S2Looking/train/label1": {
+      "count": 3500,
+      "start": 6175294512,
+      "end_exclusive": 6180920231,
+      "sha256": "2acf98d58796813cf0d646ad5a3e77e3b2d9a95eb2ffb6b97172307dcc122316",
+      "files_digest": "9ad85edde6f1653efea06cd3f113bfc0d002d6426175e2f046a61c4d7d68fbc3"
+    },
+    "S2Looking/train/label2": {
+      "count": 3500,
+      "start": 9858551248,
+      "end_exclusive": 9862260787,
+      "sha256": "514eeed5ecbbbe5a4550ff854720e9bb17e7f5f0b9a0afe271b8434b94e4a91b",
+      "files_digest": "6096abcc385501be8496f32d151ebd27c84c003b33c31fa506dd8d36f3eef475"
+    },
+    "S2Looking/train/label": {
+      "count": 3500,
+      "start": 6168621825,
+      "end_exclusive": 6175294512,
+      "sha256": "7b3d7740bdce628b5a38301ccf88877e6a66e72be79d8f1e250252cabd1ef304",
+      "files_digest": "5f99b1c594b51ef3e93d36f2cc187f5d677e90b5c42abac986ae202f58895ac3"
+    }
+  }
+}

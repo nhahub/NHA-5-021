@@ -1,0 +1,13 @@
+# Optional HTTPS endpoint. Only the authenticated reader is available to Azure.
+{$NVIP_PAPER_HOST} {
+    @reader path /api/research/papers /api/research/paper-sync /api/research/passage /api/research/evidence
+    handle @reader {
+        request_body {
+            max_size 64KB
+        }
+        reverse_proxy 127.0.0.1:8791
+    }
+    handle {
+        respond 404
+    }
+}

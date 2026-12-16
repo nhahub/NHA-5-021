@@ -54,7 +54,9 @@ async function checked(url,init={},request=fetch) {
     const retry=response.headers.get('Retry-After');
     const delay=/^\d+$/.test(retry||'')?Number(retry):Math.max(0,(Date.parse(retry)-Date.now())/1000);
     const err=Error('Source HTTP '+response.status);
-    err.retrySeconds=Math.min(86400,Math.max(60,Number.isFinite(delay)?delay:900)); throw err;
+    err.status=response.status;
+    err.retrySeconds=Math.min(2147483647,Math.max(60,Number.isFinite(delay)?Math.ceil(delay):900));
+    throw err;
   }
   return response;
 }
@@ -72,6 +74,15 @@ export async function sourcePage(source,date,cursor,contact,request=fetch) {
     {verb:'ListRecords',metadataPrefix:'arXiv',set:collections[source],from:date,until:date});
   return arxivPage(source,await (await checked(url,{},request)).text());
 }
+function throttled(error) {
+  return error.status===429 || error.status===503;
+}
+async function deferCrossref(sql,error) {
+  // Invalidate any in-flight page commit so it cannot clear the provider's cooldown.
+  await sql(`UPDATE nvip.harvest SET last_error='Crossref temporarily unavailable',
+    revision=revision+1,retry_after=greatest(retry_after,now()+make_interval(secs=>$1))
+    WHERE source='crossref-updates'`,[error.retrySeconds]);
+}
 export async function refresh(sql,now=new Date(),fetchPage=sourcePage,sources=Object.keys(collections),maxPages=8) {
   const yesterday=day(now.getTime()-86400000);
   for(const source of sources) {
@@ -86,6 +97,10 @@ export async function refresh(sql,now=new Date(),fetchPage=sourcePage,sources=Ob
           [source,state.revision,JSON.stringify(data.records),data.next||null,Boolean(data.restart)]);
         if(!commit.ok) break;
       } catch(err) {
+        if(source==='crossref-updates' && throttled(err)) {
+          await deferCrossref(sql,err);
+          break;
+        }
         await sql("UPDATE nvip.harvest SET last_error=$2,retry_after=now()+make_interval(secs=>$3) WHERE source=$1 AND revision=$4",
           [source,'Metadata source temporarily unavailable',err.retrySeconds||900,state.revision]);
         break;
@@ -137,11 +152,17 @@ export async function crossref(sql,contact,now=new Date(),request=fetch) {
   await refresh(sql,now,(s,d,c)=>sourcePage(s,d,c,contact,request),['crossref-updates'],4);
   const pending=await sql("SELECT doi FROM nvip.papers WHERE doi IS NOT NULL GROUP BY doi HAVING max(crossref_checked) IS NULL OR max(crossref_checked)<now()-interval '30 days' ORDER BY max(crossref_checked) ASC NULLS FIRST,doi LIMIT 4");
   for(const {doi} of pending) {
+    const [state]=await sql("SELECT 1 AS ready FROM nvip.harvest WHERE source='crossref-updates' AND (retry_after IS NULL OR retry_after<=now())");
+    if(!state) break;
     try {
-      const res=await request(metadataURL('/'+encodeURIComponent(doi),{},contact),{signal:AbortSignal.timeout(15000)});
-      if(res.status===429||res.status===503) break;
-      if(res.status===404) {await sql('UPDATE nvip.papers SET crossref_checked=now() WHERE doi=$1',[doi]);continue;}
-      if(!res.ok) continue;
+      let res;
+      try {
+        res=await checked(metadataURL('/'+encodeURIComponent(doi),{},contact),{},request);
+      } catch(error) {
+        if(error.status!==404) throw error;
+        await sql('UPDATE nvip.papers SET crossref_checked=now() WHERE doi=$1',[doi]);
+        continue;
+      }
       const work=(await res.json()).message;
       if(normalizeDOI(work?.DOI)!==doi||!work.indexed?.['date-time']||!clear(work.title?.[0])) continue;
       // Initial reconciliation also retrieves corrections that predate the pilot's daily feed.
@@ -161,8 +182,21 @@ export async function crossref(sql,contact,now=new Date(),request=fetch) {
         rights:list(work.license).map(l=>l.URL).filter(Boolean).join(' '),withdrawn:list(relation['is-retracted-by']).length>0,relation,authors,abstract:''};
       await sql('SELECT nvip.record_paper(item) FROM jsonb_array_elements($1::jsonb) AS batch(item)',[JSON.stringify([row,...notices,...noticeRows(work)])]);
       await sql('UPDATE nvip.papers SET crossref_checked=now() WHERE doi=$1',[doi]);
-    } catch(error) { if(error.status===429||error.status===503) break; }
+    } catch(error) {
+      if(throttled(error)) {
+        await deferCrossref(sql,error);
+        break;
+      }
+    }
   }
+}
+// Remove English request framing only at the start. Scientific terms keep AND semantics.
+function paperTopic(query) {
+  const prompt = query.replace(/[?.!]+$/, '').trim();
+  const request = /^(?:(?:please|(?:can|could|would) you)\s+)*(?:find|show(?: me)?|search for|list|recommend|retrieve|i(?: am|'m) looking for|are there(?: any)?)\s+/i;
+  const publications = /^(?:(?:any|some)\s+)?(?:research\s+)?(?:papers?|articles?|publications?|studies)(?:\s+(?:on|about|concerning|related to)\b\s*|$)/i;
+  const afterRequest = prompt.replace(request, '');
+  return publications.test(afterRequest) ? afterRequest.replace(publications, '').trim() : prompt;
 }
 export async function lookup(sql,url) {
   const p=url.searchParams, raw=p.get('id'), id=normalizeDOI(raw)||raw, q=(p.get('q')||'').trim();
@@ -170,12 +204,21 @@ export async function lookup(sql,url) {
   if(p.has('id') && (!id||p.size!==1) || !id&&!q || q.length>500 || (id||'').length>300) throw new HttpError(400,'Enter one paper identifier or a search query.');
   const limit=integer(p.get('limit')??10,1,20),offset=integer(p.get('offset')??0,0,10000);
   if(offset+limit>10000) throw new HttpError(400,'Refine your search.');
+  const topic=paperTopic(q);
+  if(!id && !topic) return {results:[],next_offset:null};
   const rows=await sql(`SELECT coalesce(p.doi,p.source||':'||p.source_id) AS id,p.doi,p.title,left(p.published,10) AS "publicationDate",p.url,
     p.source AS provenance,p.rights,p.abstract,p.authors,p.relation,p.venue,p.source_updated AS "updatedDate"
-    FROM nvip.paper_search p WHERE ($1::text IS NULL OR p.doi=$1 OR $1=ANY(p.aliases))
+    FROM nvip.paper_search p
+    CROSS JOIN LATERAL (SELECT
+      setweight(to_tsvector('english',p.alternate_titles),'A') ||
+      setweight(to_tsvector('english',p.authors::text),'B') ||
+      setweight(to_tsvector('english',p.abstract),'C') AS document) ranked
+    CROSS JOIN (SELECT plainto_tsquery('english',$6) AS terms) search
+    WHERE ($1::text IS NULL OR p.doi=$1 OR $1=ANY(p.aliases))
     AND ($2='' OR $2=ANY(p.aliases) OR p.doi=$3::text OR
-      to_tsvector('english',p.alternate_titles||' '||p.authors::text||' '||p.abstract) @@ plainto_tsquery('english',$2))
-    ORDER BY p.published DESC NULLS LAST,p.source,p.source_id LIMIT $4 OFFSET $5`,[id,q,normalizeDOI(q),limit+1,offset]);
+      ranked.document @@ search.terms)
+    ORDER BY ($2=ANY(p.aliases) OR coalesce(p.doi=$3,false)) DESC,
+      ts_rank(ranked.document,search.terms) DESC,p.published DESC NULLS LAST,p.source,p.source_id LIMIT $4 OFFSET $5`,[id,q,normalizeDOI(q)||normalizeDOI(topic),limit+1,offset,topic]);
   if(id&&!rows.length) throw new HttpError(404,'Unknown paper.');
   const sources={ntrs:'NASA STI Compliance and Distribution Services',arxiv:'arXiv',crossref:'Crossref'};
   const format=row=>({...row,institution:sources[row.provenance],sourceType:'Publication metadata'});

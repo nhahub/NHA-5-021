@@ -1,0 +1,460 @@
+{
+ "development_only": true,
+ "device": "cuda",
+ "torch": "2.7.1+cu118",
+ "steps": 480,
+ "manifest": "a8c2e6292156ced3acdc59c92ba16dc676c1b312748f60611069ad34130bce7a",
+ "train": [
+  "From1994To1999_10",
+  "From1992To2019_10",
+  "From1997To2017_10",
+  "From2006To2019_10",
+  "From1993To2019_10",
+  "From1998To2017_10",
+  "From2002To2015_10",
+  "From1996To2017_10",
+  "From1999To2010_10",
+  "From2000To2011_10",
+  "From1993To2011_10",
+  "From2004To2008_10",
+  "From1996To2010_10",
+  "From2004To2018_10",
+  "From2002To2018_10",
+  "From1996To2001_10",
+  "From2000To2015_10",
+  "From1993To2003_10",
+  "From1990To2007_10",
+  "From1990To2009_10",
+  "From1994To2013_10",
+  "From2002To2017_10",
+  "From1990To2003_10",
+  "From1999To2013_10",
+  "From1996To2009_10",
+  "From2007To2020_10",
+  "From1997To2011_10",
+  "From2006To2017_10",
+  "From1993To2002_10",
+  "From1993To2000_10",
+  "From1990To2005_10",
+  "From1990To2017_10",
+  "From1993To2010_10",
+  "From1996To2008_10",
+  "From2004To2020_10",
+  "From2008To2020_10",
+  "From1999To2018_11",
+  "From1990To2005_11",
+  "From2004To2019_11",
+  "From1993To1996_11",
+  "From1992To2004_11",
+  "From2006To2013_11",
+  "From2001To2011_11",
+  "From2001To2013_11",
+  "From2003To2014_11",
+  "From1990To2008_11",
+  "From1993To2008_11",
+  "From1998To2017_11",
+  "From1993To2019_11",
+  "From1993To2006_11",
+  "From1994To2018_11",
+  "From2002To2014_11",
+  "From1990To2010_11",
+  "From2001To2015_11",
+  "From2000To2011_11",
+  "From2008To2019_11",
+  "From1993To2004_11",
+  "From1992To2001_11",
+  "From1997To2019_11",
+  "From1999To2009_11",
+  "From1996To2017_11",
+  "From1993To2005_11",
+  "From2004To2015_11",
+  "From1999To2013_11",
+  "From2005To2016_11",
+  "From1996To2011_11",
+  "From1996To2019_11",
+  "From2001To2019_11",
+  "From1990To2016_11",
+  "From1994To2019_11",
+  "From2006To2019_11",
+  "From1992To2005_11",
+  "From2006To2013_12",
+  "From1990To1997_12",
+  "From1990To2016_12",
+  "From1994To2013_12",
+  "From1994To2007_12",
+  "From1998To2016_12",
+  "From1993To2004_12",
+  "From2003To2010_12",
+  "From1993To2018_12",
+  "From2005To2020_12",
+  "From2003To2018_12",
+  "From2002To2019_12",
+  "From2002To2018_12",
+  "From2000To2008_12",
+  "From1994To2014_12",
+  "From1990To2018_12",
+  "From2000To2020_12",
+  "From1998To2015_12",
+  "From1993To2015_12",
+  "From1997To2008_12",
+  "From2005To2019_12",
+  "From2004To2008_12",
+  "From1996To2017_12",
+  "From1992To2005_12",
+  "From1993To2008_12",
+  "From1997To2018_12",
+  "From1999To2010_12",
+  "From1996To2007_12",
+  "From1997To2007_12",
+  "From2004To2018_12",
+  "From2000To2014_12",
+  "From1992To2017_12",
+  "From1990To1998_12",
+  "From1996To2014_12",
+  "From1997To2020_12",
+  "From2001To2014_12"
+ ],
+ "validation": [
+  "From1996To2018_00",
+  "From1992To1998_00",
+  "From2008To2019_00",
+  "From1990To2013_00",
+  "From1996To2011_00",
+  "From1990To2016_00",
+  "From1999To2009_00",
+  "From2002To2014_00",
+  "From1994To2006_00",
+  "From1998To2010_00",
+  "From1997To2013_00",
+  "From1992To2017_00",
+  "From1993To2007_01",
+  "From2003To2018_01",
+  "From2003To2017_01",
+  "From1990To2008_01",
+  "From1990To1993_01",
+  "From2009To2020_01",
+  "From1990To1997_01",
+  "From1999To2014_01",
+  "From1998To2005_01",
+  "From1997To2020_01",
+  "From1999To2018_01",
+  "From1996To2018_01",
+  "From1998To2015_02",
+  "From2004To2016_02",
+  "From2009To2020_02",
+  "From2001To2015_02",
+  "From1998To2011_02",
+  "From1998To2018_02",
+  "From1996To2013_02",
+  "From2004To2019_02",
+  "From1997To2005_02",
+  "From1992To2016_02",
+  "From1998To2008_02",
+  "From1994To2006_02"
+ ],
+ "results": [
+  {
+   "seed": 41,
+   "metrics": {
+    "forward": {
+     "matrix": [
+      [
+       2884071,
+       198045,
+       762
+      ],
+      [
+       104836,
+       6654,
+       0
+      ],
+      [
+       56605,
+       569,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.0644874691765292,
+     "gain": {
+      "precision": 0.03241615838805854,
+      "recall": 0.059682482733877475,
+      "f1": 0.042013145682192714,
+      "iou": 0.02145731754508165
+     },
+     "loss": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0
+     }
+    },
+    "identical": {
+     "matrix": [
+      [
+       3013263,
+       238279,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.07328184596723647,
+     "gain": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     }
+    },
+    "shift2": {
+     "matrix": [
+      [
+       2972046,
+       254993,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.07901763815063902,
+     "gain": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     }
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "metrics": {
+    "forward": {
+     "matrix": [
+      [
+       3081895,
+       983,
+       0
+      ],
+      [
+       111490,
+       0,
+       0
+      ],
+      [
+       57174,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.0003188578983663966,
+     "gain": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0
+     }
+    },
+    "identical": {
+     "matrix": [
+      [
+       3251542,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.0,
+     "gain": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     },
+     "loss": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     }
+    },
+    "shift2": {
+     "matrix": [
+      [
+       3226836,
+       203,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 6.290596426011585e-05,
+     "gain": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     }
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "metrics": {
+    "forward": {
+     "matrix": [
+      [
+       3077166,
+       5712,
+       0
+      ],
+      [
+       109041,
+       2449,
+       0
+      ],
+      [
+       57161,
+       13,
+       0
+      ]
+     ],
+     "stable_false_rate": 0.0018528141561229474,
+     "gain": {
+      "precision": 0.299608514803034,
+      "recall": 0.021966095613956408,
+      "f1": 0.040931274234523335,
+      "iou": 0.020893230388602142
+     },
+     "loss": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "iou": 0.0
+     }
+    },
+    "identical": {
+     "matrix": [
+      [
+       3251519,
+       23,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 7.073566941469617e-06,
+     "gain": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "iou": null
+     }
+    },
+    "shift2": {
+     "matrix": [
+      [
+       3226842,
+       183,
+       14
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "stable_false_rate": 6.104667467607302e-05,
+     "gain": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     },
+     "loss": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "iou": 0.0
+     }
+    }
+   }
+  }
+ ]
+}

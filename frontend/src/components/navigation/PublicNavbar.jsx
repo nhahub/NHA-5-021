@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, House, Menu, UserRound, X } from 'lucide-react';
+import { ChevronDown, House, Menu, X } from 'lucide-react';
 import { destinations, methodology } from '../../destinations.js';
+import { initials } from '../../context/initials.js';
 import { roles } from '../../context/auth.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import ThemeToggle from '../../features/accessibility/ThemeToggle.jsx';
@@ -14,12 +15,12 @@ import AccessLink from '../../features/access/AccessLink.jsx';
 import { scrollToHeader } from '../../hooks/scrollSection.js';
 import { markHomeShowcaseTransition } from '../../pages/account/accretionExit.js';
 
-function NavigationDisclosure({ label, id, active, expanded, trigger, onToggle, children }) {
+function NavigationDisclosure({ label, profileName, id, active, expanded, trigger, onToggle, children }) {
   return (
     <div className="navigation-disclosure">
-      <button ref={trigger} className="navigation-trigger" type="button" aria-controls={id}
+      <button ref={trigger} aria-label={profileName ? `Profile · ${profileName}` : undefined} className={profileName ? "navigation-trigger profile-initials" : "navigation-trigger"} type="button" aria-controls={id}
         aria-expanded={expanded} data-active={active || undefined} onClick={onToggle}>
-        {label}<ChevronDown size={15} aria-hidden="true" />
+        {label}{!profileName && <ChevronDown size={15} aria-hidden="true" />}
       </button>
       <div id={id} className="navigation-panel" hidden={!expanded}>{children}</div>
     </div>
@@ -171,14 +172,14 @@ export default function PublicNavbar({ landing = false }) {
           {!session && <NavLink to="/methodology" onClick={followLink} data-own-audio>About</NavLink>}
           <NavLink to="/accessibility" onClick={followLink} data-own-audio>Accessibility</NavLink>
           {session ? (
-            <NavigationDisclosure id={profileId} label={<><UserRound size={17} aria-hidden="true" /> Profile</>}
+            <NavigationDisclosure id={profileId} profileName={session.name || "Account"} label={<bdi>{initials(session.name)}</bdi>}
               trigger={profileTrigger} active={location.pathname === '/account'} expanded={expanded === 'profile'} onToggle={() => toggleMenu('profile')}>
               <div className="profile-menu">
                 <p>{session.name}<small>{roles[session.role]?.label}</small></p>
                 <NavLink to="/account" state={location.pathname === '/account' ? location.state : { returnTo: location }}
                   onClick={followLink} data-own-audio>Account and Settings</NavLink>
                 <NavLink to="/accessibility" onClick={followLink} data-own-audio>Accessibility and sound</NavLink>
-                <button type="button" onClick={leaveAccount}>Sign out</button>
+                <button type="button" className="sign-out" onClick={leaveAccount}>Sign out</button>
                 {error && <p role="alert">{error}</p>}
               </div>
             </NavigationDisclosure>

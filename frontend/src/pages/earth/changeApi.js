@@ -9,6 +9,15 @@ export const classes = {
   water_gain: { label: 'Water gain', color: '#28b8ff', bit: 4 },
   water_loss: { label: 'Water loss', color: '#cc66ff', bit: 8 },
 };
+// Legacy responses carry water placeholders even when the service withholds water.
+export function assessedCover(result) {
+  const water = result.water_assessment !== 'inconclusive';
+  return {
+    layers: water ? ['vegetation', 'water'] : ['vegetation'],
+    transitions: Object.entries(classes).filter(([key]) => water || key.startsWith('vegetation_')),
+  };
+}
+
 export const limitations = 'The model estimates changes within the jointly comparable grid. Clouds, shadow, season, sensor differences and misregistration can produce apparent change. Counts are analysis cells; geographic area requires georeferencing.';
 const positiveInt = (value) => Number.isSafeInteger(value) && value > 0;
 const dimensions = (value) => Array.isArray(value) && value.length === 2 && value.every((side) => positiveInt(side) && side <= maxSide);

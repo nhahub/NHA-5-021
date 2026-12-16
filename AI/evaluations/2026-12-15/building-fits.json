@@ -1,0 +1,443 @@
+{
+  "development_only": true,
+  "torch": "2.7.1+cu118",
+  "device": "cuda",
+  "steps": 600,
+  "index_sha256": "f1cc5c6dd7670b3b3437b346bbaf2db25e89e9dbf0399836cad44be76b333b48",
+  "excluded": [
+    [
+      "levir",
+      "train",
+      "train_22.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "train",
+      "train_18.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "train",
+      "train_31.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "train",
+      "train_229.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "train",
+      "train_228.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "val",
+      "val_34.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "val",
+      "val_7.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "levir",
+      "val",
+      "val_36.png",
+      "Nonbinary source labels"
+    ],
+    [
+      "s2looking",
+      "val",
+      "s2looking_val_1131",
+      "shared RGB with s2looking_val_4880"
+    ],
+    [
+      "s2looking",
+      "train",
+      "s2looking_train_3578",
+      "shared RGB with s2looking_val_3308"
+    ]
+  ],
+  "sizes": {
+    "levir/train": 107,
+    "levir/val": 61,
+    "s2looking/train": 218,
+    "s2looking/val": 166
+  },
+  "results": [
+    {
+      "seed": 41,
+      "arm": "direction",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.267921342014473,
+        "stable_false_rate": 0.010911230098022156,
+        "binary_tp": 162460,
+        "predicted": 630643,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42440178,
+            102899,
+            365284
+          ],
+          [
+            304541,
+            91718,
+            4753
+          ],
+          [
+            115100,
+            338,
+            65651
+          ]
+        ],
+        "gain": {
+          "precision": 0.4704572850144905,
+          "recall": 0.2287163476404696,
+          "f1": 0.3077955658618682,
+          "iou": 0.18189029626236244
+        },
+        "loss": {
+          "precision": 0.1506835166449386,
+          "recall": 0.362534444389223,
+          "f1": 0.21288407317393482,
+          "iou": 0.11912158018311603
+        },
+        "directional_f1": 0.25952550579512246,
+        "identical": 0,
+        "shift2": 56,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.21373959623596686,
+        "stable_false_rate": 0.050057435975205795,
+        "binary_tp": 168503,
+        "predicted": 936935,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 37.48103420000007,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "944cef669a677b79bbcde3ac1d9a1c0164464ed59ce22567b998cc224ea046e9"
+    },
+    {
+      "seed": 41,
+      "arm": "mixed",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.2700620938716225,
+        "stable_false_rate": 0.006266471003168823,
+        "binary_tp": 132848,
+        "predicted": 401732,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42639477,
+            268884,
+            0
+          ],
+          [
+            270406,
+            130606,
+            0
+          ],
+          [
+            178847,
+            2242,
+            0
+          ]
+        ],
+        "gain": {
+          "precision": 0.32510728545398426,
+          "recall": 0.32569100176553323,
+          "f1": 0.3253988818353049,
+          "iou": 0.19431426284483247
+        },
+        "loss": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "iou": 0.0
+        },
+        "directional_f1": 0.26550440979312545,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.021200364535867725,
+        "stable_false_rate": 0.007828802881061997,
+        "binary_tp": 8142,
+        "predicted": 128322,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 30.521529499999815,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "e7aeb426bf74e240fdc484ec830e191969d66ade6900536ccaee77e26e6bd457"
+    },
+    {
+      "seed": 42,
+      "arm": "direction",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.24716145830192798,
+        "stable_false_rate": 0.02030774375185293,
+        "binary_tp": 204949,
+        "predicted": 1076321,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42036989,
+            842530,
+            28842
+          ],
+          [
+            224799,
+            173418,
+            2795
+          ],
+          [
+            152353,
+            4263,
+            24473
+          ]
+        ],
+        "gain": {
+          "precision": 0.16998248401556149,
+          "recall": 0.4324508992249608,
+          "f1": 0.2440405200309874,
+          "iou": 0.13897844615144192
+        },
+        "loss": {
+          "precision": 0.4361611121012297,
+          "recall": 0.13514349297859063,
+          "f1": 0.20634994245338303,
+          "iou": 0.11504470539567331
+        },
+        "directional_f1": 0.2386497525961426,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.10577396126839304,
+        "stable_false_rate": 0.04385152347670244,
+        "binary_tp": 73315,
+        "predicted": 746480,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 22.565118900000016,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "f02ac7e50ee47c0ecd0f0b3f862a51a71ea12898d6f9b294dda53e53afb6984c"
+    },
+    {
+      "seed": 42,
+      "arm": "mixed",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.21286745120829095,
+        "stable_false_rate": 0.005354527524367571,
+        "binary_tp": 96701,
+        "predicted": 326455,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42678607,
+            229754,
+            0
+          ],
+          [
+            306978,
+            94034,
+            0
+          ],
+          [
+            178422,
+            2667,
+            0
+          ]
+        ],
+        "gain": {
+          "precision": 0.28804582561149317,
+          "recall": 0.23449173590815237,
+          "f1": 0.25852444165852195,
+          "iou": 0.1484513752835738
+        },
+        "loss": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "iou": 0.0
+        },
+        "directional_f1": 0.2069965967975557,
+        "identical": 0,
+        "shift2": 87,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.006537757053046483,
+        "stable_false_rate": 0.0035909047263742847,
+        "binary_tp": 2279,
+        "predicted": 57403,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 41,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 17.894350599999598,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "d3e99eca551b94dc42b84afe1dbad88524cca5c820c17988ae9a6431d4a15606"
+    },
+    {
+      "seed": 43,
+      "arm": "direction",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.2906916783003643,
+        "stable_false_rate": 0.021004134835166506,
+        "binary_tp": 252265,
+        "predicted": 1153518,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42007108,
+            736975,
+            164278
+          ],
+          [
+            216692,
+            180457,
+            3863
+          ],
+          [
+            113144,
+            2789,
+            65156
+          ]
+        ],
+        "gain": {
+          "precision": 0.19610180597921587,
+          "recall": 0.45000398990553897,
+          "f1": 0.2731645364595041,
+          "iou": 0.15818793523005392
+        },
+        "loss": {
+          "precision": 0.2792834884289125,
+          "recall": 0.35980098183765996,
+          "f1": 0.31447008344876515,
+          "iou": 0.1865704550010022
+        },
+        "directional_f1": 0.2830264015316726,
+        "identical": 0,
+        "shift2": 26,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.15647993170150865,
+        "stable_false_rate": 0.04384846178810692,
+        "binary_tp": 111440,
+        "predicted": 784558,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 2,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 17.43483340000057,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "8490aa534e19759186f028d3aa3ecf49df82230450ef1f21dac823a3ec0be09c"
+    },
+    {
+      "seed": 43,
+      "arm": "mixed",
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.2956808037090289,
+        "stable_false_rate": 0.0202614357607367,
+        "binary_tp": 251817,
+        "predicted": 1121202,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42038976,
+            782099,
+            87286
+          ],
+          [
+            201290,
+            196024,
+            3698
+          ],
+          [
+            128994,
+            3161,
+            48934
+          ]
+        ],
+        "gain": {
+          "precision": 0.19976275981265362,
+          "recall": 0.48882327710891443,
+          "f1": 0.28362087425558635,
+          "iou": 0.16524372150737773
+        },
+        "loss": {
+          "precision": 0.34973341528609614,
+          "recall": 0.2702207201983555,
+          "f1": 0.3048780867706935,
+          "iou": 0.1798561415502457
+        },
+        "directional_f1": 0.28762703993358785,
+        "identical": 0,
+        "shift2": 1,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.11570550537161046,
+        "stable_false_rate": 0.016319516779551776,
+        "binary_tp": 54669,
+        "predicted": 305190,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "seconds_training_and_scoring": 17.690084100000604,
+      "peak_allocated_bytes": 538681856,
+      "weights_sha256": "17cf9538bad6df71d65e7f4aeaa3ab4bd0e8d5f209c7799d85e0774e33554c16"
+    }
+  ]
+}

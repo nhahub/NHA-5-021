@@ -1,0 +1,170 @@
+{
+  "Modesto-USA/2020": {
+    "n": 73,
+    "selected": {
+      "id": "S2B_10SFG_20200725_1_L2A",
+      "date": "2020-07-25T18:54:11.630000Z",
+      "cloud_percentage": 0.002647,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Modesto-USA/2023": {
+    "n": 36,
+    "selected": {
+      "id": "S2A_10SFG_20230807_0_L2A",
+      "date": "2023-08-07T19:04:10.711000Z",
+      "cloud_percentage": 0.000216,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Lahore-Pakistan/2020": {
+    "n": 36,
+    "selected": {
+      "id": "S2B_43RDQ_20200402_1_L2A",
+      "date": "2020-04-02T05:50:22.950000Z",
+      "cloud_percentage": 0,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Lahore-Pakistan/2023": {
+    "n": 19,
+    "selected": {
+      "id": "S2B_43RDQ_20230308_0_L2A",
+      "date": "2023-03-08T05:50:29.326000Z",
+      "cloud_percentage": 0,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Accra-Ghana/2020": {
+    "n": 72,
+    "selected": {
+      "id": "S2A_30NYM_20200129_1_L2A",
+      "date": "2020-01-29T10:29:25.563000Z",
+      "cloud_percentage": 0.018051,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Accra-Ghana/2023": {
+    "n": 36,
+    "selected": {
+      "id": "S2B_30NYM_20230101_0_L2A",
+      "date": "2023-01-01T10:39:24.676000Z",
+      "cloud_percentage": 0.013423,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Valencia-Spain/2020": {
+    "n": 72,
+    "selected": {
+      "id": "S2B_30SYJ_20200813_1_L2A",
+      "date": "2020-08-13T11:00:18.408000Z",
+      "cloud_percentage": 0.05862,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Valencia-Spain/2023": {
+    "n": 36,
+    "selected": {
+      "id": "S2A_30SYJ_20230823_0_L2A",
+      "date": "2023-08-23T11:00:21.109000Z",
+      "cloud_percentage": 0.00352,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Darwin-Australia/2020": {
+    "n": 36,
+    "selected": {
+      "id": "S2B_52LGM_20200623_1_L2A",
+      "date": "2020-06-23T01:40:46.118000Z",
+      "cloud_percentage": 0.003924,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Darwin-Australia/2023": {
+    "n": 18,
+    "selected": {
+      "id": "S2B_52LGM_20230708_0_L2A",
+      "date": "2023-07-08T01:40:48.897000Z",
+      "cloud_percentage": 0.002377,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Santa-Cruz-Bolivia/2020": {
+    "n": 36,
+    "selected": {
+      "id": "S2B_20KMF_20200810_1_L2A",
+      "date": "2020-08-10T14:27:45.488000Z",
+      "cloud_percentage": 0.169286,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  },
+  "Santa-Cruz-Bolivia/2023": {
+    "n": 18,
+    "selected": {
+      "id": "S2B_20KMF_20230815_0_L2A",
+      "date": "2023-08-15T14:27:47.658000Z",
+      "cloud_percentage": 0.001361,
+      "assets": [
+        "nir",
+        "scl",
+        "swir16",
+        "visual"
+      ]
+    }
+  }
+}

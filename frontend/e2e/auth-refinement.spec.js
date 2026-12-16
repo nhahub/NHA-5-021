@@ -41,6 +41,22 @@ test('sign-in validates locally, reports rejected credentials generically, and c
   await expect(alert).toHaveCount(0);
 });
 
+test('one submit signs in when the database is briefly starting', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/api/web/auth/login', route => {
+    requests += 1;
+    return requests === 1
+      ? route.fulfill({ status: 503, json: { code: 'login_not_started' } })
+      : route.fulfill({ json: { user: { user_id: 'first-login-test', name: 'First Login', role: 'explorer' } } });
+  });
+  await page.goto('/login');
+  await page.getByLabel('Email address').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL('/hub');
+  expect(requests).toBe(2);
+});
+
 for (const [routeName, submitLabel] of [['login', 'Sign in'], ['register', 'Create Student account']]) {
   test(`${routeName} distinguishes connection failures and service unavailability and allows retry`, async ({ page }) => {
     let unavailable = false;

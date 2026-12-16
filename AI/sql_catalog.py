@@ -5,7 +5,7 @@ import time
 from contextlib import closing
 
 
-def connect(server, *, interactive=False):
+def connect(server, *, interactive=False, timeout=8):
     import pyodbc
 
     if not re.fullmatch(r"[a-z0-9-]+\.database\.windows\.net", server):
@@ -15,7 +15,7 @@ def connect(server, *, interactive=False):
         "Driver={ODBC Driver 18 for SQL Server};"
         f"Server=tcp:{server},1433;Database=NASA_DB;Authentication={authentication};"
         "Encrypt=yes;TrustServerCertificate=no;LongAsMax=yes;",
-        timeout=8,
+        timeout=timeout,
     )
 
 
@@ -28,18 +28,40 @@ def sql_state(error):
     return state if isinstance(state, str) and re.fullmatch(r"[A-Z0-9]{5}", state) else "unknown"
 
 
-def catalog_connection(server, driver):
+def is_transient_connection_error(error):
+    return (
+        sql_state(error) in {"08001", "08003", "08006", "08S01", "HYT00", "HYT01"}
+        or any(re.search(r"\((?:40197|40501|40613|10928|10929|49918|49919|49920)\)", str(detail))
+               for detail in error.args[1:])
+    )
+
+
+def catalog_connection(server, driver, *, verify=False):
     # Retry only connection establishment. A resuming serverless database may
     # initially refuse a login. Permanent authentication failures surface immediately.
+    # A verified login may also get a single browser retry. Bound the entire
+    # pre-verification connection phase, including the stale-pool probe.
+    deadline = time.monotonic() + 10
     for attempt in range(3):
         try:
-            return connect(server)
+            db = (connect(server, timeout=max(1, min(5, int(deadline - time.monotonic()))))
+                  if verify else connect(server))
+            if verify:
+                try:
+                    db.timeout = max(1, min(3, int(deadline - time.monotonic())))
+                    with closing(db.cursor()) as cursor:
+                        cursor.execute("SELECT 1").fetchone()
+                except Exception:
+                    db.close()
+                    raise
+            return db
         except driver.Error as error:
-            transient = sql_state(error) in {"08001", "08S01", "HYT00", "HYT01"}
-            transient |= any("(40613)" in str(detail) for detail in error.args[1:])
-            if not transient or attempt == 2:
+            if not is_transient_connection_error(error) or attempt == 2:
                 raise
-            time.sleep(1 + attempt)
+            wait = (0.3, 0.8)[attempt] if verify else 1 + attempt
+            if verify and time.monotonic() + wait + 1 >= deadline:
+                raise
+            time.sleep(wait)
 
 
 def search_sql_catalog(server, release, search, mission, priority, *, limit=40, offset=0):

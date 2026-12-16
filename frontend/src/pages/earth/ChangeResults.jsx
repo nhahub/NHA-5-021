@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Button, ScientificNotice } from '../../components/common/primitives.jsx';
 import ImageComparison, { ObservationImage } from './ImageComparison.jsx';
-import { classes, limitations } from './changeApi.js';
+import { assessedCover, limitations } from './changeApi.js';
 import { download, resultCsv, resultExport } from './exports.js';
 
 const count = (value) => value.toLocaleString('en-US');
@@ -68,8 +68,9 @@ export default function ChangeResults({ completed, researcher }) {
   }
   const total = result.grid_size ** 2;
   const excluded = total - result.valid_pixels;
-  const scale = Math.max(1, ...['vegetation', 'water'].map((key) => Math.abs(result.net[key].percentage_points)));
-  const gainLossScale = Math.max(1, ...Object.keys(classes).map((key) => result.changes[key].percent));
+  const { layers, transitions } = assessedCover(result);
+  const scale = Math.max(1, ...layers.map((key) => Math.abs(result.net[key].percentage_points)));
+  const gainLossScale = Math.max(1, ...transitions.map(([key]) => result.changes[key].percent));
 
   return (
     <section className="earth-panel earth-results motion-enter" aria-labelledby="earth-result-title">
@@ -92,9 +93,9 @@ export default function ChangeResults({ completed, researcher }) {
           'urban-vegetation-v3': 'On 20 held-out cities, 70% of flagged vegetation changes matched the reference direction, and 54% of reference changes were found.',
         }[urban.model_id]} Unmarked cells may contain change.</p>
       </section>}
-      {view === 'overlay' && <><ScientificNotice>Experimental land-cover estimates. Dry ground can appear as water, and vegetation gain and loss can be reversed. Check both original images before interpreting these labels.</ScientificNotice>
+      {view === 'overlay' && <><ScientificNotice>Vegetation gain and loss can be reversed near boundaries. Check both original images before interpreting these labels.</ScientificNotice>
       <div className="earth-net">
-        {['vegetation', 'water'].map((key) => {
+        {layers.map((key) => {
           const net = result.net[key];
           const size = Math.abs(net.percentage_points) / scale * 50;
           return <article key={key}><h3>Net {key} model flags</h3><strong>{signed(net.percentage_points)} <small>pp</small></strong>
@@ -117,7 +118,7 @@ export default function ChangeResults({ completed, researcher }) {
           <figure>
             <div className="earth-image-stage earth-overlay-stage" style={{ aspectRatio: width / height }}>
               <ObservationImage image={{ src: result.previews.after }} label="Service preview of the later observation" />
-              <img src={view === 'urban' ? urban.overlay_png : view === 'structural' ? result.structural_overlay_png : result.overlay_png} alt={view === 'urban' ? 'Estimated urban vegetation gain in green and loss in orange' : view === 'structural' ? 'Yellow marks visible differences between the dates' : 'Experimental vegetation and water transitions'}
+              <img src={view === 'urban' ? urban.overlay_png : view === 'structural' ? result.structural_overlay_png : result.overlay_png} alt={view === 'urban' ? 'Estimated urban vegetation gain in green and loss in orange' : view === 'structural' ? 'Yellow marks visible differences between the dates' : layers.length === 1 ? 'Vegetation gain in green and loss in orange' : 'Experimental vegetation and water transitions'}
                 style={{ opacity: opacity / 100 }} />
             </div>
             <figcaption>Returned overlay on the later service preview{inputs.after.date ? ` · ${inputs.after.date}` : ''}.</figcaption>
@@ -128,19 +129,20 @@ export default function ChangeResults({ completed, researcher }) {
                 onChange={(event) => setOpacity(Number(event.target.value))} />
             </label>
             <ul className="earth-legend">
-              {view === 'structural' ? <li><i style={{ backgroundColor: '#facc15' }} aria-hidden="true" />Visible difference</li> : Object.entries(classes).filter(([key]) => view !== 'urban' || key.startsWith('vegetation')).map(([key, { label, color }]) =>
+              {view === 'structural' ? <li><i style={{ backgroundColor: '#facc15' }} aria-hidden="true" />Visible difference</li> : transitions.filter(([key]) => view !== 'urban' || key.startsWith('vegetation')).map(([key, { label, color }]) =>
                 <li key={key}><i style={{ backgroundColor: color }} aria-hidden="true" />{label}</li>)}
               <li><i className="earth-excluded" aria-hidden="true" />Excluded coverage</li>
             </ul>
-            <p className="earth-note">{view === 'structural' ? 'Yellow highlights visual differences. The highlight does not identify their cause.' : 'Transparent cells have no predicted transition. Stripes indicate overlapping model flags.'}</p>
+            <p className="earth-note">This comparison does not identify new or demolished buildings.</p>
+            <p className="earth-note">{view === 'structural' ? 'Yellow marks visible differences. Shadows and changes in lighting can also produce these marks.' : 'Clear areas have no predicted change. Small or narrow changes can be missed.'}</p>
           </div>
         </div>
       )}
       {view === 'overlay' && <section className="earth-stack">
         <h3>Experimental directional transitions</h3>
-        <p>Shares use the same {count(result.valid_pixels)} comparable cells. A cell can count in more than one transition.</p>
+        <p>Shares use the same {count(result.valid_pixels)} comparable cells. Unmarked cells can still contain real change.</p>
         <div className="earth-bars">
-          {Object.entries(classes).map(([key, { label, color }]) => (
+          {transitions.map(([key, { label, color }]) => (
             <div key={key}><span>{label}</span><strong>{result.changes[key].percent.toFixed(2)}%</strong>
               <span className="earth-track" aria-hidden="true"><i style={{ width: `${result.changes[key].percent / gainLossScale * 100}%`, background: color }} /></span>
               <small>{count(result.changes[key].pixels)} cells</small></div>
@@ -173,7 +175,7 @@ export default function ChangeResults({ completed, researcher }) {
         {result.structural_overlay_png && <Button variant="secondary" onClick={() => download('visible-differences.png', result.structural_overlay_png)}>Download visible differences PNG</Button>}
         <Button variant="secondary" onClick={() => download('nvip-change-bitmask.png', result.mask_png)}>Download bitmask PNG</Button>
       </div>
-      <p className="earth-note">Bitmask values use 1 vegetation gain, 2 vegetation loss, 4 water gain and 8 water loss. Codes can combine. 0 means no predicted transition and 255 means excluded.</p>
+      <p className="earth-note">Bitmask values use 1 for vegetation gain and 2 for vegetation loss.{layers.length > 1 && ' Water gain uses 4 and water loss uses 8. Codes can combine.'} 0 means no predicted transition and 255 means excluded.</p>
     </section>
   );
 }

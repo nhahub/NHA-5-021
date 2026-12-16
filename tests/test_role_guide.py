@@ -40,6 +40,16 @@ class RoleGuideTests(unittest.TestCase):
         self.assertTrue(reply["citations"])
         self.assertEqual(guide.answer("student", {"tool":"cards","language":"ar","question":"اقترح رقما عشوائيا"})[1]["status"], "insufficient_evidence")
 
+    def test_inventory_uses_calculator_in_both_languages(self):
+        for lang, question in [
+            ("en", "500 kg of water, 4 astronauts, 30 days, 10% reserve"),
+            ("ar", "500 كجم مياه مع 4 رواد لمدة 30 يوم و10٪ احتياطي"),
+        ]:
+            result = guide.answer("student", dict(tool="mission", language=lang, question=question))[1]
+            self.assertTrue(result["citations"])
+            for value in ("537.6", "591.36", "91.36"):
+                self.assertIn(value, result["answer"])
+
     def test_native_identity_is_scoped_and_single_use(self):
         secret = "test fixture identity material only" * 2
         body = b'{"question":"where is the catalog?"}'

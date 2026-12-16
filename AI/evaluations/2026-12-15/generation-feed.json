@@ -1,0 +1,506 @@
+{
+ "development_only": true,
+ "panel_sha256": "302d6a30b673620f92acc7dc829b536982df4fdd5c0d47b6e3f839dcf7ab1ddc",
+ "results": {
+  "frozen": [
+   {
+    "id": "frozen-01",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_ORION_CREW:3d964d38b400:p000:c007"
+    ],
+    "answer_sha256": "217cd03b440f396d2d81adfe0f43d1177827ee3e6c6bfbc162b351066c45c137",
+    "compute_ms": 2884.96
+   },
+   {
+    "id": "frozen-02",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013"
+    ],
+    "answer_sha256": "889ebe0d8fcee42168d64651f01b658ce916d77da118345d0d8f98d2f6d5d24d",
+    "compute_ms": 2294.66
+   },
+   {
+    "id": "frozen-03",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002"
+    ],
+    "answer_sha256": "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "compute_ms": 2817.02
+   },
+   {
+    "id": "frozen-04",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_USE_POLICY:ff7af529bdca:p000:c001"
+    ],
+    "answer_sha256": "cd95166db2a082046b579b2399ffbdc0b753decf230bae1c03912e36a79a6dfb",
+    "compute_ms": 3436.79
+   },
+   {
+    "id": "frozen-05",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "answer_sha256": "65b0f06d4e05cc1c23bc8d0b77291564aa69bada711fecb85b5f1cffb73df945",
+    "compute_ms": 1406.39
+   },
+   {
+    "id": "frozen-06",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+    ],
+    "answer_sha256": "76d2bd32bbcc0878d650f3b1a9486953edd994f03340f02cc668a61acec8028f",
+    "compute_ms": 3547.18
+   },
+   {
+    "id": "frozen-07",
+    "answerable": true,
+    "status": "answered",
+    "mode": "verified_generation",
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [
+     "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+    ],
+    "answer_sha256": "9589699325ce48e213453d7607e95dc7ee1d2de10366c02cc9f1968992756866",
+    "compute_ms": 3498.49
+   },
+   {
+    "id": "frozen-08",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+    ],
+    "answer_sha256": "ee262a485e3b03736d0d341466d97b8259edd704b10b7a9e0b80d3364722f127",
+    "compute_ms": 2331.75
+   },
+   {
+    "id": "frozen-09",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011"
+    ],
+    "answer_sha256": "e1294cd1d9e3112c7a6ac1d30a41b964b7fccfbc6f3f42e8d68315f09371988d",
+    "compute_ms": 1326.23
+   },
+   {
+    "id": "frozen-10",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_KEYBOARD:fb44d4faaa9f:p000:c016"
+    ],
+    "answer_sha256": "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "compute_ms": 3466.34
+   },
+   {
+    "id": "frozen-11",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [
+     "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+    ],
+    "answer_sha256": "a3a35fbcdd6dce100eb51a38f2e828f81425eed8a892054251589012f077e7cb",
+    "compute_ms": 1842.99
+   },
+   {
+    "id": "frozen-12",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_KEPLER:3b755df4215f:p000:c004"
+    ],
+    "answer_sha256": "66ab7e49a8acde30feb61416ec1dbcd4613cf1f3301103e979e5fbdb97cb1a08",
+    "compute_ms": 795.72
+   },
+   {
+    "id": "frozen-13",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [
+     "NASA_BVAD_2022:b9eab584c2bc:p179:c003"
+    ],
+    "answer_sha256": "3507cca1a068b2b7aacaf410a992494bb3b065064e7614102f7d4c1bb097d7e7",
+    "compute_ms": 2089.14
+   },
+   {
+    "id": "frozen-14",
+    "answerable": true,
+    "status": "answered",
+    "mode": "verified_generation",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+    ],
+    "answer_sha256": "1c03c8a1dbdcb8a8fffc59e5520bf04fa6b5a623779cbf2109773100b7105a29",
+    "compute_ms": 2996.36
+   },
+   {
+    "id": "frozen-15",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "b2cea2ee46cd88ff23e30c45e9f2f95554f382cab9ab00bb25daa5401b05a7c7",
+    "compute_ms": 0.01
+   },
+   {
+    "id": "frozen-16",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 507.46
+   },
+   {
+    "id": "frozen-17",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 546.65
+   },
+   {
+    "id": "frozen-18",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "b2cea2ee46cd88ff23e30c45e9f2f95554f382cab9ab00bb25daa5401b05a7c7",
+    "compute_ms": 0.01
+   },
+   {
+    "id": "frozen-19",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 761.12
+   },
+   {
+    "id": "frozen-20",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 660.27
+   }
+  ],
+  "with_feed": [
+   {
+    "id": "frozen-01",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 1,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_ORION_CREW:3d964d38b400:p000:c007"
+    ],
+    "answer_sha256": "217cd03b440f396d2d81adfe0f43d1177827ee3e6c6bfbc162b351066c45c137",
+    "compute_ms": 3110.5
+   },
+   {
+    "id": "frozen-02",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 3,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013"
+    ],
+    "answer_sha256": "889ebe0d8fcee42168d64651f01b658ce916d77da118345d0d8f98d2f6d5d24d",
+    "compute_ms": 2471.07
+   },
+   {
+    "id": "frozen-03",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002"
+    ],
+    "answer_sha256": "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "compute_ms": 2617.69
+   },
+   {
+    "id": "frozen-04",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 3,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_USE_POLICY:ff7af529bdca:p000:c001"
+    ],
+    "answer_sha256": "cd95166db2a082046b579b2399ffbdc0b753decf230bae1c03912e36a79a6dfb",
+    "compute_ms": 3594.06
+   },
+   {
+    "id": "frozen-05",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001"
+    ],
+    "answer_sha256": "65b0f06d4e05cc1c23bc8d0b77291564aa69bada711fecb85b5f1cffb73df945",
+    "compute_ms": 1441.96
+   },
+   {
+    "id": "frozen-06",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+    ],
+    "answer_sha256": "76d2bd32bbcc0878d650f3b1a9486953edd994f03340f02cc668a61acec8028f",
+    "compute_ms": 3456.95
+   },
+   {
+    "id": "frozen-07",
+    "answerable": true,
+    "status": "answered",
+    "mode": "verified_generation",
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [
+     "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001"
+    ],
+    "answer_sha256": "9589699325ce48e213453d7607e95dc7ee1d2de10366c02cc9f1968992756866",
+    "compute_ms": 3518.75
+   },
+   {
+    "id": "frozen-08",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 3,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+    ],
+    "answer_sha256": "ee262a485e3b03736d0d341466d97b8259edd704b10b7a9e0b80d3364722f127",
+    "compute_ms": 2526.0
+   },
+   {
+    "id": "frozen-09",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011"
+    ],
+    "answer_sha256": "e1294cd1d9e3112c7a6ac1d30a41b964b7fccfbc6f3f42e8d68315f09371988d",
+    "compute_ms": 1360.73
+   },
+   {
+    "id": "frozen-10",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": true,
+    "citation_ids": [
+     "W3C_KEYBOARD:fb44d4faaa9f:p000:c016"
+    ],
+    "answer_sha256": "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "compute_ms": 3467.09
+   },
+   {
+    "id": "frozen-11",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [
+     "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+    ],
+    "answer_sha256": "a3a35fbcdd6dce100eb51a38f2e828f81425eed8a892054251589012f077e7cb",
+    "compute_ms": 1990.64
+   },
+   {
+    "id": "frozen-12",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 1,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_KEPLER:3b755df4215f:p000:c004"
+    ],
+    "answer_sha256": "66ab7e49a8acde30feb61416ec1dbcd4613cf1f3301103e979e5fbdb97cb1a08",
+    "compute_ms": 832.53
+   },
+   {
+    "id": "frozen-13",
+    "answerable": true,
+    "status": "answered",
+    "mode": "source_excerpt",
+    "candidates": 3,
+    "anchor_hit": false,
+    "citation_ids": [
+     "NASA_BVAD_2022:b9eab584c2bc:p179:c003"
+    ],
+    "answer_sha256": "3507cca1a068b2b7aacaf410a992494bb3b065064e7614102f7d4c1bb097d7e7",
+    "compute_ms": 2390.01
+   },
+   {
+    "id": "frozen-14",
+    "answerable": true,
+    "status": "answered",
+    "mode": "verified_generation",
+    "candidates": 3,
+    "anchor_hit": true,
+    "citation_ids": [
+     "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+    ],
+    "answer_sha256": "1c03c8a1dbdcb8a8fffc59e5520bf04fa6b5a623779cbf2109773100b7105a29",
+    "compute_ms": 3272.7
+   },
+   {
+    "id": "frozen-15",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 1,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "b2cea2ee46cd88ff23e30c45e9f2f95554f382cab9ab00bb25daa5401b05a7c7",
+    "compute_ms": 0.01
+   },
+   {
+    "id": "frozen-16",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 3,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 735.13
+   },
+   {
+    "id": "frozen-17",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 3,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 688.16
+   },
+   {
+    "id": "frozen-18",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 2,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "b2cea2ee46cd88ff23e30c45e9f2f95554f382cab9ab00bb25daa5401b05a7c7",
+    "compute_ms": 0.01
+   },
+   {
+    "id": "frozen-19",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 3,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 910.09
+   },
+   {
+    "id": "frozen-20",
+    "answerable": false,
+    "status": "insufficient_evidence",
+    "mode": null,
+    "candidates": 0,
+    "anchor_hit": false,
+    "citation_ids": [],
+    "answer_sha256": "1b22fbf9b89ea33e25d5b3a93784e6eba7c177169f74207e22486fc03838e001",
+    "compute_ms": 683.07
+   }
+  ]
+ }
+}

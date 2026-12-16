@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { evaluatePaperSearch } from '../evaluations/paper-search.mjs';
 import { PGlite } from '@electric-sql/pglite';
 import { arxivPage, crossref, lookup, nasaPage, refresh, sourcePage } from '../src/papers.mjs';
 
@@ -96,4 +97,69 @@ test('daily update windows resume after the source cursor lifetime',async()=>{
   const b=await sourcePage('crossref-updates','2026-01-01',a.next,null,request);
   const c=await sourcePage('crossref-updates','2026-01-01',b.next,null,request);
   assert.equal(c.next,null);assert.equal(c.records[0].notice,fix);
+});
+
+test('English paper requests retrieve the expected source on the fixed metadata panel', async () => {
+  const cases = await evaluatePaperSearch();
+  assert.deepEqual(cases.filter(item => !item.pass), []);
+});
+
+test('title matches rank before newer abstract matches across pages', async t => {
+  const db = new PGlite();
+  const sql = async (q, params = []) => (await db.query(q, params)).rows;
+  t.after(() => db.close());
+  for (const file of ['schema.sql', 'paper-functions.sql']) {
+    await db.exec(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
+  }
+  await put(sql, record('title', {title:'Lunar ice', published:'2001-01-01'}));
+  await put(sql, record('abstract', {title:'Remote measurements', abstract:'Lunar ice', published:'2024-01-01'}));
+  const first = await search(sql, {q:'Please find papers on lunar ice', limit:1});
+  assert.equal(first.results[0].id, 'ntrs:title');
+  const next = await search(sql, {q:'lunar ice', limit:1, offset:first.next_offset});
+  assert.equal(next.results[0].id, 'ntrs:abstract');
+  assert.equal(next.next_offset, null);
+});
+
+test('Crossref throttling pauses the whole provider and resumes unfinished work', async t => {
+  for (const [stage, code] of [['daily',429], ['metadata',503], ['reverse',429]]) {
+    await t.test(stage, async t => {
+      const db = new PGlite();
+      const sql = async (q, params = []) => (await db.query(q, params)).rows;
+      t.after(() => db.close());
+      for (const file of ['schema.sql', 'paper-functions.sql']) {
+        await db.exec(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
+      }
+      await put(sql, record('1', {doi}));
+      await put(sql, record('2', {doi:'10.1000/second'}));
+      const calls = [];
+      let throttle = true;
+      const request = async url => {
+        const filter = url.searchParams.get('filter') || '';
+        const endpoint = filter.startsWith('is-update:') ? 'daily' : filter.startsWith('updates:') ? 'reverse' : 'metadata';
+        calls.push(endpoint);
+        if (throttle && endpoint === stage) return new Response(null, {status:code, headers:{'Retry-After':'172800'}});
+        if (endpoint === 'metadata') {
+          const id = decodeURIComponent(url.pathname.slice('/works/'.length));
+          return result({DOI:id, title:['Reconciled metadata'], indexed:{'date-time':stamp}});
+        }
+        return result({'total-results':0,items:[]});
+      };
+      await crossref(sql, null, now, request);
+      const expected = ['daily', 'metadata', 'reverse'];
+      assert.deepEqual(calls, expected.slice(0, expected.indexOf(stage)+1));
+      const [paused] = await sql("SELECT day::text, retry_after > now()+interval '47 hours' AS waiting FROM nvip.harvest");
+      assert.equal(paused.waiting, true);
+      assert.equal(paused.day, stage === 'daily' ? '2026-01-02' : '2026-01-03');
+      assert.equal((await sql('SELECT count(*)::int AS n FROM nvip.papers WHERE crossref_checked IS NOT NULL'))[0].n, 0);
+      calls.length = 0;
+      await crossref(sql, null, now, request);
+      assert.deepEqual(calls, []);
+      throttle = false;
+      await sql("UPDATE nvip.harvest SET retry_after=now()-interval '1 second'");
+      await crossref(sql, null, now, request);
+      assert.equal(calls.filter(x => x === 'metadata').length, 2);
+      assert.equal(calls.filter(x => x === 'reverse').length, 2);
+      assert.equal((await sql('SELECT count(DISTINCT doi)::int AS n FROM nvip.papers WHERE crossref_checked IS NOT NULL'))[0].n, 2);
+    });
+  }
 });

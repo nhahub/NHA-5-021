@@ -164,7 +164,7 @@ test('Arabic narrator is opt-in, uses a local Arabic voice and remembers its set
   });
   await page.goto('/hub');
   await page.getByRole('button',{name:'NVIP assistant',exact:true}).click();
-  await page.getByLabel('Language').selectOption('ar');
+  await page.getByRole('button', {name:'العربية',exact:true}).click();
   const dialog=page.getByRole('dialog',{name:'مساعد NVIP'});
   await expect(dialog).toHaveAttribute('dir','rtl');
   await dialog.locator('.guide-speech summary').click();
@@ -195,4 +195,39 @@ test('a researcher following a student link retains the question in the research
   await expect(sidebar).toBeVisible();
   await expect(sidebar.getByRole('link', { name: 'Student Cards & Mission' })).toHaveCount(0);
   expect(studentRequests).toEqual([]);
+});
+
+test('language switch preserves the answer, evidence, tool and in-progress draft', async ({page}) => {
+  await capabilities(page);
+  await session(page, {...account, role:'researcher'});
+  await page.route('**/api/assistant/ask', r => r.fulfill({json:{
+    status:'sources', answer:'Kepler observations', citations:[
+      {document_id:'article', title:'Observation record', quote:'An excerpt', source_url:'https://science.nasa.gov/'},
+    ],
+  }}));
+  await page.goto('/hub');
+  await page.getByRole('button',{name:'NVIP assistant',exact:true}).click();
+  const panel = page.getByRole('dialog');
+  await panel.getByRole('button',{name:'Find papers'}).click();
+  await panel.getByRole('textbox').fill('Kepler');
+  await panel.getByRole('button',{name:'Ask',exact:true}).click();
+  await panel.getByText('Sources (1)').click();
+  await panel.getByRole('textbox').fill('Next question');
+  await panel.getByRole('button',{name:'العربية'}).click();
+  await expect(panel.getByRole('textbox')).toHaveValue('Next question');
+  await expect(panel.getByText('An excerpt')).toBeVisible();
+  await expect(panel.getByRole('button',{name:'ابحث عن أبحاث'})).toHaveAttribute('aria-pressed','true');
+  await expect(panel.getByText('Kepler observations')).toBeVisible();
+  for (const [width,height] of [[320,568],[375,667],[390,844],[430,932],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080],[844,390]]) {
+    await page.setViewportSize({width,height});
+    const bounds = await panel.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const close = el.querySelector('.guide-close').getBoundingClientRect();
+      const editor = el.querySelector('textarea').getBoundingClientRect();
+      return { fits:box.left >= -1 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1,
+        close:close.top >= 0 && close.width >= 44 && close.height >= 44,
+        input:editor.bottom <= innerHeight && editor.top > close.bottom };
+    });
+    expect(bounds, String(width)).toEqual({fits:true,close:true,input:true});
+  }
 });

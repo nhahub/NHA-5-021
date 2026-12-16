@@ -1,0 +1,1727 @@
+{
+  "development_only": true,
+  "torch": "2.7.1+cu118",
+  "device": "cuda",
+  "cities": [
+    48,
+    10
+  ],
+  "epochs": 24,
+  "seed_list": [
+    41,
+    42,
+    43
+  ],
+  "cohort_sha256": "bbe861d9e229312c5f43484be2fbd5c5a5eceed777ebdc6eac043c6414d00a2c",
+  "arrays_sha256": "68d83ba1e855bfc06ab1537c1baa548bc6abdf053a1677e2c4d5ca36a107e499",
+  "metrics": [
+    {
+      "arm": "production",
+      "seed": null,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          2447,
+          26448,
+          27727,
+          10058,
+          38894,
+          40529,
+          13084,
+          68256,
+          52258,
+          587104
+        ],
+        "gain_precision": 0.09252117362371445,
+        "gain_recall": 0.08825332708190572,
+        "loss_precision": 0.25860029824651615,
+        "loss_recall": 0.24816797848454195,
+        "directional_f1": 0.1872034012485217,
+        "localization_recall": 0.19169010782934834,
+        "stable_false_rate": 0.08900978361585
+      },
+      "answered_only": {
+        "counts": [
+          2447,
+          26448,
+          27727,
+          10058,
+          38894,
+          40529,
+          13084,
+          68256,
+          52258,
+          587104
+        ],
+        "gain_precision": 0.09252117362371445,
+        "gain_recall": 0.08825332708190572,
+        "loss_precision": 0.25860029824651615,
+        "loss_recall": 0.24816797848454195,
+        "directional_f1": 0.1872034012485217,
+        "localization_recall": 0.19169010782934834,
+        "stable_false_rate": 0.08900978361585
+      },
+      "median_replay_ms": 156.42239999988305
+    },
+    {
+      "arm": "production",
+      "seed": null,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 129.37594999993962
+    },
+    {
+      "arm": "production",
+      "seed": null,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26795000015227
+    },
+    {
+      "arm": "per_date",
+      "seed": 41,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          5730,
+          19262,
+          27727,
+          17185,
+          44429,
+          40529,
+          23415,
+          68256,
+          40276,
+          587104
+        ],
+        "gain_precision": 0.2974768975184301,
+        "gain_recall": 0.20665777040429906,
+        "loss_precision": 0.3867969119268946,
+        "loss_recall": 0.4240173702780725,
+        "directional_f1": 0.3473364305365033,
+        "localization_recall": 0.34304676511954996,
+        "stable_false_rate": 0.06860113370033248
+      },
+      "answered_only": {
+        "counts": [
+          5730,
+          19262,
+          27727,
+          17185,
+          44429,
+          40529,
+          23415,
+          68256,
+          40276,
+          587104
+        ],
+        "gain_precision": 0.2974768975184301,
+        "gain_recall": 0.20665777040429906,
+        "loss_precision": 0.3867969119268946,
+        "loss_recall": 0.4240173702780725,
+        "directional_f1": 0.3473364305365033,
+        "localization_recall": 0.34304676511954996,
+        "stable_false_rate": 0.06860113370033248
+      },
+      "median_replay_ms": 160.1621999998315
+    },
+    {
+      "arm": "per_date",
+      "seed": 41,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          274,
+          0,
+          0,
+          821,
+          0,
+          0,
+          0,
+          1095,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.00167083740234375
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          274,
+          0,
+          0,
+          821,
+          0,
+          0,
+          0,
+          1095,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.00167083740234375
+      },
+      "median_replay_ms": 132.76375000009466
+    },
+    {
+      "arm": "per_date",
+      "seed": 41,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26779999991959
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 41,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          5730,
+          19289,
+          27727,
+          17152,
+          44332,
+          40529,
+          23381,
+          68256,
+          40240,
+          587104
+        ],
+        "gain_precision": 0.2970605008035668,
+        "gain_recall": 0.20665777040429906,
+        "loss_precision": 0.3868988541008752,
+        "loss_recall": 0.42320313849342445,
+        "directional_f1": 0.34702032954950446,
+        "localization_recall": 0.34254864041256444,
+        "stable_false_rate": 0.06853981577369597
+      },
+      "answered_only": {
+        "counts": [
+          5730,
+          19289,
+          27727,
+          17152,
+          44332,
+          40529,
+          23381,
+          68256,
+          40240,
+          587104
+        ],
+        "gain_precision": 0.2970605008035668,
+        "gain_recall": 0.20665777040429906,
+        "loss_precision": 0.3868988541008752,
+        "loss_recall": 0.42320313849342445,
+        "directional_f1": 0.34702032954950446,
+        "localization_recall": 0.34254864041256444,
+        "stable_false_rate": 0.06853981577369597
+      },
+      "median_replay_ms": 159.91059999987556
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 41,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.78744999979608
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 41,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26830000008886
+    },
+    {
+      "arm": "siamese",
+      "seed": 41,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          1437,
+          2366,
+          27727,
+          492,
+          546,
+          40529,
+          1934,
+          68256,
+          978,
+          587104
+        ],
+        "gain_precision": 0.6073541842772612,
+        "gain_recall": 0.05182673927940275,
+        "loss_precision": 0.9010989010989011,
+        "loss_recall": 0.012139455698388807,
+        "directional_f1": 0.054209757194244604,
+        "localization_recall": 0.028334505391467417,
+        "stable_false_rate": 0.0016658036736251157
+      },
+      "answered_only": {
+        "counts": [
+          1437,
+          2366,
+          27727,
+          492,
+          546,
+          40529,
+          1934,
+          68256,
+          978,
+          587104
+        ],
+        "gain_precision": 0.6073541842772612,
+        "gain_recall": 0.05182673927940275,
+        "loss_precision": 0.9010989010989011,
+        "loss_recall": 0.012139455698388807,
+        "directional_f1": 0.054209757194244604,
+        "localization_recall": 0.028334505391467417,
+        "stable_false_rate": 0.0016658036736251157
+      },
+      "median_replay_ms": 159.52364999975543
+    },
+    {
+      "arm": "siamese",
+      "seed": 41,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 6.866455078125e-05
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 6.866455078125e-05
+      },
+      "median_replay_ms": 132.4882999995225
+    },
+    {
+      "arm": "siamese",
+      "seed": 41,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26799999985087
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 41,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          1444,
+          2383,
+          27727,
+          490,
+          544,
+          40529,
+          1940,
+          68256,
+          987,
+          587104
+        ],
+        "gain_precision": 0.6059588753671842,
+        "gain_recall": 0.05207920077902405,
+        "loss_precision": 0.9007352941176471,
+        "loss_recall": 0.012090108317501048,
+        "directional_f1": 0.05433881685233834,
+        "localization_recall": 0.028422409751523676,
+        "stable_false_rate": 0.0016811331552842427
+      },
+      "answered_only": {
+        "counts": [
+          1444,
+          2383,
+          27727,
+          490,
+          544,
+          40529,
+          1940,
+          68256,
+          987,
+          587104
+        ],
+        "gain_precision": 0.6059588753671842,
+        "gain_recall": 0.05207920077902405,
+        "loss_precision": 0.9007352941176471,
+        "loss_recall": 0.012090108317501048,
+        "directional_f1": 0.05433881685233834,
+        "localization_recall": 0.028422409751523676,
+        "stable_false_rate": 0.0016811331552842427
+      },
+      "median_replay_ms": 159.50455000006514
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 41,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.4597999996513
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 41,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.267700000067634
+    },
+    {
+      "arm": "per_date",
+      "seed": 42,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          6389,
+          21131,
+          27727,
+          19147,
+          45859,
+          40529,
+          26632,
+          68256,
+          40358,
+          587104
+        ],
+        "gain_precision": 0.30235199469973023,
+        "gain_recall": 0.23042521729721932,
+        "loss_precision": 0.41751891667938684,
+        "loss_recall": 0.4724271509289644,
+        "directional_f1": 0.37762299809236505,
+        "localization_recall": 0.3901781528363807,
+        "stable_false_rate": 0.06874080231100452
+      },
+      "answered_only": {
+        "counts": [
+          6389,
+          21131,
+          27727,
+          19147,
+          45859,
+          40529,
+          26632,
+          68256,
+          40358,
+          587104
+        ],
+        "gain_precision": 0.30235199469973023,
+        "gain_recall": 0.23042521729721932,
+        "loss_precision": 0.41751891667938684,
+        "loss_recall": 0.4724271509289644,
+        "directional_f1": 0.37762299809236505,
+        "localization_recall": 0.3901781528363807,
+        "stable_false_rate": 0.06874080231100452
+      },
+      "median_replay_ms": 159.9252499997874
+    },
+    {
+      "arm": "per_date",
+      "seed": 42,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          1426,
+          0,
+          0,
+          1251,
+          0,
+          0,
+          0,
+          2677,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.00408477783203125
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          1426,
+          0,
+          0,
+          1251,
+          0,
+          0,
+          0,
+          2677,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.00408477783203125
+      },
+      "median_replay_ms": 133.01030000002356
+    },
+    {
+      "arm": "per_date",
+      "seed": 42,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26765000014166
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 42,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          6412,
+          21207,
+          27727,
+          19120,
+          45665,
+          40529,
+          26621,
+          68256,
+          40251,
+          587104
+        ],
+        "gain_precision": 0.30235299665204884,
+        "gain_recall": 0.2312547336531179,
+        "loss_precision": 0.4187014124603088,
+        "loss_recall": 0.4717609612869797,
+        "directional_f1": 0.37789355277958675,
+        "localization_recall": 0.3900169948429442,
+        "stable_false_rate": 0.0685585518068349
+      },
+      "answered_only": {
+        "counts": [
+          6412,
+          21207,
+          27727,
+          19120,
+          45665,
+          40529,
+          26621,
+          68256,
+          40251,
+          587104
+        ],
+        "gain_precision": 0.30235299665204884,
+        "gain_recall": 0.2312547336531179,
+        "loss_precision": 0.4187014124603088,
+        "loss_recall": 0.4717609612869797,
+        "directional_f1": 0.37789355277958675,
+        "localization_recall": 0.3900169948429442,
+        "stable_false_rate": 0.0685585518068349
+      },
+      "median_replay_ms": 159.7682999999961
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 42,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.8449999998611
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 42,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26919999989332
+    },
+    {
+      "arm": "siamese",
+      "seed": 42,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          27727,
+          206,
+          727,
+          40529,
+          224,
+          68256,
+          503,
+          587104
+        ],
+        "gain_precision": null,
+        "gain_recall": 0.0,
+        "loss_precision": 0.2833562585969739,
+        "loss_recall": 0.005082780231439216,
+        "directional_f1": 0.005972485974805387,
+        "localization_recall": 0.0032817627754336614,
+        "stable_false_rate": 0.0008567476971711996
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          27727,
+          206,
+          727,
+          40529,
+          224,
+          68256,
+          503,
+          587104
+        ],
+        "gain_precision": null,
+        "gain_recall": 0.0,
+        "loss_precision": 0.2833562585969739,
+        "loss_recall": 0.005082780231439216,
+        "directional_f1": 0.005972485974805387,
+        "localization_recall": 0.0032817627754336614,
+        "stable_false_rate": 0.0008567476971711996
+      },
+      "median_replay_ms": 159.487800000079
+    },
+    {
+      "arm": "siamese",
+      "seed": 42,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.56375000014486
+    },
+    {
+      "arm": "siamese",
+      "seed": 42,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.267599999988306
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 42,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          27727,
+          209,
+          729,
+          40529,
+          227,
+          68256,
+          502,
+          587104
+        ],
+        "gain_precision": null,
+        "gain_recall": 0.0,
+        "loss_precision": 0.28669410150891633,
+        "loss_recall": 0.005156801302770855,
+        "directional_f1": 0.006059288251069073,
+        "localization_recall": 0.003325714955461791,
+        "stable_false_rate": 0.0008550444214312967
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          27727,
+          209,
+          729,
+          40529,
+          227,
+          68256,
+          502,
+          587104
+        ],
+        "gain_precision": null,
+        "gain_recall": 0.0,
+        "loss_precision": 0.28669410150891633,
+        "loss_recall": 0.005156801302770855,
+        "directional_f1": 0.006059288251069073,
+        "localization_recall": 0.003325714955461791,
+        "stable_false_rate": 0.0008550444214312967
+      },
+      "median_replay_ms": 159.7548499998993
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 42,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.99549999987903
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 42,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26854999994612
+    },
+    {
+      "arm": "per_date",
+      "seed": 43,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          8074,
+          20719,
+          27727,
+          22718,
+          48439,
+          40529,
+          31976,
+          68256,
+          37182,
+          587104
+        ],
+        "gain_precision": 0.3896906221342729,
+        "gain_recall": 0.29119630684891984,
+        "loss_precision": 0.4690022502528954,
+        "loss_recall": 0.5605368995040588,
+        "directional_f1": 0.448163942538606,
+        "localization_recall": 0.4684716361931552,
+        "stable_false_rate": 0.06333119856107265
+      },
+      "answered_only": {
+        "counts": [
+          8074,
+          20719,
+          27727,
+          22718,
+          48439,
+          40529,
+          31976,
+          68256,
+          37182,
+          587104
+        ],
+        "gain_precision": 0.3896906221342729,
+        "gain_recall": 0.29119630684891984,
+        "loss_precision": 0.4690022502528954,
+        "loss_recall": 0.5605368995040588,
+        "directional_f1": 0.448163942538606,
+        "localization_recall": 0.4684716361931552,
+        "stable_false_rate": 0.06333119856107265
+      },
+      "median_replay_ms": 159.73714999995536
+    },
+    {
+      "arm": "per_date",
+      "seed": 43,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          497,
+          0,
+          0,
+          795,
+          0,
+          0,
+          0,
+          1292,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.001971435546875
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          497,
+          0,
+          0,
+          795,
+          0,
+          0,
+          0,
+          1292,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.001971435546875
+      },
+      "median_replay_ms": 134.30640000001404
+    },
+    {
+      "arm": "per_date",
+      "seed": 43,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.271050000110336
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 43,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          8050,
+          20664,
+          27727,
+          22720,
+          48463,
+          40529,
+          31951,
+          68256,
+          37176,
+          587104
+        ],
+        "gain_precision": 0.3895663956639566,
+        "gain_recall": 0.29033072456450393,
+        "loss_precision": 0.4688112580731692,
+        "loss_recall": 0.5605862468849466,
+        "directional_f1": 0.44794479666334264,
+        "localization_recall": 0.4681053680262541,
+        "stable_false_rate": 0.06332097890663324
+      },
+      "answered_only": {
+        "counts": [
+          8050,
+          20664,
+          27727,
+          22720,
+          48463,
+          40529,
+          31951,
+          68256,
+          37176,
+          587104
+        ],
+        "gain_precision": 0.3895663956639566,
+        "gain_recall": 0.29033072456450393,
+        "loss_precision": 0.4688112580731692,
+        "loss_recall": 0.5605862468849466,
+        "directional_f1": 0.44794479666334264,
+        "localization_recall": 0.4681053680262541,
+        "stable_false_rate": 0.06332097890663324
+      },
+      "median_replay_ms": 160.20169999978862
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 43,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 133.15639999996165
+    },
+    {
+      "arm": "per_date_common",
+      "seed": 43,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26884999995673
+    },
+    {
+      "arm": "siamese",
+      "seed": 43,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          3698,
+          8524,
+          27727,
+          8016,
+          11044,
+          40529,
+          11751,
+          68256,
+          7817,
+          587104
+        ],
+        "gain_precision": 0.4338338808071328,
+        "gain_recall": 0.13337180365708515,
+        "loss_precision": 0.7258239768199928,
+        "loss_recall": 0.19778430259813962,
+        "directional_f1": 0.26676079431590455,
+        "localization_recall": 0.17216068917018285,
+        "stable_false_rate": 0.013314506458821606
+      },
+      "answered_only": {
+        "counts": [
+          3698,
+          8524,
+          27727,
+          8016,
+          11044,
+          40529,
+          11751,
+          68256,
+          7817,
+          587104
+        ],
+        "gain_precision": 0.4338338808071328,
+        "gain_recall": 0.13337180365708515,
+        "loss_precision": 0.7258239768199928,
+        "loss_recall": 0.19778430259813962,
+        "directional_f1": 0.26676079431590455,
+        "localization_recall": 0.17216068917018285,
+        "stable_false_rate": 0.013314506458821606
+      },
+      "median_replay_ms": 159.5566000000872
+    },
+    {
+      "arm": "siamese",
+      "seed": 43,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          533,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          564,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.000860595703125
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          533,
+          0,
+          0,
+          31,
+          0,
+          0,
+          0,
+          564,
+          655360
+        ],
+        "gain_precision": 0.0,
+        "gain_recall": null,
+        "loss_precision": 0.0,
+        "loss_recall": null,
+        "directional_f1": 0.0,
+        "localization_recall": null,
+        "stable_false_rate": 0.000860595703125
+      },
+      "median_replay_ms": 132.5184499999068
+    },
+    {
+      "arm": "siamese",
+      "seed": 43,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.26884999995673
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 43,
+      "group": "observed",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          3715,
+          8580,
+          27727,
+          8010,
+          11035,
+          40529,
+          11763,
+          68256,
+          7852,
+          587104
+        ],
+        "gain_precision": 0.432983682983683,
+        "gain_recall": 0.13398492444187976,
+        "loss_precision": 0.7258722247394653,
+        "loss_recall": 0.19763626045547633,
+        "directional_f1": 0.26686847765474386,
+        "localization_recall": 0.17233649789029537,
+        "stable_false_rate": 0.01337412110971821
+      },
+      "answered_only": {
+        "counts": [
+          3715,
+          8580,
+          27727,
+          8010,
+          11035,
+          40529,
+          11763,
+          68256,
+          7852,
+          587104
+        ],
+        "gain_precision": 0.432983682983683,
+        "gain_recall": 0.13398492444187976,
+        "loss_precision": 0.7258722247394653,
+        "loss_recall": 0.19763626045547633,
+        "directional_f1": 0.26686847765474386,
+        "localization_recall": 0.17233649789029537,
+        "stable_false_rate": 0.01337412110971821
+      },
+      "median_replay_ms": 159.84089999983553
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 43,
+      "group": "shift2",
+      "pairs": 10,
+      "answered": 10,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "median_replay_ms": 132.5021000000106
+    },
+    {
+      "arm": "siamese_common",
+      "seed": 43,
+      "group": "shadow",
+      "pairs": 10,
+      "answered": 0,
+      "all_pairs": {
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          655360
+        ],
+        "gain_precision": null,
+        "gain_recall": null,
+        "loss_precision": null,
+        "loss_recall": null,
+        "directional_f1": null,
+        "localization_recall": null,
+        "stable_false_rate": 0.0
+      },
+      "answered_only": null,
+      "median_replay_ms": 45.267700000067634
+    }
+  ],
+  "paired_directional_f1_gain_95": {
+    "per_date": [
+      0.16390913594851506,
+      0.23625461080258287
+    ],
+    "per_date_common": [
+      0.16367487682208617,
+      0.23613399557481302
+    ],
+    "siamese": [
+      -0.13076070750506455,
+      -0.027714733678665865
+    ],
+    "siamese_common": [
+      -0.13072324545006792,
+      -0.02755074163130297
+    ]
+  }
+}

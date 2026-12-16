@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Accessibility, ArrowLeft, Compass, KeyRound, LogOut, Shield, Telescope, UserRound } from 'lucide-react';
+import { Accessibility, ArrowLeft, Compass, KeyRound, LogOut, Shield, Telescope, Trash2 } from 'lucide-react';
 import PageShell from '../../components/common/PageShell.jsx';
 import { Button, FormField, ScientificNotice } from '../../components/common/primitives.jsx';
+import { initials } from '../../context/initials.js';
 import { roles } from '../../context/auth.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { accountReturnTo } from '../../components/navigation/workspaceRoutes.js';
@@ -18,6 +19,82 @@ function formatError(error, fallback) {
     if (error.payload?.error) return error.payload.error;
   }
   return fallback;
+}
+
+function DeleteAccount({ name, disabled }) {
+  const dialog = useRef(null);
+  const opener = useRef(null);
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    submitWorkspace('/web/auth/delete-check', {})
+      .then(result => { if (active) setAvailable(result?.available === true); })
+      .catch(() => { if (active) setAvailable(false); });
+    return () => { active = false; };
+  }, []);
+  const [phrase, setPhrase] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (!available) return null;
+  const expected = 'YES I WANT TO DELETE ' + name;
+  const ready = phrase === expected && password.length > 0 && !busy && !disabled;
+
+  function reset() {
+    setPhrase('');
+    setPassword('');
+    setError('');
+  }
+
+  async function remove(event) {
+    event.preventDefault();
+    if (!ready) return;
+    setBusy(true);
+    setError('');
+    try {
+      const result = await submitWorkspace('/web/auth/delete', {
+        confirmation: phrase, current_password: password,
+      });
+      if (result?.deleted !== true) throw new Error('Unconfirmed deletion');
+      dialog.current?.close();
+      // Discard all in-memory workspace and session state on confirmed deletion.
+      window.location.replace('/');
+    } catch (err) {
+      setError(formatError(err, 'Could not confirm deletion. Check your account before trying again.'));
+    } finally {
+      setPassword('');
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card account-removal" aria-labelledby="remove-title">
+      <h2 id="remove-title">Delete account</h2>
+      <p>Permanently remove your profile, saved account settings, messages and private workspaces.</p>
+      <Button variant="destructive" disabled={disabled} onClick={event => { opener.current = event.currentTarget; dialog.current.showModal(); }}>
+        <Trash2 size={16} aria-hidden="true" /> Delete account
+      </Button>
+      <dialog className="account-confirm" ref={dialog} aria-labelledby="confirm-delete-title"
+        aria-describedby="delete-warning" onClose={() => { reset(); opener.current?.focus(); }} onCancel={event => { if (busy) event.preventDefault(); }}>
+        <form className="account-form" onSubmit={remove}>
+          <h2 id="confirm-delete-title">Delete your account?</h2>
+          <p id="delete-warning">This cannot be undone. You’ll be signed out everywhere. Shared workspaces must have another owner.</p>
+          <FormField id="delete-password" type="password" label="Current password" required maxLength={128}
+            autoComplete="current-password" disabled={busy} value={password} onChange={e => setPassword(e.target.value)} />
+          <FormField id="delete-phrase" label="Type the following text to confirm" hint={<bdi>{expected}</bdi>}
+            required autoComplete="off" autoCapitalize="off" spellCheck={false} disabled={busy}
+            value={phrase} onChange={e => setPhrase(e.target.value)} />
+          {error && <p className="account-feedback is-error" role="alert">{error}</p>}
+          <div className="actions">
+            <Button variant="secondary" disabled={busy} onClick={() => dialog.current.close()}>Cancel</Button>
+            <Button variant="destructive" type="submit" disabled={!ready} aria-busy={busy}>
+              {busy ? 'Deleting…' : 'Permanently delete account'}
+            </Button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+  );
 }
 
 function AccountWorkspace({ session, signOut, updateSessionUser }) {
@@ -127,7 +204,7 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
             {returnTo === '/hub' ? 'Back to Exploration Hub' : 'Back to previous page'}
           </Button>
           {session && (
-            <Button variant="tertiary" onClick={leaveAccount} disabled={savingProfile || savingPassword}>
+            <Button variant="secondary" className="sign-out" onClick={leaveAccount} disabled={savingProfile || savingPassword}>
               <LogOut size={16} aria-hidden="true" /> Sign out
             </Button>
           )}
@@ -137,7 +214,7 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
         <section className="account-identity-card" aria-labelledby="account-identity-title">
           <div className="account-identity-head">
             <div className="account-avatar" aria-hidden="true">
-              <UserRound size={24} />
+              <bdi>{initials(session?.name)}</bdi>
             </div>
             <div>
               <p className="account-kicker">Signed in</p>
@@ -253,6 +330,8 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
           </div>
           <Link className="button button--secondary" to="/accessibility">Open Accessibility &amp; Sound</Link>
         </section>
+
+        {session && <DeleteAccount key={session.name} name={session.name} disabled={savingProfile || savingPassword} />}
 
         <ScientificNotice>
           Account settings require sign-in. Private collaboration is available to Researcher accounts.

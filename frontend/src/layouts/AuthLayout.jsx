@@ -8,7 +8,7 @@ import { useSceneActivity } from '../features/ambient/useSceneActivity.js';
 import SoundToggle from '../features/audio/SoundToggle.jsx';
 import { useAudio } from '../features/audio/context.js';
 import { AuthPortalContext } from '../context/authPortal.js';
-import { markHomeShowcaseTransition, pulseBlackHole } from '../pages/account/accretionExit.js';
+import { markHomeShowcaseTransition, pulseBlackHole, playDisk } from '../pages/account/accretionExit.js';
 import { useCallback, useRef } from 'react';
 import '../pages/account/auth.css';
 
@@ -47,7 +47,7 @@ export default function AuthLayout() {
       image.dataset.active = String(active);
       if (active) image.dataset.editorialReady = '';
     }
-    if (active) void video?.play().catch(() => {});
+    if (active) playDisk(video);
     else video?.pause();
   }, []);
   useSceneActivity(disk, sync);
@@ -82,7 +82,7 @@ export default function AuthLayout() {
         <div className="auth-horizon" onPointerMove={tiltHorizon} onPointerLeave={event => {
           event.currentTarget.style.removeProperty('--tilt-x');
           event.currentTarget.style.removeProperty('--tilt-y');
-        }}><video className="auth-disk" ref={disk} muted loop playsInline preload="metadata"
+        }}><video onError={event => event.currentTarget.parentElement?.setAttribute('data-fallback','')} className="auth-disk" ref={disk} muted loop playsInline preload="metadata"
           poster={`${import.meta.env.BASE_URL}imagery/accretion-disk.webp`}
           src={`${import.meta.env.BASE_URL}imagery/accretion-disk.webm`}
           aria-label="Glowing gas orbiting a black hole in a NASA simulation" /></div>

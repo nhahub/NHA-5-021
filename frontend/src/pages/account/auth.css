@@ -252,7 +252,7 @@
   width: 100%;
   height: auto;
   mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse 55% 65% at center, black 67%, transparent 100%);
+
 }
 @media (hover: hover) and (pointer: fine) {
   .auth-layout[data-departing="false"] .auth-disk {
@@ -353,9 +353,7 @@
   width: min(98vw, 42rem);
   aspect-ratio: 16 / 9;
   pointer-events: none;
-  mix-blend-mode: screen;
   background: transparent;
-  mask-image: radial-gradient(ellipse 46% 56% at center, black 34%, transparent 82%);
 }
 .auth-exit-portal-video {
   display: block;

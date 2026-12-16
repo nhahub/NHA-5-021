@@ -7,10 +7,12 @@ import json
 import os
 import re
 import secrets
+import time
+import logging
 from threading import BoundedSemaphore
 from uuid import UUID
 
-from AI.sql_catalog import catalog_connection, connect, sql_state
+from AI.sql_catalog import catalog_connection, connect, is_transient_connection_error, sql_state
 from AI.permissions import researcher_denial
 
 COOKIE = "__Host-nvip-session"
@@ -22,12 +24,15 @@ ACCOUNT_PATHS = {
     "/api/web/auth/logout",
     "/api/web/auth/profile",
     "/api/web/auth/password",
+    "/api/web/auth/delete",
+    "/api/web/auth/delete-check",
     "/api/workspaces",
     "/api/workspaces/invites",
     "/api/workspaces/join",
 }
 HASH_SLOTS = BoundedSemaphore(2)
-ACCOUNT_EDITS = {"/api/web/auth/profile": "PATCH", "/api/web/auth/password": "POST"}
+ACCOUNT_EDITS = {"/api/web/auth/profile": "PATCH", "/api/web/auth/password": "POST", "/api/web/auth/delete": "POST",
+                 "/api/web/auth/delete-check": "POST"}
 EDIT_UNAVAILABLE = "Account updates are temporarily unavailable. Try again later."
 
 
@@ -134,6 +139,7 @@ def authenticate(cursor, body, register, *, browser=True):
             registered = cursor.execute("EXEC auth.RegisterWebUser ?,?,?,?,?", email, name.strip(), role, salt, verifier).fetchone()
             if not browser:
                 return 201, {"user": api_profile(registered)}, None
+        verify_start = time.perf_counter()
         row = cursor.execute("EXEC auth.BeginWebLogin ?", email).fetchone()
         if not register or row is None:
             verifier = pbkdf2_hmac("sha256", password, bytes(row.salt) if row else bytes(16), 600000).hex()
@@ -141,7 +147,11 @@ def authenticate(cursor, body, register, *, browser=True):
             # Caller commits the attempt counter even when verification fails.
             return 401, {"error": "Username or password is incorrect"}, None
         token = secrets.token_urlsafe(32)
+        session_start = time.perf_counter()
         current = cursor.execute("EXEC auth.OpenWebSession ?,?,?", row.user_id, verifier, digest(token)).fetchone()
+        if not register and os.environ.get("NVIP_LOGIN_TIMINGS") == "1":
+            logging.getLogger(__name__).info("login verify_ms=%.1f session_ms=%.1f",
+                1000 * (session_start - verify_start), 1000 * (time.perf_counter() - session_start))
         if not browser:
             return 200, {"user": api_profile(current), "session_token": token, "expires_in_seconds": 43200}, None
         return (201 if register else 200), {"user": profile(current)}, session_cookie(token)
@@ -161,6 +171,40 @@ def update_profile(cursor, body, token):
     return 200, {"user": profile(updated)}, None
 
 
+def verify_current(cursor, token, current_password):
+    reauth = cursor.execute("EXEC auth.BeginWebReauth ?", token).fetchone()
+    if reauth is None:
+        return None, (429, {"error": "Too many password attempts. Try again in 10 minutes."}, None)
+    verifier = pbkdf2_hmac("sha256", current_password.encode("utf-8"), bytes(reauth.salt), 600000).hex()
+    if not compare_digest(reauth.password_hash, verifier):
+        # Return normally so the shared failed-attempt counter commits.
+        return None, (401, {"error": "Current password is incorrect."}, None)
+    return verifier, None
+
+
+def delete_account(cursor, body, token):
+    password, confirmation = body.get("current_password"), body.get("confirmation")
+    if set(body) != {"current_password", "confirmation"} or not isinstance(password, str) or not 1 <= len(password) <= 128:
+        raise RequestError(400, "Enter your current password and confirmation.")
+    user = cursor.execute("EXEC auth.WebSession ?", token).fetchone()
+    if user is None:
+        raise RequestError(401, "Sign in again.")
+    if confirmation != "YES I WANT TO DELETE " + user.full_name:
+        raise RequestError(400, "Enter the confirmation exactly as shown.")
+    if not HASH_SLOTS.acquire(blocking=False):
+        raise RequestError(429, "Account service is busy. Try again shortly.")
+    try:
+        verifier, failure = verify_current(cursor, token, password)
+        if failure:
+            return failure
+        result = cursor.execute("EXEC auth.DeleteWebAccount ?,?,?", token, verifier, confirmation).fetchone()
+        if result is None or not result.deleted:
+            raise RequestError(503, EDIT_UNAVAILABLE)
+        return 200, {"deleted": True, "user": None}, session_cookie("")
+    finally:
+        HASH_SLOTS.release()
+
+
 def update_password(cursor, body, token):
     current_password = body.get("current_password")
     new_password = body.get("new_password")
@@ -173,13 +217,9 @@ def update_password(cursor, body, token):
     if not HASH_SLOTS.acquire(blocking=False):
         raise RequestError(429, "Account service is busy. Try again shortly.")
     try:
-        reauth = cursor.execute("EXEC auth.BeginWebReauth ?", token).fetchone()
-        if reauth is None:
-            return 429, {"error": "Too many password attempts. Try again in 10 minutes."}, None
-        old_verifier = pbkdf2_hmac("sha256", current_password.encode("utf-8"), bytes(reauth.salt), 600000).hex()
-        if not compare_digest(reauth.password_hash, old_verifier):
-            # Commit the failed attempt without writing credentials or a session.
-            return 401, {"error": "Current password is incorrect."}, None
+        old_verifier, failure = verify_current(cursor, token, current_password)
+        if failure:
+            return failure
         new_salt = secrets.token_bytes(16)
         new_verifier = pbkdf2_hmac("sha256", new_password.encode("utf-8"), new_salt, 600000).hex()
         new_token = secrets.token_urlsafe(32)
@@ -206,6 +246,17 @@ def run_action(cursor, path, method, body, token):
         return 200, {"user": profile(row) if row else None}, None
     if path == "/api/web/auth/profile":
         return update_profile(cursor, body, token)
+    if path == "/api/web/auth/delete-check":
+        if not cursor.execute("EXEC auth.WebSession ?", token).fetchone():
+            raise RequestError(401, "Sign in again.")
+        # Check only when opening account settings. Deployment may precede DBA migration.
+        capability = cursor.execute(
+            "SELECT HAS_PERMS_BY_NAME(N'auth.DeleteWebAccount', 'OBJECT', 'EXECUTE'), "
+            "HAS_PERMS_BY_NAME(N'auth.BeginWebReauth', 'OBJECT', 'EXECUTE')"
+        ).fetchone()
+        return 200, {"available": bool(capability and tuple(capability) == (1, 1))}, None
+    if path == "/api/web/auth/delete":
+        return delete_account(cursor, body, token)
     if path == "/api/web/auth/password":
         return update_password(cursor, body, token)
     current = cursor.execute("EXEC auth.WebSession ?", token).fetchone()
@@ -259,7 +310,22 @@ def handle_account(handler, path):
             raise RequestError(503, EDIT_UNAVAILABLE if path in ACCOUNT_EDITS else "Account services are unavailable.")
         import pyodbc
         try:
-            db = catalog_connection(server, pyodbc) if path == "/api/web/auth/login" else connect(server)
+            if path == "/api/web/auth/login":
+                try:
+                    connect_start = time.perf_counter()
+                    db = catalog_connection(server, pyodbc, verify=True)
+                    if os.environ.get("NVIP_LOGIN_TIMINGS") == "1":
+                        handler.log_message("login connect_ms=%.1f", 1000 * (time.perf_counter() - connect_start))
+                except pyodbc.Error as exc:
+                    if not is_transient_connection_error(exc):
+                        raise
+                    handler.log_error("Sign-in connection unavailable before verification (SQLSTATE %s)", sql_state(exc))
+                    return handler.respond(503, {
+                        "error": "Account service is starting. Please try again shortly.",
+                        "code": "login_not_started",
+                    })
+            else:
+                db = connect(server)
             with closing(db), db, closing(db.cursor()) as cursor:
                 db.timeout = 12
                 status, data, cookie = run_action(cursor, path, method, body, token)
@@ -270,6 +336,8 @@ def handle_account(handler, path):
                 (2601, 409, conflict_msg),
                 (51013, 401, "Sign in again."),
                 (51015, 401, "Current password is incorrect."),
+                (51016, 409, "Your name changed. Refresh and confirm again."),
+                (51017, 409, "Ask an administrator to transfer your shared workspaces before deleting this account."),
                 (51001, 403, "Workspace access denied."),
                 (51014, 400, "Invitation invalid or expired."),
             ):

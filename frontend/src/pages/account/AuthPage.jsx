@@ -137,6 +137,8 @@ export default function AuthPage({ register = false }) {
   const [fieldErrors, setFieldErrors] = useState({});
   const [verificationEmail, setVerificationEmail] = useState('');
   const focusError = useRef(null);
+  const pending = useRef(false);
+  const [slow, setSlow] = useState(false);
   const roleKey = params.get('role');
   const selectedRole = Object.hasOwn(roles, roleKey) ? roleKey : 'explorer';
   const title = register ? 'Create your account.' : 'Sign in.';
@@ -160,7 +162,7 @@ export default function AuthPage({ register = false }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (busy) return;
+    if (pending.current) return;
     const form = event.currentTarget;
     const errors = validateCredentials(form, register);
     const firstError = Object.keys(errors)[0];
@@ -171,9 +173,15 @@ export default function AuthPage({ register = false }) {
       return;
     }
     const fields = Object.fromEntries(new FormData(form));
+    pending.current = true;
     setBusy(true);
+    const start = performance.now();
+    const destination = state?.from || '/hub';
+    if (destination === '/hub') void import('../exploration/Hub.jsx').catch(() => {});
+    const progress = window.setTimeout(() => setSlow(true), 2500);
     const pull = beginAuthVerificationPull(authPortal?.layoutRef?.current, authPortal?.diskRef?.current);
-    const minPullDelay = new Promise((resolve) => window.setTimeout(resolve, 1300));
+    const minPullDelay = document.documentElement.dataset.reducedMotion === 'true'
+      ? Promise.resolve() : new Promise(resolve => window.setTimeout(resolve, 1300));
     try {
       const [result] = await Promise.all([
         authenticate(register ? 'register' : 'login', register
@@ -186,15 +194,25 @@ export default function AuthPage({ register = false }) {
         setVerificationEmail(fields.email.trim());
         return;
       }
+      clearTimeout(progress);
+      const exitStart = performance.now();
+      audio?.infall?.(680);
       await pull.suckIn();
+      performance.measure('nvip:login-exit', { start: exitStart });
+      performance.measure('nvip:login-to-navigation', { start });
       navigate(state?.from || '/hub', { replace: true, state: { openGuide: state?.openGuide === true } });
     } catch (reason) {
-      await minPullDelay;
+      clearTimeout(progress);
       await pull.revert();
       audio?.play?.(audioEvents.warning);
       if (register && reason?.status === 409) setRecoveryEmail(fields.email.trim());
       setFormError(accountError(reason, register));
-    } finally { setBusy(false); }
+    } finally {
+      clearTimeout(progress);
+      pending.current = false;
+      setSlow(false);
+      setBusy(false);
+    }
   }
 
   function selectRole(role) {
@@ -241,6 +259,7 @@ export default function AuthPage({ register = false }) {
         {!register && !verificationEmail && capabilities?.verificationMode === 'code' &&
           <p className="auth-recovery"><Link to="/account/verify" state={state}>Enter verification code</Link></p>}
         {!register && capabilities?.recovery && <p className="auth-recovery"><Link to="/account/recover" state={state}>Forgot password?</Link></p>}
+        {slow && <p role="status">Connecting to the account service… Please keep this page open.</p>}
         <Button className="auth-submit" type="submit" disabled={busy}>
           {register ? `Create ${roles[selectedRole].label} account` : 'Sign in'}
         </Button>

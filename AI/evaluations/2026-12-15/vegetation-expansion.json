@@ -1,0 +1,15 @@
+{
+  "purpose": "Six additional geographic clusters for acquisition and label review only. No access to independent final holdout for development.",
+  "areas": [
+    {"id":"Modesto-USA", "lon":-120.99, "lat":37.69, "window":["06-01","08-31"]},
+    {"id":"Lahore-Pakistan", "lon":74.43, "lat":31.40, "window":["02-01","04-30"]},
+    {"id":"Accra-Ghana", "lon":-0.31, "lat":5.69, "window":["01-01","03-31"]},
+    {"id":"Valencia-Spain", "lon":-0.47, "lat":39.40, "window":["06-01","08-31"]},
+    {"id":"Darwin-Australia", "lon":131.01, "lat":-12.47, "window":["06-01","08-31"]},
+    {"id":"Santa-Cruz-Bolivia", "lon":-63.09, "lat":-17.69, "window":["06-01","08-31"]}
+  ],
+  "years":[2020,2023],
+  "selection":"Single 7680 m window at each center. Matched seasonal windows across dates. Select lowest reported scene cloud cover without access to predictions. Store scene IDs, projection and checksums. No reselection based on performance.",
+  "label_policy":"Sentinel-2 imagery and annual Impact Observatory agreements are screening data only. Require separate date-specific reference labels from two reviewers blinded to predictions, adjudication of disagreements, and exclusions of mixed, occluded or unmatched pixels. Do not substitute proxy references if annotations are unavailable.",
+  "gates":"Pair by region, count abstentions as misses. Require a positive lower 95% bootstrap bound on directional F1 improvement over production, at most one point recall loss per direction, stable/shift/shadow rates no worse, latency and memory ratios at most 1.5. No threshold selection on this panel."
+}

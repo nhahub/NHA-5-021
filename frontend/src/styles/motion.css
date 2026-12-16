@@ -33,9 +33,14 @@ html :is(.landing-portal, .landing-account, .hub-destination):has(a:focus-visibl
 }
 
 body :is(button,a.button) { transition: transform var(--button-motion), box-shadow var(--interaction), background-color var(--interaction); }
-@media (hover:hover) { body :is(button:enabled,a.button):hover { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),0 0 16px color-mix(in srgb,var(--accent) 20%,transparent); } }
+@media (hover: hover) {
+  body :is(button:enabled, a.button):hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--button-interaction-color, var(--accent)) 60%, transparent),
+      0 0 16px color-mix(in srgb, var(--button-interaction-color, var(--accent)) 20%, transparent);
+  }
+}
 body :is(button:enabled,a.button):active { transform:scale(.97); }
-body :is(button,a.button):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+body :is(button,a.button):focus-visible { outline: 2px solid var(--button-interaction-color, var(--accent)); outline-offset: 3px; }
 
 ::view-transition-new(root) { animation:theme-reveal .55s ease-out both; }
 ::view-transition-old(root) { animation:none; }

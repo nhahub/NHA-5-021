@@ -19,3 +19,11 @@ LEFT JOIN sys.database_permissions AS p
 ```
 
 Use a designated test account to confirm a display-name change and password change, then sign in again. A successful password change revokes prior sessions and issues a replacement session. Web deployment alone does not verify database migration.
+
+## Self-service deletion
+
+Apply [delete_account.sql](../../AI/sql/delete_account.sql) after the existing account migrations, in NASA_DB only, through a database administrator. The script adds a single procedure and grants only its execution to the website identity. The account page calls POST `/api/web/auth/delete-check` with an authenticated session. It shows the control only when SQL confirms that this application's identity can execute both the deletion and reauthentication procedures. Refresh Account & Settings after applying the migration. If unavailable, the API returns an error and the client keeps the user signed in.
+
+POST `/api/web/auth/delete` requires an authenticated session, the normal same-origin request header and a JSON body containing only `current_password` and `confirmation`. The phrase must match `YES I WANT TO DELETE ` followed by the saved full name exactly. The server shares the failed-attempt counter with password changes and checks the session, verifier and confirmation again inside the deletion transaction. Success expires the browser cookie and returns `{"deleted":true,"user":null}`.
+
+Deletion removes the account, credentials, preferences, sessions, authored workspace messages, memberships and solely owned private workspaces. A sole owner of a shared room must arrange an ownership transfer before deleting the account. Other members and their messages remain. Do not run the [disposable test fixture](../../tests/sql/delete_account.sql) against a populated database. Use an isolated LocalDB with the test schema and a loginless application principal.

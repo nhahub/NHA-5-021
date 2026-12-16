@@ -25,5 +25,10 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: process.env.NVIP_MATRIX ? [
+    { name:'chrome', use:{browserName:'chromium',channel:'chrome'} },
+    { name:'brave', use:{browserName:'chromium',launchOptions:{executablePath:process.env.NVIP_BRAVE_PATH}} },
+    { name:'firefox', use:{browserName:'firefox'} },
+    { name:'webkit', use:{browserName:'webkit'} },
+  ] : [{ name: 'chromium', use: { ...devices['Desktop Chrome'], ...(process.env.NVIP_BROWSER_PATH ? { launchOptions: { executablePath: process.env.NVIP_BROWSER_PATH } } : {}) } }],
 });

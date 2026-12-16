@@ -7,6 +7,7 @@ from urllib.request import Request, urlopen
 import json
 import re
 
+from AI.rag import feed
 from AI.rag.assistant import get_assistant, validate_question
 from AI.science_api import pagination, parameters
 
@@ -43,6 +44,10 @@ def knowledge(params):
     if "id" in params:
         passage = next((p for p in model.search.passages if p["passage_id"] == params["id"]), None)
         if passage is None:
+            if re.fullmatch("[a-f0-9]{64}", params["id"]) and feed.enabled():
+                records = feed.citations(feed.request("passage", {"id": params["id"]}) or {})
+                if records and records[0]["passage_id"] == params["id"]:
+                    return 200, {"record": reference(records[0], records[0]["quote"])}
             return 404, {"error": "Unknown passage."}
         return 200, {"record": reference(passage, passage["text"])}
     found = {}
@@ -53,6 +58,8 @@ def knowledge(params):
         passage = model.search.passages[window["passage"]]
         found.setdefault(passage["passage_id"], reference(passage, window["text"]))
     limit, offset = pagination(params, maximum=20)
+    for item in feed.evidence(params["q"]):
+        found.setdefault(item["passage_id"], reference(item, item["quote"]))
     records = list(found.values())
     return 200, {"results": records[offset:offset+limit], "next_offset": offset+limit if len(records)>offset+limit else None}
 
@@ -72,6 +79,18 @@ def paper(item):
 
 
 def papers(params):
+    cached = feed.request("papers", params)
+    if cached is None and feed.endpoint():
+        raise OSError("Paper feed unavailable.")
+    if cached is not None:
+        if "id" in params:
+            if isinstance(cached.get("record"), dict):
+                return 200, cached
+            if cached.get("record") is None and not feed.endpoint():
+                return 404, {"error": "Unknown paper."}
+        if "q" in params and isinstance(cached.get("results"), list):
+            return 200, cached
+        raise OSError("Invalid index response.")
     endpoint = "https://api.crossref.org/works"
     if "id" in params:
         doi = params["id"]

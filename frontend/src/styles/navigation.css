@@ -200,3 +200,23 @@ html:is([data-text-scale="150"], [data-text-scale="200"]) .workspace-full.worksp
 @media (max-width: 24rem) {
   .navigation-header .navbar .brand-text { display: none; }
 }
+
+.navigation-header .navbar .navigation-trigger.profile-initials {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--orbital-border));
+  background: color-mix(in srgb, var(--accent) 14%, var(--midnight));
+  font-weight: 700;
+}
+.navigation-header .navbar .profile-initials:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--accent) 25%, var(--midnight));
+}
+.navigation-header .profile-menu button.sign-out {
+  --radius-button: var(--radius-input);
+  border: 0;
+  color: var(--error);
+}

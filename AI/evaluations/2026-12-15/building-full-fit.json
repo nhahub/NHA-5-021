@@ -1,0 +1,1049 @@
+{
+ "input_sha256": "275f6f776d904d715fbb68bede861becb61b32557455b428437e57ae4b4df190",
+ "manifest": "c529a0706c9fea9b727603f09af5bef6bbcfa5e1d91eebeebc84e8d1b687b5cf",
+ "excluded": [
+  [
+   "levir_val_val_34",
+   "nonbinary"
+  ],
+  [
+   "levir_val_val_7",
+   "nonbinary"
+  ],
+  [
+   "levir_val_val_36",
+   "nonbinary"
+  ],
+  [
+   "s2looking_val_1131",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_3053",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_4691",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_2637",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_1936",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_44",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_val_3400",
+   "duplicate within split"
+  ],
+  [
+   "levir_train_train_22",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_18",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_31",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_229",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_228",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_56",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_249",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_248",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_246",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_60",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_247",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_245",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_241",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_243",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_59",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_58",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_242",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_230",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_28",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_227",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_233",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_237",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_234",
+   "nonbinary"
+  ],
+  [
+   "levir_train_train_235",
+   "nonbinary"
+  ],
+  [
+   "s2looking_train_2855",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3578",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4607",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_188",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_820",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3816",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_570",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2923",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1594",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3234",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1351",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1392",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3967",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2338",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_170",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1355",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_212",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3635",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1552",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1585",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2893",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1578",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4158",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4367",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2448",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3902",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_317",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_303",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_129",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2017",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2995",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3889",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3122",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_29",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2823",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2412",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4088",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3068",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1643",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_102",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1938",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4882",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3135",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2571",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1520",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4458",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4470",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2940",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_671",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1124",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1656",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_305",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4448",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4306",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_517",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1900",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3520",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2372",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2428",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4918",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1684",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_476",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2402",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_39",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_845",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3324",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1916",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_528",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3669",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1724",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4890",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3286",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2403",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1846",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1675",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2156",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1463",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1311",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4686",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3116",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_294",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_900",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2792",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_848",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_874",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3705",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4042",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2382",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1689",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1851",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_321",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2828",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_645",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3263",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1716",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2961",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3504",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_863",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_678",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1677",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2430",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4900",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1688",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3919",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_330",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3058",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2352",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_640",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3514",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4482",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_907",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4864",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2555",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3105",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2596",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2031",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4246",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3273",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1114",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_457",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1843",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2386",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1857",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3701",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2806",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3271",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1300",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_18",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2153",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4250",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_723",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2782",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1506",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3891",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3890",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_911",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4494",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4245",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2422",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1103",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3072",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_326",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_332",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_81",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2121",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_751",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4356",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2055",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2525",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3148",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3410",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2068",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2915",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2120",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4586",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_397",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2450",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3943",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4786",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3758",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_140",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2122",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_69",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4382",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4816",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_593",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_1775",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2241",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4368",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2309",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3995",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2480",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4754",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_4026",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_93",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1406",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2655",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2912",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3832",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_596",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_3601",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4153",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_232",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4345",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2085",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_2913",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4543",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4219",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_636",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_385",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4966",
+   "shared with validation"
+  ],
+  [
+   "s2looking_train_387",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4227",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2124",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2078",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3414",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2044",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1968",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3819",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4636",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3830",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_225",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2086",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_741",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_52",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3561",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_3213",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1404",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2858",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_2327",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_4024",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_1821",
+   "duplicate within split"
+  ],
+  [
+   "s2looking_train_351",
+   "duplicate within split"
+  ]
+ ],
+ "sizes": {
+  "levir/val": 61,
+  "s2looking/val": 493,
+  "levir/train": 421,
+  "s2looking/train": 3287
+ },
+ "counts": {
+  "levir/val": [
+   61404852,
+   2558284,
+   0,
+   0
+  ],
+  "s2looking/val": [
+   509899088,
+   5006444,
+   1858131,
+   184305
+  ],
+  "levir/train": [
+   421382034,
+   20068462,
+   0,
+   0
+  ],
+  "s2looking/train": [
+   3402731362,
+   29011587,
+   13569581,
+   1356782
+  ]
+ },
+ "views": 6,
+ "torch": "2.7.1+cu118",
+ "fits": [
+  {
+   "seed": 41,
+   "seconds": 215.2039083999989,
+   "sha256": "b233802711e362010f70d273ddc7d45e26948cfcbd59bb7a52d3ac0bbfb10137",
+   "peak_cuda_bytes": 570265600
+  },
+  {
+   "seed": 42,
+   "seconds": 110.78233350000119,
+   "sha256": "ed0b9a83d8f5b1eac9d3ec3a9300501badc4388b719716ff2909178254b5250f",
+   "peak_cuda_bytes": 570527744
+  },
+  {
+   "seed": 43,
+   "seconds": 102.98525280000104,
+   "sha256": "2634e80abe1522e23460eb575d8041f649908c5df287e597d0e45ad8f84591ae",
+   "peak_cuda_bytes": 570265600
+  }
+ ],
+ "device": "NVIDIA GeForce GTX 1660 SUPER"
+}

@@ -157,7 +157,36 @@ class EvidenceIndex:
         query = self.encoder.encode(["query: " + normalize_arabic(question)])[0]
         return self.from_ranking(self.arabic_ranker.rank(query), limit, full_attribution=True)
 
-    def from_ranking(self, ranked, limit, *, full_attribution=False):
+    def contextual_evidence(self, question, limit=3):
+        """Opt-in Arabic development arm. Never changes the default ranking."""
+        if limit <= 0:
+            return []
+        raw = self.encoder.encode(["query: " + question])[0]
+        normalized = normalize_arabic(question)
+        other = raw if normalized == question else self.encoder.encode(["query: " + normalized])[0]
+        scores = (self.vectors @ raw + self.vectors @ other) / 2
+        return self.from_ranking(np.argsort(-scores, kind="stable"), limit,
+                                 full_attribution=True, expand=True)
+
+    def adjacent_quote(self, index, max_words=160):
+        """Expand contiguously within the cited passage, keeping the selected window."""
+        center = self.windows[index]
+        start = end = int(index)
+        remaining = max_words - len(center["text"].split())
+        for j in (start - 1, end + 1):
+            if j < 0 or j >= len(self.windows) or self.windows[j]["passage"] != center["passage"]:
+                continue
+            cost = len(self.windows[j]["text"].split())
+            if cost <= remaining:
+                start, end = min(start, j), max(end, j)
+                remaining -= cost
+        expanded = " ".join(w["text"] for w in self.windows[start:end + 1])
+        source = self.passages[center["passage"]]["text"]
+        if " ".join(expanded.split()) not in " ".join(source.split()):
+            return center["text"]
+        return expanded
+
+    def from_ranking(self, ranked, limit, *, full_attribution=False, expand=False):
         fields = ("passage_id", "document_id", "title", "source_url", "locator", "required_notice")
         if full_attribution:
             fields += ("license_url", "institution")
@@ -168,7 +197,7 @@ class EvidenceIndex:
             if passage["passage_id"] in found:
                 continue
             citation = {field: passage[field] for field in fields}
-            citation["quote"] = window["text"]
+            citation["quote"] = self.adjacent_quote(i) if expand else window["text"]
             found[passage["passage_id"]] = citation
             if len(found) == limit:
                 break

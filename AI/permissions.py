@@ -5,6 +5,7 @@ SCIENTIFIC_PERMISSIONS = {
     ("POST", "/api/priority"): "research-prioritization",
     ("POST", "/api/research/ask"): "research-questions",
     ("POST", "/api/research/conversations"): "research-questions",
+    ("GET", "/api/research/paper-sync"): "researcher-literature",
     ("GET", "/api/research/papers"): "researcher-literature",
     ("GET", "/api/science/signals"): "light-curves",
 }

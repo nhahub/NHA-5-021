@@ -1,0 +1,10 @@
+**
+!pilot
+!pilot/src
+!pilot/src/papers.mjs
+!pilot/src/http.mjs
+!pilot/package.json
+!pilot/package-lock.json
+!automation
+!automation/*.mjs
+!automation/package*.json

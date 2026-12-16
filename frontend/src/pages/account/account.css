@@ -155,3 +155,28 @@
     margin-inline-start: 0;
   }
 }
+
+.account-removal { display: grid; gap: var(--space-3); justify-items: start; }
+.account-removal > p, .account-confirm p { color: var(--cosmic-dust); }
+.account-avatar { font-weight: 700; }
+dialog.account-confirm {
+  margin: auto;
+  inline-size: min(29rem, calc(100vw - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border: var(--border) solid var(--orbital-border);
+  border-radius: var(--radius-card);
+  color: var(--starlight);
+  background: var(--midnight);
+}
+.account-confirm::backdrop { background: rgb(2 6 16 / 78%); }
+.account-confirm .actions { flex-wrap: wrap; }
+.account-confirm .button { white-space: normal; min-inline-size: 0; }
+.account-confirm .field bdi {
+  font: 600 .95rem/1.5 var(--font-mono);
+  color: var(--starlight);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}

@@ -1,0 +1,28 @@
+[Unit]
+Description=NVIP research n8n
+After=network-online.target nvip-feed.service
+Wants=network-online.target nvip-feed.service
+
+[Service]
+User=nvip-n8n
+Group=nvip-n8n
+StateDirectory=nvip-n8n
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/nvip-n8n
+Environment=NVIP_NATIVE_HOST=1 HOME=/var/lib/nvip-n8n
+EnvironmentFile=/etc/nvip-n8n.env
+Environment=N8N_LISTEN_ADDRESS=127.0.0.1 N8N_HOST=localhost N8N_PORT=5678
+Environment=N8N_DIAGNOSTICS_ENABLED=false N8N_PERSONALIZATION_ENABLED=false
+Environment=N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true EXECUTIONS_DATA_MAX_AGE=168
+Environment=GENERIC_TIMEZONE=Africa/Cairo TZ=Africa/Cairo
+ExecStart=/opt/nvip-research/scheduler/node_modules/.bin/n8n start
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

@@ -680,3 +680,42 @@ test('browsers without Web Audio fall back to native HTMLAudioElement MP3 playba
     else globalThis.Audio = originalAudio;
   }
 });
+
+test('a fast trusted click unlocks a pending press before the retry timer', async () => {
+  let started = false;
+  const { engine, calls } = mockAudio({ resume(ctx) {
+    if (!started) { started = true; return new Promise(() => {}); }
+    ctx.state = 'running';
+    return Promise.resolve();
+  } });
+  const down = engine.activate();
+  await engine.confirmGesture();
+  assert.equal(await down, true);
+  assert.equal(calls.resumes, 2);
+  engine.dispose();
+});
+
+test('music switches to MP3 after the Ogg request fails', async () => {
+  const { engine, calls } = mockAudio({ load: async url => ({
+    ok: url.endsWith('.mp3'), arrayBuffer: async () => url,
+  }) });
+  engine.setScope('landing');
+  await engine.activate();
+  await flushAudio();
+  assert.equal(calls.sources[0].buffer, '/audio/music/almost-new.mp3');
+  engine.dispose();
+});
+
+test('closed context is recreated and mute resolves an outstanding unlock', async () => {
+  const { engine, calls } = mockAudio();
+  await engine.activate();
+  calls.contexts[0].close();
+  await engine.confirmGesture();
+  assert.equal(calls.contexts.length, 2);
+  engine.dispose();
+  const hung = mockAudio({ resume: () => new Promise(() => {}) }).engine;
+  const pending = hung.activate();
+  hung.setPreferences(muted);
+  assert.equal(await pending, false);
+  hung.dispose();
+});

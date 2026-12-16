@@ -9,6 +9,7 @@ import json
 from mimetypes import guess_type
 import os
 from pathlib import Path
+import re
 from socket import SHUT_WR
 from threading import BoundedSemaphore, Lock
 from time import monotonic
@@ -41,6 +42,7 @@ from AI.permissions import SCIENTIFIC_PERMISSIONS, researcher_denial
 from AI.pilot_identity import edge_role
 from AI.request_access import scientific_denial, verified_role
 from AI import guide
+from AI.rag import feed, paper_snapshot
 from AI.transit import numeric_features, screen_plot
 from src.nvip_imagery.change_prediction import ChangeModelCatalog
 from src.nvip_imagery.change_upload import (
@@ -117,14 +119,14 @@ def satellite_preview(image):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def respond(self, code, body, kind="application/json", *, cookie=None, headers=None):
+    def respond(self, code, body, kind="application/json", *, cookie=None, headers=None, cache="no-store"):
         if kind=="application/json":
             body=json.dumps(body,allow_nan=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type",kind)
         self.send_header("Content-Length",str(len(body)))
         self.send_header("X-Content-Type-Options","nosniff")
-        self.send_header("Cache-Control","no-store")
+        self.send_header("Cache-Control",cache)
         if headers:
             for name, value in headers.items():
                 self.send_header(name, value)
@@ -172,7 +174,17 @@ class Handler(BaseHTTPRequestHandler):
         if url.path.startswith("/api/science/"):
             return serve_science(self, url)
         if url.path == "/api/pilot/capabilities":
-            return self.respond(200, {"recovery": False, "paper_feed": False})
+            return self.respond(200, {"recovery": False, "paper_feed": feed.enabled()})
+        if url.path == "/api/research/paper-sync":
+            sync = feed.request("paper-sync")
+            if not sync or not isinstance(sync.get("sources"), list):
+                return self.respond(503, {"error": "Paper synchronization status unavailable."})
+            return self.respond(200, {
+                "expected_sources": sync.get("expected_sources", []),
+                "sources": [{"source": s.get("source"), "last_success": s.get("last_success"),
+                             "last_error": "unavailable" if s.get("last_error") else None}
+                            for s in sync["sources"] if isinstance(s, dict)],
+            })
         if url.path in (KNOWLEDGE, PAPERS):
             return serve_discovery(self, url, RESEARCH_SLOT)
         if url.path == STUDENT_OVERVIEW_ROUTE:
@@ -201,6 +213,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path=="/api/health":
             return self.respond(200,{"status":"ok","version":MANIFEST["version"],"models":list(MODELS),
                                      "deployment_commit":DEPLOYMENT_COMMIT,
+                                     "research_index": "local+feed-configured" if feed.enabled() else "local",
+                                     "paper_snapshot": paper_snapshot.counts(),
                                      "satellite_change":self.server.change_predictor is not None,
                                      "satellite_models":self.server.satellite_models,
                                      "urban_vegetation": False,
@@ -243,11 +257,24 @@ class Handler(BaseHTTPRequestHandler):
         )):
             relative_path = url.path.lstrip("/")
             asset = (FRONTEND / relative_path).resolve()
-            if asset.is_relative_to(FRONTEND.resolve()) and asset.is_file():
+            if asset.is_relative_to(FRONTEND.resolve()) and asset.suffix != ".gz" and asset.is_file():
                 audio_types = {".ogg": "audio/ogg", ".mp3": "audio/mpeg"}
                 media_type = audio_types.get(asset.suffix.lower()) or guess_type(asset.name)[0]
                 media_type = media_type or "application/octet-stream"
-                return self.respond(200, asset.read_bytes(), media_type)
+                cache = "no-store"
+                headers = {}
+                if url.path.startswith("/assets/") and re.fullmatch(r".+-[A-Za-z0-9_-]{8}\.[a-z0-9]+", asset.name):
+                    cache = "public, max-age=31536000, immutable"
+                    compressed = asset.with_name(asset.name + ".gz")
+                    if asset.suffix in (".js", ".css") and compressed.is_file():
+                        headers["Vary"] = "Accept-Encoding"
+                        for entry in self.headers.get("Accept-Encoding", "").lower().split(","):
+                            coding, _, quality = entry.strip().partition(";")
+                            if coding.strip() == "gzip" and (not quality or re.fullmatch(r"\s*q\s*=\s*(?:1(?:\.0*)?|0?\.0*[1-9][0-9]*)\s*", quality)):
+                                asset = compressed
+                                headers["Content-Encoding"] = "gzip"
+                                break
+                return self.respond(200, asset.read_bytes(), media_type, headers=headers, cache=cache)
         elif (has_frontend and url.path != "/api" and not url.path.startswith("/api/")
               and "." not in url.path.rstrip("/").rsplit("/", 1)[-1]):
             return self.respond(200, frontend_index.read_bytes(), "text/html; charset=utf-8")
@@ -286,8 +313,36 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("Preferences update failed: %s", type(error).__name__)
             return self.respond(503, {"error": "Preferences are temporarily unavailable."})
 
+    def receive_paper_snapshot(self):
+        self.close_connection = True
+        if not paper_snapshot.configured():
+            return self.respond(404, {"error": "Unknown endpoint."})
+        if not paper_snapshot.authorized(self.headers.get("Authorization", "")):
+            return self.respond(401, {"error": "Authentication required."})
+        if self.headers.get_content_type() != "application/json":
+            return self.respond(415, {"error": "Use application/json."})
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if not 0 < size <= paper_snapshot.MAX_BYTES:
+                return self.respond(413, {"error": "Snapshot size is outside the accepted range."})
+            self.connection.settimeout(15)
+            raw = self.rfile.read(size)
+            if len(raw) != size:
+                raise ValueError("Incomplete snapshot.")
+            receipt = paper_snapshot.publish(raw)
+        except FileExistsError:
+            return self.respond(409, {"error": "An equal or newer snapshot is active."})
+        except (ValueError, TypeError):
+            return self.respond(400, {"error": "Invalid paper snapshot."})
+        except OSError as error:
+            self.log_error("Snapshot storage unavailable: %s", type(error).__name__)
+            return self.respond(503, {"error": "Paper snapshot is temporarily unavailable."})
+        return self.respond(200, receipt)
+
     def do_POST(self):
         url = urlsplit(self.path)
+        if url.path == paper_snapshot.ROUTE and not url.query:
+            return self.receive_paper_snapshot()
         if url.path in ACCOUNT_PATHS:
             return handle_account(self, url.path)
         if match := MESSAGE_ROUTE.fullmatch(url.path):

@@ -1,0 +1,360 @@
+{
+  "audit": {
+    "signals_sha256": "7d0fb09c3ac8083a7d599968cf4cb19b6ca890716ac60110e105362d12a495c1",
+    "verified_arrays": 2208,
+    "quarantined": 6,
+    "unresolved": 715,
+    "scored_star_overlap": 0,
+    "scored_array_overlap": 0,
+    "development_sha256": "afdaf3efa54e789663f1385f05374a673610b6e5dbcc3f9add3a95a55452940b",
+    "protocol_sha256": "fba94d3972a34f0c42ab8c315ce088a296e041b5fdd388c8ee2b95897ed7d60b",
+    "identity_sha256": "639e970da9a0a5551a037ea89c61324fe5d9cfca9975c870db6926167e40f0e7",
+    "numpy": "2.5.5",
+    "sklearn": "1.9.1",
+    "folds_sha256": "cfb0daab2f7d1f3cc0371a34faf3c650efb2ef6c860dff23f85f506f482e2e54",
+    "views_sha256": "7df6ab58083aba19fe6a8803da3aa0c00798f003be6ea5add000117f5df2ca74"
+  },
+  "train_count": 929,
+  "predictions_outside_train": 0,
+  "fold_hashes": {
+    "41": "c67112a74837c110ca7581e5dfc5a7088eae9d5293861bbf19648ceaa63185ad",
+    "42": "14285463f973e115fe1728d3532b39f052c82a4242042073b2a20711f00da64a",
+    "43": "34ba2f1ee28637a0b95c88204c8ae82ebde5ac7e02d8d7f6b18d1b9af608fb67"
+  },
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "candidates": {
+    "catalog_svm": {
+      "total_fit_and_score_seconds": 4.092513400000826,
+      "Kepler": {
+        "precision": 0.6326974494623151,
+        "recall": 0.8708133971291865,
+        "specificity": 0.7737330478229837,
+        "balanced_accuracy": 0.822273222476085,
+        "average_precision": 0.7261947930745615,
+        "roc_auc": 0.8892417924312435,
+        "uncalibrated_sigmoid_brier": 0.13959365976948435,
+        "per_seed_balanced_accuracy": [
+          0.8301640318432835,
+          0.8139196541089926,
+          0.8227359814759792
+        ],
+        "paired_balanced_gain_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "TESS": {
+        "precision": 0.6264139453452082,
+        "recall": 0.8805031446540882,
+        "specificity": 0.6213151927437642,
+        "balanced_accuracy": 0.7509091686989261,
+        "average_precision": 0.6333829280847855,
+        "roc_auc": 0.7825910238309159,
+        "uncalibrated_sigmoid_brier": 0.19341332064861896,
+        "per_seed_balanced_accuracy": [
+          0.7576370170709794,
+          0.7455718136311129,
+          0.7495186753946862
+        ],
+        "paired_balanced_gain_95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pca_logistic": {
+      "total_fit_and_score_seconds": 5.572522100001152,
+      "Kepler": {
+        "precision": 0.5765810260143418,
+        "recall": 0.7767145135566188,
+        "specificity": 0.7444682369735901,
+        "balanced_accuracy": 0.7605913752651045,
+        "average_precision": 0.6264497827740761,
+        "roc_auc": 0.8327954400308735,
+        "uncalibrated_sigmoid_brier": 0.16597868308125557,
+        "per_seed_balanced_accuracy": [
+          0.7604684282245422,
+          0.7577584705388154,
+          0.7635472270319559
+        ],
+        "paired_balanced_gain_95": [
+          -0.09851601408065364,
+          -0.023765360279005054
+        ]
+      },
+      "TESS": {
+        "precision": 0.6826777087646653,
+        "recall": 0.89937106918239,
+        "specificity": 0.6984126984126985,
+        "balanced_accuracy": 0.7988918837975442,
+        "average_precision": 0.7874724611962408,
+        "roc_auc": 0.8642236768921405,
+        "uncalibrated_sigmoid_brier": 0.15430380814366618,
+        "per_seed_balanced_accuracy": [
+          0.803170324733667,
+          0.783532280836863,
+          0.8099730458221024
+        ],
+        "paired_balanced_gain_95": [
+          -0.010052919628466965,
+          0.10539261159009047
+        ]
+      }
+    },
+    "shape_boosting": {
+      "total_fit_and_score_seconds": 201.55466270000215,
+      "Kepler": {
+        "precision": 0.7468350626978086,
+        "recall": 0.8038277511961723,
+        "specificity": 0.8779443254817987,
+        "balanced_accuracy": 0.8408860383389856,
+        "average_precision": 0.8512862164466387,
+        "roc_auc": 0.9303026887834731,
+        "uncalibrated_sigmoid_brier": 0.10252710177406217,
+        "per_seed_balanced_accuracy": [
+          0.8480630718318085,
+          0.8379916600924152,
+          0.8366033830927329
+        ],
+        "paired_balanced_gain_95": [
+          -0.012425430676419807,
+          0.048911150043962674
+        ]
+      },
+      "TESS": {
+        "precision": 0.7759259259259258,
+        "recall": 0.8584905660377359,
+        "specificity": 0.8208616780045351,
+        "balanced_accuracy": 0.8396761220211356,
+        "average_precision": 0.8086799838262122,
+        "roc_auc": 0.8920763273863005,
+        "uncalibrated_sigmoid_brier": 0.12365755054720388,
+        "per_seed_balanced_accuracy": [
+          0.8224874855602619,
+          0.840809908869208,
+          0.8557309716339366
+        ],
+        "paired_balanced_gain_95": [
+          0.04055054073117667,
+          0.13504041525066873
+        ]
+      }
+    },
+    "cnn": {
+      "total_fit_and_score_seconds": 224.8284120999997,
+      "median_batch_ms_per_signal": 0.2410703603646307,
+      "Kepler": {
+        "precision": 0.5302002646083066,
+        "recall": 0.84688995215311,
+        "specificity": 0.6552462526766596,
+        "balanced_accuracy": 0.7510681024148848,
+        "average_precision": 0.5597501311827909,
+        "roc_auc": 0.8155726087654408,
+        "uncalibrated_sigmoid_brier": 0.18898453263639647,
+        "per_seed_balanced_accuracy": [
+          0.742620616169585,
+          0.7288351792465395,
+          0.7817485118285299
+        ],
+        "paired_balanced_gain_95": [
+          -0.10235498749218264,
+          -0.038288990507424146
+        ]
+      },
+      "TESS": {
+        "precision": 0.6407630933307634,
+        "recall": 0.660377358490566,
+        "specificity": 0.7142857142857143,
+        "balanced_accuracy": 0.68733153638814,
+        "average_precision": 0.6878790913742735,
+        "roc_auc": 0.7490480468917126,
+        "uncalibrated_sigmoid_brier": 0.2073006813921139,
+        "per_seed_balanced_accuracy": [
+          0.6612116544731099,
+          0.666923373122834,
+          0.7338595815684764
+        ],
+        "paired_balanced_gain_95": [
+          -0.1158389258407865,
+          -0.010455176630762227
+        ]
+      }
+    },
+    "resnet": {
+      "total_fit_and_score_seconds": 106.62083549999807,
+      "median_batch_ms_per_signal": 0.25741088778386034,
+      "Kepler": {
+        "precision": 0.5387024819905307,
+        "recall": 0.8644338118022329,
+        "specificity": 0.6630977872947894,
+        "balanced_accuracy": 0.7637657995485112,
+        "average_precision": 0.5794378640387355,
+        "roc_auc": 0.8251761387115834,
+        "uncalibrated_sigmoid_brier": 0.18328045975572002,
+        "per_seed_balanced_accuracy": [
+          0.7610063215270022,
+          0.757358892656988,
+          0.7729321844615432
+        ],
+        "paired_balanced_gain_95": [
+          -0.0889306570521765,
+          -0.027263122230326
+        ]
+      },
+      "TESS": {
+        "precision": 0.6359937648872075,
+        "recall": 0.6352201257861635,
+        "specificity": 0.7346938775510203,
+        "balanced_accuracy": 0.6849570016685919,
+        "average_precision": 0.7125526584433438,
+        "roc_auc": 0.7664399092970523,
+        "uncalibrated_sigmoid_brier": 0.20038607368119546,
+        "per_seed_balanced_accuracy": [
+          0.7345013477088949,
+          0.6622063919907586,
+          0.6581632653061225
+        ],
+        "paired_balanced_gain_95": [
+          -0.1183894703637732,
+          -0.012309964435645039
+        ]
+      }
+    },
+    "multimodal": {
+      "total_fit_and_score_seconds": 97.5622960000037,
+      "median_batch_ms_per_signal": 0.23208814654308613,
+      "Kepler": {
+        "precision": 0.5840824550153033,
+        "recall": 0.8452950558213717,
+        "specificity": 0.729478943611706,
+        "balanced_accuracy": 0.7873869997165387,
+        "average_precision": 0.6672678196286026,
+        "roc_auc": 0.8566676570733822,
+        "uncalibrated_sigmoid_brier": 0.16503540964157679,
+        "per_seed_balanced_accuracy": [
+          0.792122168375972,
+          0.7782189072057211,
+          0.7918199235679231
+        ],
+        "paired_balanced_gain_95": [
+          -0.06425690451619243,
+          -0.0044686030276308
+        ]
+      },
+      "TESS": {
+        "precision": 0.6784561117894451,
+        "recall": 0.8176100628930817,
+        "specificity": 0.7188208616780045,
+        "balanced_accuracy": 0.7682154622855432,
+        "average_precision": 0.7559447600358847,
+        "roc_auc": 0.8287767937363625,
+        "uncalibrated_sigmoid_brier": 0.17726660645111494,
+        "per_seed_balanced_accuracy": [
+          0.7552303940444103,
+          0.7641188550892055,
+          0.7852971377230138
+        ],
+        "paired_balanced_gain_95": [
+          -0.03704083927516059,
+          0.07159888644832747
+        ]
+      }
+    },
+    "charts": {
+      "total_fit_and_score_seconds": 270.1023692999995,
+      "median_batch_ms_per_signal": 0.1179505466556916,
+      "Kepler": {
+        "precision": 0.40215943301199086,
+        "recall": 0.7511961722488039,
+        "specificity": 0.49964311206281226,
+        "balanced_accuracy": 0.625419642155808,
+        "average_precision": 0.5084973493070966,
+        "roc_auc": 0.6833157450761419,
+        "uncalibrated_sigmoid_brier": 0.242754436441622,
+        "per_seed_balanced_accuracy": [
+          0.6092025859860865,
+          0.6374086862084157,
+          0.6296476542729219
+        ],
+        "paired_balanced_gain_95": [
+          -0.2367226122787468,
+          -0.15569117346852032
+        ]
+      },
+      "TESS": {
+        "precision": 0.5364829209025902,
+        "recall": 0.7232704402515723,
+        "specificity": 0.5487528344671202,
+        "balanced_accuracy": 0.6360116373593462,
+        "average_precision": 0.5847461181125718,
+        "roc_auc": 0.6738972318487143,
+        "uncalibrated_sigmoid_brier": 0.24003247238811062,
+        "per_seed_balanced_accuracy": [
+          0.6130471056347067,
+          0.6544089333846745,
+          0.6405788730586575
+        ],
+        "paired_balanced_gain_95": [
+          -0.17581539946546226,
+          -0.056252943168681444
+        ]
+      }
+    },
+    "charts_alternate": {
+      "total_fit_and_score_seconds": 270.1023692999995,
+      "Kepler": {
+        "precision": 0.36318033909288333,
+        "recall": 0.7878787878787877,
+        "specificity": 0.38044254104211284,
+        "balanced_accuracy": 0.5841606644604503,
+        "average_precision": 0.46435533068949625,
+        "roc_auc": 0.6458203129002182,
+        "uncalibrated_sigmoid_brier": 0.24872712087537482,
+        "per_seed_balanced_accuracy": [
+          0.5567400592194912,
+          0.6115795621036239,
+          0.5841623720582358
+        ],
+        "paired_balanced_gain_95": [
+          -0.27724510226352544,
+          -0.1971734683656463
+        ]
+      },
+      "TESS": {
+        "precision": 0.5131727672267441,
+        "recall": 0.7830188679245284,
+        "specificity": 0.4603174603174603,
+        "balanced_accuracy": 0.6216681641209943,
+        "average_precision": 0.5881874624372412,
+        "roc_auc": 0.6851067471013562,
+        "uncalibrated_sigmoid_brier": 0.23947959874863392,
+        "per_seed_balanced_accuracy": [
+          0.6311449107945064,
+          0.626427929662431,
+          0.6074316519060454
+        ],
+        "paired_balanced_gain_95": [
+          -0.18483100926454724,
+          -0.0766513969818369
+        ]
+      }
+    }
+  },
+  "cohort": {
+    "Kepler": {
+      "signals": 676,
+      "positives": 209,
+      "physical_stars": 600
+    },
+    "TESS": {
+      "signals": 253,
+      "positives": 106,
+      "physical_stars": 251
+    }
+  },
+  "missing": []
+}

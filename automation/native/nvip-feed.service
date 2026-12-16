@@ -1,0 +1,25 @@
+[Unit]
+Description=NVIP research feed
+After=network-online.target postgresql.service nvip-encoder.service
+Wants=network-online.target postgresql.service nvip-encoder.service
+
+[Service]
+User=nvip-feed
+Group=nvip-feed
+StateDirectory=nvip-feed
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/nvip-feed
+Environment=NVIP_NATIVE_HOST=1 HOME=/var/lib/nvip-feed
+EnvironmentFile=/etc/nvip-feed.env
+Environment=PGHOST=127.0.0.1 PGDATABASE=papers PGUSER=nvip_feed
+ExecStart=/usr/bin/node /opt/nvip-research/automation/feed.mjs
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

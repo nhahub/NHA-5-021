@@ -1,0 +1,238 @@
+{
+  "development_only": true,
+  "index_sha256": "f1cc5c6dd7670b3b3437b346bbaf2db25e89e9dbf0399836cad44be76b333b48",
+  "results": [
+    {
+      "arm": "direction",
+      "reverse": false,
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.3310005499879793,
+        "stable_false_rate": 0.010055359606953992,
+        "binary_tp": 201012,
+        "predicted": 632471,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42476902,
+            329075,
+            102384
+          ],
+          [
+            251938,
+            145449,
+            3625
+          ],
+          [
+            129151,
+            2020,
+            49918
+          ]
+        ],
+        "gain": {
+          "precision": 0.3052163074133763,
+          "recall": 0.36270485671251734,
+          "f1": 0.33148653761127495,
+          "iou": 0.1986717788519984
+        },
+        "loss": {
+          "precision": 0.3201369871798983,
+          "recall": 0.27565451242206873,
+          "f1": 0.29623519358131367,
+          "iou": 0.1738709430229399
+        },
+        "directional_f1": 0.32170509446949214,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.16145798485686916,
+        "stable_false_rate": 0.034399960497702886,
+        "binary_tp": 102559,
+        "predicted": 630633,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      }
+    },
+    {
+      "arm": "direction",
+      "reverse": true,
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.34063998881784036,
+        "stable_false_rate": 0.008844173749726772,
+        "binary_tp": 197399,
+        "predicted": 576888,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42528872,
+            271980,
+            107509
+          ],
+          [
+            255749,
+            141500,
+            3763
+          ],
+          [
+            128953,
+            1980,
+            50156
+          ]
+        ],
+        "gain": {
+          "precision": 0.3405863380349492,
+          "recall": 0.3528572711041066,
+          "f1": 0.3466132335217864,
+          "iou": 0.20963832573795654
+        },
+        "loss": {
+          "precision": 0.31070198478578687,
+          "recall": 0.2769687833054465,
+          "f1": 0.292867215349895,
+          "iou": 0.17155502956960744
+        },
+        "directional_f1": 0.3307296272872305,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.16615279880044093,
+        "stable_false_rate": 0.034129359339707115,
+        "binary_tp": 105435,
+        "predicted": 629355,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      }
+    },
+    {
+      "arm": "mixed",
+      "reverse": false,
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.30447727821026555,
+        "stable_false_rate": 0.0065802093908923715,
+        "binary_tp": 155235,
+        "predicted": 437581,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42626015,
+            280003,
+            2343
+          ],
+          [
+            260007,
+            139504,
+            1501
+          ],
+          [
+            166859,
+            2479,
+            11751
+          ]
+        ],
+        "gain": {
+          "precision": 0.33058916646523817,
+          "recall": 0.3478798639442211,
+          "f1": 0.33901418958490787,
+          "iou": 0.20410420574284485
+        },
+        "loss": {
+          "precision": 0.7535107406219942,
+          "recall": 0.06489074433013602,
+          "f1": 0.1194911634906754,
+          "iou": 0.06354193140218349
+        },
+        "directional_f1": 0.2966709228955694,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.008614835367391684,
+        "stable_false_rate": 0.005124094147315166,
+        "binary_tp": 3108,
+        "predicted": 81768,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      }
+    },
+    {
+      "arm": "mixed",
+      "reverse": true,
+      "s2looking": {
+        "pairs": 166,
+        "binary_f1": 0.30737336709817187,
+        "stable_false_rate": 0.00314055342267676,
+        "binary_tp": 130178,
+        "predicted": 264934,
+        "changed": 582101,
+        "stable": 42908361,
+        "matrix": [
+          [
+            42773605,
+            95134,
+            39622
+          ],
+          [
+            308508,
+            89530,
+            2974
+          ],
+          [
+            143415,
+            1625,
+            36049
+          ]
+        ],
+        "gain": {
+          "precision": 0.4805973514270837,
+          "recall": 0.22326015181590575,
+          "f1": 0.3048862508321968,
+          "iou": 0.17986182401144302
+        },
+        "loss": {
+          "precision": 0.4583762476953398,
+          "recall": 0.19906786165918416,
+          "f1": 0.27758398977415355,
+          "iou": 0.16115966649529473
+        },
+        "directional_f1": 0.2965143116872384,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      },
+      "levir": {
+        "pairs": 61,
+        "binary_f1": 0.11078087217378571,
+        "stable_false_rate": 0.004968469167427854,
+        "binary_tp": 41988,
+        "predicted": 118259,
+        "changed": 639778,
+        "stable": 15351006,
+        "identical": 0,
+        "shift2": 0,
+        "control_pixels": 5079040
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // Rebuild the small MP3 cues for browsers with media playback only. Requires ffmpeg.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { renderInfall } from '../src/features/audio/infall.js';
 import { tones } from '../src/features/audio/tones.js';
 
 function mediaTone(from, to, duration, triangle) {
@@ -41,7 +42,19 @@ function render(name, from, to, duration, triangle) {
     { input: mediaTone(from, to, duration, triangle) });
 }
 for (const [name, [from, to, seconds]] of Object.entries(tones)) {
+  if (process.argv.includes('--infall-only')) break;
   const triangle = name === 'themeTransform';
   render(name, from, to, seconds, triangle);
   if (triangle) render(name + '-dark', to, from, seconds, true);
+}
+
+for (const duration of [680, 1080, 1120]) {
+  const rate = 24000;
+  const samples = new Float32Array(rate * duration / 1000);
+  let seed = 41;
+  renderInfall(samples, rate, () => ((seed = seed * 16807 % 2147483647) / 2147483647));
+  const target = fileURLToPath(new URL('../public/audio/effects/infall-' + duration + '.mp3', import.meta.url));
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(rate),
+    '-ac', '1', '-i', 'pipe:0', '-map_metadata', '-1', '-codec:a', 'libmp3lame', '-b:a', '64k', target],
+    { input: Buffer.from(samples.buffer) });
 }

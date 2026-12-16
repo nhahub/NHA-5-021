@@ -1,0 +1,75 @@
+name: nvip-research
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: papers
+      FEED_DB_PASSWORD: ${FEED_DB_PASSWORD:?}
+      POSTGRES_PASSWORD: ${PAPER_DB_PASSWORD:?Set PAPER_DB_PASSWORD}
+    volumes:
+      - papers:/var/lib/postgresql/data
+      - ../pilot/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../pilot/paper-functions.sql:/docker-entrypoint-initdb.d/02-search.sql:ro
+      - ./index.sql:/docker-entrypoint-initdb.d/03-index.sql:ro
+      - ./role.sql:/docker-entrypoint-initdb.d/04-role.sql:ro
+    networks: [storage]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -d papers -U postgres && psql -U postgres -d papers -Atc 'SELECT 1 FROM nvip.live_vectors LIMIT 0'"]
+      start_period: 5m
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  encoder:
+    build: {context: ., dockerfile: Encoder.Dockerfile}
+    restart: unless-stopped
+    networks: [storage, downloads]
+    environment:
+      HF_HOME: /models/cache
+      OMP_NUM_THREADS: 2
+    volumes:
+      - models:/models
+      - ./review:/review:ro
+  feed:
+    build: {context: .., dockerfile: automation/Feed.Dockerfile}
+    restart: unless-stopped
+    depends_on:
+      database: {condition: service_healthy}
+      encoder: {condition: service_started}
+    environment:
+      PGHOST: database
+      PGDATABASE: papers
+      PGUSER: nvip_feed
+      PGPASSWORD: ${FEED_DB_PASSWORD:?Set FEED_DB_PASSWORD}
+      NVIP_PAPER_TOKEN: ${NVIP_PAPER_TOKEN:?Set NVIP_PAPER_TOKEN}
+      NVIP_PAPER_PUSH_TOKEN: ${NVIP_PAPER_PUSH_TOKEN:-}
+      NVIP_FEED_ENCODER: ${NVIP_FEED_ENCODER:-e5-614241f6}
+      CROSSREF_CONTACT: ${CROSSREF_CONTACT:-}
+    ports: ["127.0.0.1:8791:8791"]
+    volumes:
+      - ./review:/review:ro
+    networks: [storage, jobs, downloads]
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_TAG:-stable}
+    restart: unless-stopped
+    ports: ["127.0.0.1:${NVIP_N8N_PORT:-5689}:5678"]
+    networks: [jobs]
+    environment:
+      GENERIC_TIMEZONE: Africa/Cairo
+      TZ: Africa/Cairo
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      EXECUTIONS_DATA_MAX_AGE: 168
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - scheduler:/home/node/.n8n
+      - ./workflows:/workflows:ro
+networks:
+  storage: {internal: true}
+  jobs: {}
+  downloads: {}
+volumes:
+  papers:
+  models:
+  scheduler:

@@ -1,0 +1,84 @@
+{
+  "name": "NVIP collect",
+  "id": "9f1889fd-89be-5229-a03a-a8f486749ddc",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a08f9e80-e2f1-526d-966b-9b4c8aa856e5",
+      "name": "Cairo schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "582d4a35-ebcf-5b86-ba44-e7131044f164",
+      "name": "NVIP collect",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://feed:8792/jobs/collect",
+        "options": {
+          "timeout": 1800000
+        }
+      }
+    },
+    {
+      "id": "4ee18cba-9c54-5cb6-b0a0-d72a7283e25a",
+      "name": "Run on demand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Cairo schedule": {
+      "main": [
+        [
+          {
+            "node": "NVIP collect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run on demand": {
+      "main": [
+        [
+          {
+            "node": "NVIP collect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none"
+  }
+}

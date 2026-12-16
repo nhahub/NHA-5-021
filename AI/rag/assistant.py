@@ -3,6 +3,7 @@ import json
 import re
 from functools import lru_cache
 import numpy as np
+from AI.rag import feed
 from AI.rag.assets import MODEL, BASE, FILES, digest
 from AI.rag.corpus import sentences, terms
 from AI.rag.search import Search
@@ -76,13 +77,22 @@ class Assistant:
                 shortlisted.append((w, relevance))
             if len(shortlisted) == 3:
                 break
+        # Compare current and frozen sources on the same cross-encoder scale.
+        current = feed.evidence(question)
+        if current:
+            scores = self.reranker.score(question, [p["title"] + ". " + p["quote"] for p in current])
+            for passage, score in zip(current, scores):
+                if score >= -3 and not PAGE_CHROME.search(passage["quote"]):
+                    shortlisted.append(({"text": passage["quote"], "live": passage}, float(score)))
+            shortlisted = sorted(shortlisted, key=lambda row: -row[1])[:3]
         if not shortlisted:
             return abstain("I could not find a passage that supports an answer. Try adding the mission, instrument or phenomenon you mean.")
         outputs = self.reader.generate([f"Answer the question from the context. Question: {question}\nContext: {w['text']}"
                                         for w, _ in shortlisted], 40)
         candidates = []
         for (window, relevance), generated in zip(shortlisted, outputs):
-            p = self.search.passages[window["passage"]]
+            p = ({**window["live"], "text": window["text"]} if "live" in window
+                 else self.search.passages[window["passage"]])
             fragment = normalize(generated)
             parts = sentences(window["text"])
             for index, sentence in enumerate(parts):

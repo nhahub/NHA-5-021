@@ -22,6 +22,8 @@
 
 [Catalog manifest](AI/models/manifest.json) · [Light-curve inventory](data/lightcurves/README.md) · [Retrieval manifest](AI/models/research-rag-v1/manifest.json)
 
+**Gold light curves.** Download 2,208 processed Kepler and TESS signals with metadata and SHA-256 checksums. [GitHub release](https://github.com/HassanG04/AI_in_Space/releases/tag/lightcurves-gold-2026-12-12) · [Data card](data/lightcurves/gold-release.md) · [Processing code](scripts/build_restored_lightcurves.py) · [Release packager](scripts/package_lightcurve_gold.py)
+
 **Contents** · [I. Discover](#chapter-i--discover-nvip) · [II. Data](#chapter-ii--behind-the-data) · [III. Intelligence](#chapter-iii--behind-the-intelligence) · [IV. Platform](#chapter-iv--behind-the-platform) · [V. Engineering](#chapter-v--engineering-reference)
 
 [Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md) · [Production-readiness results](AI/evaluations/2026-12-07/README.md) · [Cloudflare and Neon pilot](pilot/README.md)

@@ -1,0 +1,84 @@
+{
+  "name": "NVIP resume",
+  "id": "ab20e6fd-0052-5df1-ba3a-9b1d66ad0382",
+  "active": false,
+  "nodes": [
+    {
+      "id": "856eefa9-d84e-5472-a187-af5383db37f2",
+      "name": "Cairo schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 6,12,18 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "62a64706-8f3b-54e2-a129-ac8d5f51fa3f",
+      "name": "NVIP resume",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://feed:8792/jobs/resume",
+        "options": {
+          "timeout": 1800000
+        }
+      }
+    },
+    {
+      "id": "7597db3f-c306-5b06-9ea9-f07e70e6d4d9",
+      "name": "Run on demand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Cairo schedule": {
+      "main": [
+        [
+          {
+            "node": "NVIP resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run on demand": {
+      "main": [
+        [
+          {
+            "node": "NVIP resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Cairo",
+    "saveDataSuccessExecution": "none"
+  }
+}

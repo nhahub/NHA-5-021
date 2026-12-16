@@ -1,0 +1,24 @@
+[Unit]
+Description=NVIP research encoder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nvip-encoder
+Group=nvip-encoder
+StateDirectory=nvip-encoder
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/nvip-encoder
+Environment=NVIP_NATIVE_HOST=1 HOME=/var/lib/nvip-encoder
+Environment=OMP_NUM_THREADS=2 HF_HOME=/var/lib/nvip-encoder/cache
+ExecStart=/opt/nvip-research/env/bin/python /opt/nvip-research/automation/encoder.py
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

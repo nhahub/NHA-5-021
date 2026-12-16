@@ -1,0 +1,94 @@
+{
+  "records": [
+    {
+      "doi": "10.1117/1.jatis.1.1.014003",
+      "title": "Transiting Exoplanet Survey Satellite",
+      "published": "2014-10-24",
+      "firstAuthor": "Ricker"
+    },
+    {
+      "doi": "10.1088/2041-8205/713/2/l79",
+      "title": "Kepler Mission Design, Realized Photometric Performance, and Early Science",
+      "published": "2010-03-30",
+      "firstAuthor": "Koch"
+    },
+    {
+      "doi": "10.1016/j.rse.2017.06.031",
+      "title": "Google Earth Engine: Planetary-scale geospatial analysis for everyone",
+      "published": "2017-12",
+      "firstAuthor": "Gorelick"
+    },
+    {
+      "doi": "10.1038/nature20584",
+      "title": "High-resolution mapping of global surface water and its long-term changes",
+      "published": "2016-12-07",
+      "firstAuthor": "Pekel"
+    },
+    {
+      "doi": "10.1126/science.1178658",
+      "title": "Character and Spatial Distribution of OH/H₂O on the Surface of the Moon Seen by M³ on Chandrayaan-1",
+      "published": "2009-10-23",
+      "firstAuthor": "Pieters"
+    },
+    {
+      "doi": "10.1051/0004-6361/201834672",
+      "title": "Optimized transit detection algorithm to search for periodic transits of small planets",
+      "published": "2019-02-28",
+      "firstAuthor": "Hippke"
+    }
+  ],
+  "queries": [
+    {
+      "q": "Transiting Exoplanet Survey Satellite",
+      "expected": "10.1117/1.jatis.1.1.014003"
+    },
+    {
+      "q": "Kepler photometric performance",
+      "expected": "10.1088/2041-8205/713/2/l79"
+    },
+    {
+      "q": "Gorelick",
+      "expected": "10.1016/j.rse.2017.06.031"
+    },
+    {
+      "q": "https://doi.org/10.1038/nature20584",
+      "expected": "10.1038/nature20584"
+    },
+    {
+      "q": "Can you find papers about global surface water?",
+      "expected": "10.1038/nature20584"
+    },
+    {
+      "q": "Please show me papers on Kepler mission design.",
+      "expected": "10.1088/2041-8205/713/2/l79"
+    },
+    {
+      "q": "Find research articles about planetary-scale geospatial analysis",
+      "expected": "10.1016/j.rse.2017.06.031"
+    },
+    {
+      "q": "Are there any papers on the surface of the Moon?",
+      "expected": "10.1126/science.1178658"
+    },
+    {
+      "q": "Search for papers on periodic transits of small planets",
+      "expected": "10.1051/0004-6361/201834672"
+    },
+    {
+      "q": "I am looking for papers on the Transiting Exoplanet Survey Satellite",
+      "expected": "10.1117/1.jatis.1.1.014003"
+    },
+    {
+      "q": "Find papers on coral bleaching",
+      "expected": null
+    },
+    {
+      "q": "Could you show me papers about murine hemoglobin?",
+      "expected": null
+    },
+    {
+      "q": "Show me papers",
+      "expected": null
+    }
+  ]
+}

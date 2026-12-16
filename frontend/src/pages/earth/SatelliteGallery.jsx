@@ -25,7 +25,7 @@ export default function SatelliteGallery() {
       <WorkspaceBanner
         eyebrow="Earth Observation · Observation Archive"
         title="Satellite Gallery"
-        description="Inspect paired Earth observations and compare dates with trained change-detection models from the NVIP imagery service."
+        description="Compare the same place on two dates. Look for visible differences, then see where the model estimates vegetation gain or loss."
         image={galleryBannerImage}
         motif="orbital"
       />
@@ -45,7 +45,7 @@ export default function SatelliteGallery() {
           <div>
             <ScanSearch size={20} aria-hidden="true" />
             <h3>3. Detect</h3>
-            <p>Run trained ONNX models to estimate directional vegetation and water change alongside alignment diagnostics.</p>
+            <p>Green marks estimated vegetation gain and orange marks loss. Water change is inconclusive. Building changes are not classified.</p>
           </div>
         </div>
       </section>

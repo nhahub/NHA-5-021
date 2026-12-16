@@ -42,8 +42,12 @@ export default function AudioProvider({ children }) {
       if (!event.isTrusted || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
       if (event.type === 'pointerdown' && !isPrimaryButton(event.button)) return;
-      if (event.target?.closest?.('[data-own-audio]')) return;
-      if (engine.getStatus() !== 'ready') void engine.activate();
+      // On touch screens the initial press can precede browser activation.
+      // A release or trusted click gets another chance even on a quick tap.
+      if (event.type === 'pointerdown' && event.pointerType !== 'mouse') return;
+      if (engine.getStatus() === 'ready' && engine.getPlaybackState() !== 'retry') return;
+      if (event.type === 'click' || event.type === 'touchend') void engine.confirmGesture();
+      else void engine.activate();
     }
     function soundForPress(event) {
       if (!event.isTrusted || !isPrimaryButton(event.button) || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -62,6 +66,7 @@ export default function AudioProvider({ children }) {
     document.addEventListener('pointerdown', unlockFromGesture, { capture: true, passive: true });
     document.addEventListener('touchend', unlockFromGesture, { capture: true, passive: true });
     document.addEventListener('keydown', unlockFromGesture, true);
+    document.addEventListener('click', unlockFromGesture, true);
     document.addEventListener('click', soundForPress, true);
     document.addEventListener('pointerover', soundForHover, { passive: true });
     document.addEventListener('visibilitychange', updateVisibility);
@@ -69,6 +74,7 @@ export default function AudioProvider({ children }) {
       document.removeEventListener('pointerdown', unlockFromGesture, true);
       document.removeEventListener('touchend', unlockFromGesture, true);
       document.removeEventListener('keydown', unlockFromGesture, true);
+      document.removeEventListener('click', unlockFromGesture, true);
       document.removeEventListener('click', soundForPress, true);
       document.removeEventListener('pointerover', soundForHover);
       document.removeEventListener('visibilitychange', updateVisibility);
@@ -104,6 +110,7 @@ export default function AudioProvider({ children }) {
     preview: engine.preview,
     play: engine.play,
     press: engine.press,
+    infall: engine.infall,
     onNavigationClick,
     select: engine.select,
     activate: engine.activate,

@@ -42,9 +42,7 @@
   opacity: 0;
   pointer-events: none;
   z-index: 0;
-  mix-blend-mode: screen;
   background: transparent;
-  mask-image: radial-gradient(ellipse 46% 56% at center, black 34%, transparent 82%);
   filter: drop-shadow(0 0 42px rgb(100 180 255 / 32%));
   will-change: transform, opacity;
 }
@@ -53,11 +51,47 @@
   z-index: 101;
 }
 
-:root[data-theme="light"] .route-auth-portal {
-  mix-blend-mode: normal;
-  mask-image: radial-gradient(ellipse 44% 52% at center, black 28%, transparent 76%);
+/* Composite the media, never the page behind the portal. Keep the core opaque. */
+:is(.auth-horizon,.route-auth-portal,.auth-exit-portal) {
+  background: radial-gradient(circle, #020307 0 12%, transparent 16%);
 }
-
+:is(.route-auth-portal,.auth-exit-portal) { isolation: isolate; }
+:is(.auth-disk,.auth-exit-portal-video,.route-auth-disk) {
+  /* Fade completely before the decoded frame ends, including on WebKit. */
+  --disk-edge: radial-gradient(ellipse 50% 50%, #000 48%, #000e 59%, #0006 76%, transparent 94%);
+  clip-path: ellipse(49% 49% at center);
+  -webkit-mask-image: var(--disk-edge);
+  mask-image: var(--disk-edge);
+  mix-blend-mode: screen;
+}
+:is(.auth-horizon,.route-auth-portal,.auth-exit-portal)[data-fallback] {
+  background:
+    radial-gradient(ellipse 48% 5%, #fff2c3, #ff7f25 38%, #ed501046 74%, transparent),
+    radial-gradient(circle, #03040a 20%, #ffe4ae 21%, #ed7c36 22%, #ed591321 29%, transparent 38%);
+}
+[data-fallback] > :is(.auth-disk,.auth-exit-portal-video,.route-auth-disk) { visibility:hidden; }
+.accretion-trails {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (max-width: 56rem), (pointer: coarse) {
+  /* Feather the core and the disk separately even if video is composited as a hardware layer. */
+  :is(.auth-horizon,.route-auth-portal,.auth-exit-portal) {
+    --soft-rim:
+      radial-gradient(ellipse 27% 50%, black 55%, #000b 70%, transparent 95%),
+      radial-gradient(ellipse 50% 22%, black 48%, #000b 65%, transparent 96%);
+    -webkit-mask-image: var(--soft-rim);
+    mask-image: var(--soft-rim);
+  }
+  .auth-layout .auth-image {
+    background: radial-gradient(ellipse at 50% 32%, #060914 0%, #101a2a 48%, #070d19 85%);
+  }
+}
 .route-auth-disk {
   display: block;
   width: 100%;

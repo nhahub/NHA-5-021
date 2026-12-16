@@ -1,0 +1,34 @@
+[
+  {
+    "dataset": "levir",
+    "split": "train",
+    "file": "levir/train-00000-of-00004.parquet",
+    "bytes": 405857317,
+    "sha256": "45a90a04992c93e846ce05b590e14b62058a0a72bec590bc89388a2cc16abfd4",
+    "url": "https://huggingface.co/datasets/EVER-Z/torchange_levircd/resolve/0e2b4b4f7fd844f33ae7924ce81f3da4ae6d2e3e/data/train-00000-of-00004.parquet"
+  },
+  {
+    "dataset": "levir",
+    "split": "val",
+    "file": "levir/val-00000-of-00001.parquet",
+    "bytes": 246926927,
+    "sha256": "93b55d2067e3dc25f9e133669d4094e41c7a9d4f4e6dc266d09579857aa17d1a",
+    "url": "https://huggingface.co/datasets/EVER-Z/torchange_levircd/resolve/0e2b4b4f7fd844f33ae7924ce81f3da4ae6d2e3e/data/val-00000-of-00001.parquet"
+  },
+  {
+    "dataset": "s2looking",
+    "split": "train",
+    "file": "s2looking/train-00000-of-00016.parquet",
+    "bytes": 486311814,
+    "sha256": "d3c9a7eb619f5af35cebfc6fba815054c3bc98f1425a0d6c401bfb6cd99141c7",
+    "url": "https://huggingface.co/datasets/EVER-Z/torchange_s2looking/resolve/9b28e79ed7629248ec164883e77365e1f30e517b/data/train-00000-of-00016.parquet"
+  },
+  {
+    "dataset": "s2looking",
+    "split": "val",
+    "file": "s2looking/val-00000-of-00003.parquet",
+    "bytes": 362104851,
+    "sha256": "6ae2857688d96f8c6a1bc5a11f32f5acbc2c25695428ad41dff7925cdd15df1b",
+    "url": "https://huggingface.co/datasets/EVER-Z/torchange_s2looking/resolve/9b28e79ed7629248ec164883e77365e1f30e517b/data/val-00000-of-00003.parquet"
+  }
+]

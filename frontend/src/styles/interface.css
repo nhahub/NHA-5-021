@@ -199,6 +199,13 @@
   border-color: var(--accent);
   color: var(--starlight);
 }
+.button--secondary.sign-out:not(:disabled) { color: var(--error); }
+.sign-out:enabled:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--error) 14%, var(--midnight));
+  color: var(--error);
+  border-color: var(--error);
+}
+.sign-out { --button-interaction-color: var(--error); }
 .button--tertiary {
   background: transparent;
   color: var(--starlight);

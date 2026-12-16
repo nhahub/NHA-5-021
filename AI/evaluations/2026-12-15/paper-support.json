@@ -1,0 +1,2962 @@
+{
+ "development_only": true,
+ "model": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+ "corpus": "0dc8d86107a20f077a9a06a647997c58d43067a8d87b55f99c62c87572578aab",
+ "questions": "302d6a30b673620f92acc7dc829b536982df4fdd5c0d47b6e3f839dcf7ab1ddc",
+ "results": {
+  "en_windows": {
+   "n": 14,
+   "document": 13,
+   "passage": 12,
+   "excerpt": 11,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 2914
+  },
+  "en_context": {
+   "n": 14,
+   "document": 13,
+   "passage": 13,
+   "excerpt": 12,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 2887
+  },
+  "en_windows_neighbors": {
+   "n": 14,
+   "document": 13,
+   "passage": 12,
+   "excerpt": 12,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 5197
+  },
+  "ar_windows": {
+   "n": 14,
+   "document": 12,
+   "passage": 10,
+   "excerpt": 7,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 2606
+  },
+  "ar_context": {
+   "n": 14,
+   "document": 12,
+   "passage": 9,
+   "excerpt": 6,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 2761
+  },
+  "ar_dual_query": {
+   "n": 14,
+   "document": 12,
+   "passage": 11,
+   "excerpt": 7,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 2547
+  },
+  "ar_windows_neighbors": {
+   "n": 14,
+   "document": 12,
+   "passage": 10,
+   "excerpt": 10,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 4899
+  },
+  "ar_dual_query_neighbors": {
+   "n": 14,
+   "document": 12,
+   "passage": 11,
+   "excerpt": 11,
+   "unsupported": 6,
+   "unsupported_with_hits": 6,
+   "words": 4765
+  }
+ },
+ "rows": [
+  {
+   "language": "en",
+   "id": "frozen-01",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c006",
+    "NASA_ORION_CREW:3d964d38b400:p000:c005"
+   ],
+   "hashes": [
+    "eaa5c2050b1c669cec28d87610fe45ebba434bbb15b871a5072232e2f0f06832",
+    "e5bb488fb20235baa6b010cdf6da39938f598e589488ad41a3349eae6be8aeb1",
+    "ff8849ab9a5b630677fa36de95b35d0684df02858e3474b11e2f944d0a013616"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-01",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c006",
+    "NASA_ORION_CREW:3d964d38b400:p000:c005"
+   ],
+   "hashes": [
+    "eaa5c2050b1c669cec28d87610fe45ebba434bbb15b871a5072232e2f0f06832",
+    "e5bb488fb20235baa6b010cdf6da39938f598e589488ad41a3349eae6be8aeb1",
+    "ff8849ab9a5b630677fa36de95b35d0684df02858e3474b11e2f944d0a013616"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-01",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c006",
+    "NASA_ORION_CREW:3d964d38b400:p000:c005"
+   ],
+   "hashes": [
+    "64a418868e7c1321be4b13807810c1fc0aa0ad86ccb71bf736a3d2bc5040fd17",
+    "6c1fa58ce4070c996108dc9ffbf4fcc48808ffe2da7ed9598aea612d3e775374",
+    "6785d03a0b235f07290a56f29826f521e5614209d1edace4bf7453a75cefda92"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-02",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c005"
+   ],
+   "hashes": [
+    "63fd43b3b6314dcacfa38381dd5204461957261c4809a8a0f611ab8e51548b99",
+    "afb20d0349c8c08872398842c1566da28e056fbf112e335372b62b4104ce4933",
+    "6d7c6797770138685ac794def517c57589b811819ee2beebe175f176b3cc64ba"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-02",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c005",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012"
+   ],
+   "hashes": [
+    "63fd43b3b6314dcacfa38381dd5204461957261c4809a8a0f611ab8e51548b99",
+    "6d7c6797770138685ac794def517c57589b811819ee2beebe175f176b3cc64ba",
+    "afb20d0349c8c08872398842c1566da28e056fbf112e335372b62b4104ce4933"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-02",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c005"
+   ],
+   "hashes": [
+    "e816227be2d11d13eac23856d3ee32cf76c817f4998fefa7572e8eeb1508e1e6",
+    "9cb017da1ae014f8963623f82aa05ab3052e7470b837b16192faf0a584bf5f25",
+    "e66b900941f3ff6519e9fa91f0b80cc93a0e0d5aab4ba45f4788110494d40b2c"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-03",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p006:c002"
+   ],
+   "hashes": [
+    "399c3a59adca92e9145703be827e0046892515862a5b762508360744e190c84b",
+    "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "8af05c95c911f8a3acada67c316e0a8113b777dcb85ed0bb42ebfe5b84c052cf"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-03",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p006:c002"
+   ],
+   "hashes": [
+    "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "399c3a59adca92e9145703be827e0046892515862a5b762508360744e190c84b",
+    "8af05c95c911f8a3acada67c316e0a8113b777dcb85ed0bb42ebfe5b84c052cf"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-03",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p006:c002"
+   ],
+   "hashes": [
+    "4dd0fede7fa7808519b9a07f3cfc6f70a7fe086e441ae7c04b92cced9ebcb637",
+    "0f3c438a0885ad809f780160fc1d8698bee47d5bd1d7858b92f3e5c706729955",
+    "5667bba473d19b8a65d80b2df277ad47d2051cb145a6b6da540f21912141f99a"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-04",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c001",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c003",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c004"
+   ],
+   "hashes": [
+    "fc0ea4727d44de9c044a4ceae1a92e62cb2e3a5f7f2621d5972c5405fe0bde66",
+    "46f9e025ff36fa1a07102c67ece43318279195c92587651d15ab3d4c5bacbaeb",
+    "c25aab6b9e7ab42b0f1da2baaac95d636fef149515d2e25d3923e127527b63b9"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-04",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c001",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c003",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c004"
+   ],
+   "hashes": [
+    "fc0ea4727d44de9c044a4ceae1a92e62cb2e3a5f7f2621d5972c5405fe0bde66",
+    "46f9e025ff36fa1a07102c67ece43318279195c92587651d15ab3d4c5bacbaeb",
+    "c25aab6b9e7ab42b0f1da2baaac95d636fef149515d2e25d3923e127527b63b9"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-04",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c001",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c003",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c004"
+   ],
+   "hashes": [
+    "40bc7a5b085db50d2c0a4e8aa06815c9478f22ec80ad747beb9584736f09c261",
+    "b467a2b26e42724fca17345560af0856e211791edda11c858f64b2f3df767b1c",
+    "bef40db246c308b33bb386f39b27c08faffbf4f4993ed69c48412a501aa16023"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-05",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c011"
+   ],
+   "hashes": [
+    "922ed958da274eae0c24ddab0d254dd8b0bb37992ca12c749a355081c2459dd7",
+    "d1d58046d25a68d6ec31abcd5b74cc5a50440668d753ff5f549183aebbda8ef3",
+    "12dca3aa2620d115ff5d3b50f2b91767c256aefd2acf30fab08c6b21836ae6fe"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-05",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c011"
+   ],
+   "hashes": [
+    "922ed958da274eae0c24ddab0d254dd8b0bb37992ca12c749a355081c2459dd7",
+    "d1d58046d25a68d6ec31abcd5b74cc5a50440668d753ff5f549183aebbda8ef3",
+    "12dca3aa2620d115ff5d3b50f2b91767c256aefd2acf30fab08c6b21836ae6fe"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-05",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c011"
+   ],
+   "hashes": [
+    "264b2a79fcfa91c94d9850062e57d16044e7551a9d248808fe438dd27e1aad37",
+    "f9c53671eda8c10a5ab049d19341e4f753c9b7b99f0b3a5c184fb311bec379f3",
+    "b773d9c7cb7530b493ffdd2a1807dd25d58ae4a58a384c47dfc3d83586b10f18"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-06",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "8f2f38219314bd8e4972a7ff47c74d2408fdff5b87472be555ca262e87fbebcc",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa",
+    "44713c165789bfc1bd4e6c02518137ef0e64c801adc2e6abe23f27c9aa763af2"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-06",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "8f2f38219314bd8e4972a7ff47c74d2408fdff5b87472be555ca262e87fbebcc",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa",
+    "44713c165789bfc1bd4e6c02518137ef0e64c801adc2e6abe23f27c9aa763af2"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-06",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "4e76342ed435163b6c196d317747c664891cd540f3039f47b0a8697477cffab6",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa",
+    "42e2d1227962986f589d91e2c8c5012aa8447fa66cece7fcf0842fc7e8e6f6ba"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-07",
+   "arm": "windows",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p101:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p110:c001"
+   ],
+   "hashes": [
+    "cac407a8d8290f48da9a92cbcdb547af0a88cf2bfab70d0e0fa0e3a8acac342e",
+    "4b21ef52510e8e678f240fa535de6d2a65867801548b3ea3fa05df2a698a38fa",
+    "a4c02742c871b85429031d0321e66e022fbbcbd3882626ac0689e23b1bb121ec"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-07",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p101:c001"
+   ],
+   "hashes": [
+    "cac407a8d8290f48da9a92cbcdb547af0a88cf2bfab70d0e0fa0e3a8acac342e",
+    "e753968ba31f964e5f07d8664a735d3a04c0d9847446bbd9b4a7cdb56e411854",
+    "4b21ef52510e8e678f240fa535de6d2a65867801548b3ea3fa05df2a698a38fa"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-07",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p101:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p110:c001"
+   ],
+   "hashes": [
+    "ec4cc5f8ca0616f9dc1c28c57acf679964bd37ba1c560f43207fa69e78f66614",
+    "d16057f452329667f298f3c99b5ea830f77a94e53cfae67edb6846e0f2f94d13",
+    "c6dccf2b87365659c15e643d2b6c59e26973efb699d00d3a8d393b0b377aebf3"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-08",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c008"
+   ],
+   "hashes": [
+    "3feb03513d769ddaac9ba436d996a09d3aa0d93c7a540ddacb987485cc40c91c",
+    "05cf80ba5df1676539b6ca61715255ed542aa706b5bd665ef5ad2e3f49a05ad0",
+    "8ca9775320626e68b458ce12710a33a3009e878b0a90fa5fd7b071210994d086"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-08",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c004"
+   ],
+   "hashes": [
+    "3feb03513d769ddaac9ba436d996a09d3aa0d93c7a540ddacb987485cc40c91c",
+    "05cf80ba5df1676539b6ca61715255ed542aa706b5bd665ef5ad2e3f49a05ad0",
+    "eea8bd68913884620e3638650a398a2b1951b77b79d686059bb7fc19dd2642d3"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-08",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c008"
+   ],
+   "hashes": [
+    "ea1dc34309ab690ff26c43bafceeaf8f6b6e4be3ad43e2f5dfe20036196b60a9",
+    "56fa86ffcefc34d0eeb8e61b5f88fb19c43628708af43bc435ff5c0c38b79846",
+    "8ca9775320626e68b458ce12710a33a3009e878b0a90fa5fd7b071210994d086"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-09",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c017",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c016"
+   ],
+   "hashes": [
+    "3bf90e0166ba8789126b390baac741f0fdd910be018bf55f5c04fbb4ed454378",
+    "df410976d00c87ae464e20ed76deda3cc6607eaf83820d975e9954a067a789d4",
+    "2d9329190cd7e4c0f0a50fb5dcfb445e129f7eb7e99a2cfb0702b9d1f4b08098"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-09",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c017",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c016"
+   ],
+   "hashes": [
+    "3bf90e0166ba8789126b390baac741f0fdd910be018bf55f5c04fbb4ed454378",
+    "df410976d00c87ae464e20ed76deda3cc6607eaf83820d975e9954a067a789d4",
+    "2d9329190cd7e4c0f0a50fb5dcfb445e129f7eb7e99a2cfb0702b9d1f4b08098"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-09",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c017",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c016"
+   ],
+   "hashes": [
+    "3bf90e0166ba8789126b390baac741f0fdd910be018bf55f5c04fbb4ed454378",
+    "2308826fccca7a38b22b431485839448205e85888c8a403dd1fb65e42efd9a77",
+    "e58058360cd953a6f3ff25a7be7121714401403b2a223f38cf1e786c09ca507c"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-10",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006",
+    "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c012",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016"
+   ],
+   "hashes": [
+    "befea709770c048bb89bdd1e19adcd517acf80458e8e8aee592636a02369b900",
+    "19e7456f931ca771e44d577b2f46949549e07ce449d728c9de393edff56c7790",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-10",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006",
+    "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c012"
+   ],
+   "hashes": [
+    "23f1c868fb2d3e41512f3c5b15c5a98e31825a801a8d46c319ae1b91796983de",
+    "befea709770c048bb89bdd1e19adcd517acf80458e8e8aee592636a02369b900",
+    "19e7456f931ca771e44d577b2f46949549e07ce449d728c9de393edff56c7790"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-10",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006",
+    "W3C_ACCESSIBILITY_INTRO:abb2dc1a939e:p000:c012",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016"
+   ],
+   "hashes": [
+    "11d86f069e554b36dce403d0283799b99a727c70d7716eedd1bb4d1d8041b30c",
+    "19e7456f931ca771e44d577b2f46949549e07ce449d728c9de393edff56c7790",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-11",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c005",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c003"
+   ],
+   "hashes": [
+    "f92378d850ce38d3aa02f73969eb1cda29d64fbe21cc91540d2f119ae3447c28",
+    "45eb043c06f13f957f2e5491dbe868e0f844336b3268b42d36317be81bac0c63",
+    "9d80637b953dc1f0873506ee0896cac2db5f5a1a8d9da5f95e8d2aa6b2d47a9b"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-11",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c005",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c003"
+   ],
+   "hashes": [
+    "f92378d850ce38d3aa02f73969eb1cda29d64fbe21cc91540d2f119ae3447c28",
+    "45eb043c06f13f957f2e5491dbe868e0f844336b3268b42d36317be81bac0c63",
+    "9d80637b953dc1f0873506ee0896cac2db5f5a1a8d9da5f95e8d2aa6b2d47a9b"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-11",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c005",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c003"
+   ],
+   "hashes": [
+    "97c8b79ed325eaa75147c0795132d2789372954a321a5ec7b7a0646471ec0717",
+    "e1a8554f0bf7c6e58eb63506d38ac28a2687af05f2273f222f9411f78f327223",
+    "9a9320ead93d06c7339a2c1b3afd0cd9f5a4fd07facb91f8287bd3310f5b347e"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-12",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003"
+   ],
+   "hashes": [
+    "66ab7e49a8acde30feb61416ec1dbcd4613cf1f3301103e979e5fbdb97cb1a08",
+    "06388fae48e5087f8b52299919de077747006910696adfc7d47471006f55cfee",
+    "120181e8aac1411eff3c2e8d67e79010e6ce5e6524b43534e5b43a64fb7a14da"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-12",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_KEPLER:3b755df4215f:p000:c003"
+   ],
+   "hashes": [
+    "66ab7e49a8acde30feb61416ec1dbcd4613cf1f3301103e979e5fbdb97cb1a08",
+    "06388fae48e5087f8b52299919de077747006910696adfc7d47471006f55cfee",
+    "e7f58fe613bb1a310dd496c3c02b7356f7316a64fbdc0bbd96ba902b961b83d6"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-12",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003"
+   ],
+   "hashes": [
+    "a62eecc74b513879b344ed9b2efd0225f38aa13bb1fa9fb9440ec47820de3fc7",
+    "80ce1840a2c91cb52bae3541cd054eb9f9996634441a1b7a8cb23a1e3852e31c",
+    "50775cfad97baa678683d0a3cc1300653d2c3de047833deefe02e9cb8641ba5c"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-13",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c007",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "7f9bf87a78e3d70162c5ca3f98eb844eb38c3f5248d704258415f5e87015d71f",
+    "e8520cbabee0a9cf12f674f00c1d9c3fa32fc123d8015d8a71f2683237d44e72",
+    "19e068806e06a34754e55206637b56545c23b1b20046b3df053e5d48078c90f5"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-13",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c007",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "e8520cbabee0a9cf12f674f00c1d9c3fa32fc123d8015d8a71f2683237d44e72",
+    "7f9bf87a78e3d70162c5ca3f98eb844eb38c3f5248d704258415f5e87015d71f",
+    "19e068806e06a34754e55206637b56545c23b1b20046b3df053e5d48078c90f5"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-13",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c007",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "091456c7e72632508f62249f5ae4137031e1c6e0bb0e2199dc4346fead9ae7f0",
+    "c438974c26353471e35348e00ea0f0ec35d83e8495bf5cae2d54ff7b5aac31f8",
+    "e36394e2e31f2287d1cda94aeef95cb3ade286ab053b62b406abb40051289f5f"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-14",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c003"
+   ],
+   "hashes": [
+    "15e710364061d8471839f5316760112e5ca6107c961d50ccf852a82885ff59ab",
+    "05cf80ba5df1676539b6ca61715255ed542aa706b5bd665ef5ad2e3f49a05ad0",
+    "21a081cecfcea35db5aeb68cb231a06e22ca01a516cc58e227110551bed2e11a"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-14",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c003"
+   ],
+   "hashes": [
+    "15e710364061d8471839f5316760112e5ca6107c961d50ccf852a82885ff59ab",
+    "05cf80ba5df1676539b6ca61715255ed542aa706b5bd665ef5ad2e3f49a05ad0",
+    "21a081cecfcea35db5aeb68cb231a06e22ca01a516cc58e227110551bed2e11a"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-14",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c003"
+   ],
+   "hashes": [
+    "986a6eb756d4cc8d2c20572acc572e3fc1db69ad4339148ba472f4c74c415e18",
+    "56fa86ffcefc34d0eeb8e61b5f88fb19c43628708af43bc435ff5c0c38b79846",
+    "40c5b3493404a4e11e21988bd1eef83f2f7445a2d4197d939bc96cfac6a19f6c"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-15",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p041:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p215:c001"
+   ],
+   "hashes": [
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d",
+    "78c157826db02840c67eb8e5a7d5e33c55b2f38223c9de9cac2ae454c714c8a2",
+    "ca7f089fcf6f703063a7681440cea2c9b2416f8dee99fec3c586a8105dc4b41f"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-15",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p215:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p147:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001"
+   ],
+   "hashes": [
+    "685c7963cc720a356c3ee19b2787a09f851130ebe6073a69a3046671a53c0a93",
+    "88e487a86973e258273ec2c43c04f2de050c3b64e31113371d8c5c4275b806b3",
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-15",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p041:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p215:c001"
+   ],
+   "hashes": [
+    "466413de27b8981848b3b2e4d33e48f7feaa412069cbed1950162cda690a6f69",
+    "ea4d93113354d74a3d860956551752780e258afea8952c8d68c1ce3f134f5b3a",
+    "ca7f089fcf6f703063a7681440cea2c9b2416f8dee99fec3c586a8105dc4b41f"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-16",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012"
+   ],
+   "hashes": [
+    "eea8bd68913884620e3638650a398a2b1951b77b79d686059bb7fc19dd2642d3",
+    "018dc7af49e2efd1f1ebf8c1e99021de3b4eb0fb989dd4a2028c42af0fe1ac8d",
+    "c3133e632c4f6eaf37aa011aed55ba9d71bfb4bd6ca77e3d1f75e54a0e71e2f9"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-16",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012"
+   ],
+   "hashes": [
+    "b3821690de1045e3dedfdc5f0d1a9a9a5c36601f7e305fc3b069b14709be918b",
+    "018dc7af49e2efd1f1ebf8c1e99021de3b4eb0fb989dd4a2028c42af0fe1ac8d",
+    "c3133e632c4f6eaf37aa011aed55ba9d71bfb4bd6ca77e3d1f75e54a0e71e2f9"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-16",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012"
+   ],
+   "hashes": [
+    "4274359b79a34802785d243c8624abaf359cc6bb31b9903d5cbba396b3f54524",
+    "c67b2d8562ef1b949d878e4409730a2c6c2c7ddca1900722cddaf6c649fccbd3",
+    "5fc7710e17dfc6f055220c82d2bdc5f706f5d4e0524e907872ed6a034ea4b887"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-17",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c002",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003"
+   ],
+   "hashes": [
+    "b6c1c4468f345c660e2a0040c5f6a9debf904c2d135c23fb925edc826a07f89f",
+    "7d2c8ab93b94fa478cb76533b105c822ae75c7f7a47d61afa9b3f58e1f8183b7",
+    "f63e22d97d68542e55de8c9260225ab2815a674d491dcca6920cc10bab68acc3"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-17",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c002"
+   ],
+   "hashes": [
+    "b6c1c4468f345c660e2a0040c5f6a9debf904c2d135c23fb925edc826a07f89f",
+    "9e9c19df99e3e32e80b38be70f4781bc1fd3206b84a27f866e0eb32ee93bac43",
+    "7d2c8ab93b94fa478cb76533b105c822ae75c7f7a47d61afa9b3f58e1f8183b7"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-17",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c002",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c003"
+   ],
+   "hashes": [
+    "844008304227ba3fa51856088f6f8d4ecb66015b3dff5419eb1649724e6e7722",
+    "c9975346d1014db7783142ed79428f3dedc381b9443cc5717cb7a81ea0da3be8",
+    "98abe80e48a3192b70cda1b4615cf843e72c662f62289cf61a13aee85813990e"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-18",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011"
+   ],
+   "hashes": [
+    "91ab75b14b54b48c95a138027d972d53c425d5a6e9880b6196b9d6208034164c",
+    "2d2f1219d96875cc3caa1496ba8301447c13470b1d708a4f0a1c3eb6e2534828",
+    "eb2503f6eff2c0b76a124be42d5f1e9149fc5c2a596b72c0d9f6520a8e678510"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-18",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_BVAD_2022:b9eab584c2bc:p045:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p147:c002"
+   ],
+   "hashes": [
+    "91ab75b14b54b48c95a138027d972d53c425d5a6e9880b6196b9d6208034164c",
+    "ba2d69b8d8660f86ec7e6669c50c1e8d038d2a5ef65205c85a035570fd354bda",
+    "88e487a86973e258273ec2c43c04f2de050c3b64e31113371d8c5c4275b806b3"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-18",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011"
+   ],
+   "hashes": [
+    "d1bcb2a797720d2a6e083da0cde04ff5b0219bda95157fbdb48df8515543981b",
+    "9b7cae62ef2a25fa4c3de1961d014394d79ae055b7522f14a48a34999f714cde",
+    "c3bffd16b13e9e97487a06621069b472a1ed3fb47c59fc487cd69f320a23f7d8"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-19",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p136:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p088:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007"
+   ],
+   "hashes": [
+    "eeab3c7ded68fcc4ec58af0496fd2dd828c44ef75a11e88cb0472a37acf7f085",
+    "ec8a5f8110b959dd55eda6ca56e4bc1f828f4ed14f23674153abd3f42391aba3",
+    "018dc7af49e2efd1f1ebf8c1e99021de3b4eb0fb989dd4a2028c42af0fe1ac8d"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-19",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p136:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p098:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p226:c001"
+   ],
+   "hashes": [
+    "eeab3c7ded68fcc4ec58af0496fd2dd828c44ef75a11e88cb0472a37acf7f085",
+    "73bd569c46305a6fd9ce348a66f964535245f7e93d93a823d6aebef74feb6dd2",
+    "386bec06e39bd34911f6c7d2b34d60c07f7cffb61ad8948fa6d1a33fda3d8b25"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-19",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p136:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p088:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007"
+   ],
+   "hashes": [
+    "abe18e6e1d614cccf80ebf89e62e124364ae4d585aeff99d6259e89e92b6428a",
+    "ec8a5f8110b959dd55eda6ca56e4bc1f828f4ed14f23674153abd3f42391aba3",
+    "c67b2d8562ef1b949d878e4409730a2c6c2c7ddca1900722cddaf6c649fccbd3"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-20",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_BVAD_2022:b9eab584c2bc:p216:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c001"
+   ],
+   "hashes": [
+    "f283ebb74d1f9ca85152e3a94546ccff6eaaa7b26953d4d1050bdf1bbc59587e",
+    "9297680587c51a14deff074d88f0f55265c7dd63a03a2a4fee1186b6ce749a0a",
+    "6f91a40f83ba59055689aaf0a8cafaef771322ea3d726c9656f70144570c88d9"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-20",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p216:c001"
+   ],
+   "hashes": [
+    "2d2f1219d96875cc3caa1496ba8301447c13470b1d708a4f0a1c3eb6e2534828",
+    "6f91a40f83ba59055689aaf0a8cafaef771322ea3d726c9656f70144570c88d9",
+    "9297680587c51a14deff074d88f0f55265c7dd63a03a2a4fee1186b6ce749a0a"
+   ]
+  },
+  {
+   "language": "en",
+   "id": "frozen-20",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_BVAD_2022:b9eab584c2bc:p216:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c001"
+   ],
+   "hashes": [
+    "533cad7ec05d818dd86e65907f458f3e04a3c53b35f71f079734afbba25aa929",
+    "68dcd3c116462b908e3df26d85c8d4e66a54fc78fa347b5f47d0af42eb9ebb54",
+    "6f91a40f83ba59055689aaf0a8cafaef771322ea3d726c9656f70144570c88d9"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-01",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011"
+   ],
+   "hashes": [
+    "eaa5c2050b1c669cec28d87610fe45ebba434bbb15b871a5072232e2f0f06832",
+    "22d02279882342d2b648c9395aa233ddfda53a77a71b4613fdc7b243273d855b",
+    "eb2503f6eff2c0b76a124be42d5f1e9149fc5c2a596b72c0d9f6520a8e678510"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-01",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011"
+   ],
+   "hashes": [
+    "eaa5c2050b1c669cec28d87610fe45ebba434bbb15b871a5072232e2f0f06832",
+    "22d02279882342d2b648c9395aa233ddfda53a77a71b4613fdc7b243273d855b",
+    "eb2503f6eff2c0b76a124be42d5f1e9149fc5c2a596b72c0d9f6520a8e678510"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-01",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011",
+    "NASA_ORION_CREW:3d964d38b400:p000:c012"
+   ],
+   "hashes": [
+    "eaa5c2050b1c669cec28d87610fe45ebba434bbb15b871a5072232e2f0f06832",
+    "eb2503f6eff2c0b76a124be42d5f1e9149fc5c2a596b72c0d9f6520a8e678510",
+    "22d02279882342d2b648c9395aa233ddfda53a77a71b4613fdc7b243273d855b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-01",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c012",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011"
+   ],
+   "hashes": [
+    "64a418868e7c1321be4b13807810c1fc0aa0ad86ccb71bf736a3d2bc5040fd17",
+    "d1bcb2a797720d2a6e083da0cde04ff5b0219bda95157fbdb48df8515543981b",
+    "c3bffd16b13e9e97487a06621069b472a1ed3fb47c59fc487cd69f320a23f7d8"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-01",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_ORION_CREW:3d964d38b400:p000:c007",
+    "NASA_ORION_CREW:3d964d38b400:p000:c011",
+    "NASA_ORION_CREW:3d964d38b400:p000:c012"
+   ],
+   "hashes": [
+    "64a418868e7c1321be4b13807810c1fc0aa0ad86ccb71bf736a3d2bc5040fd17",
+    "c3bffd16b13e9e97487a06621069b472a1ed3fb47c59fc487cd69f320a23f7d8",
+    "d1bcb2a797720d2a6e083da0cde04ff5b0219bda95157fbdb48df8515543981b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-02",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c006"
+   ],
+   "hashes": [
+    "63fd43b3b6314dcacfa38381dd5204461957261c4809a8a0f611ab8e51548b99",
+    "be05f9a73076b40445ab112432be65646cbf66ac2bf8555b58cd505a6eed564d",
+    "71e39511abdd2832ee08294403489fcc1b3405636c8a534dea8a6a6907e40d54"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-02",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c005",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c006"
+   ],
+   "hashes": [
+    "63fd43b3b6314dcacfa38381dd5204461957261c4809a8a0f611ab8e51548b99",
+    "6d7c6797770138685ac794def517c57589b811819ee2beebe175f176b3cc64ba",
+    "71e39511abdd2832ee08294403489fcc1b3405636c8a534dea8a6a6907e40d54"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-02",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c006"
+   ],
+   "hashes": [
+    "63fd43b3b6314dcacfa38381dd5204461957261c4809a8a0f611ab8e51548b99",
+    "be05f9a73076b40445ab112432be65646cbf66ac2bf8555b58cd505a6eed564d",
+    "71e39511abdd2832ee08294403489fcc1b3405636c8a534dea8a6a6907e40d54"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-02",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c006"
+   ],
+   "hashes": [
+    "e816227be2d11d13eac23856d3ee32cf76c817f4998fefa7572e8eeb1508e1e6",
+    "101851337719c6bce6253b16da48f6b406951ec6c3e2e7eddcc8e4f931dcd35d",
+    "ab78e9833dd8bce603988881cfd8d56e4ca940b73508288e6b5a6a2f6833231f"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-02",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c013",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c012",
+    "NASA_SATELLITE_INTERPRETATION:3ea5b5a94763:p000:c006"
+   ],
+   "hashes": [
+    "e816227be2d11d13eac23856d3ee32cf76c817f4998fefa7572e8eeb1508e1e6",
+    "101851337719c6bce6253b16da48f6b406951ec6c3e2e7eddcc8e4f931dcd35d",
+    "ab78e9833dd8bce603988881cfd8d56e4ca940b73508288e6b5a6a2f6833231f"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-03",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p011:c001"
+   ],
+   "hashes": [
+    "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "399c3a59adca92e9145703be827e0046892515862a5b762508360744e190c84b",
+    "ad6bee7bf72894532d29e98af8f69c80131a835fbc51a7ecf6bff9b4094bacd9"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-03",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p011:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001"
+   ],
+   "hashes": [
+    "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "ad6bee7bf72894532d29e98af8f69c80131a835fbc51a7ecf6bff9b4094bacd9",
+    "399c3a59adca92e9145703be827e0046892515862a5b762508360744e190c84b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-03",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p011:c001"
+   ],
+   "hashes": [
+    "a111867b151d92b3b52608a584a5e38a9377739fcaecc9e551de7dde9e46ae18",
+    "399c3a59adca92e9145703be827e0046892515862a5b762508360744e190c84b",
+    "ad6bee7bf72894532d29e98af8f69c80131a835fbc51a7ecf6bff9b4094bacd9"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-03",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p011:c001"
+   ],
+   "hashes": [
+    "0f3c438a0885ad809f780160fc1d8698bee47d5bd1d7858b92f3e5c706729955",
+    "4dd0fede7fa7808519b9a07f3cfc6f70a7fe086e441ae7c04b92cced9ebcb637",
+    "d325836fc9aa7f5eb27b83d3702323bf2ea6d1c902dcfd2fd032063e3dff033c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-03",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c002",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p009:c001",
+    "NASA_WATER_TECH_BRIEF:c98180afaaac:p011:c001"
+   ],
+   "hashes": [
+    "0f3c438a0885ad809f780160fc1d8698bee47d5bd1d7858b92f3e5c706729955",
+    "4dd0fede7fa7808519b9a07f3cfc6f70a7fe086e441ae7c04b92cced9ebcb637",
+    "d325836fc9aa7f5eb27b83d3702323bf2ea6d1c902dcfd2fd032063e3dff033c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-04",
+   "arm": "windows",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c010",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c012"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "4d094a067591dcd5c410afa7e92d214862c149d97a0549877efcc6473e4d0bc7",
+    "7ad63092407349eb30ff0a64826f98b914e39c784d223a470d70555b29f11c0a"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-04",
+   "arm": "context",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c010",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c001"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "4d094a067591dcd5c410afa7e92d214862c149d97a0549877efcc6473e4d0bc7",
+    "ddbe7748607cadb6e3f2e9cb66228693f4689cfce822c1d03e4677a307b19621"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-04",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c010",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c012"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "4d094a067591dcd5c410afa7e92d214862c149d97a0549877efcc6473e4d0bc7",
+    "7ad63092407349eb30ff0a64826f98b914e39c784d223a470d70555b29f11c0a"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-04",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c010",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c012"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "4d094a067591dcd5c410afa7e92d214862c149d97a0549877efcc6473e4d0bc7",
+    "7ad63092407349eb30ff0a64826f98b914e39c784d223a470d70555b29f11c0a"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-04",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c010",
+    "NASA_USE_POLICY:ff7af529bdca:p000:c012"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "4d094a067591dcd5c410afa7e92d214862c149d97a0549877efcc6473e4d0bc7",
+    "7ad63092407349eb30ff0a64826f98b914e39c784d223a470d70555b29f11c0a"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-05",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c012",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002"
+   ],
+   "hashes": [
+    "d1d58046d25a68d6ec31abcd5b74cc5a50440668d753ff5f549183aebbda8ef3",
+    "9a10853bdec6e3dcd23e8a83b50ea55b2465371988db3bc9e94f61a559d67cfb",
+    "e0a7fafbfe80e94c2f77e708b2f8f8a2c37f1d97fd924f4aef1aeff1efc95d76"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-05",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c005"
+   ],
+   "hashes": [
+    "d1d58046d25a68d6ec31abcd5b74cc5a50440668d753ff5f549183aebbda8ef3",
+    "e0a7fafbfe80e94c2f77e708b2f8f8a2c37f1d97fd924f4aef1aeff1efc95d76",
+    "09dc2be5d99086a046bd3802791d320f0d64e07cfed0836aec7de106f9857994"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-05",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c012",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002"
+   ],
+   "hashes": [
+    "d1d58046d25a68d6ec31abcd5b74cc5a50440668d753ff5f549183aebbda8ef3",
+    "9a10853bdec6e3dcd23e8a83b50ea55b2465371988db3bc9e94f61a559d67cfb",
+    "e0a7fafbfe80e94c2f77e708b2f8f8a2c37f1d97fd924f4aef1aeff1efc95d76"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-05",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c012",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002"
+   ],
+   "hashes": [
+    "f9c53671eda8c10a5ab049d19341e4f753c9b7b99f0b3a5c184fb311bec379f3",
+    "9a10853bdec6e3dcd23e8a83b50ea55b2465371988db3bc9e94f61a559d67cfb",
+    "264b2a79fcfa91c94d9850062e57d16044e7551a9d248808fe438dd27e1aad37"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-05",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c001",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c012",
+    "W3C_PAGE_STRUCTURE:1556c0151a98:p000:c002"
+   ],
+   "hashes": [
+    "f9c53671eda8c10a5ab049d19341e4f753c9b7b99f0b3a5c184fb311bec379f3",
+    "9a10853bdec6e3dcd23e8a83b50ea55b2465371988db3bc9e94f61a559d67cfb",
+    "264b2a79fcfa91c94d9850062e57d16044e7551a9d248808fe438dd27e1aad37"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-06",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+   ],
+   "hashes": [
+    "827fef1a6d9f9b241a7d12d585ee07c30c46a434d956047db63417a8277215dd",
+    "cba324265be571c887b11b940d64c0911db4284beddc21764012202b0833345e",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-06",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+   ],
+   "hashes": [
+    "827fef1a6d9f9b241a7d12d585ee07c30c46a434d956047db63417a8277215dd",
+    "cba324265be571c887b11b940d64c0911db4284beddc21764012202b0833345e",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-06",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+   ],
+   "hashes": [
+    "827fef1a6d9f9b241a7d12d585ee07c30c46a434d956047db63417a8277215dd",
+    "cba324265be571c887b11b940d64c0911db4284beddc21764012202b0833345e",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-06",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+   ],
+   "hashes": [
+    "2648e083b14957f1b6b712cb43aa7b7475d5f9a6d7bde687c8c40b6cea770224",
+    "fbcc1608c8b676f9609f50ab826a6caef7e7fde2a085b5e70050e998f02ca0ec",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-06",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c001",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c002"
+   ],
+   "hashes": [
+    "2648e083b14957f1b6b712cb43aa7b7475d5f9a6d7bde687c8c40b6cea770224",
+    "fbcc1608c8b676f9609f50ab826a6caef7e7fde2a085b5e70050e998f02ca0ec",
+    "3039305e2cede376071ec6382d3651fc5833f0252735f2e32f637ef7f5c66caa"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-07",
+   "arm": "windows",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p221:c002"
+   ],
+   "hashes": [
+    "cac407a8d8290f48da9a92cbcdb547af0a88cf2bfab70d0e0fa0e3a8acac342e",
+    "0f9065b93654c7110312299ea0349cc586ac51474b3f18d61994eaa08f1ea1a1",
+    "3fe49379f307391554ed7413b091e8c58d27c519a3c92a186e7841e5c8a1b0b8"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-07",
+   "arm": "context",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p097:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c002"
+   ],
+   "hashes": [
+    "cac407a8d8290f48da9a92cbcdb547af0a88cf2bfab70d0e0fa0e3a8acac342e",
+    "fddf6d8f17b1b60d305a0ba71729f2cd7a81a16410740e25703ede3f6c5f9825",
+    "0f9065b93654c7110312299ea0349cc586ac51474b3f18d61994eaa08f1ea1a1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-07",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c002"
+   ],
+   "hashes": [
+    "cac407a8d8290f48da9a92cbcdb547af0a88cf2bfab70d0e0fa0e3a8acac342e",
+    "6be475fc77507c00164d655853e58ecb55955af5cc8f1d1efa114fee48de3c4e",
+    "0f9065b93654c7110312299ea0349cc586ac51474b3f18d61994eaa08f1ea1a1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-07",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p221:c002"
+   ],
+   "hashes": [
+    "ec4cc5f8ca0616f9dc1c28c57acf679964bd37ba1c560f43207fa69e78f66614",
+    "27f3425dcb7700979375bb81e8f40c8af26856b38fedac00c670e55637f30676",
+    "40fa4c8cc9711d606adc1e69e777b7cb6dbb9575a6599b795a9e961bcb4615d2"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-07",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c001",
+    "NASA_WATER_RECOVERY_2023:05d57e8ac908:p000:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c002"
+   ],
+   "hashes": [
+    "ec4cc5f8ca0616f9dc1c28c57acf679964bd37ba1c560f43207fa69e78f66614",
+    "fab5346182781b2bd6f6c34d74ef35ca6d723ac53e49ea3ac41e8e07e6449dde",
+    "27f3425dcb7700979375bb81e8f40c8af26856b38fedac00c670e55637f30676"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-08",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+   ],
+   "hashes": [
+    "fb367ef0c6174cead033dacd54304852d3ea345750609f5fca52a5f30431dedd",
+    "8cc9533bebacdaabf68fc71e173ca9e4e1a2db2d83b06b2d61fbb94e3c2154ff",
+    "3feb03513d769ddaac9ba436d996a09d3aa0d93c7a540ddacb987485cc40c91c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-08",
+   "arm": "context",
+   "document": 1,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c005",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001"
+   ],
+   "hashes": [
+    "fb367ef0c6174cead033dacd54304852d3ea345750609f5fca52a5f30431dedd",
+    "ea4d02236c11150ecc134fea6be839ea18ea3b8b1441ebc98402ce10e5c22708",
+    "8cc9533bebacdaabf68fc71e173ca9e4e1a2db2d83b06b2d61fbb94e3c2154ff"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-08",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+   ],
+   "hashes": [
+    "fb367ef0c6174cead033dacd54304852d3ea345750609f5fca52a5f30431dedd",
+    "8cc9533bebacdaabf68fc71e173ca9e4e1a2db2d83b06b2d61fbb94e3c2154ff",
+    "3feb03513d769ddaac9ba436d996a09d3aa0d93c7a540ddacb987485cc40c91c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-08",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+   ],
+   "hashes": [
+    "50775cfad97baa678683d0a3cc1300653d2c3de047833deefe02e9cb8641ba5c",
+    "ba4270398ff8a915b55be4f14ea1434a8bc83238d6e5afe10053fbb63c9f74b6",
+    "ea1dc34309ab690ff26c43bafceeaf8f6b6e4be3ad43e2f5dfe20036196b60a9"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-08",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c002"
+   ],
+   "hashes": [
+    "50775cfad97baa678683d0a3cc1300653d2c3de047833deefe02e9cb8641ba5c",
+    "ba4270398ff8a915b55be4f14ea1434a8bc83238d6e5afe10053fbb63c9f74b6",
+    "ea1dc34309ab690ff26c43bafceeaf8f6b6e4be3ad43e2f5dfe20036196b60a9"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-09",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p220:c002"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "d11f11bac7995a36a79a27d190142d8c313acc2a29a89f234b4987e45833de1f",
+    "7210c4bbdfe83a1bdeebff74e682cc2d599aa10fe20ed1e24483220829bbabe1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-09",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p220:c002"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "d11f11bac7995a36a79a27d190142d8c313acc2a29a89f234b4987e45833de1f",
+    "7210c4bbdfe83a1bdeebff74e682cc2d599aa10fe20ed1e24483220829bbabe1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-09",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012",
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "c3133e632c4f6eaf37aa011aed55ba9d71bfb4bd6ca77e3d1f75e54a0e71e2f9",
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-09",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p220:c002"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "e0ba4a8d50aaefea96cb8231dc97962955d059acc95a1da4ecaff4bfd864aadf",
+    "7210c4bbdfe83a1bdeebff74e682cc2d599aa10fe20ed1e24483220829bbabe1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-09",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c012",
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "5fc7710e17dfc6f055220c82d2bdc5f706f5d4e0524e907872ed6a034ea4b887",
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-10",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006"
+   ],
+   "hashes": [
+    "b5c6f0a8d602301b30460fd66ef3c8bf463e801ebc1717acd5cb34bc04dce3ed",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "befea709770c048bb89bdd1e19adcd517acf80458e8e8aee592636a02369b900"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-10",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c003"
+   ],
+   "hashes": [
+    "b5c6f0a8d602301b30460fd66ef3c8bf463e801ebc1717acd5cb34bc04dce3ed",
+    "befea709770c048bb89bdd1e19adcd517acf80458e8e8aee592636a02369b900",
+    "9b1a12f7f0207e3ac7d8efdfc2c7630a875038d8ac0cdd8e9dd7326ac9e85f35"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-10",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006"
+   ],
+   "hashes": [
+    "b5c6f0a8d602301b30460fd66ef3c8bf463e801ebc1717acd5cb34bc04dce3ed",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "befea709770c048bb89bdd1e19adcd517acf80458e8e8aee592636a02369b900"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-10",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006"
+   ],
+   "hashes": [
+    "01f82801423d81b191b57aca1a9c1f8c01e76d893b9ad9d25a03b5d6cd11cc84",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "11d86f069e554b36dce403d0283799b99a727c70d7716eedd1bb4d1d8041b30c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-10",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c004",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c016",
+    "W3C_KEYBOARD:fb44d4faaa9f:p000:c006"
+   ],
+   "hashes": [
+    "01f82801423d81b191b57aca1a9c1f8c01e76d893b9ad9d25a03b5d6cd11cc84",
+    "06dade6b24453e6bdcbe1b7ad177305938c3aa7788d12c6a1e01d9ac2d19d60f",
+    "11d86f069e554b36dce403d0283799b99a727c70d7716eedd1bb4d1d8041b30c"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-11",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c008",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+   ],
+   "hashes": [
+    "f92378d850ce38d3aa02f73969eb1cda29d64fbe21cc91540d2f119ae3447c28",
+    "9f758348a8d3ac40baf9f840b1976dfdb76ef6682cf33707a6a0ad4b5d6dd131",
+    "a3a35fbcdd6dce100eb51a38f2e828f81425eed8a892054251589012f077e7cb"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-11",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c008",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c009"
+   ],
+   "hashes": [
+    "f92378d850ce38d3aa02f73969eb1cda29d64fbe21cc91540d2f119ae3447c28",
+    "9f758348a8d3ac40baf9f840b1976dfdb76ef6682cf33707a6a0ad4b5d6dd131",
+    "53114c44c8ec8a5cff1e32d4141c055e4fd9b9e99134709deedd996675815ee5"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-11",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c008",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+   ],
+   "hashes": [
+    "f92378d850ce38d3aa02f73969eb1cda29d64fbe21cc91540d2f119ae3447c28",
+    "9f758348a8d3ac40baf9f840b1976dfdb76ef6682cf33707a6a0ad4b5d6dd131",
+    "a3a35fbcdd6dce100eb51a38f2e828f81425eed8a892054251589012f077e7cb"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-11",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c008",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+   ],
+   "hashes": [
+    "97c8b79ed325eaa75147c0795132d2789372954a321a5ec7b7a0646471ec0717",
+    "9f758348a8d3ac40baf9f840b1976dfdb76ef6682cf33707a6a0ad4b5d6dd131",
+    "43a11d9d448952e63a5b2ccb1c2723c4987bc078d3ad66fbdf0430e56a2ac644"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-11",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c002",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c008",
+    "W3C_FORMS_LABELS:7f830c91e593:p000:c004"
+   ],
+   "hashes": [
+    "97c8b79ed325eaa75147c0795132d2789372954a321a5ec7b7a0646471ec0717",
+    "9f758348a8d3ac40baf9f840b1976dfdb76ef6682cf33707a6a0ad4b5d6dd131",
+    "43a11d9d448952e63a5b2ccb1c2723c4987bc078d3ad66fbdf0430e56a2ac644"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-12",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001"
+   ],
+   "hashes": [
+    "804227506cedf38fd83a5bb00bade77c5545b7cea3198a1ae685ad57a5c56c58",
+    "36489dcac85983062a952654ff07ae2acc0f570f4f86a4341149a45b2af3d942",
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-12",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_KEPLER:3b755df4215f:p000:c006"
+   ],
+   "hashes": [
+    "804227506cedf38fd83a5bb00bade77c5545b7cea3198a1ae685ad57a5c56c58",
+    "36489dcac85983062a952654ff07ae2acc0f570f4f86a4341149a45b2af3d942",
+    "c2b7f6617c19d2aeece3fdcc09fc1d4568a346398ac853ce62b4f924c33ff500"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-12",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_KEPLER:3b755df4215f:p000:c005"
+   ],
+   "hashes": [
+    "804227506cedf38fd83a5bb00bade77c5545b7cea3198a1ae685ad57a5c56c58",
+    "36489dcac85983062a952654ff07ae2acc0f570f4f86a4341149a45b2af3d942",
+    "4f1b7a20c1ccebfa6361de3f7cbdd984abc14aa1006d8bfed21f2b90548ec098"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-12",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001"
+   ],
+   "hashes": [
+    "6dd1569ac4f178608a4c415fab180d1c87b2cfc75f0a10bfdf5686e85788db52",
+    "a6aaa413719affe0c2cbfc99b740562c50342e0c5706a99ae29f1967b04f6f58",
+    "466413de27b8981848b3b2e4d33e48f7feaa412069cbed1950162cda690a6f69"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-12",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_KEPLER:3b755df4215f:p000:c004",
+    "NASA_KEPLER:3b755df4215f:p000:c002",
+    "NASA_KEPLER:3b755df4215f:p000:c005"
+   ],
+   "hashes": [
+    "6dd1569ac4f178608a4c415fab180d1c87b2cfc75f0a10bfdf5686e85788db52",
+    "a6aaa413719affe0c2cbfc99b740562c50342e0c5706a99ae29f1967b04f6f58",
+    "4f1b7a20c1ccebfa6361de3f7cbdd984abc14aa1006d8bfed21f2b90548ec098"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-13",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c001",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "e8520cbabee0a9cf12f674f00c1d9c3fa32fc123d8015d8a71f2683237d44e72",
+    "ddbe7748607cadb6e3f2e9cb66228693f4689cfce822c1d03e4677a307b19621",
+    "19e068806e06a34754e55206637b56545c23b1b20046b3df053e5d48078c90f5"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-13",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c003",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "e8520cbabee0a9cf12f674f00c1d9c3fa32fc123d8015d8a71f2683237d44e72",
+    "893ae2d95e25d343eb1c0f94b2318671f48226f396a84ef41154d8c980ead6d2",
+    "19e068806e06a34754e55206637b56545c23b1b20046b3df053e5d48078c90f5"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-13",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c001",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "e8520cbabee0a9cf12f674f00c1d9c3fa32fc123d8015d8a71f2683237d44e72",
+    "ddbe7748607cadb6e3f2e9cb66228693f4689cfce822c1d03e4677a307b19621",
+    "19e068806e06a34754e55206637b56545c23b1b20046b3df053e5d48078c90f5"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-13",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c001",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "c438974c26353471e35348e00ea0f0ec35d83e8495bf5cae2d54ff7b5aac31f8",
+    "878f13f3a5a5360311b627a8e30dce49f10ed9e2482511d60bb4022a238fd3cb",
+    "e36394e2e31f2287d1cda94aeef95cb3ade286ab053b62b406abb40051289f5f"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-13",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c008",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c001",
+    "NASA_MOON_FACTS:0199dd96c12e:p000:c010"
+   ],
+   "hashes": [
+    "c438974c26353471e35348e00ea0f0ec35d83e8495bf5cae2d54ff7b5aac31f8",
+    "878f13f3a5a5360311b627a8e30dce49f10ed9e2482511d60bb4022a238fd3cb",
+    "e36394e2e31f2287d1cda94aeef95cb3ade286ab053b62b406abb40051289f5f"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-14",
+   "arm": "windows",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+   ],
+   "hashes": [
+    "44a41f9e4253861fbbf7a79fd16bb1fb17d140dd4b67e8001e4f3e9ba4e474f0",
+    "f283ebb74d1f9ca85152e3a94546ccff6eaaa7b26953d4d1050bdf1bbc59587e",
+    "4a5bd92789c6e670b91dd49c29464e4af55aa2fd4618da7715832b62e51f4af0"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-14",
+   "arm": "context",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c002"
+   ],
+   "hashes": [
+    "4a5bd92789c6e670b91dd49c29464e4af55aa2fd4618da7715832b62e51f4af0",
+    "81ebbf7f0ca7a43c49a7f248cb968bf4d5c00f8b903c661e40d020c8d3c576b0",
+    "2364cc443863cd3fc24b8d39a0a54dcab46ce852ab1e0e33ac7f113f4552eca1"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-14",
+   "arm": "dual_query",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+   ],
+   "hashes": [
+    "44a41f9e4253861fbbf7a79fd16bb1fb17d140dd4b67e8001e4f3e9ba4e474f0",
+    "f283ebb74d1f9ca85152e3a94546ccff6eaaa7b26953d4d1050bdf1bbc59587e",
+    "4a5bd92789c6e670b91dd49c29464e4af55aa2fd4618da7715832b62e51f4af0"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-14",
+   "arm": "windows_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+   ],
+   "hashes": [
+    "6c036ab95e399128b5e95d72dfb9444d75c3d824667869442e742af407d693ac",
+    "533cad7ec05d818dd86e65907f458f3e04a3c53b35f71f079734afbba25aa929",
+    "531a206b940a0774acc870f4ad8588476ae61c5dd8fc33b3d646cd117381f378"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-14",
+   "arm": "dual_query_neighbors",
+   "document": 1,
+   "passage": 1,
+   "excerpt": 1,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c001",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c001"
+   ],
+   "hashes": [
+    "6c036ab95e399128b5e95d72dfb9444d75c3d824667869442e742af407d693ac",
+    "533cad7ec05d818dd86e65907f458f3e04a3c53b35f71f079734afbba25aa929",
+    "531a206b940a0774acc870f4ad8588476ae61c5dd8fc33b3d646cd117381f378"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-15",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c002"
+   ],
+   "hashes": [
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d",
+    "d99179ebb5711baf6404fffc92449c1cf72d7f721c00d247cfe6aadb892c15d7",
+    "a6316caf57fbb48089c2b5c9ef734b6baf7938b4f2e03dadcd6300878f42ee7b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-15",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p128:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p135:c002"
+   ],
+   "hashes": [
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d",
+    "40b19e047424b298b62819fb67d6d0737afed74a68c07f5545fb7050a383fd31",
+    "8a44841a26dbaf728360566aa94110f9632d1a5373c0b562f91eb6846675d086"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-15",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c002"
+   ],
+   "hashes": [
+    "da4de08287e07c454aaf9c07a3d21dd237f3581a6e6f1dd1046d10f4ceb0867d",
+    "d99179ebb5711baf6404fffc92449c1cf72d7f721c00d247cfe6aadb892c15d7",
+    "a6316caf57fbb48089c2b5c9ef734b6baf7938b4f2e03dadcd6300878f42ee7b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-15",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c002"
+   ],
+   "hashes": [
+    "466413de27b8981848b3b2e4d33e48f7feaa412069cbed1950162cda690a6f69",
+    "d99179ebb5711baf6404fffc92449c1cf72d7f721c00d247cfe6aadb892c15d7",
+    "a6316caf57fbb48089c2b5c9ef734b6baf7938b4f2e03dadcd6300878f42ee7b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-15",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p217:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p213:c002",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c002"
+   ],
+   "hashes": [
+    "466413de27b8981848b3b2e4d33e48f7feaa412069cbed1950162cda690a6f69",
+    "d99179ebb5711baf6404fffc92449c1cf72d7f721c00d247cfe6aadb892c15d7",
+    "a6316caf57fbb48089c2b5c9ef734b6baf7938b4f2e03dadcd6300878f42ee7b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-16",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013"
+   ],
+   "hashes": [
+    "f283ebb74d1f9ca85152e3a94546ccff6eaaa7b26953d4d1050bdf1bbc59587e",
+    "f678aeef6ed76a3106143882264915eea81561881ae81cfbc828673166e2bb92",
+    "c25e2ac6608c4924c778801662d2880160d7ad3fc5edfe18af5e02f3787ea1b0"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-16",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011"
+   ],
+   "hashes": [
+    "b3821690de1045e3dedfdc5f0d1a9a9a5c36601f7e305fc3b069b14709be918b",
+    "f678aeef6ed76a3106143882264915eea81561881ae81cfbc828673166e2bb92",
+    "2ab9059a0c9648e66c496d9a7fe1a3f610e510522bb1431434326c554cbfde4b"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-16",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013"
+   ],
+   "hashes": [
+    "f283ebb74d1f9ca85152e3a94546ccff6eaaa7b26953d4d1050bdf1bbc59587e",
+    "f678aeef6ed76a3106143882264915eea81561881ae81cfbc828673166e2bb92",
+    "c25e2ac6608c4924c778801662d2880160d7ad3fc5edfe18af5e02f3787ea1b0"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-16",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013"
+   ],
+   "hashes": [
+    "533cad7ec05d818dd86e65907f458f3e04a3c53b35f71f079734afbba25aa929",
+    "6de54df23c8ac31778d9bcf83295353ca7a8d47b7010b1fd8a3976470f8944a3",
+    "eac06c71aeba1d68f9ae4732d7e0977ade9c4b836e65bab89a7d186db2e7bc10"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-16",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_HABITABLE_ZONE:453feed657fd:p000:c004",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c013"
+   ],
+   "hashes": [
+    "533cad7ec05d818dd86e65907f458f3e04a3c53b35f71f079734afbba25aa929",
+    "6de54df23c8ac31778d9bcf83295353ca7a8d47b7010b1fd8a3976470f8944a3",
+    "eac06c71aeba1d68f9ae4732d7e0977ade9c4b836e65bab89a7d186db2e7bc10"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-17",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c010",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "127fc9dbd0c70b46b90fef05cbeb0cab294dbe7e713d7d57a7c7ac0baba41dcd",
+    "eeaf369bf53678fcf6e635e9aad59c35af91f3034c3e672312fc8736a0933dbb"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-17",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c011"
+   ],
+   "hashes": [
+    "828584f89e4999df777848fa930ab5f8229e2fd6a1c4ba893aa4b7d8f158b64a",
+    "eeaf369bf53678fcf6e635e9aad59c35af91f3034c3e672312fc8736a0933dbb",
+    "105505266cc7a64a209b4e973d8a65b09c9976447532411a119f2c9cf03e27d6"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-17",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c010"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "828584f89e4999df777848fa930ab5f8229e2fd6a1c4ba893aa4b7d8f158b64a",
+    "127fc9dbd0c70b46b90fef05cbeb0cab294dbe7e713d7d57a7c7ac0baba41dcd"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-17",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c010",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c007"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "127fc9dbd0c70b46b90fef05cbeb0cab294dbe7e713d7d57a7c7ac0baba41dcd",
+    "c67b2d8562ef1b949d878e4409730a2c6c2c7ddca1900722cddaf6c649fccbd3"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-17",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_USE_POLICY:ff7af529bdca:p000:c011",
+    "NASA_REMOTE_SENSING:2f1750d2efc8:p000:c011",
+    "NASA_FALSE_COLOR:8a7c3031b20e:p000:c010"
+   ],
+   "hashes": [
+    "8c74aead92e9d25f61000a3a28802700a3ece2913a7ca8771607ee0369661d40",
+    "912834bf08ef4d08932fc2d9f227d38ab3918ccb59fa3c981e3af4241c31058f",
+    "127fc9dbd0c70b46b90fef05cbeb0cab294dbe7e713d7d57a7c7ac0baba41dcd"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-18",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p155:c002",
+    "NASA_TESS:08556454662d:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "43a432f1a2d1f8f3786f7aa3752485cbf7384b9218eda3f22c8214e14fa437e8",
+    "4b7fff2babc082e422e0c7d4332e57cca105a1d56bce366a381c3366de2844a1",
+    "44713c165789bfc1bd4e6c02518137ef0e64c801adc2e6abe23f27c9aa763af2"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-18",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p155:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003",
+    "NASA_EXOPLANETS:09bf5887f1ed:p000:c006"
+   ],
+   "hashes": [
+    "43a432f1a2d1f8f3786f7aa3752485cbf7384b9218eda3f22c8214e14fa437e8",
+    "44713c165789bfc1bd4e6c02518137ef0e64c801adc2e6abe23f27c9aa763af2",
+    "2d2f1219d96875cc3caa1496ba8301447c13470b1d708a4f0a1c3eb6e2534828"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-18",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p155:c002",
+    "NASA_TESS:08556454662d:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "43a432f1a2d1f8f3786f7aa3752485cbf7384b9218eda3f22c8214e14fa437e8",
+    "4b7fff2babc082e422e0c7d4332e57cca105a1d56bce366a381c3366de2844a1",
+    "44713c165789bfc1bd4e6c02518137ef0e64c801adc2e6abe23f27c9aa763af2"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-18",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p155:c002",
+    "NASA_TESS:08556454662d:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "206441fb9a8fd58d03bfd0d59a2d3a0e3bf86194c21cdd85a9ca5cb7395a4a36",
+    "4b7fff2babc082e422e0c7d4332e57cca105a1d56bce366a381c3366de2844a1",
+    "42e2d1227962986f589d91e2c8c5012aa8447fa66cece7fcf0842fc7e8e6f6ba"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-18",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p155:c002",
+    "NASA_TESS:08556454662d:p000:c002",
+    "W3C_DOCUMENT_LICENSE:8f0bf5069b42:p000:c003"
+   ],
+   "hashes": [
+    "206441fb9a8fd58d03bfd0d59a2d3a0e3bf86194c21cdd85a9ca5cb7395a4a36",
+    "4b7fff2babc082e422e0c7d4332e57cca105a1d56bce366a381c3366de2844a1",
+    "42e2d1227962986f589d91e2c8c5012aa8447fa66cece7fcf0842fc7e8e6f6ba"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-19",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p225:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p214:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p210:c003"
+   ],
+   "hashes": [
+    "b0173d6831d9affc0ae9a609ed0542a0bc91a58dc0fb10c3d3b008126e01b571",
+    "e732dc7f7869a7e384de80d3957da523c3cbfe94c1d3a976be533694cc315731",
+    "27b10a3c45d7b490ade3be1d2a796deb783c8f7518ee7fd7013f3626239f2b60"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-19",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p222:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p230:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p214:c001"
+   ],
+   "hashes": [
+    "9a419bce25db8075a122701c261ef43ee2af1e0ebf31e14173030bbc047a1e37",
+    "6f91a40f83ba59055689aaf0a8cafaef771322ea3d726c9656f70144570c88d9",
+    "e732dc7f7869a7e384de80d3957da523c3cbfe94c1d3a976be533694cc315731"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-19",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p225:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p214:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p210:c003"
+   ],
+   "hashes": [
+    "b0173d6831d9affc0ae9a609ed0542a0bc91a58dc0fb10c3d3b008126e01b571",
+    "e732dc7f7869a7e384de80d3957da523c3cbfe94c1d3a976be533694cc315731",
+    "27b10a3c45d7b490ade3be1d2a796deb783c8f7518ee7fd7013f3626239f2b60"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-19",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p225:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p214:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p210:c003"
+   ],
+   "hashes": [
+    "ade1ab3b93941638ca09135a6b24616c6d9b9dca16476bd39e9259423fbd2a6e",
+    "b60b17c77ce9686a41681e4e316c39a8d8f5e6d86abe491703aad736ec040484",
+    "27b10a3c45d7b490ade3be1d2a796deb783c8f7518ee7fd7013f3626239f2b60"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-19",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p225:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p214:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p210:c003"
+   ],
+   "hashes": [
+    "ade1ab3b93941638ca09135a6b24616c6d9b9dca16476bd39e9259423fbd2a6e",
+    "b60b17c77ce9686a41681e4e316c39a8d8f5e6d86abe491703aad736ec040484",
+    "27b10a3c45d7b490ade3be1d2a796deb783c8f7518ee7fd7013f3626239f2b60"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-20",
+   "arm": "windows",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c003"
+   ],
+   "hashes": [
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb",
+    "f61d3ed1c8f2b55471e017bc53a41b43b55ea4cecab4fa10cac9f961b489b599",
+    "9776fa88a44311061410b1caf05231c9300321e20196e0076700e9e345cc0b88"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-20",
+   "arm": "context",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c003",
+    "NASA_EXOPLANET_METHODS:6ac1b3a7595c:p000:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p215:c001"
+   ],
+   "hashes": [
+    "f61d3ed1c8f2b55471e017bc53a41b43b55ea4cecab4fa10cac9f961b489b599",
+    "f678aeef6ed76a3106143882264915eea81561881ae81cfbc828673166e2bb92",
+    "18b835cb99a61c4b43e571f29ee91b27601d24b80a673b7b71803a27d28d0aed"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-20",
+   "arm": "dual_query",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c003"
+   ],
+   "hashes": [
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb",
+    "f61d3ed1c8f2b55471e017bc53a41b43b55ea4cecab4fa10cac9f961b489b599",
+    "9776fa88a44311061410b1caf05231c9300321e20196e0076700e9e345cc0b88"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-20",
+   "arm": "windows_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c003"
+   ],
+   "hashes": [
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb",
+    "22b561d8a63a74797070023a8913639709c4b6c4f45ca9b85d4354fd8ce56f18",
+    "9776fa88a44311061410b1caf05231c9300321e20196e0076700e9e345cc0b88"
+   ]
+  },
+  {
+   "language": "ar",
+   "id": "frozen-20",
+   "arm": "dual_query_neighbors",
+   "document": 0,
+   "passage": 0,
+   "excerpt": 0,
+   "hit_ids": [
+    "NASA_BVAD_2022:b9eab584c2bc:p231:c001",
+    "NASA_BVAD_2022:b9eab584c2bc:p228:c003",
+    "NASA_BVAD_2022:b9eab584c2bc:p227:c003"
+   ],
+   "hashes": [
+    "d64b2fbcec470f079b23f612f174edef738d20e6960a2219dcfbc3b1319428fb",
+    "22b561d8a63a74797070023a8913639709c4b6c4f45ca9b85d4354fd8ce56f18",
+    "9776fa88a44311061410b1caf05231c9300321e20196e0076700e9e345cc0b88"
+   ]
+  }
+ ]
+}

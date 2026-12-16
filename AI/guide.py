@@ -6,6 +6,7 @@ import re
 
 from AI.studentchatbot.chatbot import get_student_chatbot
 from AI.rag.assistant import get_assistant
+from AI.rag import feed
 from AI.rag.discovery import knowledge, papers
 from AI.studentchatbot.simulator import validate_simulation_payload
 
@@ -48,11 +49,16 @@ def evidence(payload):
     if not isinstance(question, str) or not 1 <= len(question.strip()) <= 2000 or language not in ("ar", "en"):
         raise ValueError("Use a question of 1 to 2,000 characters in English or Arabic.")
     if language == "ar":
+        fresh = feed.evidence(question)
+        if fresh:
+            return fresh
         directory = os.environ.get("NVIP_MULTILINGUAL_INDEX")
         if not directory:
             return []
         from AI.rag.multilingual import get_index
         index = get_index(directory)
+        if os.environ.get("NVIP_ARABIC_CONTEXT_PILOT") == "1":
+            return index.contextual_evidence(question)
         if os.environ.get("NVIP_ARABIC_RETRIEVAL_PILOT") == "1":
             return index.arabic_evidence(question)
         return index.evidence(question, full_attribution=True)
@@ -96,6 +102,35 @@ def answer(role,payload):
                      "افتح مختبر التحليل واختر أولوية البحث لعرض أسباب اقتراح متابعة المرشح.",route="priority")
     if tool in ("cards","mission"):
         student=get_student_chatbot()
+        if tool == "mission":
+            # Handle an explicit inventory, leaving unknown quantities unknown.
+            crew = re.search(r"(\d+)\s*(?:crew|astronauts?|people|رواد|أشخاص|اشخاص|أفراد)", question, re.I)
+            days = re.search(r"(\d+)\s*(?:days?|يوم|أيام|ايام)", question, re.I)
+            water = re.search(r"water|ماء|مياه|ميه|مية", question, re.I)
+            amount = re.search(r"(?<![\d.,-])(\d+(?:\.\d+)?)\s*(?:kg|كجم|كيلوغرام|كيلو)\s*(?:of\s+|من\s+)?(?:water|الماء|ماء|مياه|ميه|مية)", question, re.I)
+            if crew and days and water and amount:
+                reserve = re.search(r"(\d+(?:\.\d+)?)\s*[%٪]\s*(?:reserve|احتياطي)", question, re.I)
+                if ('%' in question or '٪' in question) and not reserve:
+                    return reply("Please specify the reserve as 10% reserve, for example.",
+                                 "حدد نسبة الاحتياطي مثل 10٪ احتياطي.", "clarify", "student")
+                inputs = validate_simulation_payload({
+                    "crewmembers": int(crew[1]), "duration_days": int(days[1]),
+                    "water_profile": "early_planetary_water",
+                    "reserve_fraction": float(reserve[1])/100 if reserve else 0,
+                    "supplies": {"planetary_total_water": {"amount": float(amount[1]), "unit": "kg"}},
+                }, student.store)
+                simulation = student.simulator.run(inputs)
+                row = next(x for x in simulation["readiness"]["resources"] if x["parameter_id"] == "planetary_total_water")
+                goal, available = row["required_with_reserve"], row["available"]
+                short = max(0, round(goal - available, 4))
+                return reply(
+                    f"Early planetary water profile · {available:g} kg packed, {row['baseline']} kg baseline, "
+                    f"{goal} kg including reserve. Coverage {row['coverage_percent']}%. "
+                    f"Shortfall {short} kg. Overall readiness needs the other supplies.",
+                    f"وفق نموذج المياه للبعثات الكوكبية، المتاح {available:g} كجم والاحتياج الأساسي {row['baseline']} كجم. "
+                    f"المطلوب بالاحتياطي {goal} كجم. التغطية {row['coverage_percent']}٪ والعجز {short} كجم. "
+                    "يلزم فحص باقي الموارد لتحديد الجاهزية.",
+                    route="student", citations=simulation["citations"])
         if not arabic:
             result=student.answer({"question":question,"history":history})
             return 200,dict(status=result["status"],answer=result["answer"],citations=result["citations"],
@@ -119,11 +154,13 @@ def answer(role,payload):
         return reply("","لم أجد بطاقة واحدة تدعم إجابة محددة. اختر بطاقة أو وضّح الموضوع.","insufficient_evidence","student")
     if tool=="papers":
         _,data=papers({"q":question,"limit":"4"})
-        refs=[dict(title=p["title"],source_url=p["url"],document_id=p["id"],locator=p["publicationDate"]) for p in data["results"]]
+        refs=[dict(title=p["title"],source_url=p["url"],document_id=p["id"],locator=p.get("publicationDate"),publicationDate=p.get("publicationDate")) for p in data["results"]]
         if not refs: return reply("No papers found.","لم أعثر على مراجع مطابقة.","insufficient_evidence","papers")
-        return reply("Matching bibliographic records from Crossref.","هذه سجلات المراجع المطابقة في كروسرف.","sources","papers",refs)
-    if arabic and os.environ.get("NVIP_MULTILINGUAL_INDEX"):
+        return reply("Matching research publications.","هذه الأبحاث المطابقة لطلبك.","sources","papers",refs)
+    if arabic and (os.environ.get("NVIP_MULTILINGUAL_INDEX") or feed.enabled()):
         refs = evidence({"question": question, "language": language})
+        if not refs:
+            return reply("", "لا توجد مقاطع موثوقة لهذا السؤال.", "insufficient_evidence", "assistant")
         return reply("","هذه مقاطع مرشحة من المراجع باللغة الأصلية. لم تُقيَّم بعد إجابة عربية مولّدة لهذا السؤال.","sources","assistant",refs)
     if arabic:
         return reply("","البحث متعدد اللغات غير مهيأ حالياً. يمكنك فتح مكتبة المراجع أو طرح السؤال بالإنجليزية.","unavailable","papers")
