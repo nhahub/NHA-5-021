@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import WorkspaceBanner from '../../components/common/WorkspaceBanner.jsx';
 import { Button, EmptyState, FormField, LoadingState } from '../../components/common/primitives.jsx';
 import { imagery } from '../public/imagery.js';
-import { candidatePath, catalogLimit, catalogParams, fetchCatalog, missions, priorities, queryLimit } from './catalogApi.js';
+import { candidatePath, catalogLimit, catalogParams, fetchCatalog, fetchSnapshot, missions, priorities, queryLimit } from './catalogApi.js';
 import { CatalogError, ScientificValue } from './ScientificValues.jsx';
 import { transitFields } from './science.js';
 import { useCatalogRequest } from './useCatalogRequest.js';
@@ -39,7 +39,7 @@ function CatalogFilters({ filters, apply }) {
   );
 }
 
-function CatalogTable({ rows, query }) {
+function CatalogTable({ rows, query, snapshot }) {
   return (
     <div className="exo-table-scroll" tabIndex={0} role="region" aria-label="Scrollable catalog results">
       <table className="exo-table">
@@ -54,8 +54,8 @@ function CatalogTable({ rows, query }) {
         <tbody>
           {rows.map((row) => (
             <tr key={`${row.mission}:${row.id}`}>
-              <th scope="row"><Link to={candidatePath(row.id, row.mission)}
-                state={{ catalogQuery: query }} aria-label={`${row.id}, ${row.mission}`}>{row.id}</Link></th>
+              <th scope="row">{snapshot ? row.id : <Link to={candidatePath(row.id, row.mission)}
+                state={{ catalogQuery: query }} aria-label={`${row.id}, ${row.mission}`}>{row.id}</Link>}</th>
               <td><span className="exo-mission">{row.mission}</span></td>
               <td><span className="exo-disposition">{row.disposition ?? 'Unavailable'}</span></td>
               {transitFields.map(({ key, digits }) => <td className="exo-numeric-cell" key={key}><ScientificValue value={row[key]} digits={digits} /></td>)}
@@ -71,21 +71,21 @@ function CatalogTable({ rows, query }) {
   );
 }
 
-export default function ExoplanetCatalog() {
+export default function ExoplanetCatalog({ snapshot = false }) {
   const researcher = useResearcherPresentation();
   const [params, setParams] = useSearchParams();
   const filters = catalogParams(params);
   const query = filters.toString();
   const activeFilters = [['q', 'Identifier'], ['mission', 'Mission'], ['priority', 'Priority']]
     .filter(([key]) => filters.has(key));
-  const { data, error, loading, retry } = useCatalogRequest(fetchCatalog, query);
+  const { data, error, loading, retry } = useCatalogRequest(snapshot ? fetchSnapshot : fetchCatalog, query);
 
   return (
-    <div className="exo-page exo-catalog" data-destination="exoplanets">
+    <div className={snapshot ? 'frame exo-page exo-catalog public-catalog' : 'exo-page exo-catalog'} data-destination="exoplanets">
       <WorkspaceBanner
         eyebrow="Exoplanet Explorer · Candidate Catalog"
         title="Exoplanet Catalog"
-        description={researcher
+        description={snapshot ? 'Public release snapshot · Search Kepler and TESS by identifier, mission or research priority. No sign-in required.' : researcher
           ? 'Query Kepler and TESS release records by identifier, mission, and follow-up rubric category. Source dispositions are preserved verbatim.'
           : 'Search Kepler and TESS records by identifier. Source dispositions reflect mission vetting, while research priority guides follow-up observations.'}
         image={imagery.rockyExoplanet}
@@ -103,7 +103,7 @@ export default function ExoplanetCatalog() {
       </div>
       {loading && <LoadingState message="Loading catalog results…" />}
       {error && <CatalogError error={error} retry={retry} />}
-      {data && (data.length ? <CatalogTable rows={data} query={query} /> :
+      {data && (data.length ? <CatalogTable rows={data} query={query} snapshot={snapshot} /> :
         <EmptyState title="No matching records returned" description="Try a different identifier or broaden your filters." />)}
     </div>
   );

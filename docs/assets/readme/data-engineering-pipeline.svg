@@ -1,1 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 679" role="img" aria-labelledby="title desc"><title id="title">Data engineering pipeline</title><desc id="desc">Domain-specific products across the medallion layers</desc><rect width="1200" height="679" rx="22" fill="#080f21"/><text x="38" y="65" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Data engineering pipeline</text><text x="39" y="103" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">Domain-specific products across the medallion layers</text><text x="38" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Bronze acquisition</text><text x="329" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Silver preparation</text><text x="620" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Release products</text><text x="911" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Consumers</text><rect x="38" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Kepler &amp; TESS</text><text x="50" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Archive snapshots</text><path d="M291 219 L320 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,214.2 320.0,219.0 311.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Catalog preparation</text><text x="341" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Profile and clean tables</text><text x="341" y="249" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Screen original fields</text><path d="M582 219 L611 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,214.2 611.0,219.0 602.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Candidate release</text><text x="632" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Checksum-pinned records</text><path d="M873 219 L902 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,214.2 902.0,219.0 893.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Azure SQL + API</text><text x="923" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Catalog search &amp; priority</text><rect x="38" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">MAST photometry</text><text x="50" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Target and download logs</text><path d="M291 330 L320 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,325.2 320.0,330.0 311.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Signal metadata</text><text x="341" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Join ephemerides</text><text x="341" y="360" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Record coverage &amp; quality</text><path d="M582 330 L611 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,325.2 611.0,330.0 602.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Silver signal products</text><text x="632" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Shared Gold pending</text><path d="M873 330 L902 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,325.2 902.0,330.0 893.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Science views</text><text x="923" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Signal and mission reads</text><rect x="38" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Paired imagery</text><text x="50" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Source and footprint IDs</text><path d="M291 441 L320 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,436.2 320.0,441.0 311.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Pair preparation</text><text x="341" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Align and validate masks</text><path d="M582 441 L611 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,436.2 611.0,441.0 602.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Spatial split manifests</text><text x="632" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Track excluded overlap</text><path d="M873 441 L902 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,436.2 902.0,441.0 893.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Offline ML workflow</text><text x="923" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Training &amp; evaluation</text><rect x="38" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Curated references</text><text x="50" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Preserve origin and rights</text><path d="M291 552 L320 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,547.2 320.0,552.0 311.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Silver passages</text><text x="341" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Extract and keep locators</text><path d="M582 552 L611 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,547.2 611.0,552.0 602.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Gold evidence</text><text x="632" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Filter eligible passages</text><path d="M873 552 L902 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,547.2 902.0,552.0 893.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Research search index</text><text x="923" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Cited answers</text><text x="39" y="634" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Catalog cleaning and priority release screening use distinct paths from the original snapshots.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+  <title id="title">Data engineering and n8n automation pipeline</title>
+  <desc id="desc">Domain-specific Bronze, Silver, and Gold data products alongside scheduled n8n cloud workflows for research papers and Kepler/TESS Gold light curves.</desc>
+  <rect width="1200" height="790" rx="22" fill="#080f21" stroke="#1e3354" stroke-width="2"/>
+
+  <text x="38" y="62" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700">Data engineering &amp; n8n automation pipeline</text>
+  <text x="39" y="98" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Databricks SQL supports separate Kepler and TESS exploration. Azure SQL serves the application catalog.</text>
+
+  <text x="38" y="148" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Bronze &amp; sources</text>
+  <text x="329" y="148" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Silver preparation</text>
+  <text x="620" y="148" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Gold &amp; release</text>
+  <text x="911" y="148" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Serving &amp; consumers</text>
+
+  <!-- Row 1: Exoplanet Catalogs -->
+  <rect x="38" y="166" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="194" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Kepler &amp; TESS</text>
+  <text x="52" y="218" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Archive snapshots</text>
+  <text x="52" y="241" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">9,564 KOI · 8,148 TOI</text>
+  <path d="M291 214 L320 214" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,209.2 320.0,214.0 311.2,218.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="166" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="343" y="194" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Catalog preparation</text>
+  <text x="343" y="218" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">14,290 cleaned rows</text>
+  <text x="343" y="241" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Separate priority screen</text>
+  <path d="M582 214 L611 214" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,209.2 611.0,214.0 602.2,218.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="166" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="194" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Priority release</text>
+  <text x="634" y="218" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">11,457 pinned records</text>
+  <text x="634" y="241" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Screened from raw catalogs</text>
+  <path d="M873 214 L902 214" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,209.2 902.0,214.0 893.2,218.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="166" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="194" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Azure SQL + API</text>
+  <text x="925" y="218" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Catalog search &amp; priority</text>
+  <text x="925" y="241" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Managed identity</text>
+
+  <!-- Row 2: MAST Photometry + Gold Light Curves + n8n Batches -->
+  <rect x="38" y="278" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="52" y="306" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">MAST photometry</text>
+  <text x="52" y="330" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">17,594 target signals</text>
+  <text x="52" y="353" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">n8n FITS collection</text>
+  <path d="M291 326 L320 326" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,321.2 320.0,326.0 311.2,330.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="278" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="343" y="306" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Signal preparation</text>
+  <text x="343" y="330" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Detrend &amp; fold 5 views</text>
+  <text x="343" y="353" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Coverage &amp; quality masks</text>
+  <path d="M582 326 L611 326" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,321.2 611.0,326.0 602.2,330.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="278" width="248" height="96" rx="12" fill="#13223d" stroke="#7c6be6" stroke-width="1.7"/>
+  <text x="634" y="306" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Gold light curves</text>
+  <text x="634" y="330" fill="#e6f1ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">2,208 signals · base release</text>
+  <text x="634" y="353" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Separate n8n batch ZIPs</text>
+  <path d="M873 326 L902 326" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,321.2 902.0,326.0 893.2,330.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="278" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="925" y="306" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Model evaluation</text>
+  <text x="925" y="330" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Group signals by star</text>
+  <text x="925" y="353" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Review before deployment</text>
+
+  <!-- Row 3: Earth Observation Imagery -->
+  <rect x="38" y="390" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="418" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Paired imagery</text>
+  <text x="52" y="442" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">DynamicEarthNet + Landsat</text>
+  <text x="52" y="465" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">3,285 original pairs</text>
+  <path d="M291 438 L320 438" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,433.2 320.0,438.0 311.2,442.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="390" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="343" y="418" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Pair preparation</text>
+  <text x="343" y="442" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Phase registration</text>
+  <text x="343" y="465" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Valid-pixel &amp; cloud masks</text>
+  <path d="M582 438 L611 438" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,433.2 611.0,438.0 602.2,442.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="390" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="418" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Spatial split manifests</text>
+  <text x="634" y="442" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">20 city pairs · 24 Rennes tiles</text>
+  <text x="634" y="465" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Track excluded overlap</text>
+  <path d="M873 438 L902 438" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,433.2 902.0,438.0 893.2,442.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="390" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="418" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Change detection</text>
+  <text x="925" y="442" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">ResNet18 ONNX serving</text>
+  <text x="925" y="465" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">U-Net experiments only</text>
+
+  <!-- Row 4: Curated Literature + n8n Research Feed -->
+  <rect x="38" y="502" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="52" y="530" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Curated + live papers</text>
+  <text x="52" y="554" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">23 docs · arXiv · NTRS</text>
+  <text x="52" y="577" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Crossref notices &amp; rights</text>
+  <path d="M291 550 L320 550" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,545.2 320.0,550.0 311.2,554.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="502" width="248" height="96" rx="12" fill="#101d34" stroke="#2e7d67" stroke-width="1.5"/>
+  <text x="343" y="530" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Silver passages &amp; n8n</text>
+  <text x="343" y="554" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">n8n + PostgreSQL</text>
+  <text x="343" y="577" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Rights and retraction checks</text>
+  <path d="M582 550 L611 550" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,545.2 611.0,550.0 602.2,554.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="502" width="248" height="96" rx="12" fill="#13223d" stroke="#7c6be6" stroke-width="1.7"/>
+  <text x="634" y="530" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Gold evidence + feed</text>
+  <text x="634" y="554" fill="#e6f1ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">567 passages · 1,640 win.</text>
+  <text x="634" y="577" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Snapshot ≤ 400 papers</text>
+  <path d="M873 550 L902 550" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,545.2 902.0,550.0 893.2,554.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="502" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="925" y="530" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Ask NVIP &amp; Literature</text>
+  <text x="925" y="554" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Search fresh excerpts</text>
+  <text x="925" y="577" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">48 h limit · curated fallback</text>
+
+  <!-- Bottom n8n Automation Strip -->
+  <rect x="38" y="618" width="1121" height="114" rx="14" fill="#111a36" stroke="#6b5ce7" stroke-width="1.8"/>
+  <rect x="54" y="632" width="186" height="26" rx="13" fill="#271f54" stroke="#8b7ef8" stroke-width="1"/>
+  <text x="68" y="650" fill="#d8ccff" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">n8n CLOUD AUTOMATION</text>
+  <text x="254" y="650" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">GitHub Actions runs private, temporary n8n jobs on Cairo time. Model deployment requires review.</text>
+
+  <rect x="54" y="668" width="534" height="50" rx="10" fill="#0d172d" stroke="#394d78" stroke-width="1"/>
+  <text x="68" y="689" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Papers · daily at 02:27 and 14:27</text>
+  <text x="68" y="709" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Restore checkpoint → update index → publish snapshot → save progress</text>
+
+  <rect x="608" y="668" width="535" height="50" rx="10" fill="#0d172d" stroke="#394d78" stroke-width="1"/>
+  <text x="622" y="689" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Light curves · Tuesday and Friday at 05:43</text>
+  <text x="622" y="709" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Verify FITS → prepare Gold → evaluate by star → archive batch</text>
+
+  <text x="39" y="764" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">The original Gold release spans 2,021 mission/star IDs. Later batches have separate manifests and checksums.</text>
+</svg>

@@ -35,13 +35,14 @@ from AI.studentchatbot import (
     validate_simulation_payload,
 )
 from AI.sql_catalog import CatalogUnavailable, search_sql_catalog
+from AI.site_mode import quota_pause, test_site
 from AI.science_api import pagination, parameters, serve_science
 from AI.workspace_messages import MESSAGE_ROUTE, handle_messages
 from AI.web_accounts import ACCOUNT_PATHS, RequestError, handle_account
 from AI.permissions import SCIENTIFIC_PERMISSIONS, researcher_denial
 from AI.pilot_identity import edge_role
 from AI.request_access import scientific_denial, verified_role
-from AI import guide
+from AI import guide, security, account_security
 from AI.rag import feed, paper_snapshot
 from AI.transit import numeric_features, screen_plot
 from src.nvip_imagery.change_prediction import ChangeModelCatalog
@@ -100,6 +101,8 @@ def record_login_failure(client_ip):
         failures = _recent_login_failures(client_ip, now)
         failures.append(now)
         LOGIN_FAILURES[client_ip] = failures
+        if len(LOGIN_FAILURES) > 8192:
+            LOGIN_FAILURES.pop(next(iter(LOGIN_FAILURES)))
 
 
 def clear_login_failures(client_ip):
@@ -118,14 +121,67 @@ def satellite_preview(image):
     return "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+# Only public, informational pages belong in the search index.
+SEARCH_ORIGIN = "https://ai-in-space.azurewebsites.net"
+PUBLIC_PAGES = ("/", "/methodology")
+
+
+_fallback_traffic = security.Traffic()
+
+
 class Handler(BaseHTTPRequestHandler):
+    server_version = "NVIP"
+    sys_version = ""
+
+    def end_headers(self):
+        for name, value in security.browser_headers(getattr(self, "_html", None)).items():
+            self.send_header(name, value)
+        super().end_headers()
+
+    def parse_request(self):
+        self._html = None
+        if not super().parse_request():
+            return False
+        try:
+            path = urlsplit(self.path).path
+        except ValueError:
+            self.send_error(400)
+            return False
+        if self.command in ("POST", "PATCH") and (
+                len(self.headers.get_all("Content-Length", [])) > 1
+                or self.headers.get("Transfer-Encoding") is not None
+        ) and path != ROUTE:
+            self.respond(400, {"error": "Expected a single request length."})
+            return False
+        if not path.startswith("/api/"):
+            return True
+        if self.command in ("POST", "PATCH") and security.foreign_write(self.headers, self.headers.get("Host", "")):
+            self.respond(403, {"error": "Submit through the website."})
+            return False
+        if quota_pause() and path.startswith(("/api/web/auth/", "/api/auth/", "/api/user/",
+                                              "/api/workspaces", "/api/science/")):
+            if path == "/api/web/auth/me" and self.command == "GET":
+                self.respond(200, {"user": None})
+            else:
+                self.respond(503, {"error": "Account database paused until January 1, 2027.",
+                                   "code": "database_paused"})
+            return False
+        group = security.budget(path, self.command)
+        if not getattr(self.server, "traffic", _fallback_traffic).allow(security.peer(self), group):
+            self.respond(429, {"error": "Too many requests. Please try again later."},
+                         headers={"Retry-After": str(max(1, -(-60 // group[1])))})
+            return False
+        return True
+
     def respond(self, code, body, kind="application/json", *, cookie=None, headers=None, cache="no-store"):
         if kind=="application/json":
             body=json.dumps(body,allow_nan=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type",kind)
         self.send_header("Content-Length",str(len(body)))
-        self.send_header("X-Content-Type-Options","nosniff")
+        if code in (401, 403) and self.command in ("POST", "PATCH"):
+            self.log_message("security_event=access_denied status=%s", code)
+        self._html = body if kind.startswith("text/html") else None
         self.send_header("Cache-Control",cache)
         if headers:
             for name, value in headers.items():
@@ -133,11 +189,34 @@ class Handler(BaseHTTPRequestHandler):
         if cookie:
             self.send_header("Set-Cookie",cookie)
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
+        # An early refusal can race a small POST/PATCH body on Windows. Finish
+        # writing the response and drain only in-flight bytes for a bounded time.
+        if (code >= 400 and self.command in ("POST", "PATCH") and self.close_connection
+                and self.path.split("?", 1)[0] != ROUTE and self.headers.get("Content-Length")):
+            try:
+                self.connection.shutdown(SHUT_WR)
+                self.discard_satellite_body(32768, 0.15)
+            except (OSError, ChangeUploadError):
+                pass
 
     def log_request(self, code="-", size="-"):
         # Query strings may contain research questions or account recovery information.
-        self.log_message("%s %s %s %s", self.command, urlsplit(self.path).path, code, size)
+        try:
+            path = urlsplit(self.path).path
+        except ValueError:
+            path = "/invalid"
+        if path.startswith("/api/workspaces/"):
+            path = "/api/workspaces/[private]"
+        self.log_message("%s %s %s %s", self.command, path, code, size)
+
+    def do_HEAD(self):
+        # Some link preview clients check the page and image before fetching them.
+        path = urlsplit(self.path).path
+        if path in PUBLIC_PAGES or path == "/imagery/nvip-saturn.jpg":
+            return self.do_GET()
+        self.send_error(501)
 
     def do_GET(self):
         url=urlsplit(self.path)
@@ -174,7 +253,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path.startswith("/api/science/"):
             return serve_science(self, url)
         if url.path == "/api/pilot/capabilities":
-            return self.respond(200, {"recovery": False, "paper_feed": feed.enabled()})
+            return self.respond(200, {**account_security.capabilities(), "paper_feed": feed.enabled(),
+                                      "accounts_paused": quota_pause(), "test_site": test_site()})
         if url.path == "/api/research/paper-sync":
             sync = feed.request("paper-sync")
             if not sync or not isinstance(sync.get("sources"), list):
@@ -200,6 +280,15 @@ class Handler(BaseHTTPRequestHandler):
             return handle_messages(self, match[1], url.query)
         frontend_index = FRONTEND / "index.html"
         has_frontend = frontend_index.is_file()
+        if has_frontend and url.path == "/robots.txt":
+            if test_site():
+                return self.respond(200, b"User-agent: *\nDisallow: /\n", "text/plain; charset=utf-8")
+            policy = f"User-agent: *\nDisallow: /api/\nSitemap: {SEARCH_ORIGIN}/sitemap.xml\n"
+            return self.respond(200, policy.encode(), "text/plain; charset=utf-8")
+        if has_frontend and url.path == "/sitemap.xml":
+            urls = "".join(f"<url><loc>{SEARCH_ORIGIN}{path}</loc></url>" for path in PUBLIC_PAGES)
+            sitemap = f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+            return self.respond(200, sitemap.encode(), "application/xml; charset=utf-8")
         if url.path == "/satellite-change":
             self.send_response(301)
             self.send_header("Location", "/earth/change-detection")
@@ -222,7 +311,7 @@ class Handler(BaseHTTPRequestHandler):
                                      "satellite_upload_policy":"raster-resize-v1"})
         if url.path=="/api/metrics":
             return self.respond(200,MANIFEST)
-        if url.path=="/api/catalog":
+        if url.path in ("/api/catalog", "/api/catalog/snapshot"):
             q=parse_qs(url.query)
             search=q.get("q",[""])[0].strip().casefold()[:100]
             mission=q.get("mission",[""])[0]
@@ -233,7 +322,8 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 return self.respond(400, {"error": "Invalid catalog pagination."})
             server = os.environ.get("NVIP_SQL_SERVER")
-            if server:
+            snapshot = url.path.endswith("/snapshot") or quota_pause()
+            if server and not snapshot:
                 try:
                     results = search_sql_catalog(
                         server, MANIFEST["priority_catalog"]["sha256"], search, mission, priority,
@@ -247,12 +337,14 @@ class Handler(BaseHTTPRequestHandler):
                       (not mission or r["mission"]==mission) and (not priority or r["priority"]==priority))
                 results = list(islice(rows, offset, offset+limit+int(paged)))
             response = {"results": results[:limit]}
-            if server:
+            if snapshot:
+                response.update(source="release-snapshot", release_sha=MANIFEST["priority_catalog"]["sha256"])
+            elif server:
                 response["source"] = "azure-sql"
             if paged:
                 response.update(limit=limit, offset=offset, next_offset=offset+limit if len(results)>limit else None)
             return self.respond(200,response)
-        if has_frontend and (url.path == "/favicon.svg" or url.path.startswith(
+        if has_frontend and (url.path in ("/favicon.svg", "/favicon.png") or url.path.startswith(
             ("/assets/", "/imagery/", "/audio/music/", "/audio/narration/", "/audio/effects/")
         )):
             relative_path = url.path.lstrip("/")
@@ -277,7 +369,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(200, asset.read_bytes(), media_type, headers=headers, cache=cache)
         elif (has_frontend and url.path != "/api" and not url.path.startswith("/api/")
               and "." not in url.path.rstrip("/").rsplit("/", 1)[-1]):
-            return self.respond(200, frontend_index.read_bytes(), "text/html; charset=utf-8")
+            headers = {} if url.path in PUBLIC_PAGES and not test_site() else {"X-Robots-Tag": "noindex"}
+            html = frontend_index.read_bytes()
+            # Only advertise canonical public URLs. Never copy query strings or private IDs.
+            if url.path in PUBLIC_PAGES and not test_site():
+                tag = f'<meta property="og:url" content="{SEARCH_ORIGIN}{url.path}" />'
+                html = html.replace(b"</head>", tag.encode() + b"</head>", 1)
+            if test_site() or quota_pause():
+                mode = b"test" if test_site() else b"paused"
+                html = html.replace(b"<html ", b'<html data-nvip-site="' + mode + b'" ', 1)
+            return self.respond(200, html, "text/html; charset=utf-8", headers=headers)
         self.respond(404,{"error":"Unknown endpoint."})
 
     def do_PATCH(self):
@@ -420,11 +521,11 @@ class Handler(BaseHTTPRequestHandler):
                     return self.respond(503, {"error": "Registration is temporarily unavailable."})
                 return self.respond(201, {"user": user})
             if url.path == "/api/auth/login":
-                client_ip = self.client_address[0]
+                client_ip = security.peer(self)
                 if login_is_limited(client_ip):
                     return self.respond(429, {"error": "Too many login attempts. Try again later."})
                 try:
-                    result = login_user(payload.get("email"), payload.get("password"))
+                    result = login_user(payload.get("email"), payload.get("password"), payload.get("code"))
                 except RequestError as error:
                     return self.respond(error.status, {"error": str(error)})
                 except Exception as error:
@@ -634,6 +735,7 @@ class Handler(BaseHTTPRequestHandler):
 
 class DemoServer(ThreadingHTTPServer):
     def __init__(self, address, change_predictor=None):
+        self.traffic = security.Traffic()
         self.change_predictor = change_predictor
         self.satellite_models = []
         self.satellite_default_model = None

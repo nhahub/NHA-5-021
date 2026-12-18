@@ -9,6 +9,7 @@ export default function RegistrationEntry() {
   const { session, checking, signOut } = useAuth();
   const { state } = useLocation();
   const [busy, setBusy] = useState(false);
+  const [registering, setRegistering] = useState(false);
   const [error, setError] = useState('');
 
   async function confirmSignOut() {
@@ -20,7 +21,8 @@ export default function RegistrationEntry() {
   }
 
   if (checking) return <p role="status">Checking session…</p>;
-  if (!session) return <AuthPage key="register" register />;
+  // Publishing the new session must not unmount the active exit animation.
+  if (!session || registering) return <AuthPage key="register" register onRegistering={setRegistering} />;
 
   return <section className="auth-content" aria-labelledby="auth-title">
     <header className="auth-heading">

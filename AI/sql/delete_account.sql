@@ -1,5 +1,9 @@
 -- DBA migration after account_management.sql. The application passes a session, never a target ID.
-IF DB_NAME() <> N'NASA_DB' THROW 51000, 'Expected NASA_DB.', 1;
+-- Use a single transaction with a runner that stops on the first failed batch.
+IF DB_NAME() NOT IN (N'NASA_DB', N'NASA_DB_Review')
+    THROW 51000, 'Expected the production NVIP database.', 1;
+IF OBJECT_ID(N'auth.BeginWebReauth', N'P') IS NULL OR DATABASE_PRINCIPAL_ID(N'ai-in-space') IS NULL
+    THROW 51000, 'Account management and the website identity must already exist.', 1;
 GO
 CREATE OR ALTER PROCEDURE auth.DeleteWebAccount
     @token char(64), @verifier char(64), @confirmation nvarchar(256)

@@ -1,1 +1,171 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 679" role="img" aria-labelledby="title desc"><title id="title">AI and research architecture</title><desc id="desc">Model preparation, runtime inference and evidence handling</desc><rect width="1200" height="679" rx="22" fill="#080f21"/><text x="38" y="65" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">AI and research architecture</text><text x="39" y="103" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">Model preparation, runtime inference and evidence handling</text><text x="38" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Inputs</text><text x="329" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Preparation</text><text x="620" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Runtime</text><text x="911" y="155" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Output</text><rect x="38" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Labeled signals</text><text x="50" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Features and folded plots</text><path d="M291 219 L320 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,214.2 320.0,219.0 311.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">RBF SVM training</text><text x="341" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Mission and star splits</text><path d="M582 219 L611 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,214.2 611.0,219.0 602.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">NumPy scoring</text><text x="632" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Tabular or plot input</text><path d="M873 219 L902 219" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,214.2 902.0,219.0 893.2,223.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="173" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="201" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Transit result</text><text x="923" y="225" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Uncalibrated margin</text><rect x="38" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Labeled image pairs</text><text x="50" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Vegetation change</text><path d="M291 330 L320 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,325.2 320.0,330.0 311.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Spatial benchmark</text><text x="341" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Train and export ONNX</text><path d="M582 330 L611 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,325.2 611.0,330.0 602.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">ONNX Runtime</text><text x="632" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Paired RGB + valid mask</text><path d="M873 330 L902 330" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,325.2 902.0,330.0 893.2,334.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="284" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="312" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Directional change</text><text x="923" y="336" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Map and provenance</text><rect x="38" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Curated passages</text><text x="50" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Text and source locators</text><path d="M291 441 L320 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,436.2 320.0,441.0 311.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Lexical + MiniLM index</text><text x="341" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Eligible evidence</text><path d="M582 441 L611 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,436.2 611.0,441.0 602.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Ranking + FLAN-T5</text><text x="632" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Cross-encode and read</text><path d="M873 441 L902 441" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,436.2 902.0,441.0 893.2,445.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="395" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="423" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Evidence checks</text><text x="923" y="447" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Cited answer or limit</text><rect x="38" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="50" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Measured catalog fields</text><text x="50" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Radius, irradiation,</text><text x="50" y="582" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">depth and brightness</text><path d="M291 552 L320 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="311.2,547.2 320.0,552.0 311.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="329" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="341" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Priority policy</text><text x="341" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Coverage and thresholds</text><path d="M582 552 L611 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="602.2,547.2 611.0,552.0 602.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="620" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="632" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Deterministic rubric</text><text x="632" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Versioned release</text><path d="M873 552 L902 552" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="893.2,547.2 902.0,552.0 893.2,556.8" fill="none" stroke="#ffcf78" stroke-width="2"/><rect x="911" y="506" width="248" height="92" rx="12" fill="#101d34" stroke="#2c4865"/><text x="923" y="534" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Follow-up priority</text><text x="923" y="558" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Score and coverage</text><text x="39" y="634" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Held-out evaluation and supported input contracts appear in Chapter III.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 944" role="img" aria-labelledby="title desc">
+  <title id="title">AI, RAG, voice, and challenger architecture</title>
+  <desc id="desc">Production inference paths, n8n live research feed grounding, bilingual voice guidance, deterministic tools, and gated development challengers.</desc>
+  <rect width="1200" height="944" rx="22" fill="#080f21" stroke="#1e3354" stroke-width="2"/>
+
+  <text x="38" y="60" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700">Scientific models, retrieval and voice</text>
+  <text x="39" y="96" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Production tools and their limits. Experimental models require separate evaluation before release.</text>
+
+  <text x="38" y="144" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Inputs</text>
+  <text x="329" y="144" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Preparation &amp; training</text>
+  <text x="620" y="144" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Runtime &amp; guards</text>
+  <text x="911" y="144" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Verified output</text>
+
+  <!-- Row 1: Transit Classification + Gold Challengers -->
+  <rect x="38" y="162" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="190" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Signals + Gold curves</text>
+  <text x="52" y="214" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Catalog fields or plots</text>
+  <text x="52" y="237" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Gold for separate trials</text>
+  <path d="M291 210 L320 210" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,205.2 320.0,210.0 311.2,214.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="162" width="248" height="96" rx="12" fill="#101d34" stroke="#a67c2e" stroke-width="1.5"/>
+  <text x="343" y="190" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">RBF SVM classifiers</text>
+  <text x="343" y="214" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Star-grouped mission split</text>
+  <text x="343" y="237" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Tests with CNN and ResNet</text>
+  <path d="M582 210 L611 210" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,205.2 611.0,210.0 602.2,214.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="162" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="190" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">NumPy scoring</text>
+  <text x="634" y="214" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Tabular or folded PNG</text>
+  <text x="634" y="237" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">TESS cadence audit (dev)</text>
+  <path d="M873 210 L902 210" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,205.2 902.0,210.0 893.2,214.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="162" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="190" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Transit screening</text>
+  <text x="925" y="214" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Test accuracy by input</text>
+  <text x="925" y="237" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">79.8% tabular · 77.5% plot</text>
+
+  <!-- Row 2: Satellite Change Detection -->
+  <rect x="38" y="272" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="300" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Paired RGB imagery</text>
+  <text x="52" y="324" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">20 city pairs · 24 tiles</text>
+  <text x="52" y="347" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Building tests · LEVIR-CD</text>
+  <path d="M291 320 L320 320" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,315.2 320.0,320.0 311.2,324.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="272" width="248" height="96" rx="12" fill="#101d34" stroke="#a67c2e" stroke-width="1.5"/>
+  <text x="343" y="300" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Spatial benchmark</text>
+  <text x="343" y="324" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">ResNet18 → ONNX</text>
+  <text x="343" y="347" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">U-Net boundary trials</text>
+  <path d="M582 320 L611 320" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,315.2 611.0,320.0 602.2,324.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="272" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="300" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">ONNX Runtime</text>
+  <text x="634" y="324" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Phase reg. + valid masks</text>
+  <text x="634" y="347" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Water kept inconclusive</text>
+  <path d="M873 320 L902 320" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,315.2 902.0,320.0 893.2,324.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="272" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="300" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Directional change</text>
+  <text x="925" y="324" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">26.7% city change recall</text>
+  <text x="925" y="347" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">18.2% Rennes directional F1</text>
+
+  <!-- Row 3: Ask NVIP Grounded RAG + n8n Feed + Security -->
+  <rect x="38" y="382" width="248" height="96" rx="12" fill="#101d34" stroke="#4f468a" stroke-width="1.5"/>
+  <text x="52" y="410" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Curated + n8n feed</text>
+  <text x="52" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">567 passages · 1,640 win.</text>
+  <text x="52" y="457" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Snapshot ≤ 400 papers</text>
+  <path d="M291 430 L320 430" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,425.2 320.0,430.0 311.2,434.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="382" width="248" height="96" rx="12" fill="#101d34" stroke="#2e8b6f" stroke-width="1.5"/>
+  <text x="343" y="410" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Evidence search</text>
+  <text x="343" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Lexical + MiniLM retrieval</text>
+  <text x="343" y="457" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Retraction &amp; license filter</text>
+  <path d="M582 430 L611 430" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,425.2 611.0,430.0 602.2,434.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="382" width="248" height="96" rx="12" fill="#101d34" stroke="#2e8b6f" stroke-width="1.5"/>
+  <text x="634" y="410" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Ranker + FLAN-T5</text>
+  <text x="634" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Cross-encoder + reader</text>
+  <text x="634" y="457" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Prompt-injection screen</text>
+  <path d="M873 430 L902 430" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,425.2 902.0,430.0 893.2,434.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="382" width="248" height="96" rx="12" fill="#101d34" stroke="#2e8b6f" stroke-width="1.5"/>
+  <text x="925" y="410" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Grounded evidence</text>
+  <text x="925" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">17/37 fully correct</text>
+  <text x="925" y="457" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">13/13 unsupported declined</text>
+
+  <!-- Row 4: Bilingual Guide, Student Coach & Local Voice -->
+  <rect x="38" y="492" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="520" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Learning &amp; UI context</text>
+  <text x="52" y="544" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Cards and glossary</text>
+  <text x="52" y="567" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Student &amp; Researcher</text>
+  <path d="M291 540 L320 540" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,535.2 320.0,540.0 311.2,544.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="492" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="343" y="520" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Bilingual &amp; voice</text>
+  <text x="343" y="544" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">English and Arabic guide</text>
+  <text x="343" y="567" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">E5 retrieval pilot</text>
+  <path d="M582 540 L611 540" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,535.2 611.0,540.0 602.2,544.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="492" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="520" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Coach + AI/speech.py</text>
+  <text x="634" y="544" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Lunar mission simulator</text>
+  <text x="634" y="567" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Speech and Web Audio</text>
+  <path d="M873 540 L902 540" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,535.2 902.0,540.0 893.2,544.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="492" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="520" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Accessible guidance</text>
+  <text x="925" y="544" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Cited study help &amp; audio</text>
+  <text x="925" y="567" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Narrator controls</text>
+
+  <!-- Row 5: Deterministic Priority & Browser Analytics -->
+  <rect x="38" y="602" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="52" y="630" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Catalog &amp; user tables</text>
+  <text x="52" y="654" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Radius, depth, flux</text>
+  <text x="52" y="677" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Uploaded CSV / Parquet</text>
+  <path d="M291 650 L320 650" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="311.2,645.2 320.0,650.0 311.2,654.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="329" y="602" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="343" y="630" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Priority policy</text>
+  <text x="343" y="654" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Coverage &amp; thresholds</text>
+  <text x="343" y="677" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Versioned release hash</text>
+  <path d="M582 650 L611 650" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="602.2,645.2 611.0,650.0 602.2,654.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="620" y="602" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="634" y="630" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Deterministic engines</text>
+  <text x="634" y="654" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">11,457 ranked records</text>
+  <text x="634" y="677" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Browser Web Workers</text>
+  <path d="M873 650 L902 650" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="893.2,645.2 902.0,650.0 893.2,654.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+
+  <rect x="911" y="602" width="248" height="96" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.5"/>
+  <text x="925" y="630" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Follow-up &amp; charts</text>
+  <text x="925" y="654" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Priority score &amp; coverage</text>
+  <text x="925" y="677" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">Private local exports</text>
+
+  <!-- Legend / Status bar -->
+  <rect x="38" y="720" width="1121" height="44" rx="10" fill="#0d172d" stroke="#253b60"/>
+  <rect x="56" y="735" width="14" height="14" rx="3" fill="#101d34" stroke="#2c4865" stroke-width="2"/>
+  <text x="78" y="747" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Production tools</text>
+  <rect x="242" y="735" width="14" height="14" rx="3" fill="#101d34" stroke="#2e8b6f" stroke-width="2"/>
+  <text x="264" y="747" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Security &amp; evidence guard</text>
+  <rect x="468" y="735" width="14" height="14" rx="3" fill="#101d34" stroke="#7c6be6" stroke-width="2"/>
+  <text x="490" y="747" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">n8n live feed / Gold batch</text>
+  <rect x="698" y="735" width="14" height="14" rx="3" fill="#101d34" stroke="#a67c2e" stroke-width="2"/>
+  <text x="720" y="747" fill="#fcd34d" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Experiments only · no automatic promotion</text>
+
+  <text x="39" y="793" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Transit accuracy covers 2,018 tabular signals and 40 plots. The RAG test covers the curated collection only.</text>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="38" y="814" width="1121" height="104" rx="12" fill="#1c1c2a" stroke="#a67c2e"/>
+    <text x="54" y="843" font-size="17" font-weight="700" fill="#ffcf78">Development results · 15 December 2026 · separate from the live models</text>
+    <text x="54" y="873" font-size="16" fill="#edf4ff">Vegetation boundary ensemble</text>
+    <text x="54" y="898" font-size="15" fill="#c7d7ea">47.42% directional F1 · 10 reused cities</text>
+    <text x="439" y="873" font-size="16" fill="#edf4ff">Building change · 512 px</text>
+    <text x="439" y="898" font-size="15" fill="#c7d7ea">33.02% demolition recall · validation</text>
+    <text x="817" y="873" font-size="16" fill="#edf4ff">Arabic E5 with added context</text>
+    <text x="817" y="898" font-size="15" fill="#c7d7ea">11/14 excerpts supported the answer</text>
+  </g>
+</svg>

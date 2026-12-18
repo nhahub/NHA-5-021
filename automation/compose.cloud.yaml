@@ -1,0 +1,5 @@
+services:
+  database:
+    image: pgvector/pgvector@sha256:5b07d56d9dff59b4dcfa6bb385f1870c9c4a2f30389bab4444e8d361e0739061
+  n8n:
+    image: docker.n8n.io/n8nio/n8n@sha256:c2539249dee5873adad75a8e4ffb9fbe58e1de9a1ddb92991e50e7fd405c47a0

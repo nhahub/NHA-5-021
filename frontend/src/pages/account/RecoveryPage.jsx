@@ -12,8 +12,8 @@ export default function RecoveryPage() {
   const { capabilities, clearSession } = useAuth();
   const [link, setLink] = useState(() => {
     const params = new URLSearchParams(location.search);
-    const value = params.get('token');
-    return { token: value && value.length <= 1000 ? value : '', invalid: params.has('error') || (params.has('token') && (!value || value.length > 1000)) };
+    const value = new URLSearchParams(location.hash.slice(1)).get('token') || params.get('token');
+    return { token: value && value.length <= 1000 ? value : '', invalid: params.has('error') || ((location.hash.includes('token=') || params.has('token')) && (!value || value.length > 1000)) };
   });
   const [receipt, setReceipt] = useState('');
   const [error, setError] = useState('');

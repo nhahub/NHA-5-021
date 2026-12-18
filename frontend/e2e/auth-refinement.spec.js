@@ -41,6 +41,42 @@ test('sign-in validates locally, reports rejected credentials generically, and c
   await expect(alert).toHaveCount(0);
 });
 
+test('one mobile submit waits through a minute of database startup', async ({ page }) => {
+  test.setTimeout(110_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  let started, ready = false;
+  const logins = [];
+  await page.route('**/api/web/auth/prepare', route => {
+    started ??= Date.now();
+    expect(route.request().method()).toBe('POST');
+    expect(route.request().postDataJSON()).toEqual({});
+    expect(route.request().headers()['x-nvip-request']).toBe('1');
+    ready = Date.now() - started >= 60_000;
+    return route.fulfill({ status: ready ? 200 : 202, json: { ready } });
+  });
+  await page.route('**/api/web/auth/login', route => {
+    logins.push({ ready, body: route.request().postDataJSON() });
+    return route.fulfill({ json: { user: { user_id: 'cold-login-test', name: 'First Login', role: 'explorer' } } });
+  });
+  await page.goto('/login');
+  await expect(page.getByLabel('Email address')).toBeVisible();
+  expect(started).toBeUndefined();
+  await page.getByLabel('Email address').fill(email);
+  await expect.poll(() => started).toBeTruthy();
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  const submit = page.getByRole('button', { name: 'Sign in', exact: true });
+  await submit.click();
+  await expect(submit).toBeDisabled();
+  await expect(page.getByText(/Connecting to the database/)).toBeInViewport();
+  const progress = page.getByRole('progressbar', { name: 'Connecting' });
+  await expect(progress).toBeVisible();
+  await expect(progress).not.toHaveAttribute('value');
+  await expect(page.locator('.auth-connecting')).not.toContainText(/elapsed|[0-9]/i);
+  expect(logins).toHaveLength(0);
+  await expect(page).toHaveURL('/hub', { timeout: 85_000 });
+  expect(logins).toEqual([{ ready: true, body: { email, password } }]);
+});
+
 test('one submit signs in when the database is briefly starting', async ({ page }) => {
   let requests = 0;
   await page.route('**/api/web/auth/login', route => {

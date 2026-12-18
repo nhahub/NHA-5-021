@@ -54,6 +54,66 @@ class WebAccountTests(TestCase):
         handle_account(request, "/api/web/auth/logout")
         self.assertEqual(request.respond.call_args.args[0], 403)
 
+    @patch("AI.web_accounts._probe_cache", None)
+    @patch("AI.web_accounts.catalog_connection")
+    def test_prepare_wakes_once_and_caches_only_readiness(self, connect):
+        class DriverError(Exception):
+            pass
+
+        driver = SimpleNamespace(Error=DriverError)
+        server = "test.database.windows.net"
+        db = MagicMock()
+        connect.side_effect = [DriverError("42000", "(40613)"), db, DriverError("28000", "private")]
+        headers = Message()
+        headers["X-NVIP-Request"] = "1"
+        headers["Content-Type"] = "application/json"
+        headers["Content-Length"] = "2"
+        request = Mock(command="POST", headers=headers)
+
+        def probe():
+            request.rfile = BytesIO(b"{}")
+            handle_account(request, "/api/web/auth/prepare")
+            return request.respond.call_args.args
+
+        with patch.dict("os.environ", {"NVIP_SQL_SERVER": server}), patch.dict(
+            "sys.modules", {"pyodbc": driver}
+        ), patch("AI.web_accounts.time.monotonic") as clock:
+            clock.return_value = 0
+            self.assertEqual(probe(), (202, {"ready": False}))
+            self.assertEqual(probe(), (202, {"ready": False}))
+            connect.assert_called_once_with(server, driver, verify=True)
+            clock.return_value = 3
+            self.assertEqual(probe(), (200, {"ready": True}))
+            self.assertEqual(probe(), (200, {"ready": True}))
+            self.assertEqual(connect.call_count, 2)
+            db.close.assert_called_once()
+            db.cursor.assert_not_called()
+            clock.return_value = 20
+            self.assertEqual(probe(), (503, {"error": "Account services are unavailable."}))
+
+    @patch("AI.web_accounts.catalog_connection")
+    def test_prepare_only_accepts_empty_website_posts(self, connect):
+        headers = Message()
+        request = Mock(command="GET", headers=headers)
+        path = "/api/web/auth/prepare"
+        handle_account(request, path)
+        self.assertEqual(request.respond.call_args.args[0], 405)
+        request.command = "POST"
+        body = b'{"email":"unexpected@example.test"}'
+        headers["Content-Type"] = "application/json"
+        headers["Content-Length"] = str(len(body))
+        request.rfile = BytesIO(body)
+        handle_account(request, path)
+        self.assertEqual(request.respond.call_args.args[0], 403)
+        headers["X-NVIP-Request"] = "1"
+        headers["Sec-Fetch-Site"] = "cross-site"
+        handle_account(request, path)
+        self.assertEqual(request.respond.call_args.args[0], 403)
+        del headers["Sec-Fetch-Site"]
+        handle_account(request, path)
+        self.assertEqual(request.respond.call_args.args[0], 400)
+        connect.assert_not_called()
+
     def test_one_login_request_recovers_from_a_resuming_database(self):
         body = b'{"email":"pilot@example.test","password":"fixture"}'
         headers = Message()

@@ -185,7 +185,12 @@ class SatelliteDemoTests(unittest.TestCase):
     def test_same_origin_navigation_and_sample(self):
         if (FRONTEND / "index.html").is_file():
             for path in ("/", "/satellite-change", "/earth/change-detection"):
-                self.assertEqual(self.request(path), (FRONTEND / "index.html").read_bytes())
+                expected = (FRONTEND / "index.html").read_bytes()
+                if path == "/":
+                    expected = expected.replace(
+                        b"</head>", b'<meta property="og:url" content="https://ai-in-space.azurewebsites.net/" /></head>'
+                    )
+                self.assertEqual(self.request(path), expected)
         self.assertEqual(self.request("/examples/satellite-2018.jpg"), self.before)
         self.assertEqual(self.request("/examples/satellite-2019.jpg"), self.after)
         health = json.loads(self.request("/api/health"))

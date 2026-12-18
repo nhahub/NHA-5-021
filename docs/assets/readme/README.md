@@ -1,26 +1,16 @@
-# README visual asset inventory
+# NVIP figures
 
-[Project README](../../../README.md)
+[Project README](../../../README.md) · Reviewed 18 December 2026
 
-The hero, project infographic and technical figures are embedded in the root README. The website captures and walkthrough await the final frontend build.
+| Figure | What to check when updating it |
+| --- | --- |
+| [Hero](hero-banner.png) | Project name, tagline and orbital artwork |
+| [Overview](Infographic.png) | Catalog, Gold, imagery and retrieval counts. Databricks SQL is for Kepler and TESS exploration. Azure SQL serves the site. |
+| [Data pipeline](data-engineering-pipeline.svg) | Bronze, Silver and Gold products. Keep the [published Gold snapshot](../../../data/lightcurves/gold-release.md) distinct from [later batches](../../../automation/lightcurves/README.md). |
+| [Scientific schema](scientific-database-erd.svg) | Mission, host, observation and view relationships in [Database](../../../Database) |
+| [Accounts and workspaces](accounts-research-erd.svg) | [SQL definitions](../../../AI/sql) and [security rollout](../../security-rollout.md). Green rows are optional migration tables. |
+| [AI and retrieval](ai-nlp-architecture.svg) | [Serving models](../../../AI/README.md), retrieval and voice. Keep [experiments](../../../AI/evaluations/2026-12-15) separate from production results. |
+| [System overview](NVIP%20End-to-End%20System%20Architecture.png) | Online requests, [n8n research collection](../../../.github/workflows/cloud-papers.yml) and [light-curve processing](../../../.github/workflows/cloud-lightcurves.yml) |
+| [Application details](system-architecture.svg) | Browser, [API](../../../AI/app.py), [security controls](../../../AI/security.py), Azure SQL, model inference and Databricks SQL catalog exploration |
 
-| Filename | Placement | Content |
-| --- | --- | --- |
-| `hero-banner.png` | Opening | Wide NVIP hero with a readable title area in both GitHub themes |
-| `project-infographic.webp` | Chapter I | Project scope, four destinations and selected verified measures |
-| `data-engineering-pipeline.svg` | Chapter II | Acquisition, domain layer boundaries, prepared products and consumers |
-| `scientific-database-erd.svg` | Chapter II | Actual mission, target, observation, and scientific view relationships |
-| `accounts-research-erd.svg` | Chapter II | Users, sessions, credentials, rooms, membership, invitations and messages |
-| `ai-nlp-architecture.svg` | Chapter III | Training and inference paths, retrieval, reranking and evidence checks |
-| `system-architecture.svg` | Chapter IV | Browser, same-origin service, inference, Azure SQL and deployment |
-| `landing-page.webp` | Chapter I showcase | Public landing |
-| `exploration-hub.webp` | Chapter I showcase | Hub and destination navigation |
-| `exoplanet-explorer.webp` | Chapter I showcase | Catalog or candidate evidence |
-| `light-curve-lab.webp` | Chapter I showcase | Photometry and phase controls |
-| `ai-analysis-lab.webp` | Chapter I showcase | Classifier output with score interpretation |
-| `earth-observation.webp` | Chapter I showcase | Paired imagery and directional change |
-| `ask-nvip.webp` | Chapter I showcase | Research response and citations |
-| `dashboard-builder.webp` | Chapter I showcase | CSV profile or generated analysis |
-| `platform-walkthrough.mp4` | Chapter I showcase | Walkthrough from the final frontend, with a linked transcript when narration is used |
-
-Use real captures from the final build, with authorized or synthetic demo data as appropriate and personal identifiers omitted. Add descriptive alt text, preserve scientific image credits, and check SVG labels and contrast in both GitHub themes. Link the walkthrough as a file or release asset so it remains accessible without inline video support. Review the pictured revision and deployment separately before replacing the placeholders.
+[Earlier overview](project-infographic.webp) is retained for historical reference. The root README uses the two high-resolution PNGs above and the SVG details. Check text at GitHub reading width and keep credit and status labels visible.

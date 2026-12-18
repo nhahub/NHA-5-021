@@ -7,18 +7,20 @@ import { collections, crossref, lookup, refresh, sourcePage } from '../pilot/src
 import { HttpError, textField } from '../pilot/src/http.mjs';
 import { defaultModel, evidence, indexNew, passageId, fuse } from './indexer.mjs';
 
-import { publishSnapshot } from './snapshot.mjs';
+import { publishSnapshot, sendWithRetry } from './snapshot.mjs';
 
 const native = process.env.NVIP_NATIVE_HOST === '1';
 const localBind = native ? '127.0.0.1' : undefined;
 const encoder = native ? 'http://127.0.0.1:8793/' : 'http://encoder:8793/';
 const model=process.env.NVIP_FEED_ENCODER || defaultModel;
 const callEncoder=async (action,payload,timeout)=>{
-  const response=await fetch(encoder+action,{
+  const init={
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),
-    signal:AbortSignal.timeout(timeout)
-  });
-  if (!response.ok) throw Error('Encoder unavailable');
+  };
+  const response = action === 'embed' && payload.kind === 'passage'
+    ? await sendWithRetry(fetch, encoder + action, init, timeout)
+    : await fetch(encoder + action, {...init, signal:AbortSignal.timeout(timeout)});
+  if (!response.ok) throw Object.assign(Error('Encoder unavailable'), {httpStatus:response.status});
   return response.json();
 };
 const encode=(texts,kind,name)=>callEncoder('embed',{texts,kind,model:name},kind==='query'?4000:300000);
@@ -89,7 +91,37 @@ async function measure(sql,rows,name) {
 }
 
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-export async function runJob(sql,job) {
+// Both arXiv sets use the same OAI-PMH provider. Respect a cooldown across
+// collections and cloud runs, without advancing either source's saved cursor.
+export async function collectSources(sql, now, read=sourcePage, wait=pause) {
+  const arxiv=['arxiv-astronomy','arxiv-imagery'];
+  const [{blocked}] = await sql(`SELECT EXISTS (
+    SELECT 1 FROM nvip.harvest WHERE source = ANY($1::text[]) AND retry_after > now()
+  ) AS blocked`, [arxiv]);
+  let next=0, cooldown=0;
+  if (!blocked) {
+    for (const source of arxiv) {
+      await refresh(sql,now,async (name,date,cursor) => {
+        await wait(Math.max(0,next-Date.now()));
+        try {
+          return await read(name,date,cursor);
+        } catch (err) {
+          if (err.status === 429 || err.status === 503) {
+            cooldown = err.retrySeconds || 900;
+            console.warn('Archive cooldown',name,err.status,cooldown);
+          }
+          throw err;
+        } finally {
+          next=Date.now()+4000;
+        }
+      },[source],12);
+      if (cooldown) break;
+    }
+  }
+  await refresh(sql,now,read,['ntrs'],12);
+}
+
+export async function runJob(sql,job,stage=()=>{}) {
   if(job==='report') return {...await metadata(sql),
     jobs:await sql(`SELECT job,count(*)::int AS runs,count(*) FILTER(WHERE result->>'status'='failed')::int AS failures,
       count(*) FILTER(WHERE finished IS NULL)::int AS unfinished,avg(extract(epoch from finished-started))::float AS seconds
@@ -105,23 +137,19 @@ export async function runJob(sql,job) {
     return candidate;
   }
   if(job==='collect' || job==='resume') {
-    let next=0;
-    await refresh(sql,new Date(),async(source,date,cursor)=>{
-      if(source.startsWith('arxiv-')) {
-        await pause(Math.max(0,next-Date.now()));
-        next=Date.now()+3200;
-      }
-      return sourcePage(source,date,cursor);
-    },['arxiv-astronomy','arxiv-imagery','ntrs'],12);
+    stage('collection');
+    await collectSources(sql,new Date());
   }
   if(job==='notices' || job==='resume' || job==='collect') {
     let next=0;
+    stage('notices');
     await crossref(sql,process.env.CROSSREF_CONTACT,new Date(),async(url,opts)=>{
       await pause(Math.max(0,next-Date.now()));
       next=Date.now()+1050;
       return fetch(url,opts);
     });
   }
+  stage('indexing');
   let indexed=0, n;
   do {
     n=await indexNew(sql,encode,model);
@@ -130,6 +158,7 @@ export async function runJob(sql,job) {
   const state=await metadata(sql);
   const result = {indexed,...state,status:state.sources.some(s=>s.last_error)?'deferred':'ok'};
   if (process.env.NVIP_PAPER_PUSH_TOKEN) {
+    stage('publication');
     result.snapshot = await publishSnapshot(sql, model, process.env.NVIP_PAPER_PUSH_TOKEN);
   }
   return result;
@@ -141,15 +170,17 @@ async function run(pool,req) {
   if(req.method!=='POST' || req.url!=='/jobs/'+job || !jobs.has(job)) throw new HttpError(404,'Unknown job');
   const db=await pool.connect();
   const sql=async(q,args=[])=>(await db.query(q,args)).rows;
-  let started;
+  let started, stage='startup';
   try {
     if(!(await sql('SELECT pg_try_advisory_lock(887612) AS ok'))[0].ok) throw new HttpError(409,'Busy');
     [{started}]=await sql('INSERT INTO nvip.feed_jobs(job) VALUES($1) RETURNING started::text',[job]);
-    const result=await runJob(sql,job);
+    const result=await runJob(sql,job,name=>{ stage=name; });
     await sql('UPDATE nvip.feed_jobs SET finished=now(),result=$1 WHERE job=$2 AND started=$3',[result,job,started]);
     return result;
   } catch(e) {
-    if(started) await sql("UPDATE nvip.feed_jobs SET finished=now(),result=$1 WHERE job=$2 AND started=$3",[{status:'failed'},job,started]);
+    // Persist only a fixed stage and numeric status. Never record source text, tokens or exception strings.
+    const failure = {status:'failed', stage, httpStatus:Number.isInteger(e.httpStatus) ? e.httpStatus : null};
+    if(started) await sql("UPDATE nvip.feed_jobs SET finished=now(),result=$1 WHERE job=$2 AND started=$3",[failure,job,started]);
     throw e;
   } finally {
     db.release(true); // Closing the session releases the lock even on errors.

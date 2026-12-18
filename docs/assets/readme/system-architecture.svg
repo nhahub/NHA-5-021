@@ -1,1 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc"><title id="title">Application and Azure architecture</title><desc id="desc">Browser workloads, service dependencies and deployment paths</desc><rect width="1200" height="610" rx="22" fill="#080f21"/><text x="38" y="65" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Application and Azure architecture</text><text x="39" y="103" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">Browser workloads, service dependencies and deployment paths</text><rect x="38" y="153" width="331" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="180" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">React browser app</text><text x="52" y="208" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Routes, charts and labs</text><text x="52" y="233" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">CSV analysis in Web Workers</text><rect x="38" y="379" width="331" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="406" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">GitHub Actions</text><text x="52" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Build, deploy and smoke test</text><rect x="420" y="133" width="373" height="400" rx="12" fill="#101d34" stroke="#2c4865"/><text x="440" y="165" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Azure App Service</text><rect x="440" y="186" width="333" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="454" y="213" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Python HTTP service</text><text x="454" y="241" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Static build + same-origin API</text><text x="454" y="266" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">ThreadingHTTPServer</text><rect x="440" y="393" width="333" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="454" y="420" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Inference and retrieval</text><text x="454" y="448" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">NumPy, ONNX and local assets</text><text x="454" y="473" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Research index + reader</text><rect x="844" y="153" width="318" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="858" y="180" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Azure SQL</text><text x="858" y="208" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Catalog, science and accounts</text><text x="858" y="233" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">ODBC + managed identity</text><rect x="844" y="379" width="318" height="104" rx="12" fill="#101d34" stroke="#2c4865"/><text x="858" y="406" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Crossref</text><text x="858" y="434" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Publication metadata</text><path d="M373 216 L437 216" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="428.2,211.2 437.0,216.0 428.2,220.8" fill="none" stroke="#ffcf78" stroke-width="2"/><path d="M373 429 L417 429" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="408.2,424.2 417.0,429.0 408.2,433.8" fill="none" stroke="#ffcf78" stroke-width="2"/><path d="M608 294 L608 389" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="612.8,380.2 608.0,389.0 603.2,380.2" fill="none" stroke="#ffcf78" stroke-width="2"/><path d="M776 214 L841 214" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="832.2,209.2 841.0,214.0 832.2,218.8" fill="none" stroke="#ffcf78" stroke-width="2"/><path d="M 774 251 H 820 V 424" fill="none" stroke="#ffcf78" stroke-width="2"/><path d="M820 424 L841 424" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="832.2,419.2 841.0,424.0 832.2,428.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="39" y="572" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">Hosted account verification and final frontend smoke evidence are tracked separately.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" role="img" aria-labelledby="title desc">
+  <title id="title">Application, security, n8n automation, and Azure architecture</title>
+  <desc id="desc">Browser client, Azure App Service with security middleware, Python ThreadingHTTPServer, ONNX/RAG/TTS runtime, Azure SQL, n8n cloud automation, external APIs and Databricks SQL analysis of Kepler and TESS catalogs.</desc>
+  <rect width="1200" height="790" rx="22" fill="#080f21" stroke="#1e3354" stroke-width="2"/>
+
+  <text x="38" y="58" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="700">NVIP services and security on Azure</text>
+  <text x="39" y="92" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">GitHub Actions runs n8n on a schedule. The Python API serves the browser and checks access to private data.</text>
+
+  <!-- LEFT COLUMN -->
+  <!-- React Browser App -->
+  <rect x="38" y="136" width="314" height="150" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.6"/>
+  <text x="54" y="166" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">React + Vite browser app</text>
+  <text x="54" y="193" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Student &amp; Researcher workspaces</text>
+  <text x="54" y="217" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Plotly labs · Earth comparison</text>
+  <text x="54" y="241" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Local CSV/Parquet Web Workers</text>
+  <text x="54" y="265" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Web Audio · Site Narrator · EN/AR</text>
+
+  <!-- n8n Automation & PostgreSQL -->
+  <rect x="38" y="316" width="314" height="214" rx="12" fill="#131a38" stroke="#7c6be6" stroke-width="1.8"/>
+  <text x="54" y="346" fill="#d8ccff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">n8n cloud automation</text>
+  <text x="54" y="372" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Paper feed · twice daily</text>
+  <text x="54" y="394" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• arXiv, NTRS, Crossref → Postgres</text>
+  <text x="54" y="415" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• pgvector and retraction checks</text>
+  <text x="54" y="436" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Authenticated push · 48 h limit</text>
+  <text x="54" y="466" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Gold Light Curves (Tue &amp; Fri)</text>
+  <text x="54" y="488" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• MAST FITS → Gold archives</text>
+  <text x="54" y="509" fill="#c4b5fd" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Test on separate stars before review</text>
+
+  <!-- GitHub Actions CI/CD -->
+  <rect x="38" y="560" width="314" height="142" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.6"/>
+  <text x="54" y="590" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">GitHub Actions CI/CD</text>
+  <text x="54" y="617" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• ESLint, Node, Python &amp; Playwright</text>
+  <text x="54" y="641" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Model packaging &amp; SHA-256 checks</text>
+  <text x="54" y="665" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Azure OIDC deploy &amp; smoke tests</text>
+  <text x="54" y="688" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Ephemeral n8n cloud runners</text>
+
+  <!-- CENTER COLUMN: Azure App Service Container -->
+  <rect x="394" y="126" width="414" height="586" rx="16" fill="#0d182e" stroke="#3c628a" stroke-width="2"/>
+  <text x="416" y="159" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700">Azure App Service (Production)</text>
+
+  <!-- Security & Auth Middleware -->
+  <rect x="414" y="178" width="374" height="148" rx="12" fill="#0d2329" stroke="#2e8b6f" stroke-width="1.8"/>
+  <text x="430" y="206" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Security &amp; account guard layer</text>
+  <text x="430" y="232" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• CSP (SHA-256) · X-Frame DENY · CORP</text>
+  <text x="430" y="254" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• CSRF/Origin + X-NVIP-Request · HttpOnly</text>
+  <text x="430" y="276" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Per-IP token buckets (429 + Retry-After)</text>
+  <text x="430" y="298" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Password check for account deletion</text>
+
+  <!-- Python HTTP Service -->
+  <rect x="414" y="352" width="374" height="136" rx="12" fill="#101d34" stroke="#3b638f" stroke-width="1.6"/>
+  <text x="430" y="381" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Python HTTP service (AI/app.py)</text>
+  <text x="430" y="407" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Standard-library ThreadingHTTPServer</text>
+  <text x="430" y="429" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Vite SPA + same-origin JSON/multipart API</text>
+  <text x="430" y="451" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• SQL connection checks and retries</text>
+  <text x="430" y="473" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">• Validates the incoming paper snapshot</text>
+
+  <!-- Inference, RAG & TTS -->
+  <rect x="414" y="514" width="374" height="178" rx="12" fill="#101d34" stroke="#3b638f" stroke-width="1.6"/>
+  <text x="430" y="543" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">Inference, RAG &amp; local TTS</text>
+  <text x="430" y="569" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• NumPy RBF SVMs (tabular &amp; visual transit)</text>
+  <text x="430" y="591" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• ONNX Runtime (Sentinel-2 ResNet18)</text>
+  <text x="430" y="613" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Hybrid + MiniLM + Cross-Encoder + FLAN-T5</text>
+  <text x="430" y="635" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Prompt-injection &amp; retraction screening</text>
+  <text x="430" y="657" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Bilingual Guide (EN/AR) · Student coach</text>
+  <text x="430" y="679" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">• Python speech synthesis and Web Audio</text>
+
+  <!-- RIGHT COLUMN -->
+  <!-- Azure SQL -->
+  <rect x="850" y="136" width="312" height="202" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.6"/>
+  <text x="866" y="166" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Azure SQL Database</text>
+  <text x="866" y="192" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">ODBC Driver 18 · Managed Identity</text>
+  <text x="866" y="216" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• science.* catalogs, photometry, views</text>
+  <text x="866" y="239" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• auth.* users and sessions</text>
+  <text x="866" y="261" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">• Password hashes and preferences</text>
+  <text x="866" y="281" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">• Stored procedures check access</text>
+  <text x="866" y="305" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• research.* rooms, invites, messages</text>
+  <text x="866" y="326" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">• Workspace membership checks</text>
+
+  <!-- External Scientific & Mail Services -->
+  <rect x="850" y="368" width="312" height="164" rx="12" fill="#101d34" stroke="#2c4865" stroke-width="1.6"/>
+  <text x="866" y="398" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">External data sources</text>
+  <text x="866" y="425" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• Crossref · arXiv · NASA NTRS</text>
+  <text x="866" y="449" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• MAST Kepler / TESS archive</text>
+  <text x="866" y="473" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">• NASA Earth imagery</text>
+  <text x="866" y="497" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• NASA Exoplanet Archive</text>
+
+  <!-- Catalog exploration in Databricks SQL -->
+  <rect x="850" y="562" width="312" height="140" rx="12" fill="#0d172c" stroke="#5c7aa6" stroke-width="1.5"/>
+  <text x="866" y="591" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Databricks SQL</text>
+  <text x="866" y="616" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">CATALOG EXPLORATION</text>
+  <text x="866" y="640" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Kepler and TESS candidate catalogs</text>
+  <text x="866" y="663" fill="#bed0e6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Interactive SQL analysis by the team</text>
+  <text x="866" y="685" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">The web API queries Azure SQL directly.</text>
+
+  <!-- CONNECTORS -->
+  <!-- Browser <-> Security Layer -->
+  <path d="M354 222 L411 222" fill="none" stroke="#34d399" stroke-width="2.2"/>
+  <polyline points="402.2,217.2 411.0,222.0 402.2,226.8" fill="none" stroke="#34d399" stroke-width="2.2"/>
+  <polyline points="362.8,217.2 354.0,222.0 362.8,226.8" fill="none" stroke="#34d399" stroke-width="2.2"/>
+
+  <!-- n8n -> Python HTTP Service (Signed snapshot push) -->
+  <path d="M354 420 L411 420" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+  <polyline points="402.2,415.2 411.0,420.0 402.2,424.8" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+
+  <!-- GitHub Actions -> Azure App Service -->
+  <path d="M354 630 L391 630" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+  <polyline points="382.2,625.2 391.0,630.0 382.2,634.8" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+
+  <!-- Security -> Python HTTP Service -->
+  <path d="M601 328 L601 349" fill="none" stroke="#34d399" stroke-width="2.2"/>
+  <polyline points="596.2,340.2 601.0,349.0 605.8,340.2" fill="none" stroke="#34d399" stroke-width="2.2"/>
+
+  <!-- Python HTTP Service -> Inference/RAG/TTS -->
+  <path d="M601 490 L601 511" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+  <polyline points="596.2,502.2 601.0,511.0 605.8,502.2" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+
+  <!-- Python HTTP Service <-> Azure SQL -->
+  <path d="M790 384 H 822 V 236 H 847" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+  <polyline points="838.2,231.2 847.0,236.0 838.2,240.8" fill="none" stroke="#ffcf78" stroke-width="2.2"/>
+
+  <!-- Python HTTP Service and external data sources -->
+  <path d="M790 448 H 847" fill="none" stroke="#34d399" stroke-width="2.2"/>
+  <polyline points="838.2,443.2 847.0,448.0 838.2,452.8" fill="none" stroke="#34d399" stroke-width="2.2"/>
+
+  <!-- Footer -->
+  <text x="39" y="756" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Only the paper workflow updates website evidence. Light-curve batches and candidate models remain separate from deployment.</text>
+</svg>

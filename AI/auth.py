@@ -113,7 +113,7 @@ def register_user(full_name, email, password):
         connection.close()
 
 
-def login_user(email, password):
+def login_user(email, password, code=None):
     if not isinstance(email, str) or not isinstance(password, str):
         return None
 
@@ -123,7 +123,7 @@ def login_user(email, password):
 
     if uses_app_identity():
         with app_cursor() as cursor:
-            status, result, _ = authenticate(cursor, {"email": email, "password": password}, False, browser=False)
+            status, result, _ = authenticate(cursor, {"email": email, "password": password, "code": code}, False, browser=False)
             return result if status == 200 else None
 
     connection = get_connection()

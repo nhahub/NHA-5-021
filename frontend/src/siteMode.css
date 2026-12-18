@@ -1,0 +1,17 @@
+.test-site-badge {
+  position: fixed;
+  z-index: 1200;
+  inset-inline-start: 50%;
+  bottom: max(.4rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  pointer-events: none;
+  max-width: calc(100vw - 1rem);
+  width: max-content;
+  padding: .3rem .75rem;
+  text-align: center;
+  border: 1px solid #ffd38a;
+  background: #2a200e;
+  color: #ffe4ac;
+  font: 600 .75rem/1.4 var(--font-body);
+  border-radius: 2rem;
+}

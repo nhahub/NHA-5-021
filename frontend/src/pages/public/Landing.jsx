@@ -189,7 +189,7 @@ export default function Landing() {
         eyebrow="NASA Visual Intelligence Platform"
         title={<span className="static-headline">Beyond observation.<br /><span>Into discovery.</span></span>}
         decoration={<StardustHeadline />}
-        description="NVIP connects astronomical observations, Earth imagery, scientific research, and artificial intelligence in one place to explore."
+        description="NVIP is a space website for students and researchers. Explore exoplanets, compare satellite images and discover scientific papers."
         media={<HeroEnvironment dark={dark} />}
         footer={
           <div className="frame landing-hero-footer">
@@ -229,6 +229,7 @@ export default function Landing() {
         <div className="landing-account-grid">
           {accountPaths.map((path) => <AccountPath key={path.role} path={path} />)}
         </div>
+        <p className="landing-existing"><Link to="/catalog">Browse the public Kepler and TESS catalog</Link></p>
         <p className="landing-existing">Already have an account? <Link to="/login">Sign in</Link></p>
       </section>}
     </div>

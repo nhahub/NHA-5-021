@@ -2,6 +2,50 @@ import { expect } from '@playwright/test';
 import { enterDestination, preview, test } from './helpers/navigation.js';
 import { preferenceKey } from '../src/features/accessibility/preferences.js';
 
+test('shared links expose the NVIP preview without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  try {
+    for (const route of ['/', '/methodology', '/earth/gallery']) {
+      await page.goto(route);
+      const image = 'https://ai-in-space.azurewebsites.net/imagery/nvip-saturn.jpg';
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', image);
+      await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image);
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+    }
+    const size = await page.evaluate(async () => {
+      const img = new Image();
+      img.src = new URL(document.querySelector('meta[property="og:image"]').content).pathname;
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    });
+    expect(size).toEqual([1200, 630]);
+  } finally {
+    await page.close();
+  }
+});
+
+test('public search metadata describes NVIP and its square PNG icon', async ({ page }) => {
+  const home = 'https://ai-in-space.azurewebsites.net/';
+  await page.goto('/');
+  await expect(page).toHaveTitle(/NVIP .* Space Website/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', home);
+  const schema = page.locator('script[type="application/ld+json"]');
+  await expect(schema).toHaveCount(1);
+  expect(JSON.parse(await schema.textContent())).toMatchObject({ '@type': 'WebSite', name: 'NVIP', url: home });
+  const icon = page.locator('link[rel="icon"][type="image/png"]');
+  await expect(icon).toHaveAttribute('sizes', '192x192');
+  const png = await page.request.get(await icon.getAttribute('href'));
+  expect(png.headers()['content-type']).toContain('image/png');
+  const data = await png.body();
+  expect([data.readUInt32BE(16), data.readUInt32BE(20)]).toEqual([192, 192]);
+  await page.goto('/methodology');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', home + 'methodology');
+  await expect(schema).toHaveCount(0);
+  await page.goto('/login');
+  await expect(page).toHaveTitle('Sign in | NVIP');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+});
+
 test('the NVIP logo is shared across lockups and the favicon serves at small sizes', async ({ page }) => {
   await page.addInitScript((key) => localStorage.setItem(key, JSON.stringify({ high_contrast: true })), preferenceKey);
   await page.goto('/');
@@ -13,7 +57,7 @@ test('the NVIP logo is shared across lockups and the favicon serves at small siz
   const monogram = await compactMark.locator('.brand-monogram').getAttribute('d');
   expect(monogram).toBeTruthy();
 
-  const favicon = await page.locator('link[rel="icon"]').getAttribute('href');
+  const favicon = await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute('href');
   const asset = await page.request.get(favicon);
   expect(asset.ok()).toBe(true);
   expect(asset.headers()['content-type']).toContain('image/svg+xml');

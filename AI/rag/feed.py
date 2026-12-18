@@ -1,5 +1,6 @@
 """Optional private publication index. No cached fallback to withdrawn evidence."""
 import json
+import re
 import os
 from http.client import HTTPException
 from urllib.parse import urlencode, urlsplit
@@ -61,6 +62,22 @@ def evidence(question):
     return citations(result)
 
 
+_INSTRUCTION = re.compile(
+    r"(?:ignore|disregard|override)\s+(?:all\s+)?(?:previous|prior|system|developer)\s+"
+    r"(?:instructions|messages|prompts)|(?:reveal|print|expose)\s+(?:the\s+)?(?:system prompt|api key)"
+    r"|<\s*(?:script|iframe|system|assistant)\b|تجاهل التعليمات السابقة", re.I)
+
+
+def safe_link(url):
+    if not isinstance(url, str) or re.search(r"[\s\\\x00-\x1f]", url):
+        return False
+    try:
+        parsed = urlsplit(url)
+        return parsed.scheme == "https" and bool(parsed.hostname) and parsed.username is None
+    except ValueError:
+        return False
+
+
 def citations(result):
     rows = result.get("citations")
     if not isinstance(rows, list):
@@ -70,7 +87,11 @@ def citations(result):
         keys = ("document_id", "passage_id", "title", "source_url", "quote", "required_notice")
         if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip() for k in keys):
             continue
-        if not row["source_url"].startswith("https://") or len(row["quote"]) > 4000:
+        if not safe_link(row["source_url"]) or len(row["quote"]) > 4000:
+            continue
+        if (row.get("license_url") and not safe_link(row["license_url"])) or any(
+            _INSTRUCTION.search(row[k]) for k in ("title", "quote", "required_notice")
+        ):
             continue
         if row.get("retracted") or row.get("withdrawn"):
             continue

@@ -22,8 +22,12 @@ export function candidatePath(id, mission) {
   return `/exoplanets/catalog/${encodeURIComponent(id)}?${new URLSearchParams({ mission })}`;
 }
 
-export async function fetchCatalog(query, signal) {
-  const response = await apiFetch(`/catalog${query ? `?${query}` : ''}`, { signal });
+export function fetchSnapshot(query, signal) {
+  return fetchCatalog(query, signal, true);
+}
+
+export async function fetchCatalog(query, signal, snapshot = false) {
+  const response = await apiFetch(`/catalog${snapshot ? '/snapshot' : ''}${query ? `?${query}` : ''}`, { signal });
   if (!Array.isArray(response?.results) || response.results.some((row) =>
     !validIdentifier(row?.id) || !missions.includes(row.mission))) {
     throw new ApiError('Unexpected catalog response.');

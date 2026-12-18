@@ -9,6 +9,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import { accountReturnTo } from '../../components/navigation/workspaceRoutes.js';
 import { submitWorkspace } from '../../services/workspace.js';
 import { ApiError } from '../../services/api.js';
+import Authenticator from './Authenticator.jsx';
 import './account.css';
 
 function formatError(error, fallback) {
@@ -231,7 +232,7 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
           {verificationMethod && session?.email_verified === false && (
             <div className="account-role-note">
               <div>
-                <p>{roleKey === 'researcher' ? 'Verify your email to unlock researcher tools.' : 'Verify your account email.'}</p>
+                <p>Verify your account email.</p>
                 <Button variant="secondary" onClick={resendVerification} disabled={verification === 'sending'}>
                   {verification === 'sending' ? 'Sending…' : verificationMethod === 'code' ? 'Send verification code' : 'Send verification link'}
                 </Button>
@@ -323,6 +324,8 @@ function AccountWorkspace({ session, signOut, updateSessionUser }) {
           </section>
         </div>
 
+        {capabilities?.mfa && typeof session.mfa_enabled === 'boolean' &&
+          <Authenticator key={session.user_id} session={session} updateSessionUser={updateSessionUser} />}
         <section className="card account-preferences-link" aria-labelledby="account-a11y-link">
           <div>
             <h2 id="account-a11y-link"><Accessibility size={19} aria-hidden="true" /> Accessibility &amp; Sound</h2>

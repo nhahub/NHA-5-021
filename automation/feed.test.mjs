@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {readApi, reviews} from './feed.mjs';
+import {readApi, reviews, collectSources} from './feed.mjs';
 import {chunks, fuse, indexNew, vector} from './indexer.mjs';
 
 test('only a signed read request reaches paper status',async()=>{
@@ -45,4 +45,47 @@ test('all scheduler actions use the internal job port',()=>{
     assert.equal(flow.connections['Cairo schedule'].main[0][0].node,flow.nodes[1].name);
     assert.equal(flow.active,false);
   }
+});
+
+test('arXiv sets share throttling and resume the missed day without delaying NASA',async()=>{
+  const now = new Date('2026-12-18T12:00:00Z');
+  let waiting=false;
+  const calls=[], committed=[];
+  const sql=async(q,args=[])=>{
+    if (q.includes('AS blocked')) {
+      assert.deepEqual(args[0],['arxiv-astronomy','arxiv-imagery']);
+      return [{blocked:waiting}];
+    }
+    if (q.includes('INSERT INTO nvip.harvest')) return [];
+    if (q.includes('SELECT day::text')) return committed.includes(args[0])?[]:
+      [{day:'2026-12-17',cursor:args[0]==='arxiv-astronomy'?'page-2':null,revision:1}];
+    if (q.includes('UPDATE nvip.harvest')) {
+      assert.equal(args[2],2700);
+      waiting=true;
+      return [];
+    }
+    if (q.includes('nvip.record_page')) {
+      committed.push(args[0]);
+      return [{ok:true}];
+    }
+    throw Error('Unexpected query');
+  };
+  const read=async(source,day,cursor)=>{
+    calls.push(source);
+    assert.equal(day,'2026-12-17');
+    if(source==='arxiv-astronomy') assert.equal(cursor,'page-2');
+    if(calls.length===1) throw Object.assign(Error('Rate limited'),{status:429,retrySeconds:2700});
+    return {records:[],next:null};
+  };
+  const waits=[];
+  const collect=()=>collectSources(sql,now,read,async ms=>waits.push(ms));
+  await collect();
+  assert.deepEqual(calls,['arxiv-astronomy','ntrs']);
+  assert.deepEqual(committed,['ntrs']);
+  await collect();
+  assert.equal(calls.length,2);
+  waiting=false;
+  await collect();
+  assert.deepEqual(committed,['ntrs','arxiv-astronomy','arxiv-imagery']);
+  assert.ok(waits.at(-1)>3000);
 });

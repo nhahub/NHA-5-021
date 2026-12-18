@@ -1,5 +1,7 @@
 import { RoleDetails } from '../../components/common/RoleDetails.jsx';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ConnectionTimeout, prepareLogin } from '../../services/loginReadiness.js';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Compass, Eye, EyeOff, Telescope } from 'lucide-react';
 import { Button } from '../../components/common/primitives.jsx';
@@ -24,11 +26,11 @@ const rolePresentation = {
   },
 };
 
-function RoleChoice({ selectedRole, onChange }) {
+function RoleChoice({ selectedRole, onChange, paused }) {
   function selectAdjacent(event) {
     const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (!direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    const radios = Array.from(event.currentTarget.form.elements.namedItem('role'));
+    const radios = Array.from(event.currentTarget.form.elements.namedItem('role')).filter(radio => !radio.disabled);
     const index = radios.indexOf(event.currentTarget);
     const next = radios[(index + direction + radios.length) % radios.length];
     event.preventDefault();
@@ -45,14 +47,14 @@ function RoleChoice({ selectedRole, onChange }) {
           return (
             <div key={key} className="role-choice" data-destination={accent}>
               <label className="auth-role">
-                <input type="radio" name="role" value={key} checked={selectedRole === key}
+                <input type="radio" name="role" value={key} checked={selectedRole === key} disabled={paused && key === 'researcher'}
                   aria-labelledby={`role-${key}-label`} aria-describedby={`role-${key}-description`}
                   onKeyDown={selectAdjacent} onChange={() => onChange(key)} />
                 <span className="auth-role-icon"><Icon size={21} aria-hidden="true" /></span>
                 <span className="auth-role-label" id={`role-${key}-label`}>{label}</span>
-                <span className="auth-role-description" id={`role-${key}-description`}>{description}</span>
+                <span className="auth-role-description" id={`role-${key}-description`}>{paused && key === 'researcher' ? 'New Researcher accounts are paused until email verification is available.' : description}</span>
               </label>
-              <RoleDetails role={key} description={description} action={`Choose ${label}`} onSelect={() => onChange(key)} />
+              {!(paused && key === 'researcher') && <RoleDetails role={key} description={description} action={`Choose ${label}`} onSelect={() => onChange(key)} />}
             </div>
           );
         })}
@@ -113,18 +115,20 @@ function validateCredentials(form, register) {
 const credentialsRejected = 'Username or password is incorrect';
 
 function accountError(reason, register) {
+  if (reason instanceof ConnectionTimeout) return 'The database is still starting. Please try again shortly.';
   if (reason instanceof ApiError && reason.status === undefined) {
     return 'Could not connect. Check your internet connection and try again.';
   }
   if (reason?.status === 429) return 'Too many attempts. Try again shortly.';
   if (!register && reason?.status === 401) return credentialsRejected;
+  if (register && reason?.status === 403) return 'Researcher registration is paused until email verification is available.';
   if (register && reason?.status === 409) return registrationRejected;
   if (register && reason?.status === 400) return 'Check your name, email address and password, then try again.';
   if (reason?.status === 400) return 'Check your email address and password, then try again.';
   return 'The account service is unavailable. Try again shortly.';
 }
 
-export default function AuthPage({ register = false }) {
+export default function AuthPage({ register = false, onRegistering }) {
   const [params, setParams] = useSearchParams();
   const { state } = useLocation();
   const navigate = useNavigate();
@@ -135,10 +139,24 @@ export default function AuthPage({ register = false }) {
   const [formError, setFormError] = useState('');
   const [recoveryEmail, setRecoveryEmail] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
+  const [factor, setFactor] = useState(false);
+  const testSite = document.documentElement.dataset.nvipSite === 'test';
+  const suspended = document.documentElement.dataset.nvipSite === 'paused';
+  const paused = capabilities?.researcherRegistration === false;
   const [verificationEmail, setVerificationEmail] = useState('');
   const focusError = useRef(null);
   const pending = useRef(false);
   const [slow, setSlow] = useState(false);
+  const connection = useRef(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    const state = { signal: controller.signal };
+    connection.current = state;
+    return () => {
+      controller.abort();
+      state.dispose?.();
+    };
+  }, [register]);
   const roleKey = params.get('role');
   const selectedRole = Object.hasOwn(roles, roleKey) ? roleKey : 'explorer';
   const title = register ? 'Create your account.' : 'Sign in.';
@@ -154,6 +172,10 @@ export default function AuthPage({ register = false }) {
   }, [fieldErrors]);
 
   function editCredentials(event) {
+    const current = connection.current;
+    if ((!register || testSite) && current && !current.initial && !pending.current && !current.signal.aborted) {
+      current.initial = prepareLogin(current.signal);
+    }
     if (formError) setFormError('');
     if (verificationEmail) setVerificationEmail('');
     if (recoveryEmail) setRecoveryEmail('');
@@ -163,8 +185,12 @@ export default function AuthPage({ register = false }) {
   async function submit(event) {
     event.preventDefault();
     if (pending.current) return;
+    if (suspended || (register && paused && selectedRole === 'researcher')) return;
     const form = event.currentTarget;
     const errors = validateCredentials(form, register);
+    if (testSite && !errors.email && !form.elements.email.value.trim().toLowerCase().endsWith('@example.test')) {
+      errors.email = 'Use a fictional email ending in @example.test on this test site.';
+    }
     const firstError = Object.keys(errors)[0];
     setFormError('');
     setFieldErrors(errors);
@@ -174,42 +200,65 @@ export default function AuthPage({ register = false }) {
     }
     const fields = Object.fromEntries(new FormData(form));
     pending.current = true;
+    onRegistering?.(true);
     setBusy(true);
     const start = performance.now();
     const destination = state?.from || '/hub';
     if (destination === '/hub') void import('../exploration/Hub.jsx').catch(() => {});
-    const progress = window.setTimeout(() => setSlow(true), 2500);
-    const pull = beginAuthVerificationPull(authPortal?.layoutRef?.current, authPortal?.diskRef?.current);
-    const minPullDelay = document.documentElement.dataset.reducedMotion === 'true'
-      ? Promise.resolve() : new Promise(resolve => window.setTimeout(resolve, 1300));
+    const current = connection.current;
+    let pull, minPullDelay;
+    function onReady() {
+      if (pull) return;
+      pull = beginAuthVerificationPull(authPortal?.layoutRef?.current, authPortal?.diskRef?.current);
+      minPullDelay = document.documentElement.dataset.reducedMotion === 'true'
+        ? Promise.resolve() : new Promise(resolve => window.setTimeout(resolve, 1300));
+    }
+    const showProgress = window.setTimeout(() => setSlow(true), 2000);
+    current.dispose = () => {
+      clearTimeout(showProgress);
+      if (pull) void pull.revert();
+    };
+    const readiness = { signal: current.signal, initial: current.initial, onReady, onWaiting: () => setSlow(true) };
+    current.initial = undefined;
+    if (register && !testSite) onReady();
     try {
-      const [result] = await Promise.all([
-        authenticate(register ? 'register' : 'login', register
-          ? { name: fields.name, role: selectedRole, email: fields.email, password: fields.password }
-          : { email: fields.email, password: fields.password }),
-        minPullDelay,
-      ]);
+      const result = await authenticate(register ? 'register' : 'login', register
+        ? { name: fields.name, role: selectedRole, email: fields.email, password: fields.password }
+        : { email: fields.email, password: fields.password, code: fields.code?.trim() }, readiness);
+      clearTimeout(showProgress);
+      setSlow(false);
+      await minPullDelay;
+      if (current.signal.aborted) return;
+      if (result.factorRequired) {
+        await pull.revert();
+        setFactor(true);
+        return;
+      }
       if (result.verificationRequired) {
         await pull.revert();
         setVerificationEmail(fields.email.trim());
         return;
       }
-      clearTimeout(progress);
       const exitStart = performance.now();
       audio?.infall?.(680);
       await pull.suckIn();
+      if (current.signal.aborted) return;
       performance.measure('nvip:login-exit', { start: exitStart });
       performance.measure('nvip:login-to-navigation', { start });
       navigate(state?.from || '/hub', { replace: true, state: { openGuide: state?.openGuide === true } });
     } catch (reason) {
-      clearTimeout(progress);
-      await pull.revert();
+      if (current.signal.aborted) return;
+      clearTimeout(showProgress);
+      setSlow(false);
+      await pull?.revert();
       audio?.play?.(audioEvents.warning);
       if (register && reason?.status === 409) setRecoveryEmail(fields.email.trim());
-      setFormError(accountError(reason, register));
+      setFormError(factor && reason.status === 401 ? 'Check your password and authenticator code.' : accountError(reason, register));
     } finally {
-      clearTimeout(progress);
+      clearTimeout(showProgress);
+      current.dispose = undefined;
       pending.current = false;
+      onRegistering?.(false);
       setSlow(false);
       setBusy(false);
     }
@@ -223,24 +272,39 @@ export default function AuthPage({ register = false }) {
     setParams(next, { replace: true, preventScrollReset: true, state });
   }
 
+  if (suspended) return (
+    <section className="auth-content motion-enter" aria-labelledby="pause-title">
+      <header className="auth-heading">
+        <p className="auth-kicker">NVIP · Account services</p>
+        <h1 id="pause-title">Accounts are paused.</h1>
+        <p>Sign-in and registration are unavailable until the database allowance renews on January 1, 2027. Your existing account stays on this site.</p>
+      </header>
+      <Button to="/catalog" className="auth-submit">Browse the public catalog</Button>
+    </section>
+  );
+
   return (
     <section className="auth-content motion-enter" aria-labelledby="auth-title"
       data-destination={register ? rolePresentation[selectedRole].accent : undefined}>
       <header className="auth-heading">
         <p className="auth-kicker">{register ? 'Join NVIP' : 'Welcome back'}</p>
         <h1 id="auth-title">{title}</h1>
+        {testSite && <p role="note">Test site only. Use a fictional name, a unique address such as orbit42@example.test and a new test password. Never enter real credentials or private research. Test data may be cleared.</p>}
         <p>{register ? 'Choose how you want to explore the universe.' : 'Your next discovery awaits.'}</p>
       </header>
       <form aria-labelledby="auth-title" onSubmit={submit} noValidate>
-        {register && <RoleChoice selectedRole={selectedRole} onChange={selectRole} />}
+        {register && <RoleChoice paused={paused} selectedRole={selectedRole} onChange={selectRole} />}
         <fieldset className="auth-credentials" aria-label="Account credentials" onChange={editCredentials} disabled={busy}>
-          {register && <CredentialField id="name" name="name" label="Full name" autoComplete="name" required maxLength={100} error={fieldErrors.name} />}
-          <CredentialField id="email" name="email" label="Email address" type="email" autoComplete={register ? 'email' : 'username'}
+          {register && <CredentialField id="name" name="name" label="Full name" autoComplete={testSite ? 'off' : 'name'} required maxLength={100} error={fieldErrors.name} />}
+          <CredentialField id="email" name="email" label="Email address" type="email" autoComplete={testSite ? 'off' : register ? 'email' : 'username'}
             required maxLength={255} error={fieldErrors.email} defaultValue={!register && typeof state?.signInEmail === 'string'
               ? state.signInEmail : undefined} />
           <CredentialField id="password" name="password" label="Password" type="password" required
             hint={register ? 'Use 12 to 128 characters.' : undefined} autoCapitalize="none" spellCheck={false}
-            autoComplete={register ? 'new-password' : 'current-password'} error={fieldErrors.password} />
+            autoComplete={register || testSite ? 'new-password' : 'current-password'} error={fieldErrors.password} />
+          {!register && factor && <CredentialField id="factor" name="code" label="Authenticator or backup code" type="text"
+            hint="A single-use backup code turns off two-step sign-in. Set it up again after recovery."
+            autoComplete="one-time-code" autoFocus required maxLength={32} />}
           {register && <CredentialField id="confirm-password" name="confirm" label="Confirm password" type="password"
             autoComplete="new-password" autoCapitalize="none" spellCheck={false} required error={fieldErrors.confirm} />}
         </fieldset>
@@ -259,8 +323,14 @@ export default function AuthPage({ register = false }) {
         {!register && !verificationEmail && capabilities?.verificationMode === 'code' &&
           <p className="auth-recovery"><Link to="/account/verify" state={state}>Enter verification code</Link></p>}
         {!register && capabilities?.recovery && <p className="auth-recovery"><Link to="/account/recover" state={state}>Forgot password?</Link></p>}
-        {slow && <p role="status">Connecting to the account service… Please keep this page open.</p>}
-        <Button className="auth-submit" type="submit" disabled={busy}>
+        {slow && createPortal(
+          <div className="auth-connecting">
+            <p role="status">{register ? 'Creating your account…' : 'Connecting to the database…'}</p>
+            <p>Please keep this page open.</p>
+            <progress aria-label="Connecting" />
+          </div>, document.body,
+        )}
+        <Button className="auth-submit" type="submit" disabled={busy || (register && paused && selectedRole === 'researcher')}>
           {register ? `Create ${roles[selectedRole].label} account` : 'Sign in'}
         </Button>
       </form>

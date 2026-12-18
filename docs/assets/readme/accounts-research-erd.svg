@@ -1,1 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 688" role="img" aria-labelledby="title desc"><title id="title">Accounts and research relationships</title><desc id="desc">auth and research schemas  /  arrows point from referenced key to foreign key</desc><rect width="1200" height="688" rx="22" fill="#080f21"/><text x="38" y="65" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">Accounts and research relationships</text><text x="39" y="103" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400">auth and research schemas  /  arrows point from referenced key to foreign key</text><text x="52" y="157" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Referenced entity and key</text><text x="568" y="157" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Referencing entity and key</text><rect x="38" y="174" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="174" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="202" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">auth.Users.user_id</text><text x="569" y="202" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">auth.UserPreferences.user_id</text><path d="M470 197 L545 197" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,192.2 545.0,197.0 536.2,201.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="190" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : 1</text><rect x="38" y="224" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="224" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="252" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">auth.Users.user_id</text><text x="569" y="252" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">auth.PasswordCredentials.user_id</text><path d="M470 247 L545 247" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,242.2 545.0,247.0 536.2,251.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="240" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : 1</text><rect x="38" y="274" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="274" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="302" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">auth.Users.user_id</text><text x="569" y="302" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">auth.UserSessions.user_id</text><path d="M470 297 L545 297" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,292.2 545.0,297.0 536.2,301.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="290" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="324" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="324" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="352" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">auth.Users.user_id</text><text x="569" y="352" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.WorkspaceMembers.user_id</text><path d="M470 347 L545 347" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,342.2 545.0,347.0 536.2,351.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="340" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="374" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="374" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="402" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">auth.Users.user_id</text><text x="569" y="402" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.Messages.author_id</text><path d="M470 397 L545 397" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,392.2 545.0,397.0 536.2,401.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="390" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="424" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="424" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="452" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">research.Workspaces.workspace_id</text><text x="569" y="452" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.WorkspaceMembers.workspace_id</text><path d="M470 447 L545 447" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,442.2 545.0,447.0 536.2,451.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="440" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="474" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="474" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="502" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">research.Workspaces.workspace_id</text><text x="569" y="502" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.WorkspaceInvites.workspace_id</text><path d="M470 497 L545 497" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,492.2 545.0,497.0 536.2,501.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="490" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="524" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="524" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="552" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">research.Workspaces.workspace_id</text><text x="569" y="552" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.Messages.workspace_id</text><path d="M470 547 L545 547" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,542.2 545.0,547.0 536.2,551.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="540" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : *</text><rect x="38" y="574" width="424" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><rect x="554" y="574" width="608" height="42" rx="12" fill="#101d34" stroke="#2c4865"/><text x="52" y="602" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">research.WorkspaceMembers</text><text x="569" y="602" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400">research.WorkspaceOwners</text><path d="M470 597 L545 597" fill="none" stroke="#ffcf78" stroke-width="2"/><polyline points="536.2,592.2 545.0,597.0 536.2,601.8" fill="none" stroke="#ffcf78" stroke-width="2"/><text x="480" y="590" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">1 : 1</text><text x="39" y="643" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400">WorkspaceOwners references the composite membership key (workspace_id, user_id).</text><text x="39" y="667" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400">1 : 1 marks a unique foreign key. Child rows may be absent. * allows multiple child rows.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 845" role="img" aria-labelledby="title desc">
+  <title id="title">Accounts, security, and research relationships</title>
+  <desc id="desc">Active account and workspace foreign keys plus optional tables for email challenges and TOTP MFA. The optional features are disabled.</desc>
+  <rect width="1200" height="845" rx="22" fill="#080f21" stroke="#1e3354" stroke-width="2"/>
+
+  <text x="38" y="60" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700">Accounts, security &amp; research relationships</text>
+  <text x="39" y="96" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Arrows connect keys to referencing rows. Green rows belong to an optional migration that is disabled on the public site.</text>
+
+  <text x="52" y="146" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">Referenced entity and key</text>
+  <text x="568" y="146" fill="#ffcf78" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700">Referencing entity and key</text>
+
+  <!-- Row 1 -->
+  <rect x="38" y="162" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="162" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="189" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="189" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">auth.UserPreferences.user_id</text>
+  <path d="M470 184 L545 184" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,179.2 545.0,184.0 536.2,188.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="177" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..1</text>
+
+  <!-- Row 2 -->
+  <rect x="38" y="211" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="211" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="238" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="238" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">auth.PasswordCredentials.user_id</text>
+  <text x="955" y="237" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">PBKDF2-HMAC-SHA256</text>
+  <path d="M470 233 L545 233" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,228.2 545.0,233.0 536.2,237.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="226" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..1</text>
+
+  <!-- Row 3: NEW AccountSecurity -->
+  <rect x="38" y="260" width="424" height="42" rx="10" fill="#0f2529" stroke="#2e8b6f" stroke-width="1.6"/>
+  <rect x="554" y="260" width="608" height="42" rx="10" fill="#0f2529" stroke="#2e8b6f" stroke-width="1.6"/>
+  <text x="52" y="287" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="287" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.AccountSecurity.user_id</text>
+  <text x="895" y="286" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Optional MFA and recovery</text>
+  <path d="M470 282 L545 282" fill="none" stroke="#34d399" stroke-width="2"/>
+  <polyline points="536.2,277.2 545.0,282.0 536.2,286.8" fill="none" stroke="#34d399" stroke-width="2"/>
+  <text x="477" y="275" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1 : 0..1</text>
+
+  <!-- Row 4: NEW MailChallenges -->
+  <rect x="38" y="309" width="424" height="42" rx="10" fill="#0f2529" stroke="#2e8b6f" stroke-width="1.6"/>
+  <rect x="554" y="309" width="608" height="42" rx="10" fill="#0f2529" stroke="#2e8b6f" stroke-width="1.6"/>
+  <text x="52" y="336" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="336" fill="#a7f3d0" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.MailChallenges.user_id</text>
+  <text x="895" y="335" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">Email verification and reset</text>
+  <path d="M470 331 L545 331" fill="none" stroke="#34d399" stroke-width="2"/>
+  <polyline points="536.2,326.2 545.0,331.0 536.2,335.8" fill="none" stroke="#34d399" stroke-width="2"/>
+  <text x="477" y="324" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">1 : 0..*</text>
+
+  <!-- Row 5 -->
+  <rect x="38" y="358" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="358" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="385" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="385" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">auth.UserSessions.user_id</text>
+  <text x="945" y="384" fill="#9bb4d4" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">HttpOnly · SameSite=Lax</text>
+  <path d="M470 380 L545 380" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,375.2 545.0,380.0 536.2,384.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="373" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 6 -->
+  <rect x="38" y="407" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="407" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="434" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="434" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.WorkspaceMembers.user_id</text>
+  <path d="M470 429 L545 429" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,424.2 545.0,429.0 536.2,433.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="422" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 7 -->
+  <rect x="38" y="456" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="456" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="483" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">auth.Users.user_id</text>
+  <text x="569" y="483" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.Messages.author_id</text>
+  <path d="M470 478 L545 478" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,473.2 545.0,478.0 536.2,482.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="471" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 8 -->
+  <rect x="38" y="505" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="505" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="532" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">research.Workspaces.workspace_id</text>
+  <text x="569" y="532" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.WorkspaceMembers.workspace_id</text>
+  <path d="M470 527 L545 527" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,522.2 545.0,527.0 536.2,531.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="520" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 9 -->
+  <rect x="38" y="554" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="554" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="581" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">research.Workspaces.workspace_id</text>
+  <text x="569" y="581" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.WorkspaceInvites.workspace_id</text>
+  <path d="M470 576 L545 576" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,571.2 545.0,576.0 536.2,580.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="569" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 10 -->
+  <rect x="38" y="603" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="603" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="630" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">research.Workspaces.workspace_id</text>
+  <text x="569" y="630" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.Messages.workspace_id</text>
+  <path d="M470 625 L545 625" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,620.2 545.0,625.0 536.2,629.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="618" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..*</text>
+
+  <!-- Row 11 -->
+  <rect x="38" y="652" width="424" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <rect x="554" y="652" width="608" height="42" rx="10" fill="#101d34" stroke="#2c4865"/>
+  <text x="52" y="679" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700">research.WorkspaceMembers</text>
+  <text x="569" y="679" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="400">research.WorkspaceOwners</text>
+  <path d="M470 674 L545 674" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <polyline points="536.2,669.2 545.0,674.0 536.2,678.8" fill="none" stroke="#ffcf78" stroke-width="2"/>
+  <text x="477" y="667" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400">1 : 0..1</text>
+
+  <!-- Security procedures & standalone table banner -->
+  <rect x="38" y="712" width="1124" height="82" rx="12" fill="#0d2228" stroke="#2e8b6f" stroke-width="1.6"/>
+  <text x="54" y="737" fill="#6ee7b7" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Account controls and rollout status</text>
+  <text x="54" y="761" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Active controls include password checks for deletion, session validation and private workspace membership.</text>
+  <text x="54" y="783" fill="#d1fae5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400">• Optional migration adds auth.MailDispatch for the shared email budget, verification challenges and TOTP enrollment.</text>
+
+  <text x="39" y="822" fill="#a6dcff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400">Each workspace owner must be a member of the same workspace. The shared key is (workspace_id, user_id).</text>
+</svg>

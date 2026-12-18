@@ -11,6 +11,8 @@
 <p align="center">
   <img alt="React and Vite" src="https://img.shields.io/badge/frontend-React%20%2B%20Vite-244566">
   <img alt="Python and ONNX Runtime" src="https://img.shields.io/badge/intelligence-Python%20%2B%20ONNX-59471F">
+  <img alt="n8n on GitHub Actions" src="https://img.shields.io/badge/automation-n8n%20%2B%20GitHub%20Actions-574282">
+  <img alt="Databricks SQL catalog exploration" src="https://img.shields.io/badge/exploration-Databricks%20SQL-8D3D2E">
   <img alt="Azure SQL and App Service" src="https://img.shields.io/badge/platform-Azure%20SQL%20%2B%20App%20Service-23486E">
 </p>
 
@@ -18,7 +20,7 @@
 
 | Catalog serving release | Photometry preparation | Research retrieval |
 | :--- | :--- | :--- |
-| **11,457** versioned research-priority records | **17,594** target signals in the Bronze target list | **1,640** indexed windows derived from 567 eligible passages |
+| **11,457** versioned research-priority records | **2,208** Gold signals from **2,021** mission/star IDs | **1,640** indexed windows derived from 567 eligible passages |
 
 [Catalog manifest](AI/models/manifest.json) · [Light-curve inventory](data/lightcurves/README.md) · [Retrieval manifest](AI/models/research-rag-v1/manifest.json)
 
@@ -26,57 +28,65 @@
 
 **Contents** · [I. Discover](#chapter-i--discover-nvip) · [II. Data](#chapter-ii--behind-the-data) · [III. Intelligence](#chapter-iii--behind-the-intelligence) · [IV. Platform](#chapter-iv--behind-the-platform) · [V. Engineering](#chapter-v--engineering-reference)
 
-[Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md) · [Production-readiness results](AI/evaluations/2026-12-07/README.md) · [Cloudflare and Neon pilot](pilot/README.md)
+[Editable project handbook](<docs/NVIP Project Documentation.docx>) · [Project slides](docs/NVIP_Presentation.pptx) · [AI services and evaluations](AI/README.md) · [Account migration](docs/setup/account-management.md) · [AI experiments](#model-experiments) · [n8n automation](#scheduled-collection-with-n8n) · [Security](docs/security-rollout.md)
 
 ## Chapter I — Discover NVIP
 
-Scientific observations arrive as mission-specific tables, time series, raster imagery and publications. Each uses its own identifiers, units and quality conventions. NVIP brings selected datasets into a common web experience so a user can inspect an observation, understand how it was prepared, and see what an analysis can support. The project has three practical objectives: make evidence traceable, put scientific tools within reach of learners and researchers, and document the limits of every model-driven interpretation.
+NVIP helps students and researchers inspect a transit, compare two satellite observations and follow a scientific answer back to its source. **Azure App Service** hosts the website and Python API. **Azure SQL** stores the catalog, accounts and private workspaces. The team uses **Databricks SQL** to explore Kepler and TESS data and **n8n** to run scheduled research and photometry jobs on GitHub Actions.
 
-### Project Overview & Key Metrics
+![NVIP overview with Azure hosting, Databricks SQL catalog analysis, n8n workflows, security, AI evaluations and the DEPI team](docs/assets/readme/Infographic.png)
 
-The infographic below summarizes the end-to-end journey of NVIP—from raw astronomical and Earth observation data ingestion through our Medallion pipeline, Azure SQL warehousing, and AI/RAG evaluation benchmarks, down to the user-facing scientific workspaces and DEPI curriculum alignment.
-
-![NVIP Project Overview Infographic: Data sources, Medallion pipeline, Azure SQL architecture, AI evaluation metrics, and platform workspaces](docs/assets/readme/Infographic.png)
+The infographic includes optional features and experimental results. See [account security](#account-security) for the current rollout and [model experiments](#model-experiments) for the latest comparisons.
 
 | Destination | What you can do |
 | --- | --- |
 | **Exoplanet Explorer** | Look up Kepler and TESS records and inspect a candidate’s supporting measurements. Upload photometry or try a simulated transit, examine phase and normalized flux, and try tabular or folded-curve image classification. |
 | **Earth Observation** | Inspect a documented satellite pair or upload two views of the same footprint. Compare dates, optionally exclude invalid cells with a mask, and review vegetation gain and loss, alignment and usable coverage. Water change is inconclusive. |
 | **Research Center** | Ask questions about the supported references, inspect quoted evidence, search curated passages or Crossref records, and use private research rooms with invitations and messages. |
-| **Analytics & Insights** | Explore prepared scientific summaries or upload a CSV to build charts. Review profiling results, adjust column interpretations, filter cohorts, and export selected data and charts. |
+| **Analytics & Insights** | Explore prepared scientific summaries or upload a CSV or Parquet file to build charts. Review profiling results, adjust column interpretations, filter cohorts, and export selected data and charts. |
 
-**Student** presents guided explanations and entry points in the pilot. The migration maps existing Explorer accounts to Student and preserves their IDs and data. **Researcher** brings methods and detailed evidence forward. Sensitive operations require a Researcher session. Private rooms also enforce membership and ownership. The header controls background music, and Accessibility controls motion and master sound.
+**Students** can explore the catalog, classify transit measurements, compare satellite images and use learning cards and the lunar simulator. The stored role key is `explorer`. **Researchers** also get the Light Curve Lab, full AI Analysis, literature search, analytics and private workspaces. Only room members can read and send private messages. [Role guide](frontend/src/components/common/roleFeatures.js)
 
 The public experience uses astronomical observations, a transit story, cinematic motion and an orbital Exploration Hub. **Voices of the Universe** pairs narration with a transcript and captions. **Light Curve Lab** maps observations to sound with synchronized chart position and explicit gaps for unusable observations. Motion and sound can be controlled independently. [Frontend routes](frontend/src/App.jsx) · [Audio system](frontend/AUDIO_SYSTEM.md) · [Light Curve Lab](frontend/LIGHT_CURVE_LAB.md)
-
-<!-- Website showcase: landing-page.webp, exploration-hub.webp, exoplanet-explorer.webp, light-curve-lab.webp, ai-analysis-lab.webp, earth-observation.webp, ask-nvip.webp, dashboard-builder.webp, platform-walkthrough.mp4. See docs/assets/readme/README.md. -->
 
 ## Chapter II — Behind the Data
 
 We preserve supplied observations and provenance in **Bronze**, validate and standardize domain-specific products in **Silver**, and build **Gold** products around named consumers. Examples include the versioned candidate release, spatial imagery manifests and the research retrieval bundle. The layers describe how artifacts are prepared and consumed, with different completion points for each domain.
 
-![Domain-specific Bronze and Silver preparation, release products and consumers](docs/assets/readme/data-engineering-pipeline.svg)
-
+![Bronze, Silver and Gold across catalogs, light curves, imagery and papers, with separate Databricks SQL exploration and n8n schedules](docs/assets/readme/data-engineering-pipeline.svg)
 
 | Domain | Source or upstream inventory | Prepared product or serving release |
 | --- | --- | --- |
 | Kepler and TESS | 9,564 Kepler and 8,148 TESS catalog rows | 7,397 + 6,893 = **14,290** cleaned rows. The **11,457**-row priority release is built from a separate eligibility screen on the original catalogs. |
 | Confirmed planets and stellar context | Planet archive exports and mission host-star measurements | **6,425** cleaned planetary records. Mission identifiers and host properties remain part of catalog context. |
-| Light curves | **17,594** catalog target signals and **1,231** Bronze manifest star entries | **1,437** Silver signal metadata records. The historical 200 Kepler and six TESS sample files contain **13,064,237** cadence rows. The [expanded Gold build](AI/evaluations/2026-12-07/lightcurves.md) verified 2,182 arrays from 1,995 stars. The scalers exclude six cross-mission conflict signals. |
+| Light curves | **17,594** target signals. The original manifest covers **1,231** stars and Silver lists **1,437** signals. | The [rebuilt Gold release](data/lightcurves/gold-release.md) accepted **1,441 Kepler** and **767 TESS** signals. Of 2,221 processed, 13 failed coverage checks. Six accepted signals are quarantined for split conflicts. [Original sampling audit](data/lightcurves/restoration-audit.md) |
 | Near-Earth objects and solar flares | Ten supplied NeoWs rows and ten supplied DONKI rows | NeoWs expands to **34** close-approach rows. DONKI yields **10** processed flare rows. These are bounded samples. |
 | Earth observation | **900** DynamicEarthNet pairs and **2,385** original Landsat-SCD pairs | Spatial split, pair and quality manifests support reproduction. Bulk imagery and intermediate training data have separate acquisition instructions. |
 | Research and education | **72** Bronze input files and **23** extracted documents | **727** Silver passages, **669** cited Gold passages, **567** retrieval-eligible passages and **1,640** indexed windows. Student materials, tutor cases and simulator packages are separately curated. |
 
-The main engineering decisions concern units and lineage. Catalog views preserve KIC/TIC identities, expose period in days, duration in hours and depth in parts per million, and keep unresolved joins visible. Profile reports track missing observations and define screening rules. Historical cleaned exports contain imputation and error-column simplifications. Inference and the priority rubric use their own documented source and missingness contracts.
+### Scheduled collection with n8n
+
+GitHub Actions starts a temporary runner for each job. The schedules use Cairo time. Actual start times and successful publication depend on the runner and upstream sources.
+
+| Workflow | Scheduled time | What it produces |
+| --- | --- | --- |
+| [Research papers](.github/workflows/cloud-papers.yml) · [Run history](https://github.com/HassanG04/AI_in_Space/actions/workflows/cloud-papers.yml) | Daily at 02:27 and 14:27 | The [cloud job](automation/cloud-run.sh) restores a private PostgreSQL checkpoint from Azure, runs [n8n collection](automation/workflows/resume.json) for arXiv, NASA NTRS and Crossref, then saves progress. The [job environment](automation/compose.cloud.yaml) includes pgvector. |
+| [Kepler and TESS](.github/workflows/cloud-lightcurves.yml) · [Run history](https://github.com/HassanG04/AI_in_Space/actions/workflows/cloud-lightcurves.yml) | Tuesday and Friday at 05:43 | The [workflow](automation/lightcurves/README.md) verifies MAST FITS products, filters and normalizes observations, folds five views, then evaluates a candidate classifier on separate stars. [Batch archives](https://github.com/HassanG04/AI_in_Space/releases/tag/lightcurve-gold-batches) hold processed data, checksums and results separately from the original Gold release. |
+
+**What reaches the site?** The paper job publishes an authenticated [snapshot](AI/rag/paper_snapshot.py) of up to 400 papers. Ask NVIP can use eligible excerpts alongside its curated collection. Snapshots expire after 48 hours. Check `paper_snapshot.current` in [public health](https://ai-in-space.azurewebsites.net/api/health) for freshness. The jobs do not retrain the language model or automatically replace a production classifier.
+
+### Catalog and account data
+
+Catalog views preserve KIC/TIC identities, expose period in days, duration in hours and depth in parts per million, and keep unresolved joins visible. Profile reports track missing observations and define screening rules. Historical cleaned exports contain imputation and error-column simplifications. Inference and the priority rubric use their own documented source and missingness contracts.
 
 The database uses domain tables, three scientific views, a checksum-keyed serving catalog and separate identity and research schemas. The catalog loader validates file identity and relational keys before a transaction, then re-reads the stored release for an exact match. [Data lineage, metric sources and reproducibility](docs/nvip-data-engineering.md)
 
 ![Scientific SQL tables, foreign keys and read views](docs/assets/readme/scientific-database-erd.svg)
-![Account and research workspace SQL foreign keys](docs/assets/readme/accounts-research-erd.svg)
+![Account and workspace relationships with optional MFA and email challenge tables highlighted separately](docs/assets/readme/accounts-research-erd.svg)
 
 ## Chapter III — Behind the Intelligence
 
-![Transit, satellite change, research retrieval and priority processing](docs/assets/readme/ai-nlp-architecture.svg)
+![Production SVMs, vegetation detection, n8n evidence and RAG, bilingual guidance, priority scoring and development models](docs/assets/readme/ai-nlp-architecture.svg)
 
 | Production system | Evaluation population | Measured result |
 | --- | --- | --- |
@@ -91,30 +101,54 @@ Transit scores are uncalibrated decision margins. The small plot test included t
 
 **Student learning** combines a card and glossary chatbot with a lunar resource simulator. It calculates quantities for the chosen crew, duration and reference profile and lists unresolved inputs. [Student service](AI/studentchatbot)
 
+### Model experiments
+
+These comparisons use development data. The production table above reports different evaluation sets.
+
+| Question | Measured result | Release decision |
+| --- | --- | --- |
+| [Can we locate vegetation boundaries better?](AI/evaluations/2026-12-15/vegetation-boundaries.md) | On ten reused cities, the boundary ensemble raised directional F1 from **18.72% to 47.42%** and reduced false flags on stable pixels from **8.90% to 5.88%**. | Keep the registered model until independent regions and serving costs are checked. |
+| [Can we detect construction and demolition?](AI/evaluations/2026-12-15/building-full.md) | On screened LEVIR-CD and S2Looking data, the full 512-pixel run found **33.02%** of demolition pixels versus **27.03%** in the pilot. Stable false flags rose from **0.84% to 1.52%**. | Building change remains experimental. |
+| [Which transit features help?](AI/evaluations/2026-12-15/development-science.md) | Across star-grouped training folds, shape boosting reached **84.09%** balanced accuracy for Kepler and **83.97%** for TESS. The refitted SVM reached **82.23%** and **75.09%** respectively. The benchmark also tested CNNs and a residual network. | Both missions lost positive recall with boosting. Keep the SVMs pending independent evaluation. |
+| [Does Arabic search find better evidence?](AI/evaluations/2026-12-15/diagnosis.md) | Query normalization and nearby text increased supporting excerpts from **7/14 to 11/14** on Arabic development questions. All six unsupported prompts still returned candidates. | The multilingual E5 experiment measures retrieval only. It stays off by default. |
+
 **Deterministic tools** include the research-priority rubric, transit simulation, sonification and dashboard calculations. Priority uses radius, irradiation, transit depth and host brightness to screen follow-up value, with explicit coverage thresholds. Its score does not measure habitability. Scientific Analytics reads prepared, versioned snapshots. Dashboard Builder profiles and analyzes uploaded CSV and Parquet tables in browser workers and produces local exports. [Priority and model contracts](AI/README.md) · [Analytics snapshot](frontend/ANALYTICS_SNAPSHOT.md) · [Dashboard Builder](frontend/DASHBOARD_BUILDER.md)
 
 ## Chapter IV — Behind the Platform
 
-### End-to-End System Architecture
+### Website and scheduled jobs
 
-The diagram below illustrates how NVIP integrates multi-source NASA and scientific inputs through the Bronze–Silver–Gold pipeline into a cloud-hosted application on Microsoft Azure. It highlights the interaction between the React (Vite) frontend, the Python REST API service layer, ONNX/RAG inference modules, Azure SQL persistence, external Crossref metadata services, and the automated GitHub Actions CI/CD workflow.
+The React application and Python API share one Azure App Service origin. Requests for private data pass through session and access checks. The website can answer requests between scheduled n8n runs.
 
-![NVIP End-to-End System Architecture across NASA data sources, Medallion pipeline, Azure App Service, AI models, and CI/CD](docs/assets/readme/NVIP%20End-to-End%20System%20Architecture.png)
+![Website requests through the Python API, n8n paper updates and separate Gold processing, with Databricks SQL used for exploration](docs/assets/readme/NVIP%20End-to-End%20System%20Architecture.png)
 
-![Browser, Python service, SQL, inference, Crossref and Azure deployment architecture](docs/assets/readme/system-architecture.svg)
+### Account security
 
+- **Browser and API.** [Request controls](AI/security.py) restrict scripts, deny framing, check the origin of writes and rate-limit sensitive requests. The browser uses a secure, HttpOnly session cookie.
+- **Accounts and rooms.** SQL procedures validate sessions and workspace membership. Invitations expire after one use or their time limit. [Account deletion](AI/sql/delete_account.sql) requires reauthentication. [Workspace setup](docs/setup/research-communication.md)
+- **Rollout status, 18 December 2026.** [Email verification, password recovery and TOTP MFA](docs/security-rollout.md) have an [optional SQL migration](AI/sql/account_security.sql). These features are disabled on the public site. New Researcher sign-ups are paused. Existing accounts can sign in. [Current capabilities](https://ai-in-space.azurewebsites.net/api/pilot/capabilities)
+
+<details>
+<summary>View the application services and security controls</summary>
+
+![Browser, Python service, Azure SQL, security controls, AI services, n8n and Databricks SQL catalog analysis](docs/assets/readme/system-architecture.svg)
+
+</details>
 
 | Layer | Implemented stack |
 | --- | --- |
 | Web application | React, React Router, Vite, CSS, Lucide, Plotly, Papa Parse and Web Workers |
 | Acquisition and preparation | Python, pandas, NumPy, PyArrow, Jupyter, CSV, Parquet, JSON and JSONL |
-| Intelligence | scikit-learn training and exported SVM artifacts, Pillow, paired PyTorch training and ONNX Runtime inference |
+| Catalog exploration | Databricks SQL for the team’s Kepler and TESS analysis outside the web API |
+| Scheduled automation | n8n on GitHub Actions, PostgreSQL with pgvector for paper processing, GitHub Releases for Gold batches |
+| Intelligence | scikit-learn, NumPy SVM inference, PyTorch experiments, ONNX Runtime, MiniLM, cross-encoder reranking and FLAN-T5 |
+| Security | Content Security Policy, origin checks, rate limits, password hashing, session cookies and SQL access controls |
 | Backend | Python standard-library `ThreadingHTTPServer` and JSON or multipart HTTP |
 | Persistence and hosting | Azure SQL, T-SQL, pyodbc and ODBC Driver 18, Azure App Service managed identity |
 | Interaction and verification | Web Audio, local accessibility preferences, responsive layouts, ESLint, Node tests, Python unittest, Playwright and axe |
 | CI/CD | GitHub Actions for repository checks, packaging, Azure deployment and smoke tests |
 
-The server serves the production React build and routes APIs before SPA fallback. Web sign-in uses a secure, HttpOnly host-only session cookie. SQL procedures enforce session validity and private workspace access. Invitations are expiring and single-use, and message operations enforce membership. The legacy bearer-token API has its own contract. The deployment workflow prepares model assets and verifies the packaged revision through health and scientific smoke requests. A health response establishes endpoint availability. A signed-in workflow, SQL access and a final deployed frontend need their own verification. [SQL and account setup](docs/setup/research-communication.md) · [Deployment workflow](.github/workflows/deploy-exoplanet-demo.yml)
+The [deployment workflow](.github/workflows/deploy-exoplanet-demo.yml) packages the app and model assets, deploys to Azure and checks the published revision. Public health, a database read and an authenticated journey test different parts of the system.
 
 <details>
 <summary>What runs in the browser?</summary>
@@ -122,8 +156,6 @@ The server serves the production React build and routes APIs before SPA fallback
 The browser handles CSV profiling and chart exports, transit simulation, audio playback and sonification. The server handles account sessions, private research data and scientific model requests. This boundary lets Dashboard Builder analyze local uploads without sending the CSV to the API.
 
 </details>
-
-**Microsoft Data Engineering in practice.** The project applies source inventory, incremental preparation, data quality checks, relational modeling, transaction boundaries, reproducible serving and managed identities. The [original proposal](<docs/references/NASA Visual Intelligence Platform Proposal.pdf>) and [roadmap](docs/roadmap.md) describe possible extensions involving Data Factory, ADLS, Databricks, Synapse and Power BI. The implementation documented here uses the stack above.
 
 ## Chapter V — Engineering Reference
 
@@ -133,6 +165,7 @@ The browser handles CSV profiling and chart exports, transit simulation, audio p
 | [scripts/](scripts) · [src/](src) | Acquisition, validation, experiments and reusable data/imagery code |
 | [Database/](Database) · [AI/sql/](AI/sql) | Scientific and account schema, views and stored procedures |
 | [AI/](AI/README.md) · [models/](models) | HTTP backend and live artifacts under AI/models, plus historical benchmark sources under models |
+| [automation/](automation/README.md) · [n8n graphs](automation/workflows) | Research feed, local setup and [photometry workflow](automation/lightcurves/workflow.json) |
 | [frontend/](frontend/README.md) · [tests/](tests) | React application, browser validation and repository checks |
 | [docs/](docs) · [.github/workflows/](.github/workflows) | Evidence, operational guides and automation |
 
@@ -160,7 +193,7 @@ Vite normally listens on port 5173 and forwards `/api` to port 8000. Use `npm.cm
 
 ### Validation and limits
 
-Use the repository data validators, model manifests, local frontend tests and fixture browser suites for their respective checks. Automated accessibility tests complement keyboard, contrast and reduced-motion review. They do not establish full WCAG conformance. Final hosted smoke tests, authenticated journeys and release test totals belong to the final documentation pass. Scientific priorities include wider independent model evaluation, completing shared Gold photometry and reviewing evidence selection across a broader research corpus. [Release verification](frontend/RELEASE_VERIFICATION.md) · [Testing](frontend/TESTING.md) · [Visual asset inventory](docs/assets/readme/README.md)
+Use the repository data validators, model manifests, local frontend tests and fixture browser suites for their respective checks. Automated accessibility tests complement keyboard, contrast and reduced-motion review. They do not establish full WCAG conformance. Independent geographic tests, new stars and broader bilingual evidence reviews remain open. [Release verification](frontend/RELEASE_VERIFICATION.md) · [Testing](frontend/TESTING.md) · [Visual asset inventory](docs/assets/readme/README.md)
 
 ### Team and acknowledgments
 

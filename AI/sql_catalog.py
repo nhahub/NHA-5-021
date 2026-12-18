@@ -4,8 +4,12 @@ import re
 import time
 from contextlib import closing
 
+from AI.site_mode import database_name, quota_pause
+
 
 def connect(server, *, interactive=False, timeout=8):
+    if quota_pause():
+        raise ConnectionError("Database monthly allowance exhausted")
     import pyodbc
 
     if not re.fullmatch(r"[a-z0-9-]+\.database\.windows\.net", server):
@@ -13,7 +17,7 @@ def connect(server, *, interactive=False, timeout=8):
     authentication = "ActiveDirectoryInteractive" if interactive else "ActiveDirectoryMsi"
     return pyodbc.connect(
         "Driver={ODBC Driver 18 for SQL Server};"
-        f"Server=tcp:{server},1433;Database=NASA_DB;Authentication={authentication};"
+        f"Server=tcp:{server},1433;Database={database_name()};Authentication={authentication};"
         "Encrypt=yes;TrustServerCertificate=no;LongAsMax=yes;",
         timeout=timeout,
     )
@@ -39,7 +43,7 @@ def is_transient_connection_error(error):
 def catalog_connection(server, driver, *, verify=False):
     # Retry only connection establishment. A resuming serverless database may
     # initially refuse a login. Permanent authentication failures surface immediately.
-    # A verified login may also get a single browser retry. Bound the entire
+    # The browser separately bounds readiness checks. Bound this individual
     # pre-verification connection phase, including the stale-pool probe.
     deadline = time.monotonic() + 10
     for attempt in range(3):

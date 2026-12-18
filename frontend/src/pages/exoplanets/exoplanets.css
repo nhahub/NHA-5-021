@@ -1,3 +1,4 @@
+.public-catalog { padding-block: var(--space-6); grid-template-columns: minmax(0, 1fr); }
 .exo-page { display: grid; gap: var(--space-6); min-width: 0; }
 .exo-heading { display: grid; justify-items: start; gap: var(--space-3); }
 .exo-heading nav { font-size: .875rem; }

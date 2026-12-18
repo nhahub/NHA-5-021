@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from tempfile import TemporaryDirectory
 from threading import Thread
 from unittest.mock import patch
@@ -21,6 +22,40 @@ from AI.app import DemoServer
 
 
 class ExoplanetDemoTests(unittest.TestCase):
+    def test_public_link_previews(self):
+        with TemporaryDirectory() as directory, DemoServer(("127.0.0.1", 0)) as server:
+            frontend = Path(directory)
+            (frontend / "index.html").write_bytes((ROOT / "frontend/index.html").read_bytes())
+            (frontend / "imagery").mkdir()
+            image = "/imagery/nvip-saturn.jpg"
+            card = (ROOT / "frontend/public" / image[1:]).read_bytes()
+            (frontend / image[1:]).write_bytes(card)
+            origin = f"http://127.0.0.1:{server.server_port}"
+            public = "https://ai-in-space.azurewebsites.net"
+            with patch("AI.app.FRONTEND", frontend):
+                thread = Thread(target=server.serve_forever, kwargs={"poll_interval": 0.01})
+                thread.start()
+                try:
+                    for path in ("/", "/methodology", "/account"):
+                        with urlopen(origin + path + "?query=private", timeout=5) as result:
+                            html = result.read().decode()
+                            self.assertIn(f'property="og:image" content="{public}{image}"', html)
+                            self.assertNotIn("query=private", html)
+                            if path == "/account":
+                                self.assertNotIn('property="og:url"', html)
+                            else:
+                                self.assertIn(f'property="og:url" content="{public}{path}"', html)
+                    for path in ("/", "/methodology", image):
+                        with urlopen(Request(origin + path, method="HEAD"), timeout=5) as result:
+                            self.assertGreater(int(result.headers["Content-Length"]), 0)
+                            self.assertEqual(result.read(), b"")
+                    with urlopen(origin + image, timeout=5) as result:
+                        self.assertEqual(result.headers.get_content_type(), "image/jpeg")
+                        self.assertEqual(result.read(), card)
+                finally:
+                    server.shutdown()
+                    thread.join()
+
     def test_frontend_and_api_share_one_origin(self):
         with TemporaryDirectory() as directory, DemoServer(("127.0.0.1", 0)) as server:
             frontend = Path(directory) / "dist"
@@ -28,6 +63,8 @@ class ExoplanetDemoTests(unittest.TestCase):
             (Path(directory) / "outside.mp3").write_bytes(b"private")
             index = b"<title>NVIP React</title>"
             (frontend / "index.html").write_bytes(index)
+            icon = (ROOT / "frontend/public/favicon.png").read_bytes()
+            (frontend / "favicon.png").write_bytes(icon)
             (frontend / "assets").mkdir()
             script = b"export {};" * 100
             asset = frontend / "assets" / "demo-123AbCd_.js"
@@ -54,6 +91,21 @@ class ExoplanetDemoTests(unittest.TestCase):
                         with urlopen(origin + route, timeout=5) as response:
                             self.assertEqual(response.read(), index)
                             self.assertEqual(response.headers["Cache-Control"], "no-store")
+                    with urlopen(origin + "/favicon.png", timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "image/png")
+                        self.assertEqual(response.read(), icon)
+                    host = "https://ai-in-space.azurewebsites.net"
+                    with urlopen(origin + "/robots.txt", timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "text/plain")
+                        self.assertIn("Sitemap: " + host + "/sitemap.xml", response.read().decode())
+                    with urlopen(origin + "/sitemap.xml", timeout=5) as response:
+                        self.assertEqual(response.headers.get_content_type(), "application/xml")
+                        self.assertEqual([loc.text for loc in ET.parse(response).iterfind(".//{*}loc")],
+                                         [host + "/", host + "/methodology"])
+                    for path in ("/", "/methodology", "/login", "/hub", "/account", "/unknown"):
+                        with urlopen(origin + path, timeout=5) as response:
+                            self.assertEqual(response.headers.get("X-Robots-Tag"),
+                                             None if path in ("/", "/methodology") else "noindex")
                     script_url = origin + "/assets/" + asset.name
                     for accept, encoding in [("br, gzip", "gzip"), ("gzip;q=0, br", None), ("identity", None)]:
                         with urlopen(Request(script_url, headers={"Accept-Encoding": accept}), timeout=5) as response:

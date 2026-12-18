@@ -1,5 +1,7 @@
 # NVIP private research feed
 
+The separate [Kepler and TESS Gold workflow](lightcurves/README.md) runs independently of this paper service.
+
 This local Compose stack runs independently of Azure SQL. The public backend keeps its local research collection until a private index is configured. Do not enable both this scheduler and the pilot Worker cron for the same data.
 
 For an always-on machine without Docker, use the [private Linux deployment](native/README.md). Choose one active scheduler.
@@ -44,6 +46,18 @@ Set NVIP_PAPER_URL to http://127.0.0.1:8791 and supply the same NVIP_PAPER_TOKEN
 The optional snapshot connection sends paper metadata and eligible arXiv excerpts from the existing local scheduler to the website over HTTPS. Set a dedicated random `NVIP_PAPER_PUSH_TOKEN` in the feed's ignored environment file and as a private app setting on Azure. Set Azure's `NVIP_PAPER_SNAPSHOT_PATH` to `/home/data/nvip/papers.json`. Keep the editor and job ports private. Rebuild and recreate only the feed service. The active collect, resume and notices workflows publish automatically after indexing. Running `POST /jobs/index` from inside the feed container publishes immediately without harvesting new sources.
 
 Azure searches the most recent 400 works and up to 1,600 eligible excerpts with keyword retrieval. Invalid or older snapshots are rejected and the previous copy remains available. After 48 hours without a fresh export, Azure stops citing snapshot excerpts and uses the original research sources. The local scheduler needs a running PC for new updates. To restore the separate hosted feed mode, configure the existing HTTPS reader URL and token.
+
+## Collect when the PC is off
+
+The [GitHub workflow](../.github/workflows/cloud-papers.yml) runs the existing n8n Resume workflow on an ephemeral Linux runner. It triggers collection and corrections at 02:27 and 14:27 Cairo time, then indexes and sends a licensed snapshot to Azure. It restores and saves a paper-only PostgreSQL checkpoint in Azure App Service storage. No account records, credentials or collection state go into a Git branch, cache or artifact.
+
+Each run reads its own completed Resume record from PostgreSQL. The publisher retries transient network and service failures up to twice with the same snapshot bytes. Azure can acknowledge a repeated upload as unchanged. Authentication, validation and revision conflicts stop the upload. The runner checks the live capture timestamp and both counts against the receipt before saving the next checkpoint. A source deferral identifies the affected collection in the job warning even if the upload succeeds. Both arXiv sets share a cooldown across runs. A rate limit preserves the page cursor and leaves NASA and Crossref processing available. The collector waits four seconds between consecutive arXiv requests in line with the [archive policy](https://info.arxiv.org/help/api/tou.html).
+
+On failure, check the reported stage and HTTP status in Actions. Leave the previous checkpoint intact and use **Run workflow** on main to resume after resolving the failure. Confirm the live timestamp and counts in [public health](https://ai-in-space.azurewebsites.net/api/health) and check individual source freshness in the signed-in researcher view. Weekly reporting and monthly training are separate from the cloud collection schedule.
+
+Cloud scheduling requires the repository variable `NVIP_CLOUD_PAPERS=true`, the Actions secret `NVIP_PAPER_PUSH_TOKEN`, and the existing Azure deployment identity. The checkpoint is stored separately from the website's published index at `/home/data/nvip/papers.checkpoint`. Use a fresh local checkpoint for the initial cutover and keep one scheduler writing to the live feed. An Actions quota exhaustion pauses collection because the account has a $0 spending cap. The last available snapshot is valid for 48 hours. The local editor is still useful for reviewing the workflows. Monthly training remains a separate reviewed task.
+
+To check a run, open **Cloud n8n paper collection** under repository Actions. A successful run reports the number of papers and passages published, then confirms the collection checkpoint was saved. Compare the published time in the website's health endpoint with the run. A Researcher can also check the Paper feed updates on the literature page.
 
 ## Evidence and evaluation
 

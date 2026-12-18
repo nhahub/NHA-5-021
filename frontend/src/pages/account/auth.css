@@ -133,6 +133,24 @@
   border: 1px solid var(--control-border);
 }
 .role-choice .role-details-trigger:hover { border-color: var(--accent); background: var(--observatory); }
+.auth-connecting {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: min(23rem, calc(100% - 2rem));
+  padding: var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-card);
+  color: var(--starlight);
+  background: var(--midnight);
+  font-size: .9375rem;
+  text-align: center;
+  pointer-events: none;
+}
+.auth-connecting p + p { margin-top: .4rem; font-size: .875rem; color: var(--cosmic-dust); }
+.auth-connecting progress { display: block; width: 100%; height: .5rem; margin-top: .75rem; accent-color: var(--accent); }
 .auth-availability {
   display: flex;
   align-items: flex-start;
